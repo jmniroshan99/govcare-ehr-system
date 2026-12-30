@@ -20,7 +20,13 @@
     var(--base);
 }
 
-#root:is(:empty, :has(> [data-workspace-loading])) + .workspace-loading {
+#root[data-starting] {
+  visibility: hidden;
+  height: 100vh;
+  overflow: clip;
+}
+
+#root:is([data-starting], :empty, :has(> [data-workspace-loading])) + .workspace-loading {
   display: grid;
   place-items: center;
 }

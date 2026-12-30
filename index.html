@@ -67,6 +67,26 @@
       </div>
       <div class="workspace-ministry">Ministry of Health <span>·</span> Sri Lanka</div>
     </div>
+    <script>
+      // Hold only the initial splash. React and session checks run in parallel.
+      {
+        const root = document.getElementById("root");
+        const logo = document.querySelector(".workspace-seal img");
+        root.inert = true;
+        root.setAttribute("data-starting", "");
+        const reveal = () => {
+          root.inert = false;
+          root.removeAttribute("data-starting");
+        };
+        const fallback = setTimeout(reveal, 8000);
+        logo.decode().then(() => {
+          requestAnimationFrame(() => {
+            clearTimeout(fallback);
+            setTimeout(reveal, 5000);
+          });
+        }, reveal);
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

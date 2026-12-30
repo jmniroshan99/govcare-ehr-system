@@ -4,10 +4,19 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // The Python environments and installer contain unrelated HTML entry points.
+  optimizeDeps: { entries: ['index.html'] },
   server: {
     host: "127.0.0.1",
     port: 5300,
     strictPort: true,
+    watch: {
+      ignored: [
+        '**/{build,release,verification,logs,output,ml-training,ML_Server,spring-api,ai-cdss-service}/**',
+        '**/.venv*/**',
+      ],
+    },
+    warmup: { clientFiles: ['./src/main.tsx', './src/pages/Login.tsx'] },
   },
   preview: {
     host: "127.0.0.1",
@@ -15,24 +24,7 @@ export default defineConfig({
     strictPort: true,
   },
   build: {
+    // Keep chart and PDF dependencies in the lazy pages that actually use them.
     chunkSizeWarningLimit: 900,
-    modulePreload: {
-      resolveDependencies: () => [],
-    },
-    rolldownOptions: {
-      output: {
-        manualChunks(id) {
-          if (!id.includes("node_modules")) return undefined;
-          if (id.includes("recharts") || id.includes("d3-")) return "vendor-charts";
-          if (id.includes("dompurify")) return "vendor-sanitize";
-          if (id.includes("jspdf") || id.includes("html2canvas")) return "vendor-documents";
-          if (id.includes("framer-motion")) return "vendor-motion";
-          if (id.includes("lucide-react")) return "vendor-icons";
-          if (id.includes("@tanstack")) return "vendor-query";
-          if (id.includes("react") || id.includes("react-dom") || id.includes("react-router-dom")) return "vendor-react";
-          return "vendor";
-        },
-      },
-    },
   },
 })

@@ -1,6 +1,8 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "./theme/tokens.css";
 @import "./theme/components.css";
+@source "./**/*.{ts,tsx}";
+@source "../index.html";
 @plugin "tailwindcss-animate";
 /* User choice, rather than OS preference, controls every dark utility. */
 @custom-variant dark (&:where(.dark, .dark *));

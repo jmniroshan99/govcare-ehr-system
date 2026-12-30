@@ -1,16 +1,18 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { AppShell } from "../components/layout/AppShell";
 import { authorizationContextKey, defaultHomeForProfile, isActiveAccount } from "../lib/accessControl";
 import { canAccessPath } from "../lib/roleAccess";
 import { getStoredAuthenticatedUser, identifyAuthenticatedUser, logout, watchAuth } from "../services/authService";
 import { useAuthStore } from "../stores/authStore";
+import { preloadRoute } from "./routePreload";
 
 const lazyPage = <T extends Record<string, React.ComponentType>>(
   loader: () => Promise<T>,
   exportName: keyof T,
 ) => lazy(async () => ({ default: (await loader())[exportName] }));
 
+const loadShell = () => import("../components/layout/AppShell");
+const AppShell = lazy(async () => ({ default: (await loadShell()).AppShell }));
 const Login = lazyPage(() => import("../pages/Login"), "Login");
 const ResetPassword = lazyPage(() => import("../pages/ResetPassword"), "ResetPassword");
 const ChangeTemporaryPassword = lazyPage(() => import("../pages/ChangeTemporaryPassword"), "ChangeTemporaryPassword");
@@ -126,16 +128,24 @@ function MainMenuRedirectListener() {
 
 
 export function AppRouter() {
-  const storedProfile = useAuthStore((state) => state.profile);
   const setProfile = useAuthStore((state) => state.setProfile);
   const clearAuth = useAuthStore((state) => state.clear);
   const [sessionReady, setSessionReady] = useState(false);
+  const [slowSession, setSlowSession] = useState(false);
+
+  useEffect(() => {
+    if (sessionReady) return;
+    const timer = window.setTimeout(() => setSlowSession(true), 5000);
+    return () => window.clearTimeout(timer);
+  }, [sessionReady]);
 
   useEffect(() => {
     let disposed = false;
     let revision = 0;
+    let checking = false;
     const resolveSession = async (user: ReturnType<typeof getStoredAuthenticatedUser>) => {
       const currentRevision = ++revision;
+      checking = false;
       if (!user) {
         clearAuth();
         setSessionReady(true);
@@ -146,6 +156,15 @@ export function AppRouter() {
         setSessionReady(true);
         return;
       }
+      checking = true;
+      // Coalesce synchronous auth events and Strict Mode's discarded subscription.
+      await Promise.resolve();
+      if (disposed || revision !== currentRevision) return;
+      if (currentRevision === 1 && window.location.pathname !== "/login") {
+        // Fetch only code while verification runs. Protected still gates rendering and data.
+        void loadShell().catch(() => undefined);
+        preloadRoute(window.location.pathname);
+      }
       try {
         const profile = await identifyAuthenticatedUser(user);
         if (disposed || revision !== currentRevision) return;
@@ -155,12 +174,15 @@ export function AppRouter() {
         await logout();
         clearAuth();
       } finally {
-        if (!disposed && revision === currentRevision) setSessionReady(true);
+        if (!disposed && revision === currentRevision) {
+          checking = false;
+          setSessionReady(true);
+        }
       }
     };
     const unsubscribe = watchAuth(resolveSession);
     const refresh = () => {
-      if (document.visibilityState !== "hidden") void resolveSession(getStoredAuthenticatedUser());
+      if (!checking && document.visibilityState !== "hidden") void resolveSession(getStoredAuthenticatedUser());
     };
     const timer = window.setInterval(refresh, 60_000);
     window.addEventListener("focus", refresh);
@@ -173,8 +195,20 @@ export function AppRouter() {
       window.removeEventListener("focus", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [clearAuth, storedProfile?.uid, setProfile]);
+  }, [clearAuth, setProfile]);
 
+  if (!sessionReady && slowSession) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-background p-5 text-foreground">
+        <section className="max-w-sm text-center" role="status">
+          <img className="mx-auto mb-5 h-20 w-20 rounded-full bg-paper" src="/ministry-health-logo.png" alt="Ministry of Health" />
+          <h1 className="text-2xl font-bold">GovCare EHR</h1>
+          <p className="mt-3 text-muted-foreground">Still checking your session. If the server is starting, this page will open when it responds.</p>
+          <button className="mt-5 rounded-lg bg-primary px-5 py-2 font-semibold text-primary-foreground" onClick={() => window.location.reload()}>Retry</button>
+        </section>
+      </main>
+    );
+  }
   if (!sessionReady) return <Loading />;
 
   return (
