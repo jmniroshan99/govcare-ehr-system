@@ -2,7 +2,7 @@ import { getCkdHistory } from "../../services/aiCdssService";
 import { formatResearchScorePercent } from "../../lib/researchScorePresentation";
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { Activity, BrainCircuit, CheckCircle2, FileCheck2, Download, Info, Plus, RefreshCw, ShieldCheck, TriangleAlert, X } from "lucide-react";
+import { Activity, BrainCircuit, CheckCircle2, FileCheck2, FileArchive, Download, Info, Plus, RefreshCw, ShieldCheck, TriangleAlert, X } from "lucide-react";
 import { ckdDate, measurement, reviewFindings, type ReviewSummary } from "../../lib/ckdDisplay";
 const RenalTrendsDashboard=lazy(()=>import("./RenalTrendsDashboard").then(m=>({default:m.RenalTrendsDashboard})));
 import { Button } from "../ui/button";
@@ -59,12 +59,12 @@ const dryWeightLimitation = "Unavailable: the source dry-weight data do not esta
 
 
 /** The enclosing CKD workspace owns the selected and authorized patient. */
-type RenalPanelProps={onSummary?:(s:ReviewSummary)=>void;patient:AuthorizedPatient;onGenerateReport?:(clinicalSnapshotId?:string)=>void;reportBusy?:boolean};
-export function SriLankanRenalPanel({ patient, onSummary, onGenerateReport, reportBusy }: RenalPanelProps) {
-  return <RenalPatientWorkspace key={`${patient.id}:${patient.hospital_id ?? ""}`} patient={patient} onSummary={onSummary} onGenerateReport={onGenerateReport} reportBusy={reportBusy}/>;
+type RenalPanelProps={onSummary?:(s:ReviewSummary)=>void;patient:AuthorizedPatient;onGenerateReport?:(clinicalSnapshotId?:string)=>void;onExportZip?:(snapshot:RenalPredictiveIntelligence)=>void;reportBusy?:boolean};
+export function SriLankanRenalPanel({ patient, onSummary, onGenerateReport, onExportZip, reportBusy }: RenalPanelProps) {
+  return <RenalPatientWorkspace key={`${patient.id}:${patient.hospital_id ?? ""}`} patient={patient} onSummary={onSummary} onGenerateReport={onGenerateReport} onExportZip={onExportZip} reportBusy={reportBusy}/>;
 }
 
-function RenalPatientWorkspace({ patient, onSummary, onGenerateReport, reportBusy }: RenalPanelProps) {
+function RenalPatientWorkspace({ patient, onSummary, onGenerateReport, onExportZip, reportBusy }: RenalPanelProps) {
   const navigate=useNavigate();
   const [data, setData] = useState<RenalPredictiveIntelligence | null>(null);
   const [loading, setLoading] = useState(true);
@@ -195,10 +195,10 @@ function RenalPatientWorkspace({ patient, onSummary, onGenerateReport, reportBus
         ["Overview","ckd-related-dashboard"],["Related risks","ckd-related-grid"],["Trends","ckd-charts"],
         ["Predictions","ckd-predictions"],["Evidence","ckd-sources"],["History","ckd-history"]
       ].map(([label,target])=><button key={target} type="button" onClick={()=>jump(target)}>{label}</button>)}</nav>
-      <div className="sri-renal-actions">{onGenerateReport&&<Button variant="outline" disabled={reportBusy||loading||Boolean(busyModel)} onClick={()=>onGenerateReport(scopedData?.snapshotId)}><Download size={15}/>{reportBusy?"Preparing report…":"Generate report"}</Button>}{scopedData?.canReview && <Button disabled={!canWrite} onClick={() => {setEntryFocus("observedAt");setObservationOpen(true);}}><Plus size={15} /> Add verified renal results</Button>}
+      <div className="sri-renal-actions">{scopedData?.canReview && <Button disabled={!canWrite} onClick={() => {setEntryFocus("observedAt");setObservationOpen(true);}}><Plus size={15} /> Add verified renal results</Button>}
         <Button variant="outline" aria-label="Refresh renal research intelligence" disabled={loading || Boolean(busyModel) || observationOpen || Boolean(clinicalEntry) || Boolean(review)} onClick={() => { setNotice(""); setRefresh(value => value + 1); }}><RefreshCw size={15} className={loading ? "pci-spin" : ""} /> Refresh</Button></div>
     </div>
-    <div className="sri-renal-governance" aria-label="Research governance status"><span><BrainCircuit size={14} /> Internal research evaluation</span><span><ShieldCheck size={14} /> Clinical validation not completed</span><span><Info size={14} /> Dataset permission unverified</span></div>
+    <p className="ckd-research-note"><ShieldCheck size={14}/>Research use only · Clinical validation incomplete · Verify findings with the source record.</p>
     {notice && <div className="sri-renal-message sri-renal-message-success" role="status"><CheckCircle2 size={17} /><p>{notice}</p><button type="button" aria-label="Dismiss renal confirmation" onClick={() => setNotice("")}><X size={16} /></button></div>}
     {error && <div className="sri-renal-message sri-renal-message-error" role="alert"><TriangleAlert size={18} /><div><strong>Renal intelligence request failed</strong><p>{error}</p>{errorReference&&<small>Request reference: {errorReference}</small>}</div><Button variant="outline" disabled={loading || Boolean(busyModel)} onClick={() => setRefresh(value => value + 1)}>Retry</Button></div>}
     {loading && <div className="sri-renal-empty" role="status"><Activity size={22} /><strong>Loading authorized renal history…</strong></div>}
@@ -234,7 +234,15 @@ function RenalPatientWorkspace({ patient, onSummary, onGenerateReport, reportBus
             <td>{Object.entries(row.measurements ?? {}).filter(([, value]) => Number.isFinite(value)).map(([key, value]) => <span className="sri-renal-source-value" key={key}>{key === "urr" ? "URR (server-derived)" : fields.find(item => item.key === key)?.label ?? readable(key)}: {formatNumber(value)} {row.units?.[key as RenalMeasurementKey | "urr"]}</span>)}</td>
             <td><span>{row.maintenance_hemodialysis_verified ? "Chronic maintenance hemodialysis verified" : "Maintenance dialysis not confirmed"}</span><p>{row.source_note || "Source note unavailable"}</p></td></tr>)}</tbody></table></div>
       </details>
-      <details className="sri-renal-sources"><summary>Research methods & thesis illustration</summary><RenalResearchInfographic /></details>
+      <details className="sri-renal-sources"><summary>Research methods & thesis illustration</summary><div className="sri-renal-governance" aria-label="Research governance status"><span><BrainCircuit size={14} /> Internal research evaluation</span><span><ShieldCheck size={14} /> Clinical validation not completed</span><span><Info size={14} /> Dataset permission unverified</span></div><RenalResearchInfographic /></details>
+      <div className="sri-renal-actions print:hidden">
+        {onExportZip && scopedData?.canReview && <>
+          <Button disabled={!canWrite||reportBusy} onClick={()=>onExportZip(scopedData)} aria-describedby="ckd-zip-info">
+            <FileArchive size={16}/>Download all results (ZIP)
+          </Button>
+          <small id="ckd-zip-info">PDF, all risk cards and measurements · Unencrypted patient data</small>
+        </>}
+        {onGenerateReport&&<Button variant="outline" disabled={reportBusy||loading||Boolean(busyModel)} onClick={()=>onGenerateReport(scopedData?.snapshotId)}><Download size={15}/>{reportBusy?"Preparing report…":"Generate report"}</Button>}</div>
       <p className="sri-renal-footer"><ShieldCheck size={14} /> Forecasts are continuous research estimates, not disease probabilities or treatment recommendations. A clinician must reconcile source data and review each snapshot.</p>
     </>}
     {observationOpen && <RenalObservationDialog patient={patient} focusKey={entryFocus} onClose={() => setObservationOpen(false)} onSave={saveObservation} onVerify={saveDialysisVerification} />}

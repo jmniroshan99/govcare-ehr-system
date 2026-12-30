@@ -1,0 +1,39 @@
+﻿Production browser - synthetic API responses
+Result position after assessment { x: 128.59375, y: 127.84375, width: 1190.8125, height: 2156.453125 }
+ZIP passed: identical PDF, summary, 9 cards even under Urgent, 8 verified measurements, wrong patient and malformed PDF blocked.
+Production route passed. Synthetic draft, assessment, both percentages, priority alert and related risks.
+Standalone assets - synthetic API responses
+Result position after assessment { x: 128.59375, y: 127.84375, width: 1190.8125, height: 2156.453125 }
+ZIP passed: identical PDF, summary, 9 cards even under Urgent, 8 verified measurements, wrong patient and malformed PDF blocked.
+Production route passed. Synthetic draft, assessment, both percentages, priority alert and related risks.
+WebView2 and browser checks
+WebView2 159.0.4402.78 verified both scores, priority finding and trend.
+WebView2 ZIP contained four reports and an unchanged PDF.
+Contrast dark {"count":84,"worst":{"ratio":7.005464363383546,"text":"1","foreground":"rgb(255, 173, 192)","bg":[23,59,52],"tag":""}}
+Contrast light {"count":84,"worst":{"ratio":5.406021354333467,"text":"Status unavailable · 2 flagged for review","foreground":"rgb(82, 112, 106)","bg":[255,255,255],"tag":""}}
+Verified five filters, urgent visibility, historical and normal flags, four entry dialogs, one simulated save and refresh, read-only mode, expanded evidence and service failure.
+{"checks":[{"theme":"dark","width":1920,"height":1080,"overflow":0},{"theme":"dark","width":1366,"height":768,"overflow":0},{"theme":"dark","width":1280,"height":720,"overflow":0},{"theme":"dark","width":1024,"height":768,"overflow":0},{"theme":"dark","width":390,"height":844,"overflow":0},{"theme":"light","width":1920,"height":1080,"overflow":0},{"theme":"light","width":1366,"height":768,"overflow":0},{"theme":"light","width":1280,"height":720,"overflow":0},{"theme":"light","width":1024,"height":768,"overflow":0},{"theme":"light","width":390,"height":844,"overflow":0}],"requests":1,"historyRequests":1,"errors":[]}
+Targeted Node tests
+ℹ tests 88
+ℹ suites 0
+ℹ pass 88
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3298.1533
+✔ absent history and model scores stay unavailable in the ZIP (113.781ms)
+✔ measurement export excludes ineligible rows and escapes spreadsheet formulas (2.8362ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 976.763
+Installer and comparison of tested and installed web assets
+Installed GovCare-EHR.exe embedded web.zip matched all 227 tested Windows runtime assets by SHA-256. The packaging script excludes research/README.md.
+Testing 580F8C591E3F9A06FE405587444AFADC244373E8DBF21AB523695692C775C1FF in D:\GovCare-Compact-QA\Temp\GovCare Test c5150ee46cac
+First start passed. Bed allocation verified. Local services stopped.
+Restart passed. Bed allocation verified. Local services stopped.

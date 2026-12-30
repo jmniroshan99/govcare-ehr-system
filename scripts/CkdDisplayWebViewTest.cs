@@ -20,6 +20,19 @@ static class CkdDisplayWebViewTest {
                     options.IsInPrivateModeEnabled=true;
                     await view.EnsureCoreWebView2Async(env,options);
                     var browser=view.CoreWebView2;
+                    var downloaded=new TaskCompletionSource<bool>();
+                    browser.NavigationStarting+=delegate(object sender,CoreWebView2NavigationStartingEventArgs e){
+                        if(!e.Uri.StartsWith("http://127.0.0.1:18561/",StringComparison.Ordinal)) e.Cancel=true;
+                    };
+                    browser.DownloadStarting+=delegate(object sender, CoreWebView2DownloadStartingEventArgs e){
+                        e.Handled=true;
+                        e.ResultFilePath=Path.GetFullPath(args[1]);
+                        var op=e.DownloadOperation;
+                        op.StateChanged+=delegate{
+                            if(op.State!=CoreWebView2DownloadState.InProgress)
+                                downloaded.TrySetResult(op.State==CoreWebView2DownloadState.Completed);
+                        };
+                    };
                     browser.Navigate("http://127.0.0.1:18561/ckd-qa");
                     for(int step=0;step<80;step++){
                         await Task.Delay(300);
@@ -28,6 +41,9 @@ static class CkdDisplayWebViewTest {
                         await browser.ExecuteScriptAsync("document.documentElement.classList.add('dark')");
                         await Task.Delay(900);
                         using(var file=File.Create(args[0]))await browser.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,file);
+                        await browser.ExecuteScriptAsync("document.querySelector('[aria-describedby=ckd-zip-info]').click()");
+                        if(await Task.WhenAny(downloaded.Task,Task.Delay(12000))!=downloaded.Task || !await downloaded.Task)
+                            throw new IOException("WebView2 ZIP download failed.");
                         await browser.ExecuteScriptAsync("Array.from(document.querySelectorAll('.ckd-navigation button')).find(b=>b.textContent==='Trends').click()");
                         for(int check=0;check<25;check++){
                             await Task.Delay(250);

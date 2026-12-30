@@ -32,7 +32,7 @@ export async function saveClinicalPdf(patientId:string,input:{file?:File;documen
 }
 export type GeneratedCkdReport={id:string;reportUuid:string;patientId:string;assessmentId:string;documentId:string;fileName:string;generatedAt:string};
 export const generateCkdReport=(assessmentId:string,signal?:AbortSignal,selection?:{clinicalSnapshotId?:string;outlookSnapshotId?:string})=>apiRequest<GeneratedCkdReport>(`/api/ai-cdss/ckd/assessments/${encodeURIComponent(assessmentId)}/report`,{method:"POST",signal,...(selection?{body:JSON.stringify(selection)}:{})});
-export async function downloadGeneratedCkdReport(report:GeneratedCkdReport,signal?:AbortSignal){
+export async function fetchGeneratedCkdPdf(report:GeneratedCkdReport,signal?:AbortSignal){
   const token=localStorage.getItem(CDSS_TOKEN);
   const response=await fetch(`${CDSS_API_BASE}/api/ai-cdss/ckd/assessments/reports/${encodeURIComponent(report.id)}/download`,{
     signal,mode:"cors",cache:"no-store",headers:{Accept:"application/pdf","Content-Type":"application/json","X-Request-ID":crypto.randomUUID(),"Cache-Control":"no-store",Pragma:"no-cache",...(token?{Authorization:`Bearer ${token}`}:{})},
@@ -41,8 +41,16 @@ export async function downloadGeneratedCkdReport(report:GeneratedCkdReport,signa
   const blob=await response.blob();
   if(!response.headers.get("content-type")?.toLowerCase().includes("application/pdf")||await blob.slice(0,5).text()!=="%PDF-")throw new Error("The saved report response is not a valid PDF.");
   if(signal?.aborted)throw new DOMException("Report download cancelled.","AbortError");
+  return blob;
+}
+export async function downloadGeneratedCkdReport(report:GeneratedCkdReport,signal?:AbortSignal){
+  const blob=await fetchGeneratedCkdPdf(report,signal);
+  signal?.throwIfAborted();
+  downloadCkdFile(blob,report.fileName||"govcare-ckd-report.pdf");
+}
+export function downloadCkdFile(blob:Blob,fileName:string){
   const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download=report.fileName||"govcare-ckd-report.pdf";document.body.appendChild(a);a.click();a.remove();
+  a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();
   // Allow the browser to consume the object URL before releasing its backing data.
   window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }

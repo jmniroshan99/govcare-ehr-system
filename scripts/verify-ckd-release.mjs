@@ -1,6 +1,7 @@
 // Production build QA, isolated profile. All API and other network traffic intercepted.
 import {preview} from "vite";
-import {readFile} from "node:fs/promises";
+import {readFile,mkdir} from "node:fs/promises";
+import {unzipSync,strFromU8} from "fflate";
 import assert from "node:assert/strict";
 const {chromium}=await import(process.env.GOVCARE_PLAYWRIGHT_MODULE||"playwright");
 const snapshot=JSON.parse(await readFile("verification/ckd-pdf-layout/saved-synthetic-snapshot.json","utf8"));
@@ -9,10 +10,14 @@ const profile={uid:"synthetic-route-doctor",id:"synthetic-route-doctor",role:"do
 const patient={id:patientId,hospital_id:hospitalId,full_name:"Synthetic CKD assessment",patient_no:"QA-CKD-061",date_of_birth:"1980-01-01"};
 const draft={draftId:"synthetic-qa",patientId,status:"IN_PROGRESS",data:{Age:46,BMI:23,SystolicBP:138,DiastolicBP:86,FastingBloodSugar:110,HbA1c:6,SerumCreatinine:1.5,BUNLevels:27,GFR:42,ProteinInUrine:1,ACR:85,SerumElectrolytesPotassium:2,HemoglobinLevels:10.5,Edema:0,FamilyHistoryKidneyDisease:0,PreviousAcuteKidneyInjury:0,NSAIDsUse:0}};
 const modelVersion="GOVCARE-CKD-LOGISTIC-1.0";
-const output="verification/ckd-display-v61/";
+const windows=process.argv.includes("--windows");
+const output="verification/ckd-zip-v61/"+(windows?"windows/":"web/");
+await mkdir(output,{recursive:true});
+const assessmentId=snapshot.clinicalFeatureData.latestAssessmentId;
+let pdf,scenario="ok",generated=0,downloads=0;
 const origin="http://127.0.0.1:18562";
 const browser=await chromium.launch({headless:true,executablePath:chromium.executablePath()});
-const server=await preview({build:{outDir:"release/windows/ckd-display-v61/web"},preview:{host:"127.0.0.1",port:18562,strictPort:true}});
+const server=await preview({build:{outDir:windows?"build/windows/web":"release/windows/ckd-zip-v61/web"},preview:{host:"127.0.0.1",port:18562,strictPort:true}});
 const page=await browser.newPage({viewport:{width:1366,height:768},colorScheme:"dark",serviceWorkers:"block"});
 try{
  page.setDefaultTimeout(16000);
@@ -38,7 +43,18 @@ try{
   if(path.endsWith("/ckd/predict")){
     predictions++;
     assert.equal(request.postDataJSON().patientId,patientId);
-    return reply({patientId,predictionId:"synthetic-result",createdAt:snapshot.generatedAt,probability:.9999,confidence:.9997,modelVersion,predictedClass:"CKD",riskCategory:"URGENT_REVIEW",importantFactors:[],recommendedActions:[]});
+    return reply({patientId,predictionId:assessmentId,createdAt:snapshot.generatedAt,probability:.9999,confidence:.9997,modelVersion,predictedClass:"CKD",riskCategory:"URGENT_REVIEW",importantFactors:[],recommendedActions:[]});
+  }
+  if(path.endsWith("/assessments/"+assessmentId+"/report")){
+    generated++;
+    assert.equal(request.method(),"POST");
+    assert.equal(request.postDataJSON().clinicalSnapshotId,snapshot.snapshotId);
+    return reply({id:"test-only",patientId:scenario==="wrong"?"different":patientId,assessmentId});
+  }
+  if(path.endsWith("/reports/test-only/download")){
+    downloads++;
+    assert.equal(request.headers().authorization,"Bearer synthetic-browser-fixture-only");
+    return route.fulfill({headers,contentType:"application/pdf",body:scenario==="bad"?"Invalid PDF":pdf});
   }
   if(path.endsWith("/predictive-intelligence"))return reply(snapshot);
   if(path.endsWith("/documents"))return reply([]);
@@ -61,7 +77,37 @@ try{
  await page.getByRole("button",{name:"Related risks",exact:true}).click();
  await page.waitForTimeout(400);
  await page.screenshot({path:output+"production-risks.png"});
- await page.pdf({format:"A4",printBackground:true,path:output+"production-print.pdf",margin:{top:"10mm",bottom:"10mm",left:"10mm",right:"10mm"}});
+ pdf=await page.pdf({format:"A4",printBackground:true,path:output+"production-print.pdf",margin:{top:"10mm",bottom:"10mm",left:"10mm",right:"10mm"}});
+ // Use the synthetic print as the server PDF fixture, then verify byte-for-byte preservation.
+ await page.locator('[data-filter="Urgent"]').click();
+ const zip=page.getByRole("button",{name:"Download all results (ZIP)"});
+ const files=[];
+ page.on("download",item=>files.push(item));
+ const [download]=await Promise.all([page.waitForEvent("download"),zip.click()]);
+ assert.equal(download.suggestedFilename(),"GovCare-CKD-results.zip");
+ const file=output+"Synthetic-CKD-results.zip";
+ await download.saveAs(file);
+ const entries=unzipSync(await readFile(file));
+ assert.equal(Object.keys(entries).length,4);
+ assert.ok(pdf.equals(entries["01-CKD-assessment.pdf"]));
+ const summary=strFromU8(entries["02-Clinical-summary.txt"]);
+ assert.match(summary,/99\.99%/);assert.match(summary,/99\.97%/);
+ assert.match(summary,/Severe low potassium/);assert.match(summary,/Missing/);
+ const cards=strFromU8(entries["03-Related-risks.csv"]);
+ assert.equal(cards.trim().split("\r\n").length,10);
+ assert.match(cards,/Cardiovascular/);assert.match(cards,/Kidney function/);
+ const rows=strFromU8(entries["04-Measurements.csv"]);
+ assert.equal(rows.trim().split("\r\n").length,9);
+ await zip.evaluate(el=>el.scrollIntoView({block:"center"}));
+ await page.waitForTimeout(500);
+ await page.screenshot({path:output+"zip-control.png"});
+ scenario="wrong";await zip.click();
+ await page.getByText(/association could not be verified/).waitFor();
+ assert.equal(downloads,1);
+ scenario="bad";await zip.click();
+ await page.getByText(/not a valid PDF/).waitFor();
+ assert.equal(files.length,1);assert.equal(downloads,2);assert.equal(generated,3);
+ console.log("ZIP passed: identical PDF, summary, 9 cards even under Urgent, 8 verified measurements, wrong patient and malformed PDF blocked.");
  assert.deepEqual(errors,[]);assert.equal(predictions,1);
  console.log("Production route passed. Synthetic draft, assessment, both percentages, priority alert and related risks.");
 }catch(e){console.error((await page.locator("body").innerText()).slice(-550));throw e;}

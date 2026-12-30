@@ -1,64 +1,93 @@
- .ckd-related-dashboard {color:var(--text-primary);background:var(--bg-surface);display:grid;gap:12px;min-width:0;overflow-wrap:anywhere;font-size:.875rem;line-height:1.5}
-.ckd-related-header,.ckd-related-header-actions,.ckd-risk-card-header,.ckd-risk-trend-empty,.ckd-risk-urgent,.ckd-risk-prediction-readiness,.ckd-risk-evidence li {display:flex;align-items:center;gap:9px}
+.ckd-related-dashboard {color:var(--text-primary);display:grid;gap:14px;min-width:0;overflow-wrap:anywhere;font-size:.875rem;line-height:1.45;container:risks / inline-size}
+.ckd-related-header,.ckd-related-header-actions,.ckd-review-priorities,.ckd-risk-card-header,.ckd-risk-status,.ckd-card-tools button,.ckd-card-tools summary,.ckd-risk-trend-empty,.ckd-risk-prediction-readiness,.ckd-risk-evidence li,.ckd-research-note,.ckd-urgent-link,.ckd-pair {display:flex;align-items:center;gap:8px}
 .ckd-related-header,.ckd-related-header-actions {flex-wrap:wrap;justify-content:space-between}
-.ckd-related-header h3 {font-size:1.22rem;letter-spacing:-.02em;font-weight:750}
-.ckd-related-dashboard h4,.ckd-related-why h4 {font-size:1.02rem;font-weight:700;color:var(--text-primary)}
-.ckd-related-dashboard :is(small,time),.ckd-related-header p,.ckd-related-disclaimer,.ckd-risk-trend-empty,.ckd-risk-readiness,.ckd-review-priorities p {font-size:.81rem;color:var(--text-secondary)}
+.ckd-related-header h3 {font-size:1.24rem;letter-spacing:-.025em;font-weight:750}
+.ckd-related-dashboard :is(small,time),.ckd-risk-trend-empty,.ckd-risk-readiness,.ckd-research-note {font-size:.8rem;color:var(--text-secondary)}
 .ckd-related-dashboard small {display:block}
 .ckd-related-dashboard svg:not(.ckd-risk-trend) {flex-shrink:0}
-.ckd-totals {display:grid;grid-template-columns:repeat(4,1fr) 1.5fr;gap:10px}
-.ckd-totals>div {display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 14px;border-radius:10px;background:var(--bg-muted);font-weight:600}
-.ckd-totals b{font-size:1.32rem;font-variant-numeric:tabular-nums}
-.ckd-totals svg{width:19px;color:var(--tone-warning-text)}
-.ckd-totals>div:first-child svg{color:var(--tone-danger-text)}
-.ckd-totals>div:nth-child(2) svg{color:var(--tone-orange-text)}
-.ckd-totals>div:nth-child(4) svg{color:var(--tone-success-text)}
-.ckd-totals progress {flex:1;min-width:44px;height:10px;width:50px;accent-color:var(--text-accent)}
-.ckd-distribution {display:flex;height:5px;overflow:hidden;border-radius:6px}
-.ckd-distribution i {background:var(--tone-success-text)}
-.ckd-distribution i:nth-child(2){background:var(--tone-warning-text)}
-.ckd-distribution i:nth-child(3){background:var(--text-secondary)}
-.ckd-review-priorities ul,.ckd-related-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:14px;align-items:start}
-.ckd-review-priorities ul {margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,415px),1fr));align-items:stretch}
-.ckd-review-priorities li {padding:12px 15px;display:flex;gap:10px;border-radius:12px;background:var(--tone-info-surface);color:var(--tone-info-text)}
-.ckd-review-priorities li[data-urgent=true],.ckd-risk-urgent {background:var(--tone-danger-surface);color:var(--tone-danger-text)}
-.ckd-review-priorities p {color:var(--text-primary)}
-.ckd-review-priorities p::first-letter{text-transform:uppercase}
-.ckd-review-priorities summary {font-size:.81rem;cursor:pointer;font-weight:650;margin-top:5px}
-.ckd-review-priorities button,.ckd-risk-details a {text-decoration:underline}
-.ckd-risk-card {--signal:var(--tone-info-text);display:flex;flex-direction:column;align-self:stretch;gap:10px;min-width:0;border-radius:14px;border:1px solid var(--border-color);border-top:3px solid var(--signal);padding:17px;background:var(--bg-card);color:var(--text-primary)}
-.ckd-risk-card[data-priority="0"]{--signal:var(--tone-danger-text)}
-.ckd-risk-card[data-priority="1"]{--signal:var(--tone-orange-text)}
-.ckd-risk-card[data-priority="2"]{--signal:var(--tone-warning-text)}
-.ckd-risk-card[data-priority="4"]{--signal:var(--tone-success-text)}
-.ckd-risk-card[data-priority="5"]{--signal:var(--text-secondary)}
-.ckd-risk-card-header svg,.ckd-risk-status {color:var(--signal)}
-.ckd-risk-status {font-weight:700;font-size:.85rem}
-.ckd-risk-current {padding:12px 14px;border-radius:10px;background:var(--bg-muted);color:var(--text-secondary);font-size:.82rem}
-.ckd-risk-current strong {display:block;color:var(--text-primary);font-size:1.45rem;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.ckd-review-priorities {flex-wrap:wrap;gap:6px}
+.ckd-review-priorities button {--signal:var(--text-accent);display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;font-size:.875rem;padding:8px 14px;min-height:42px;font-weight:600;color:var(--text-primary);cursor:pointer;transition:background .15s}
+.ckd-review-priorities button b {min-width:23px;text-align:center;color:var(--signal);background:var(--bg-muted);border-radius:7px;padding:1px 4px}
+.ckd-review-priorities button svg {color:var(--signal)}
+.ckd-review-priorities button:is(:hover,[aria-pressed=true]) {border-color:var(--signal);background:var(--bg-muted)}
+.ckd-review-priorities button[aria-pressed=true] {box-shadow:inset 0 -3px var(--signal)}
+.ckd-review-priorities button[aria-pressed=true] b{background:var(--bg-card)}
+.ckd-urgent-link {background:var(--tone-danger-surface);color:var(--tone-danger-text);border:1px solid var(--tone-danger-border);font-weight:650;padding:10px 14px;text-align:left;border-radius:10px}
+.ckd-no-matches {padding:24px;background:var(--bg-muted);border-radius:12px;text-align:center}
+.ckd-no-matches button {text-decoration:underline;font-weight:650;color:var(--text-accent)}
+.ckd-related-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.ckd-risk-card {--signal:var(--tone-info-text);--tint:var(--tone-info-surface);display:flex;flex-direction:column;gap:7px;min-width:0;min-height:224px;padding:16px 17px 10px;border:1px solid var(--border-color);border-radius:15px;background:var(--bg-card);box-shadow:0 3px 9px rgb(0 0 0 / .035);color:var(--text-primary)}
+.ckd-risk-card[hidden] {display:none}
+.ckd-risk-card[data-tone=urgent],.ckd-review-priorities button[data-filter=Urgent] {--signal:var(--tone-danger-text);--tint:var(--tone-danger-surface)}
+.ckd-risk-card[data-tone=abnormal],.ckd-review-priorities button[data-filter=Abnormal] {--signal:var(--tone-orange-text);--tint:var(--tone-orange-surface)}
+.ckd-risk-card[data-tone=normal],.ckd-review-priorities button[data-filter=Normal] {--signal:var(--tone-success-text);--tint:var(--tone-success-surface)}
+.ckd-risk-card[data-tone=missing],.ckd-review-priorities button[data-filter="Missing data"] {--signal:var(--tone-warning-text);--tint:var(--tone-warning-surface)}
+.ckd-risk-card[data-tone=unavailable] {--signal:var(--text-secondary);--tint:var(--bg-muted)}
+.ckd-risk-card[data-tone=missing] {background:linear-gradient(128deg,var(--tint),var(--bg-card) 80%);border-color:var(--tone-warning-border)}
+.ckd-risk-card[data-tone=urgent] {border-color:var(--tone-danger-border);box-shadow:inset 4px 0 var(--tone-danger-text)}
+.ckd-risk-card-header {flex-wrap:wrap}
+.ckd-glyph,.ckd-risk-status {background:var(--tint);color:var(--signal);padding:5px 9px;border-radius:20px;gap:5px;font-weight:700;font-size:.76rem}
+.ckd-glyph {display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:10px}
+.ckd-risk-card h4,.ckd-related-why h4 {flex:1 1 auto;font-size:1rem;font-weight:700;line-height:1.25;color:var(--text-primary)}
+.ckd-risk-card h4 {max-width:calc(100% - 46px)}
+.ckd-reading {margin-top:3px;display:flex;align-items:baseline;gap:3px 10px;flex-wrap:wrap}
+.ckd-reading strong {display:block;font-size:1.4rem;font-weight:750;line-height:1.23;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.ckd-reading time {display:block;font-size:.765rem}
+.ckd-reason {font-size:.91rem}
+.ckd-verify,.ckd-caution {font-size:.81rem;color:var(--tone-danger-text);font-weight:600}
+.ckd-caution,.ckd-pair {color:var(--tone-warning-text)}
+.ckd-pair {font-size:.8rem;font-weight:600}
+.ckd-pair>span {display:flex;position:relative;width:60px;height:2px;background:currentColor;align-items:center;justify-content:space-between}
+.ckd-pair i {width:10px;height:10px;border:2px solid currentColor;background:var(--bg-card);border-radius:50%}
+.ckd-pair i[data-filled=true]{background:currentColor}
+@media(prefers-reduced-motion:no-preference){
+ .ckd-risk-card[data-tone=missing] .ckd-glyph svg {animation:ckd-clock 1.25s ease-in-out 2}
+ @keyframes ckd-clock {50%{transform:rotate(18deg) scale(1.1)}}
+}
+.ckd-card-tools {margin-top:auto;border-top:1px solid var(--border-color);padding-top:4px;position:relative}
+.ckd-card-tools>button,.ckd-card-tools>small {position:absolute;right:0;top:4px;min-height:36px;font-weight:650;z-index:1;font-size:.81rem}
+.ckd-card-tools>button {cursor:pointer;color:var(--text-accent);gap:3px}
+.ckd-card-tools>small {padding-top:9px}
+.ckd-card-tools summary {cursor:pointer;list-style:none;width:max-content;max-width:100%;min-height:36px;gap:4px;color:var(--text-accent);font-weight:650;font-size:.84rem}
+.ckd-risk-details[open] summary svg {transform:rotate(180deg)}
+.ckd-risk-card:has(.ckd-risk-details[open]) {grid-column:1/-1}
+.ckd-risk-details-body {border-top:1px solid var(--border-color);padding:15px 0;max-width:100%;line-height:1.55}
+.ckd-risk-details-body a {text-decoration:underline}
+.ckd-risk-details-body .ckd-risk-trend {max-width:380px}
+.ckd-risk-details-body button {width:fit-content}
+.ckd-risk-details-body>p,.ckd-risk-details-body>ul{max-width:90ch}
+@container risks (min-width:1420px){.ckd-related-grid {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container risks (max-width:1000px){.ckd-related-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container risks (max-width:660px){
+ .ckd-related-grid {grid-template-columns:minmax(0,1fr)}
+ .ckd-risk-card{padding:14px 13px 8px;min-height:210px}
+ .ckd-review-priorities button{padding:6px 9px;font-size:.81rem;gap:4px;flex:auto}
+}
+@container risks (max-width:290px){
+ .ckd-card-tools>button,.ckd-card-tools>small{position:static}
+}
+@media print{
+ .ckd-related-dashboard {container-type:normal}
+ .ckd-panel .ckd-risk-card[hidden],.ckd-panel .ckd-risk-card {display:block;min-height:0}
+ .ckd-review-priorities,.ckd-no-matches,.ckd-card-tools>small,.ckd-urgent-link{display:none}
+ .ckd-reading strong {font-size:13pt}
+}
 .ckd-risk-trend {width:100%;height:62px;fill:none;stroke:var(--text-accent);stroke-width:2}
 .ckd-risk-trend-axis {stroke:var(--border-color)}
 .ckd-risk-trend-point {fill:var(--bg-card)}
 .ckd-risk-trend-empty {min-height:45px}
-.ckd-risk-urgent {padding:10px;border-radius:10px;font-weight:600}
 .ckd-risk-progress,.ckd-reference div {height:6px;background:var(--border-color);border-radius:10px;margin:6px 0;position:relative}
 .ckd-reference div {background:linear-gradient(to right,var(--border-color) 49%,var(--text-primary) 49% 51%,var(--border-color) 51%)}
 .ckd-reference i {position:absolute;top:-3px;margin-left:-6px;background:var(--signal);width:12px;height:12px;border-radius:50%}
 .ckd-risk-progress span {display:block;background:var(--text-accent);height:100%;border-radius:inherit}
 .ckd-risk-readiness>div:first-child {display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 .ckd-risk-readiness small {display:inline}
-.ckd-risk-missing {font-size:.81rem}
-.ckd-risk-action {margin-top:auto}
-.ckd-risk-details {border-top:1px solid var(--border-color);padding-top:10px}
-.ckd-risk-details summary,.ckd-related-why summary {cursor:pointer;font-weight:650;color:var(--text-accent)}
 .ckd-risk-details-body,.ckd-risk-evidence,.ckd-risk-quality,.ckd-related-why section {display:grid;gap:8px;padding-top:10px;min-width:0}
 .ckd-risk-details-body h5 {font-weight:700;margin-top:6px}
 .ckd-risk-evidence li {align-items:flex-start}
 .ckd-risk-evidence svg {margin-top:4px}
 .ckd-risk-evidence [data-available=true] svg {color:var(--tone-success-text)}
 .ckd-related-why section {border-top:1px solid var(--border-color);margin-top:10px}
-@media(max-width:1150px){.ckd-totals{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:680px){.ckd-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.ckd-totals>div{padding:8px;gap:5px}.ckd-totals>div:last-child{grid-column:1/-1}.ckd-risk-card{padding:12px}}
 /* Saved-result details extend the existing clinical visual system. */
 .ckd-result-details{display:grid;gap:10px;min-width:0;font-size:.78rem;line-height:1.55}.ckd-result-details p{margin:6px 0;color:var(--text-secondary)}.ckd-result-details small{font-size:.72rem;color:var(--text-secondary);overflow-wrap:anywhere}.ckd-change-block,.ckd-forecast-block,.ckd-verification-block{padding:12px;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-surface);min-width:0}.ckd-result-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:9px 0}.ckd-result-metrics dt{font-size:.7rem;color:var(--text-secondary)}.ckd-result-metrics dd{margin:4px 0 0;font-size:1rem;font-weight:750;color:var(--text-primary);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.ckd-result-heading{display:flex;flex-direction:column;gap:5px}.ckd-result-heading>span{align-self:flex-start;padding:3px 7px;border-radius:6px;background:var(--bg-muted);color:var(--text-secondary);font-size:.68rem}.ckd-result-details .ckd-forecast-number{font-size:1.6rem;font-weight:750;color:var(--risk);margin:8px 0}.ckd-forecast-block>.ckd-change-block{padding:10px;background:var(--bg-muted)}.ckd-historical-result,.ckd-baseline-note{border-left:3px solid var(--tone-warning-text);padding:8px 10px;background:var(--tone-warning-surface)}.ckd-attribution{margin-top:10px;padding-top:8px;border-top:1px solid var(--border-color)}.ckd-attribution summary{cursor:pointer;min-height:36px;color:var(--risk);font-weight:650}.ckd-attribution ul{padding-left:18px;overflow-wrap:anywhere}.ckd-attribution li{margin-bottom:8px}.ckd-verification-block{border-style:dashed}.ckd-result-details strong{color:var(--text-primary)}
 @media(max-width:390px){.ckd-result-metrics{grid-template-columns:minmax(0,1fr)}}

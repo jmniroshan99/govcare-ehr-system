@@ -1,0 +1,51 @@
+﻿Web release with synthetic responses
+Result position after assessment { x: 128.59375, y: 127.84375, width: 1190.8125, height: 2156.453125 }
+Production route passed. Synthetic draft, assessment, both percentages, priority alert and related risks.
+Standalone web release with synthetic responses
+Result position after assessment { x: 128.59375, y: 127.84375, width: 1190.8125, height: 2156.453125 }
+Production route passed. Synthetic draft, assessment, both percentages, priority alert and related risks.
+Installed GovCare-EHR.exe embedded web.zip matched all 225 tested Windows runtime assets by SHA-256. The packaging script excludes research/README.md.
+Browser fixture and WebView2
+WebView2 159.0.4402.78 verified both scores, priority finding and trend.
+Contrast dark {"count":84,"worst":{"ratio":7.005464363383546,"text":"1","foreground":"rgb(255, 173, 192)","bg":[23,59,52],"tag":""}}
+Contrast light {"count":84,"worst":{"ratio":5.406021354333467,"text":"Status unavailable · 2 flagged for review","foreground":"rgb(82, 112, 106)","bg":[255,255,255],"tag":""}}
+Verified five filters, urgent visibility, historical and normal flags, four entry dialogs, one simulated save and refresh, read-only mode, expanded evidence and service failure.
+{"checks":[{"theme":"dark","width":1920,"height":1080,"overflow":0},{"theme":"dark","width":1366,"height":768,"overflow":0},{"theme":"dark","width":1280,"height":720,"overflow":0},{"theme":"dark","width":1024,"height":768,"overflow":0},{"theme":"dark","width":390,"height":844,"overflow":0},{"theme":"light","width":1920,"height":1080,"overflow":0},{"theme":"light","width":1366,"height":768,"overflow":0},{"theme":"light","width":1280,"height":720,"overflow":0},{"theme":"light","width":1024,"height":768,"overflow":0},{"theme":"light","width":390,"height":844,"overflow":0}],"requests":1,"historyRequests":1,"errors":[]}
+Targeted Node test results
+ℹ tests 88
+ℹ suites 0
+ℹ pass 88
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1480.1329
+Spring Boot default suite
+[WARNING] Tests run: 362, Failures: 0, Errors: 0, Skipped: 5
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  29.768 s
+[INFO] Finished at: 2026-12-30T18:26:02+05:30
+[INFO] ------------------------------------------------------------------------
+Opt-in CKD submission tests on separate PostgreSQL 18 with 49 migration scripts
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.434 s
+[INFO] Finished at: 2026-12-30T18:31:10+05:30
+[INFO] ------------------------------------------------------------------------
+Previous installers compared with existing SHA-256 checksum files
+windows True 8BE4DE3059767B5C7C0DE6D912D6B27F242EC431C663A3392B81AB217BBA22E8
+bed-allocation-v61 True 4FE05ADBF84FCF0994E87CBED6E900091997855B9AA89DA45BCD6302D16BE0CB
+ckd-display-v61 True D627A4FF242BA07630E267BA5BDD4B29A81E9D7620BE6D6533798D6DCA655A92
+New installer
+Full Windows installer: D:\GovCare-CKD-Compact\release\windows\ckd-compact-v61\GovCare-EHR-V61-Setup-x64.exe
+Testing 716B54A22B04CE9FE409FB465399FA92839AC38D3B41A6B44AAE8F7B5F6A6492 in D:\GovCare-Compact-QA\Temp\GovCare Test 5e4f5bd24aa5
+First start passed. Bed allocation verified. Local services stopped.
+Restart passed. Bed allocation verified. Local services stopped.

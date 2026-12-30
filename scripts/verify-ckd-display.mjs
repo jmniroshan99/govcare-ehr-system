@@ -6,7 +6,7 @@ import {readFile, writeFile, mkdir} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 
 const {chromium}=await import(process.env.GOVCARE_PLAYWRIGHT_MODULE || "playwright");
-const output=fileURLToPath(new URL("../verification/ckd-display-v61/",import.meta.url));
+const output=fileURLToPath(new URL("../verification/ckd-zip-v61/display/",import.meta.url));
 await mkdir(output,{recursive:true});
 const before=process.argv.includes("--before");
 const snapshot=JSON.parse(await readFile("verification/ckd-pdf-layout/saved-synthetic-snapshot.json","utf8"));
@@ -35,6 +35,14 @@ const server=await createServer({define:{"import.meta.env.VITE_API_BASE_URL":JSO
    if(req.url==="/snapshot"||req.url.endsWith("/predictive-intelligence")){
      res.setHeader("Content-Type","application/json");res.end(JSON.stringify(snapshot));return;
    }
+   if(req.method==="POST"&&req.url==="/api/ai-cdss/ckd/assessments/"+snapshot.clinicalFeatureData.latestAssessmentId+"/report"){
+     res.setHeader("Content-Type","application/json");
+     res.end(JSON.stringify({id:"synthetic",patientId:snapshot.patientId,assessmentId:snapshot.clinicalFeatureData.latestAssessmentId}));return;
+   }
+   if(req.url==="/api/ai-cdss/ckd/assessments/reports/synthetic/download"){
+     res.setHeader("Content-Type","application/pdf");
+     res.end(await readFile("verification/ckd-pdf-layout/browser-download.pdf"));return;
+   }
    if(req.url.startsWith("/api/")){res.statusCode=404;res.end();return;}
    if(req.url!=="/ckd-qa") return next();
    res.setHeader("Content-Type","text/html");res.end(await vite.transformIndexHtml("/ckd-qa",html));
@@ -45,9 +53,16 @@ let browser;
 try{
  if(process.env.GOVCARE_CKD_WEBVIEW_TEST){
    await new Promise((resolve,reject)=>{
-     const app=spawn(process.env.GOVCARE_CKD_WEBVIEW_TEST,[output+"webview2.png"],{windowsHide:true,stdio:"inherit",timeout:45000});
+     const app=spawn(process.env.GOVCARE_CKD_WEBVIEW_TEST,[output+"webview2.png",output+"webview2.zip"],{windowsHide:true,stdio:"inherit",timeout:45000});
      app.on("error",reject);app.on("exit",code=>code===0?resolve():reject(Error("WebView2 check failed: "+code)));
    });
+ }
+ if(process.env.GOVCARE_CKD_WEBVIEW_TEST){
+   const {unzipSync}=await import("fflate");
+   const files=unzipSync(await readFile(output+"webview2.zip"));
+   assert.equal(Object.keys(files).length,4);
+   assert.ok((await readFile("verification/ckd-pdf-layout/browser-download.pdf")).equals(files["01-CKD-assessment.pdf"]));
+   console.log("WebView2 ZIP contained four reports and an unchanged PDF.");
  }
  browser=await chromium.launch({headless:true,executablePath:chromium.executablePath()});
  const page=await browser.newPage({reducedMotion:"reduce"});
@@ -147,7 +162,7 @@ try{
   await page.locator(".renal-trends-plot").evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
   await capture("after-chart-mobile");
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
-  for(const [score,expected] of [[0,"0.00%"],[.125,"12.50%"],[.4532,"45.32%"],[.8564,"85.64%"],[1,"100.00%"],[null,"Unavailable"],[45.32,"Unavailable"],[-1,"Unavailable"]]){
+  for(const [score,expected] of [[0,"0.00%"],[.125,"12.50%"],[.4521,"45.21%"],[.4532,"45.32%"],[.8564,"85.64%"],[1,"100.00%"],[null,"Unavailable"],[45.32,"Unavailable"],[-1,"Unavailable"]]){
     await page.evaluate(s=>window.draw({probability:s,confidence:s}),score);
     await page.waitForFunction(label=>document.querySelector(".ckd-score-ring")?.textContent.includes(label),expected);
   }
@@ -177,6 +192,92 @@ try{
   assert.match(await other.locator(".ckd-score-grid").innerText(),/REVIEWED/);
   assert.deepEqual(errors,[]);
   await other.close();
+  const scenario=structuredClone(snapshot);
+  const short=scenario.renalTrajectory.clinicalAssessment;
+  short.status="PARTIALLY_CALCULATED";
+  short.clinicalSignal.label="Trend not established";
+  short.trend.ready=false;
+  short.measuredChange.ready=false;
+  short.coverage.recordedCount=2;
+  for(const field of short.coverage.requiredInputs.filter(f=>f.key.startsWith("previous_"))){
+    field.satisfied=false;field.recorded=false;field.state="MISSING";
+  }
+  const hb=scenario.anemia.clinicalAssessment;
+  hb.clinicalSignal.currentRelevance="HISTORICAL_CURRENT_RELEVANCE_UNVERIFIED";
+  const qa=await browser.newPage({viewport:{width:1366,height:768},reducedMotion:"reduce"});
+  qa.setDefaultTimeout(5000);
+  qa.on("pageerror",e=>errors.push(e.message));
+  let writes=0,reads=0,active=scenario;
+  await qa.route("**/*",route=>{
+    const req=route.request(),url=new URL(req.url());
+    if(url.pathname.endsWith("/predictive-intelligence")){
+      reads++;
+      if(!active)return route.fulfill({status:503,json:{message:"Test service unavailable"}});
+      return route.fulfill({json:active});
+    }
+    if(req.method()==="POST"&&url.pathname.endsWith("/observations")){
+      const payload=req.postDataJSON();
+      assert.equal(payload.metric,"creatinine");assert.equal(payload.sourceVerified,true);
+      writes++;active=snapshot;return route.fulfill({json:{saved:true,id:"qa-observation"}});
+    }
+    return url.port==="18561"&&!url.pathname.startsWith("/api/")?route.continue():route.abort();
+  });
+  await qa.goto("http://127.0.0.1:18561/ckd-qa");
+  const filter=name=>qa.locator('[data-filter="'+name+'"]').click();
+  const card=key=>qa.locator('[data-disease="'+key+'"]');
+  const add=key=>card(key).getByRole("button",{name:"Add missing data",exact:true}).click();
+  const refresh=()=>qa.getByRole("button",{name:"Refresh renal research intelligence"}).click();
+  const scrollRisks=()=>qa.locator(".ckd-review-priorities").evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
+  await card("anemia").waitFor();
+  assert.match(await card("anemia").innerText(),/Historical result/);
+  assert.match(await card("renalDeterioration").innerText(),/1 of 2 dated results/);
+  assert.doesNotMatch(await qa.locator(".ckd-related-grid").innerText(),/Recorded-input coverage|Evidence quality|Clinical reference|Rule identity/);
+  await scrollRisks();
+  await qa.screenshot({path:output+"after-mixed.png"});
+  for(const [name,count] of [["All",9],["Urgent",1],["Abnormal",1],["Normal",0],["Missing data",4]]){
+    await filter(name);assert.equal(await qa.locator(".ckd-risk-card:visible").count(),count);
+    assert.match(await qa.locator("body").innerText(),/Severe low potassium/);
+  }
+  await scrollRisks();
+  await qa.screenshot({path:output+"after-missing.png"});
+  await qa.setViewportSize({width:390,height:844});
+  await scrollRisks();
+  await qa.screenshot({path:output+"after-mobile-risks.png"});
+  assert.equal(await qa.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+  await qa.setViewportSize({width:1366,height:768});
+  for(const key of ["dialysisAdequacy","cardiovascular","kidneyFailureStatus"]){
+    await add(key);await qa.locator("dialog[open]").waitFor();
+    await qa.keyboard.press("Escape");await qa.locator("dialog[open]").waitFor({state:"hidden"});
+  }
+  await add("renalDeterioration");
+  const dialog=qa.locator("dialog[open]");
+  assert.equal(await dialog.locator('[aria-label="Measurement"]').inputValue(),"creatinine");
+  await dialog.locator('[aria-label="Result"]').fill("1.4");
+  await dialog.locator('[aria-label="Measured date & time"]').fill("2026-10-20T08:30");
+  await dialog.locator("textarea").fill("Synthetic QA result");
+  await dialog.locator('input[type=checkbox]').check();
+  await dialog.locator('[type=submit]').click();
+  await dialog.waitFor({state:"hidden"});
+  await card("renalDeterioration").getByText(/Previous result/).waitFor();
+  assert.equal(writes,1);assert.equal(reads,2);
+  await card("anemia").locator("summary").first().click();
+  await card("anemia").getByText("Input parameters",{exact:true}).waitFor();
+  await card("anemia").locator("summary").first().click();
+  active=structuredClone(snapshot);active.canReview=false;
+  const normal=active.anemia.clinicalAssessment;
+  normal.currentValue=14;
+  Object.assign(normal.clinicalSignal,{abnormal:false,code:"NOT_BELOW_ADULT_HB_REFERENCE",reviewPriority:"ROUTINE_EVIDENCE_REVIEW",label:"Not below reference"});
+  normal.evidenceQuality.status="DATES_UNITS_SOURCES_RECORDED";
+  active.patientReviewSummary=active.patientReviewSummary.filter(f=>f.module!=="anemia");
+  await refresh();
+  await qa.locator('[data-tone="normal"]').waitFor();
+  assert.equal(await qa.locator(".ckd-card-tools>button").count(),0);
+  await filter("Normal");assert.equal(await card("anemia").isVisible(),true);
+  await qa.locator(".ckd-urgent-link").click();assert.equal(await card("hyperkalemia").isVisible(),true);
+  active=null;await refresh();await qa.getByText("Renal intelligence request failed").waitFor();
+  await qa.close();
+  assert.deepEqual(errors,[]);
+  console.log("Verified five filters, urgent visibility, historical and normal flags, four entry dialogs, one simulated save and refresh, read-only mode, expanded evidence and service failure.");
  }
  console.log(JSON.stringify({checks,requests,historyRequests,errors}));
 } finally {await browser?.close();await server.close();}
