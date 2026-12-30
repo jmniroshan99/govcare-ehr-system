@@ -1,0 +1,185 @@
+/* Loaded directly by index.html so the same splash spans boot and React Suspense. */
+.workspace-loading {
+  --pulse: var(--brand-primary, #008f78);
+  --muted: var(--text-secondary, #52706a);
+  --glow: var(--bg-surface, white);
+  --base: var(--bg-primary, #f4faf8);
+  --mist: #cef3ef;
+  --sky: #e1f2fc;
+  position: fixed;
+  inset: 0;
+  display: none;
+  overflow: auto;
+  text-align: center;
+  font: 500 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: var(--text-primary, #12312d);
+  background:
+    radial-gradient(ellipse at 50% 42%, var(--glow) 4%, transparent 65%),
+    radial-gradient(ellipse at top left, var(--mist), transparent 65%),
+    radial-gradient(ellipse at bottom right, var(--sky), transparent 65%),
+    var(--base);
+}
+
+#root:is(:empty, :has(> [data-workspace-loading])) + .workspace-loading {
+  display: grid;
+  place-items: center;
+}
+
+.dark .workspace-loading {
+  --pulse: var(--brand-primary, #00c9a7);
+  --muted: var(--text-secondary, #a8c8c0);
+  --glow: var(--bg-surface, #0d2924);
+  --base: var(--bg-primary, #061f1b);
+  --mist: #0b433c;
+  --sky: #103747;
+  color: var(--text-primary, white);
+}
+
+.workspace-loading::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--pulse) 1px, transparent 1.2px) center / 24px 24px;
+  mask-image: radial-gradient(ellipse, transparent 35%, black);
+  opacity: .16;
+}
+
+.workspace-waves {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 29%;
+  color: var(--pulse);
+  opacity: .16;
+  mask-image: linear-gradient(to right, black, #0003 50%, black);
+}
+
+.workspace-brand {
+  position: relative;
+  width: min(96vw, 480px);
+  padding: 24px 0 58px;
+}
+
+.workspace-seal {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: clamp(134px, min(42vw, 26vh), 212px);
+  aspect-ratio: 1;
+  margin: 0 auto clamp(20px, 4vh, 36px);
+  color: var(--pulse);
+}
+
+.workspace-seal::before {
+  content: "";
+  position: absolute;
+  inset: 9.5%;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 8px 30px #00695e22, 0 0 0 6px #ffffff55;
+}
+
+.workspace-seal img {
+  width: 81%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  /* The seal file has more transparent space below the lettering. */
+  transform: translateY(5%);
+}
+
+.workspace-orbit {
+  position: absolute;
+  width: 100%;
+  overflow: visible;
+  transform: rotate(-42deg);
+}
+
+.workspace-pulse {
+  position: absolute;
+  width: min(100vw, 1000px);
+  max-width: none;
+  z-index: -1;
+  stroke-width: 2;
+  mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent);
+}
+
+.workspace-pulse > path { stroke-opacity: .45; }
+.workspace-sweep {
+  stroke-dasharray: 23 77;
+  stroke-dashoffset: -8;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 3px currentColor);
+}
+
+.workspace-brand h1 {
+  margin: 0;
+  font: 700 clamp(38px, 8vw, 56px)/1.1 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+
+.workspace-brand h1 span { color: var(--pulse); }
+.workspace-subtitle {
+  margin: 12px 0 0;
+  font-size: clamp(10px, 2.65vw, 12px);
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.workspace-status {
+  margin: clamp(26px, 6vh, 56px) 0 0;
+  color: var(--muted);
+}
+
+.workspace-status span { display: inline-flex; gap: 4px; margin-left: 6px; }
+.workspace-status i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--pulse);
+}
+
+.workspace-ministry {
+  position: absolute;
+  bottom: max(4vh, 18px);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.workspace-ministry span { margin: 0 7px; color: var(--pulse); }
+.workspace-retry {
+  position: absolute;
+  inset-inline: 0;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  visibility: hidden;
+  animation: workspace-hint 0s 12s forwards;
+}
+
+@keyframes workspace-hint { to { visibility: visible; } }
+@keyframes workspace-spin { to { transform: rotate(318deg); } }
+@keyframes workspace-trace { to { stroke-dashoffset: -108; } }
+@keyframes workspace-dot {
+  0%, 60%, 100% { opacity: .4; }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-orbit { animation: workspace-spin 4s linear infinite; }
+  .workspace-sweep { animation: workspace-trace 2.4s linear infinite; }
+  .workspace-status i { animation: workspace-dot 1.2s ease-in-out infinite; }
+  .workspace-status i:nth-child(2) { animation-delay: .14s; }
+  .workspace-status i:nth-child(3) { animation-delay: .28s; }
+}
+
+@media (max-height: 490px) {
+  .workspace-ministry { display: none; }
+  .workspace-seal { width: 110px; margin-bottom: 14px; }
+  .workspace-brand h1 { font-size: 34px; }
+  .workspace-status { margin-top: 18px; }
+}

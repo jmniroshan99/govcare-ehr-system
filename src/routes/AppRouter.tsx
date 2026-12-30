@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { AppShell } from "../components/layout/AppShell";
-import { Skeleton } from "../components/ui/skeleton";
 import { authorizationContextKey, defaultHomeForProfile, isActiveAccount } from "../lib/accessControl";
 import { canAccessPath } from "../lib/roleAccess";
 import { getStoredAuthenticatedUser, identifyAuthenticatedUser, logout, watchAuth } from "../services/authService";
@@ -69,7 +68,8 @@ const IncomingTransfers = lazyPage(() => import("../pages/transfers/InterHospita
 const OutgoingTransfers = lazyPage(() => import("../pages/transfers/InterHospitalTransfers"), "OutgoingTransfers");
 
 function Loading() {
-  return <div className="space-y-3"><Skeleton className="h-10 w-72" /><Skeleton className="h-64 w-full" /></div>;
+  // Keep the original HTML splash running through session checks and lazy routes.
+  return <span hidden data-workspace-loading />;
 }
 
 function Protected({ children }: { children: React.ReactNode }) {

@@ -11,18 +11,61 @@
     <link rel="icon" type="image/png" href="/ministry-health-logo.png" />
     <link rel="apple-touch-icon" href="/ministry-health-logo.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/src/theme/workspace-loading.css" />
+    <script>
+      // Match the saved theme before the React theme store starts.
+      {
+        let mode;
+        try { mode = localStorage.getItem("govcare-theme"); } catch {}
+        if (mode === "dark" || (mode !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      }
+    </script>
     <title>GovCare EHR System</title>
   </head>
   <body>
-    <div id="root">
-      <main style="min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#f7faf9,#e6f3ef);font-family:Inter,Segoe UI,Arial,sans-serif;color:#17201d">
-        <section style="max-width:460px;border:1px solid #d8e3df;border-radius:14px;background:#fff;padding:28px;text-align:center;box-shadow:0 18px 50px rgba(15,118,110,.14)">
-          <img src="/ministry-health-logo.png" alt="Ministry of Health logo" style="width:72px;height:72px;object-fit:contain;margin-bottom:12px" />
-          <h1 style="margin:0;font-size:24px">GovCare EHR System</h1>
-          <p style="margin:10px 0 0;color:#5f6f69;font-weight:600">Loading hospital workspace...</p>
-          <p style="margin:16px 0 0;font-size:13px;color:#5f6f69">If this message stays visible, refresh the page once.</p>
-        </section>
-      </main>
+    <div id="root"></div>
+    <div class="workspace-loading">
+      <svg class="workspace-waves" viewBox="0 0 1440 260" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+        <defs>
+          <g id="wave-lines">
+            <path d="M-10 30 C330 40 320 330 780 170 S1200 20 1450 95" />
+            <path d="M-10 38 C330 44 320 326 780 174 S1200 18 1450 88" />
+            <path d="M-10 46 C330 48 320 322 780 178 S1200 16 1450 81" />
+            <path d="M-10 54 C330 52 320 318 780 182 S1200 14 1450 74" />
+          </g>
+          <g id="wave-band">
+            <use href="#wave-lines" />
+            <use href="#wave-lines" transform="translate(0 32) skewY(-2.38)" />
+            <use href="#wave-lines" transform="translate(0 64) skewY(-4.76)" />
+            <use href="#wave-lines" transform="translate(0 96) skewY(-7.13)" />
+          </g>
+        </defs>
+        <use href="#wave-band" transform="translate(0 36)" />
+        <use href="#wave-band" transform="translate(1440 75) scale(-1 .88)" opacity=".55" />
+      </svg>
+      <div class="workspace-brand">
+        <div class="workspace-seal">
+          <svg class="workspace-pulse" viewBox="0 0 900 120" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path id="pulse-trace" pathLength="100" d="M0 60 H120 q9 0 13 -7 t14 0 t12 7 h24 l6 10 10 -53 12 77 9 -34 h19 c15 0 15 -19 31 -19 s16 19 31 19 H600 q10 0 16 -10 t18 0 t15 10 h22 l7 11 11 -60 13 87 10 -38 h17 c16 0 17 -21 34 -21 s16 21 34 21 H900" />
+            <use href="#pulse-trace" class="workspace-sweep" />
+          </svg>
+          <svg class="workspace-orbit" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="100" cy="100" r="98" stroke-opacity=".2" />
+            <circle cx="100" cy="100" r="90" stroke-opacity=".38" stroke-width="4" stroke-dasharray="1 4.655" />
+            <circle cx="100" cy="100" r="98" stroke-width="3" stroke-linecap="round" stroke-dasharray="108 200" />
+            <circle cx="198" cy="100" r="4" fill="currentColor" />
+            <circle cx="2" cy="100" r="4" fill="currentColor" />
+          </svg>
+          <img src="/ministry-health-logo.png" alt="Ministry of Health" fetchpriority="high" />
+        </div>
+        <h1>GovCare <span>EHR</span></h1>
+        <p class="workspace-subtitle">Electronic Health Records</p>
+        <p class="workspace-status" role="status">Loading workspace<span aria-hidden="true"><i></i><i></i><i></i></span></p>
+        <p class="workspace-retry">Still waiting? Refresh the page to retry.</p>
+      </div>
+      <div class="workspace-ministry">Ministry of Health <span>·</span> Sri Lanka</div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
