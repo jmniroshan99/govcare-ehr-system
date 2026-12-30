@@ -71,6 +71,10 @@ internal class LocalServer : Form
                 if (changed != Admin) throw new Exception("Administrator setup could not be confirmed.");
                 if (test) VerifyAdmin(firstPassword);
             }
+            if (test && Sql(@"select count(*) from admissions a join patient_bed_assignments x on x.admission_id=a.id
+                    join beds b on b.id=x.bed_id where a.admission_no='QA-BED-01' and x.active and a.bed_id=b.id
+                    and b.current_admission_id=a.id and b.current_patient_id=a.patient_id and b.status='OCCUPIED'") != "1")
+                throw new Exception("The verification bed assignment was not persisted.");
             status.Text = "Opening your workspace...";
             using (var client = new GovCareWindow())
             {
@@ -266,13 +270,39 @@ internal class LocalServer : Form
         }
     }
 
-    private static void VerifyAdmin(string temporary)
+    private void VerifyAdmin(string temporary)
     {
         using (var client = new WebClient { Proxy = null })
         {
             client.Headers[HttpRequestHeader.ContentType]="application/json";
             var response=client.UploadString(Address+"/api/auth/local-login","{\"email\":\""+Admin+"\",\"password\":\""+temporary+"\"}");
             if (!response.Contains("\"super_admin\"") || !response.Contains("\"token\"")) throw new Exception("Administrator test failed.");
+            // Only --verify-install uses this disposable database in the test installation.
+            if (!test || data != Path.Combine(App,"verification-data")) throw new InvalidOperationException();
+            var json = new System.Web.Script.Serialization.JavaScriptSerializer();
+            string token = (string)json.Deserialize<System.Collections.Generic.Dictionary<string, object>>(response)["token"];
+            string admission = Sql(@"with p as (
+                  insert into patients(hospital_id,patient_no,full_name,date_of_birth,gender)
+                  select hospital_id,'QA-BED-01','Synthetic Windows Test','1990-01-01','male'
+                  from app_users where auth_uid='spring-superadmin' returning id,hospital_id)
+                insert into admissions(hospital_id,patient_id,admission_no)
+                select hospital_id,id,'QA-BED-01' from p returning id;");
+            string bed = Sql(@"select b.id from beds b join wards w on w.id=b.ward_id
+                where w.ward_type='GENERAL_MEDICAL_WARD' and w.gender_restriction='MALE'
+                and b.status='AVAILABLE' order by b.bed_code limit 1;");
+            var url = Address+"/api/admissions/"+Guid.Parse(admission)+"/";
+            Func<string,object,string> post = (action, body) => {
+                client.Headers[HttpRequestHeader.Authorization] = "Bearer "+token;
+                client.Headers[HttpRequestHeader.ContentType] = "application/json";
+                return client.UploadString(url+action,json.Serialize(body));
+            };
+            Guid.Parse(bed);
+            var reserved = post("reserve-bed",new { bedId=bed, reservationMinutes=30 });
+            var reservation = json.Deserialize<System.Collections.Generic.Dictionary<string, object>>(reserved)["id"];
+            if (!post("bed-suggestions",new {}).Contains(reservation.ToString()))
+                throw new Exception("Reserved bed missing from suggestions.");
+            post("allocate-bed",new { bedId=bed, reservationId=reservation });
+
         }
     }
 }

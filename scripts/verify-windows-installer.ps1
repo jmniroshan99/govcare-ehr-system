@@ -1,7 +1,10 @@
 # Run on a build workstation with WebView2 and the x64 VC runtime installed.
+param([ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$ReleaseFolder)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$setup = Join-Path $root 'release/windows/GovCare-EHR-V61-Setup-x64.exe'
+$dest = Join-Path $root 'release/windows'
+if ($ReleaseFolder) { $dest = Join-Path $dest $ReleaseFolder }
+$setup = Join-Path $dest 'GovCare-EHR-V61-Setup-x64.exe'
 $checksum = (Get-Content -LiteralPath "$setup.sha256" -Raw).Split(' ')[0]
 if ((Get-FileHash -LiteralPath $setup).Hash -ne $checksum) { throw 'Unexpected installer checksum.' }
 $temp = [IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'Temp'))
@@ -24,7 +27,7 @@ foreach ($phase in 'First start','Restart') {
     if (!(Test-Path "$dir/verification-data/postgres/PG_VERSION") -or
         (Test-Path "$dir/verification-data/postgres/postmaster.pid") -or
         (Test-Path "$dir/verification-data/init-password.tmp")) { throw "$phase did not finish cleanly." }
-    Write-Host "$phase passed. Local services stopped."
+    Write-Host "$phase passed. Bed allocation verified. Local services stopped."
 }
 # Clean only this run's disposable test installation, never the real user profile.
 $verified = (Resolve-Path -LiteralPath $dir).Path

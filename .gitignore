@@ -12,6 +12,7 @@ __pycache__/
 /spring-api/target/
 /spring-api/target-runtime/
 /spring-api/target-windows/
+/spring-api/target-bedqa/
 /spring-api/target-pdf-qa/
 /spring-api/target-pdf-data/
 /spring-api/target-four-page-qa/

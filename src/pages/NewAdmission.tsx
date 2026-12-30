@@ -535,6 +535,10 @@ export function NewAdmission() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button onClick={() => navigate(`/patients/${activeAdmission.patientId}`)}>Open current admission</Button>
+                  <Button onClick={() => navigate(activeAdmission.bedId ? "/transfers/internal" : "/admissions/bed-allocation", {
+                    state: { admission: { value: activeAdmission.id, label: activeAdmission.patientName,
+                      description: activeAdmission.admissionNumber + " / " + activeAdmission.patientNumber, meta: { bed_id: activeAdmission.bedId } } },
+                  })}>{activeAdmission.bedId ? "Request transfer" : "Allocate bed"}</Button>
                   <Button variant="outline" onClick={() => navigate(`/wards/bed-board?wardId=${encodeURIComponent(activeAdmission.wardId ?? "")}`)}>View ward</Button>
                   <Button variant="outline" onClick={() => navigate("/transfers/internal")}>Transfer patient</Button>
                   <Button variant="outline" onClick={() => void dischargeExistingAdmission()} disabled={loading}>Discharge patient</Button>

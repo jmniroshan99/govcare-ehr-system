@@ -10,7 +10,7 @@ $source = @("$root\desktop\windows\GovCare.cs")
 if ($Standalone) {
     $ApiUrl = 'http://127.0.0.1:17402'
     $release = Join-Path $work 'standalone'
-    $source += @('/define:STANDALONE','/reference:System.Security.dll',"$root\desktop\windows\LocalServer.cs")
+    $source += @('/define:STANDALONE','/reference:System.Security.dll','/reference:System.Web.Extensions.dll',"$root\desktop\windows\LocalServer.cs")
 }
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 $sdkVersion = '1.0.4402.50'

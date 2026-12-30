@@ -24,6 +24,8 @@ export function InterHospitalTransfers({ direction = "all" }: { direction?: Dire
   const [items, setItems] = useState<InterHospitalTransfer[]>([]);
   const [hospitals, setHospitals] = useState<HospitalOption[]>([]);
   const [availableBeds, setAvailableBeds] = useState<WardBed[]>([]);
+  const [reserving, setReserving] = useState<InterHospitalTransfer | null>(null);
+  const [choice, setChoice] = useState("");
   const [sourceAdmissionId, setSourceAdmissionId] = useState("");
   const [destinationHospitalId, setDestinationHospitalId] = useState("");
   const [reason, setReason] = useState("");
@@ -38,7 +40,7 @@ export function InterHospitalTransfers({ direction = "all" }: { direction?: Dire
         apiRequest<{ currentHospitalId?: string; hospitals: HospitalOption[] }>("/api/transfers/inter-hospital/options"),
       ]);
       setItems(transferItems); setHospitals(options.hospitals.filter((hospital) => hospital.id !== options.currentHospitalId));
-      if (direction === "incoming") setAvailableBeds(await getBeds({ availableOnly: true }));
+
     } catch (error) { showToast(error instanceof Error ? error.message : "Unable to load transfers.", "danger"); }
   }
   useEffect(() => { void load(); }, [direction]);
@@ -56,7 +58,16 @@ export function InterHospitalTransfers({ direction = "all" }: { direction?: Dire
     setBusy(true);
     try {
       if (next === "reserve") {
-        const bedId = window.prompt("Destination bed UUID", availableBeds[0]?.id ?? ""); if (!bedId) return; await reserveInterHospitalBed(item.id, bedId);
+        if (reserving?.id !== item.id) {
+          const beds = await getBeds({ hospitalId: item.destinationHospitalId, availableOnly: true });
+          if (!beds.length) { showToast("No beds available at the receiving hospital.", "warning"); return; }
+          setAvailableBeds(beds);
+          setChoice("");
+          setReserving(item);
+          return;
+        }
+        if (!choice) return;
+        await reserveInterHospitalBed(item.id, choice);
       } else if (next === "schedule") {
         await scheduleTransferTransport(item.id, { transportType: "Hospital Ambulance", estimatedDeparture: new Date(Date.now() + 60 * 60 * 1000).toISOString(), estimatedArrival: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString() });
       } else if (next === "reject") {
@@ -70,6 +81,7 @@ export function InterHospitalTransfers({ direction = "all" }: { direction?: Dire
       } else {
         await interHospitalTransferAction(item.id, next);
       }
+      setReserving(null);
       showToast(`Transfer ${next} action completed.`, "success"); await load();
     } catch (error) { showToast(error instanceof Error ? error.message : "Transfer action failed.", "danger"); }
     finally { setBusy(false); }
@@ -91,6 +103,13 @@ export function InterHospitalTransfers({ direction = "all" }: { direction?: Dire
       <label className="text-sm font-medium">Clinical summary *<Input required value={summary} onChange={(event) => setSummary(event.target.value)} placeholder="Narrative transfer summary" /></label>
       <Button type="submit" disabled={busy}><Plus className="h-4 w-4" />Create draft</Button>
     </form></CardContent></Card>}
+    {reserving && <Card><CardContent className="flex flex-wrap items-center gap-3">
+      <strong>{reserving.transferNumber} &middot; {reserving.destinationHospitalName}</strong>
+      <SearchableSelect value={choice} onChange={setChoice} placeholder="Select receiving bed"
+        options={availableBeds.map(b => ({ value: b.id, label: b.bedCode, description: [b.wardName,b.roomNumber].filter(Boolean).join(" / ") }))} />
+      <Button disabled={busy || !choice} onClick={() => void action(reserving, "reserve")}>Confirm reservation</Button>
+      <Button variant="outline" onClick={() => setReserving(null)}>Close</Button>
+    </CardContent></Card>}
     <div className="space-y-3">{items.map((item) => <Card key={item.id}><CardContent className="space-y-4"><div className="flex flex-wrap items-start justify-between gap-3"><div><div className="flex flex-wrap items-center gap-2"><p className="font-bold text-foreground">{item.transferNumber} · {item.patientName}</p><StatusBadge status={item.status} /></div><p className="mt-1 text-sm text-muted-foreground">{item.patientNumber} · {item.priority}</p></div><Button className="min-h-9" variant="outline" onClick={() => void action(item, "download")}><Download className="h-4 w-4" />Transfer PDF</Button></div><div className="grid gap-3 md:grid-cols-[1fr_auto_1fr]"><div className="rounded-md border border-border p-3"><p className="text-xs font-bold uppercase text-muted-foreground">Sending</p><p className="mt-1 font-bold">{item.sourceHospitalName}</p><p className="text-sm text-muted-foreground">{item.sourceWardName ?? "Ward pending"} · {item.sourceBedCode ?? "Bed pending"}</p></div><div className="grid place-items-center"><Ambulance className="h-6 w-6 text-accent" /></div><div className="rounded-md border border-border p-3"><p className="text-xs font-bold uppercase text-muted-foreground">Receiving</p><p className="mt-1 font-bold">{item.destinationHospitalName}</p><p className="text-sm text-muted-foreground">{item.destinationWardName ?? item.requestedWardType ?? "Ward pending"} · {item.destinationBedCode ?? "Bed pending"}</p></div></div><div className="rounded-md bg-surface p-3 text-sm"><p className="font-bold">{item.transferReason}</p><p className="mt-1 text-muted-foreground">{item.clinicalSummary}</p></div><div className="flex flex-wrap gap-2">{canUseSendingActions && item.status === "DRAFT" && <Button className="min-h-9" onClick={() => void action(item, "submit")} disabled={busy}><Send className="h-4 w-4" />Submit</Button>}{canUseReceivingActions && ["SUBMITTED","UNDER_REVIEW"].includes(item.status) && <><Button className="min-h-9" onClick={() => void action(item, "accept")} disabled={busy}><CheckCircle2 className="h-4 w-4" />Accept</Button><Button className="min-h-9" variant="outline" onClick={() => void action(item, "request-info")} disabled={busy}>Request info</Button><Button className="min-h-9" variant="destructive" onClick={() => void action(item, "reject")} disabled={busy}><XCircle className="h-4 w-4" />Reject</Button></>}{canUseReceivingActions && item.status === "ACCEPTED" && <Button className="min-h-9" onClick={() => void action(item, "reserve")} disabled={busy}><Hospital className="h-4 w-4" />Reserve receiving bed</Button>}{canUseSendingActions && ["BED_RESERVED","ACCEPTED"].includes(item.status) && <Button className="min-h-9" variant="outline" onClick={() => void action(item, "schedule")} disabled={busy}>Schedule transport</Button>}{canUseSendingActions && ["TRANSPORT_SCHEDULED","READY_FOR_DEPARTURE","BED_RESERVED"].includes(item.status) && <Button className="min-h-9" onClick={() => void action(item, "depart")} disabled={busy}>Confirm departure</Button>}{canUseReceivingActions && ["DEPARTED","IN_TRANSIT"].includes(item.status) && <Button className="min-h-9" onClick={() => void action(item, "arrive")} disabled={busy}>Confirm arrival</Button>}{canUseReceivingActions && item.status === "ARRIVED" && <Button className="min-h-9" onClick={() => void action(item, "confirm-admission")} disabled={busy}>Create receiving admission</Button>}{canUseReceivingActions && item.status === "ADMISSION_CONFIRMED" && <Button className="min-h-9" onClick={() => void action(item, "complete")} disabled={busy}>Complete transfer</Button>}{canUseSendingActions && !["DEPARTED","IN_TRANSIT","ARRIVED","ADMISSION_CONFIRMED","COMPLETED","CANCELLED","REJECTED"].includes(item.status) && <Button className="min-h-9" variant="destructive" onClick={() => void action(item, "cancel")} disabled={busy}>Cancel</Button>}</div></CardContent></Card>)}{items.length === 0 && <Card><CardContent className="text-sm text-muted-foreground">No transfers are available in this queue.</CardContent></Card>}</div>
   </div></PageTransition>;
 }

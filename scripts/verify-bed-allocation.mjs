@@ -8,9 +8,11 @@ import assert from "node:assert/strict";
 
 assert.equal(process.env.BED_QA, "isolated");
 assert(process.env.QA_PASS && process.env.PGPASSWORD);
+const database=process.env.BED_QA_DATABASE ?? "bedqa";
+assert(/^bedqa(_[a-z0-9]+)?$/.test(database));
 const sql = query => execFileSync("psql", ["-w", "-XAtq", "-h", "127.0.0.1", "-p", "18432",
-  "-U", "testbed", "-d", "bedqa", "-v", "ON_ERROR_STOP=1", "-c", query], {encoding:"utf8"}).trim();
-assert.equal(sql("select current_user,current_database(),inet_server_port()"), "testbed|bedqa|18432");
+  "-U", "testbed", "-d", database, "-v", "ON_ERROR_STOP=1", "-c", query], {encoding:"utf8"}).trim();
+assert.equal(sql("select current_user,current_database(),inet_server_port()"), "testbed|"+database+"|18432");
 const run = randomUUID().slice(0,8);
 const hospital = sql("select hospital_id from app_users where auth_uid='spring-superadmin'");
 assert.match(hospital, /^[0-9a-f-]{36}$/);
@@ -51,6 +53,20 @@ assert(wards.some(w=>w.id===one.wardId));
 assert((await call("wards/"+one.wardId+"/rooms")).items.some(r=>r.id===one.roomId));
 assert((await call("wards/"+one.wardId+"/available-beds")).items.some(row=>row.id===one.id));
 done("admission search, wards, rooms, beds, clinical restrictions");
+// Fail a late movement write in this test cluster. The admission and bed were already
+// updated earlier in the same transaction, so both changes must disappear.
+const constraint="qa_movement_"+run;
+sql("alter table patient_movement_history add constraint "+constraint+" check (admission_id <> '"+a+"') not valid");
+try {
+  const failure=await allocate(a,one.id,null);
+  assert(failure>=400);
+  assert.equal(await status(one.id),"AVAILABLE");
+  assert.equal(sql("select count(*) from patient_bed_assignments where admission_id='"+a+"'"),"0");
+  assert.equal(sql("select bed_id is null from admissions where id='"+a+"'"),"t");
+} finally {
+  sql("alter table patient_movement_history drop constraint "+constraint);
+}
+done("rollback after a forced movement-history failure");
 const r=await reserve(a,one.id);
 assert((await choices(a)).some(x=>x.id===one.id && x.reservationId===r.id));
 assert(!(await choices(b)).some(x=>x.id===one.id));
@@ -142,4 +158,14 @@ await call(path(f,"release-bed"),{reason:"Test",discharge:false});
 assert.equal(await status(ten.id),"CLEANING");
 await allocate(f,eleven.id);
 done("movement history, audit, notifications, cancellation ownership, release and reassignment");
+const remote=sql("with remote as (insert into wards(hospital_id,ward_code,name,category,ward_type,gender_restriction,age_restriction) values ('"+hospital2+"','T"+run+"','QA ward','icu','INTENSIVE_CARE_UNIT','ANY','ANY') returning id) insert into beds(ward_id,hospital_id,bed_no,bed_code,bed_type,status,gender_restriction,age_restriction) select id,'"+hospital2+"','01','R"+run+"','STANDARD','AVAILABLE','ANY','ANY' from remote returning id");
+const facilities=await call("admin/facilities");
+assert.equal(facilities.hospitals.find(x=>x.id===hospital2).availableBedCount,1);
+const move=await call("transfers/inter-hospital",{sourceAdmissionId:f,destinationHospitalId:hospital2,transferReason:"QA transfer",clinicalSummary:"Synthetic",priority:"ROUTINE"},201);
+const next=(action,body={})=>call("transfers/inter-hospital/"+move.id+"/"+action,body,200,"PATCH");
+await next("submit"); await next("accept"); await next("reserve-bed",{bedId:remote});
+await next("depart"); await next("arrive"); await next("confirm-admission"); await next("complete");
+assert.equal(await status(eleven.id),"CLEANING");
+assert.equal(await status(remote),"OCCUPIED");
+done("facility totals and inter-hospital bed transfer");
 console.log("Verified synthetic run",run);

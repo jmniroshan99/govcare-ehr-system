@@ -1,12 +1,14 @@
+param([ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$ReleaseFolder)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $work = Join-Path $root 'build/installer'
 $dest = Join-Path $root 'release/windows'
+if ($ReleaseFolder) { $dest = Join-Path $dest $ReleaseFolder }
 $payload = Join-Path $work 'payload'
 $pg = if ($env:GOVCARE_PG_HOME) { $env:GOVCARE_PG_HOME } else { 'C:\Program Files\PostgreSQL\18' }
 $python = Join-Path $root 'ML_Server\.venv\Scripts\python.exe'
 $setup = Join-Path $dest 'GovCare-EHR-V61-Setup-x64.exe'
-New-Item -ItemType Directory -Force -Path $work | Out-Null
+New-Item -ItemType Directory -Force -Path $work,$dest | Out-Null
 
 function Get-SetupComponent([string]$Name, [string]$Uri, [string]$Hash) {
     $target = Join-Path $work $Name
@@ -44,7 +46,7 @@ try {
     foreach ($name in 'initdb.exe','pg_ctl.exe','psql.exe','postgres.exe') {
         if (!(Test-Path -LiteralPath "$pg/bin/$name")) { throw "PostgreSQL file missing: $name" }
     }
-    & "$work/inno/tools/ISCC.exe" /Q "/DPgHome=$pg" desktop\windows\GovCare.iss
+    & "$work/inno/tools/ISCC.exe" /Q "/O$dest" "/DPgHome=$pg" desktop\windows\GovCare.iss
     if ($LASTEXITCODE) { throw 'Inno Setup compilation failed.' }
     Copy-Item -LiteralPath "$root/desktop/windows/INSTALL.txt" -Destination $dest -Force
     (Get-FileHash -LiteralPath $setup).Hash + '  ' + (Split-Path -Leaf $setup) | Set-Content -Encoding ASCII -LiteralPath "$setup.sha256"
