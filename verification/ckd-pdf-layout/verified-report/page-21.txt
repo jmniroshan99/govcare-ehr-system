@@ -1,0 +1,34 @@
+ 
+ 
+1.  Prompt clinician review is recommended. 
+2.  Correlate with current renal function, urine findings, and clinical examination. 
+ 
+Future risk, current evidence, and clinical planning 
+RESEARCH PREVIEW | Local clinical validation: NOT COMPLETED 
+No long-term outlook assessment has been stored. Open the authorized 5-Year CKD Outlook
+workspace to review eligibility and calculate an assessment. No new inference or risk calculation was
+performed for this export. 
+Factor Value Unit Direction Contribution
+disease
+eGFR 54 mL/min/1.73m
+²
+Increases prediction 0.2926
+Systolic blood pressure 146 mmHg Increases prediction 0.1761
+Urine albumin/creatinine ratio
+(ACR)
+42 mg/g Increases prediction 0.1474
+RECOMMENDED CLINICAL REVIEW
+CLINICIAN REVIEW
+Suggested classification Stage 3a
+Suggested code N18.31
+Coding decision [ ] Confirm     [ ] Modify     [ ] Reject
+Final clinician-selected code ________________________________________
+Clinical notes ________________________________________
+________________________________________
+Reviewed by / date ________________________________________
+This output does not diagnose disease or replace professional medical judgement. AI-assisted coding must be reviewed
+before a confirmed FHIR Condition is created.
+FIVE-YEAR CKD OUTLOOK
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 21
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

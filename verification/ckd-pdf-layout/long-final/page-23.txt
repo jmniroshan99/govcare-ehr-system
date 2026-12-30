@@ -1,0 +1,17 @@
+RECOMMENDED CLINICAL REVIEW 
+No recommendation was returned by the prediction service.
+  
+CLINICIAN REVIEW 
+ 
+This output does not diagnose disease or replace professional medical judgement. AI-assisted coding must be reviewed
+before a confirmed FHIR Condition is created.
+Suggested classification Not assigned
+Suggested code Not assigned
+Coding decision [ ] Confirm     [ ] Modify     [ ] Reject
+Final clinician-selected code ________________________________________
+Clinical notes ________________________________________
+________________________________________
+Reviewed by / date ________________________________________
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 23
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

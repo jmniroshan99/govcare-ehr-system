@@ -40,6 +40,8 @@ In File Explorer, open the project folder, click its address bar, type `cmd`, an
 
 If it stops, copy the first `ERROR` and the final exit code from the window. A File Explorer screenshot alone cannot identify a database, Java, Python or dependency error. `WINDOWS_STARTUP_FIX.md` records the launcher correction and verification limits.
 
+If Maven reports many `cannot find symbol` errors for existing application classes while compiling tests in VS Code, the Java extension may be rebuilding the same output folder. The launcher now builds Spring in `spring-api/target-runtime`, separate from the editor's `spring-api/target`. Normal Maven commands still use `target`. Test compilation remains enabled. Run `start-renal-fullstack-windows.bat` in the VS Code Terminal so interactive prompts can receive keyboard input.
+
 ## Linux/macOS
 
 ```bash

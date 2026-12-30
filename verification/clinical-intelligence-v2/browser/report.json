@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checks": [
+    "1440px: severe undated potassium retained; exact coverage; unavailable trend; unpaired BP; no horizontal overflow",
+    "390px: severe undated potassium retained; exact coverage; unavailable trend; unpaired BP; no horizontal overflow",
+    "Report selects displayed immutable snapshot; clinician review preserves snapshot, module, version, request UUID and notes",
+    "Actual baseline explanation and inference failure preserve recorded measurements and abnormal finding",
+    "Dialysis entry sends explicit same-session identifier and ordered actual collection times"
+  ],
+  "errors": [],
+  "scope": "Actual React panel/forms with Java-generated synthetic saved contracts and captured API mutations; clinical validation incomplete"
+}

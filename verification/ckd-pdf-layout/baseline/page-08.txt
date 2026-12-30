@@ -1,0 +1,41 @@
+Serum Creatinine: 1.5 mg/dL | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Protein in urine: 20 mg/dL | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Urine ACR: 85 mg/g | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Future output: No supported event model | Horizon: Not applicable | No appropriate event prediction model is installed for this output. 
+Model: Unavailable | null | Method: Clinical Rule | Clinical validation: NOT_COMPLETED 
+Prediction source: Not recorded | Input fingerprint: Unavailable | Origin: Unknown | Evaluated: Not recorded 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+Source assessment snapshot: 6372ad3b-23b7-446f-b5a0-a8ba06d0162c 
+ 
+Cardiovascular Surveillance 
+Cardiovascular event risk not estimated; risk-factor review available. 
+Rule/method: CARDIOVASCULAR_SURVEILLANCE | GOVCARE-CLINICAL-RULES-2.0 | Recorded cardiovascular factor surveillance 
+Coverage: 4 of 5 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+Blood pressure: recorded | requirement satisfied | Systolic 138.00 / diastolic 86.00 mmHg; same recorded measurement time 
+Serum Potassium: recorded | requirement satisfied | 2.00 mmol/L; source date recorded 
+Serum Creatinine: recorded | requirement satisfied | 1.50 mg/dL; source date recorded 
+Age: recorded | requirement satisfied | 46.00 years; undated snapshot only 
+Clinical diabetes status: missing | requires review | Confirm clinical diabetes context; HbA1c / glucose alone do not establish a diagnosis. 
+Explanation: The dashboard presents actual blood pressure, potassium, creatinine and age when available, with their source dates. 
+Explanation: Missing diabetes status remains unknown. A low recorded potassium or creatinine does not establish low cardiovascular risk. 
+Systolic Blood Pressure: 138 mmHg | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-
+bd8565d3d677 
+Diastolic Blood Pressure: 86 mmHg | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-
+bd8565d3d677 
+Serum Potassium: 2 mmol/L | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Serum Creatinine: 1.5 mg/dL | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Age: 46 years | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / a618f2f2-a428-4a46-bffd-c40170d7e714 
+Paired blood pressure: 138.0/86.0 mmHg. Shared source/pair and verified collection time 
+Future output: No supported event model | Horizon: Not applicable | Cardiovascular event risk not estimated-risk-factor review available. 
+Model: Unavailable |  | Method:  | Clinical validation: NOT_COMPLETED 
+Prediction source: Not recorded | Input fingerprint: Unavailable | Origin: Unknown | Evaluated: Not recorded 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+Source assessment snapshot: 6372ad3b-23b7-446f-b5a0-a8ba06d0162c 
+Measured change: unavailable. Two comparable finite values are required.
+Measured change: unavailable. Two comparable finite values are required.
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 8
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

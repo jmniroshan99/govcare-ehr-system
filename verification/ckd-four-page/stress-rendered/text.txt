@@ -1,0 +1,137 @@
+
+--- PAGE 1 ---
+CKD CLINICAL SUMMARY
+GovCare EHR | LONG_RAW_IDENTIFIER_BEGIN_abcdef012... | 28 Oct 2026 10:09 UTC
+Patient SYNTHETIC LONG PATIENT NAME Extended patient name Extended
+patient name Extended patient name Extended patient name Extended
+patient name Extended patient name Extended patient name Extended...
+DOB / sex 1981-01-01 | male
+Assessment / facility 28 Oct 2026 10:09 UTC | SYNTHETIC QA FACILITY Hospital source text
+Hospital source text Hospital source text Hospital source text Hospital s...
+CKD classification and key findings
+Classification: Stage 3a G category: G3a Suggested ICD: Not recorded
+Recorded screening category: moderate Screening score: 0.2710 | Selected-class score:
+0.8100 (uncalibrated)
+Clinical area Saved measured finding / review priority
+Hemoglobin 10.5 g/dL | Below adult hemoglobin reference threshold
+Potassium 2 mmol/L | Severe low potassium | Prompt source verification and review
+Dialysis adequacy URR not calculated
+Renal function 1.5 mg/dL | Observed creatinine change calculated
+Acute creatinine review Creatinine change calculated
+Kidney / dialysis status Kidney failure risk indicator calculated
+Cardiovascular Cardiovascular surveillance recommended
+Clinical findings require clinician review. A single eGFR does not establish chronicity or ESRD.
+Concise summary. Complete evidence, identifiers and unabridged notes are retained in the EHR and saved-c
+linical-snapshot.json attachment.
+GovCare EHR | Clinical summary | Page 1 of 4
+
+--- PAGE 2 ---
+MEASUREMENTS AND TRENDS
+GovCare EHR | LONG_RAW_IDENTIFIER_BEGIN_abcdef012... | 28 Oct 2026 10:09 UTC
+Latest recorded measurements; collection times are UTC. Source verification remains explicit.
+Measurement Latest value Collected (UTC) Prior value Source quality
+Hemoglobin 10.5 g/dL 23 Oct 2026 01:16 10.5 g/dL Source review
+UTC
+Potassium 2 mmol/L 23 Oct 2026 01:16 2 mmol/L Source review
+UTC
+Creatinine 1.5 mg/dL 23 Oct 2026 01:16 1.5 mg/dL Source review
+UTC
+eGFR 42 mL/min/1.73m² 23 Oct 2026 01:16 54 Source review
+UTC mL/min/1.73m²
+Urine ACR 85 mg/g 23 Oct 2026 01:16 42 mg/g Source review
+UTC
+Urea Not recorded Date unverified Not established Not recorded
+BUN 27 mg/dL 23 Oct 2026 01:16 26 mg/dL Source review
+UTC
+Measured URR Not recorded Date unverified Not established Not recorded
+Albumin Not recorded Date unverified Not established Not recorded
+Systolic BP 138 mmHg 23 Oct 2026 01:16 Not established Source review
+UTC
+Diastolic BP 86 mmHg 23 Oct 2026 01:16 Not established Source review
+UTC
+HbA1c 6.8 % 23 Oct 2026 01:16 Not established Source review
+UTC
+BMI 26 kg/m² 23 Oct 2026 01:16 Not established Source review
+UTC
+Glucose 122 mg/dL 23 Oct 2026 01:16 Not established Source review
+UTC
+One prior comparable dated result per metric is shown. Complete measurements, dates, units and source
+records remain attached.
+Compact measured trend
+Hemoglobin | g/dL | last 3 verified observations; measured values only
+13.3
+11.65
+10
+03 Oct 2026 22 Oct 2026
+GovCare EHR | Clinical summary | Page 2 of 4
+
+--- PAGE 3 ---
+SAVED PREDICTIONS
+GovCare EHR | LONG_RAW_IDENTIFIER_BEGIN_abcdef012... | 28 Oct 2026 10:09 UTC
+Previously saved forecasts and availability. Measured findings are presented separately on pages 1-2.
+Clinical area Saved output / availability Essential limitation
+Hemoglobin missing required information Extreme measured potassium requires
+source reconciliation and prompt clinician
+review; research inference is blocked.
+Potassium missing required information Extreme measured potassium requires
+source reconciliation and prompt clinician
+review; research inference is blocked.
+Dialysis adequacy missing required information Verified same-session urea collection timing,
+source, patient and units are required before
+a URR forecast can run.
+Renal function model unavailable No appropriate event prediction model is
+installed for this output.
+Acute creatinine model unavailable No appropriate event prediction model is
+review installed for this output.
+Kidney / dialysis model unavailable No appropriate event prediction model is
+status installed for this output.
+Cardiovascular model unavailable Cardiovascular event risk not estimated-risk-
+factor review available.
+Stored eGFR trajectory forecasts
+Horizon Origin eGFR Saved projection Availability
+3 months Not saved Not saved No saved forecast
+6 months Not saved Not saved No saved forecast
+12 months Not saved Not saved No saved forecast
+Saved outlook: two-year risk not estimated | five-year risk not estimated.
+Research forecasts and uncalibrated scores are not diagnoses or patient event probabilities. Full model
+versions, uncertainty and provenance are attached.
+GovCare EHR | Clinical summary | Page 3 of 4
+
+--- PAGE 4 ---
+CLINICIAN REVIEW AND FOLLOW-UP
+GovCare EHR | LONG_RAW_IDENTIFIER_BEGIN_abcdef012... | 28 Oct 2026 10:09 UTC
+Saved clinician decisions. Notes and revised interpretations below are excerpts; full saved records are
+attached.
+Clinical area Saved decision / review excerpt
+Hemoglobin Decision: modify
+Revised interpretation: Continue documented clinical follow-up
+Reason: Use verified source dates for follow-up | Notes: LONG_NOTE_BEGIN Syn...
+Potassium Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Dialysis adequacy Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Renal function Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Acute creatinine Decision: awaiting review
+review Reason: None recorded
+Notes: None recorded.
+Kidney / dialysis Decision: awaiting review
+status Reason: None recorded
+Notes: None recorded.
+Cardiovascular Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Five-year outlook Decision: awaiting review
+Revised interpretation: Use scheduled review milestones
+Reason: Synthetic saved outlook plan | Notes: LONG_NOTE_BEGIN Synthetic sa...
+Follow-up actions (saved)
+1. SYNTHETIC_FOLLOW_UP_0 Retain the complete saved recommendation in the source. Retain the compl...
+2. SYNTHETIC_FOLLOW_UP_1 Retain the complete saved recommendation in the source. Retain the compl...
+3. SYNTHETIC_FOLLOW_UP_2 Retain the complete saved recommendation in the source. Retain the compl...
+Brief references
+KDIGO - anemia in CKD | www.sps.nhs.uk | www.ukkidney.org - FINAL VERSION UKKA CLINICAL PRACTICE
+GUIDELINE MANAGEMENT OF HYP...
+GovCare EHR | Clinical summary | Page 4 of 4

@@ -1,0 +1,1264 @@
+
+--- PAGE 1 ---
+GOVCARE EHR
+CKD AI CLINICAL DECISION SUPPORT REPORT
+Clinical decision support only - clinician review required
+  
+PATIENT & REPORT DETAILS 
+  
+CKD RISK SUMMARY 
+  
+CKD CLASSIFICATION & CLINICAL CODING 
+Patient SYNTHETIC SOFTWARE FIXTURE - NOT A REAL PATIENT
+Patient number SYNTHETIC-PDF-LAYOUT-QA
+DOB 1987-01-01
+Sex male
+Assessment ID a618f2f2-a428-4a46-bffd-c40170d7e714
+Assessment time (UTC) 28 Oct 2026, 10:09:14.448692 UTC
+Hospital Not recorded
+Department Not recorded
+Clinician / operator Not recorded
+Model Synthetic software verification only
+CKD screening model score
+0.3200 (0-1;
+calibration
+unverified)
+Risk category
+LOW
+Selected-class model score
+0.6800 (0-1;
+calibration
+unverified)
+Suggested CKD classification Unable to classify
+G category Not assigned
+Suggested ICD code Not assigned
+Clinical description Not assigned
+Terminology system Not assigned
+Basis Reviewed eGFR unavailable
+Coding status AI-assisted suggestion
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 1
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 2 ---
+ 
+A single eGFR result does not independently establish chronic kidney disease or chronicity. N18.6 (ESRD) is not inferred
+from eGFR alone.
+ 
+  
+RENAL & ASSOCIATED FINDINGS 
+Confirmation Clinician confirmation required
+○ G1 ○ G2 ○ G3a ○ G3b ○ G4 ○ G5
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 2
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 3 ---
+Recorded measurements, observed changes, research predictions and input coverage are separate outputs. 
+Assessment-linked snapshot: 6372ad3b-23b7-446f-b5a0-a8ba06d0162c 
+Evaluated: 28 Oct 2026, 10:09:14.448692 UTC | Rules: GOVCARE-CLINICAL-RULES-2.0 
+Times use UTC with recorded precision. The unchanged saved source, including original timestamps and provenance, is
+attached as saved-clinical-snapshot.json. 
+CKD Related Clinical Intelligence Summary
+Clinical area Recorded finding Research output / review
+Hemoglobin
+Assessment
+Below adult hemoglobin
+reference threshold
+Recorded hemoglobin: 10.5 g/dL
+Collected: 23 Oct 2026, 01:16:03.706 UTC
+Recorded-input coverage: 1 of 1 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+Prediction readiness: missing
+required information
+Extreme measured potassium requires
+source reconciliation and prompt clinician
+review; research inference is blocked.
+Review: modify
+Potassium
+Assessment
+Severe low potassium
+Recorded potassium: 2 mmol/L
+Collected: 23 Oct 2026, 01:16:03.706 UTC
+Recorded-input coverage: 1 of 1 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+Prediction readiness: missing
+required information
+Extreme measured potassium requires
+source reconciliation and prompt clinician
+review; research inference is blocked.
+Review: awaiting review
+Dialysis Adequacy URR not calculated
+Result not calculated / not established.
+Recorded-input coverage: 0 of 7 listed
+inputs recorded
+Evidence quality: not assessed
+Prediction readiness: missing
+required information
+Verified same-session urea collection
+timing, source, patient and units are
+required before a URR forecast can run.
+Review: awaiting review
+Renal Function and
+Progression
+Observed creatinine change
+calculated
+Recorded result: 1.5 mg/dL
+Collected: 23 Oct 2026, 01:16:03.706 UTC
+Recorded-input coverage: 4 of 4 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+Prediction readiness: model
+unavailable
+No appropriate event prediction model is
+installed for this output.
+Review: awaiting review
+Cardiovascular
+Surveillance
+Cardiovascular surveillance
+recommended
+Cardiovascular event risk not estimated -
+risk-factor review available.
+Prediction readiness: model
+unavailable
+Cardiovascular event risk not estimated-
+risk-factor review available.
+Review: awaiting review
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 3
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 4 ---
+Why this result? The saved rule, equation or model and its evidence are documented below. Coverage is not
+evidence quality or event risk. Unavailable predictions do not suppress relevant recorded abnormalities. 
+Clinical area Recorded finding Research output / review
+Recorded-input coverage: 4 of 5 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 4
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 5 ---
+These sections use the assessment-linked snapshot identified above. No inference is run during export. 
+ 
+Recorded hemoglobin: 10.5 g/dL | Below adult hemoglobin reference threshold 
+Recorded Hb, observed change, a future Hb forecast and a future anemia-event probability are different
+outputs. No anemia-event model is installed. 
+Explanation: Recorded Hb 10.5 g/dL compared with the KDIGO adult male threshold <13.0 g/dL. This
+reference comparison does not establish iron deficiency or a treatment indication. 
+Explanation: Ferritin and TSAT support iron evaluation; hemoglobin alone does not identify iron deficiency.
+Missing supporting investigations are not counted as recorded Hb inputs. 
+ 
+Recorded evidence 
+SAVED CLINICAL EVIDENCE AND REVIEW
+Hemoglobin Assessment
+Measurement / value Collection time (UTC) Source and identifier
+Synthetic stress Hb 0
+10.5 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW000
+Synthetic stress Hb 1
+10.51 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW001
+Synthetic stress Hb 2
+10.52 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW002
+Synthetic stress Hb 3
+10.53 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW003
+Synthetic stress Hb 4
+10.54 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW004
+Synthetic stress Hb 5
+10.55 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW005
+Synthetic stress Hb 6
+10.56 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW006
+Synthetic stress Hb 7
+10.57 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW007
+Synthetic stress Hb 8
+10.58 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW008
+Synthetic stress Hb 9
+10.59 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW009
+Synthetic stress Hb 10
+10.6 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW010
+Synthetic stress Hb 11
+10.61 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW011
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 5
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 6 ---
+Measurement / value Collection time (UTC) Source and identifier
+Synthetic stress Hb 12
+10.62 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW012
+Synthetic stress Hb 13
+10.63 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW013
+Synthetic stress Hb 14
+10.64 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW014
+Synthetic stress Hb 15
+10.65 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW015
+Synthetic stress Hb 16
+10.66 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW016
+Synthetic stress Hb 17
+10.67 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW017
+Synthetic stress Hb 18
+10.68 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW018
+Synthetic stress Hb 19
+10.69 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW019
+Synthetic stress Hb 20
+10.7 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW020
+Synthetic stress Hb 21
+10.71 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW021
+Synthetic stress Hb 22
+10.72 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW022
+Synthetic stress Hb 23
+10.73 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW023
+Synthetic stress Hb 24
+10.74 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW024
+Synthetic stress Hb 25
+10.75 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW025
+Synthetic stress Hb 26
+10.76 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW026
+Synthetic stress Hb 27
+10.77 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW027
+Synthetic stress Hb 28
+10.78 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW028
+Synthetic stress Hb 29
+10.79 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW029
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 6
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 7 ---
+Measurement / value Collection time (UTC) Source and identifier
+Synthetic stress Hb 30
+10.8 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW030
+Synthetic stress Hb 31
+10.81 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW031
+Synthetic stress Hb 32
+10.82 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW032
+Synthetic stress Hb 33
+10.83 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW033
+Synthetic stress Hb 34
+10.84 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW034
+Synthetic stress Hb 35
+10.85 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW035
+Synthetic stress Hb 36
+10.86 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW036
+Synthetic stress Hb 37
+10.87 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW037
+Synthetic stress Hb 38
+10.88 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW038
+Synthetic stress Hb 39
+10.89 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW039
+Synthetic stress Hb 40
+10.9 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW040
+Synthetic stress Hb 41
+10.91 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW041
+Synthetic stress Hb 42
+10.92 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW042
+Synthetic stress Hb 43
+10.93 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW043
+Synthetic stress Hb 44
+10.94 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW044
+Synthetic stress Hb 45
+10.95 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW045
+Synthetic stress Hb 46
+10.96 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW046
+Synthetic stress Hb 47
+10.97 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW047
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 7
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 8 ---
+Measurement / value Collection time (UTC) Source and identifier
+Synthetic stress Hb 48
+10.98 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW048
+Synthetic stress Hb 49
+10.99 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW049
+Synthetic stress Hb 50
+11 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW050
+Synthetic stress Hb 51
+11.01 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW051
+Synthetic stress Hb 52
+11.02 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW052
+Synthetic stress Hb 53
+11.03 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW053
+Synthetic stress Hb 54
+11.04 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW054
+Synthetic stress Hb 55
+11.05 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW055
+Synthetic stress Hb 56
+11.06 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW056
+Synthetic stress Hb 57
+11.07 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW057
+Synthetic stress Hb 58
+11.08 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW058
+Synthetic stress Hb 59
+11.09 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW059
+Synthetic stress Hb 60
+11.1 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW060
+Synthetic stress Hb 61
+11.11 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW061
+Synthetic stress Hb 62
+11.12 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW062
+Synthetic stress Hb 63
+11.13 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW063
+Synthetic stress Hb 64
+11.14 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW064
+Synthetic stress Hb 65
+11.15 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW065
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 8
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 9 ---
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: 0 g/dL | relative change 0% 
+Observed dated pair: 10.5 to 10.5 g/dL | 22 Oct 2026, 19:16:03.525 UTC to 23 Oct 2026, 01:16:03.706 UTC 
+Elapsed: 0.25 days 
+Value change only; not event probability, treatment effect or recovery. 
+ 
+Input coverage and supporting investigations 
+Coverage: 1 of 1 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk.
+Measurement / value Collection time (UTC) Source and identifier
+Synthetic stress Hb 66
+11.16 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW066
+Synthetic stress Hb 67
+11.17 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW067
+Synthetic stress Hb 68
+11.18 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW068
+Synthetic stress Hb 69
+11.19 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW069
+Synthetic stress Hb 70
+11.2 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW070
+Synthetic stress Hb 71
+11.21 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW071
+Synthetic stress Hb 72
+11.22 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW072
+Synthetic stress Hb 73
+11.23 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW073
+Synthetic stress Hb 74
+11.24 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW074
+Long source identifier
+10.5 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+LONG_IDENTIFIER_BEGINabcdef0123456789
+abcdef0123456789abcdef0123456789abcde
+f0123456789abcdef0123456789abcdef0123
+456789abcdef0123456789abcdef01234567
+89abcdef0123456789abcdef0123456789abc
+def0123456789abcdef0123456789abcdef01
+23456789abcdef0123456789abcdef012345
+6789abcdef0123456789abcdef0123456789
+abcdef0123456789abcdef0123456789abcde
+f0123456789abcdef0123456789abcdef0123
+456789abcdef0123456789abcdef01234567
+89abcdef0123456789abcdef0123456789abc
+def0123456789abcdef0123456789LONG_ID
+ENTIFIER_END
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 9
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 10 ---
+Hemoglobin: recorded; requirement satisfied. 10.50 g/dL; source date recorded 
+Supporting investigations not linked: ferritin, tsat, reticulocytes, pcv, rbc. Source review required. 
+ 
+Research output - separate from measured findings 
+Prediction readiness: missing required information. Extreme measured potassium requires source
+reconciliation and prompt clinician review; research inference is blocked. 
+Future output: Next-observed hemoglobin | Horizon: Immediate next observation within 14-62 days; +30 days is a
+display anchor 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: modify | version 3 
+Review reason: Long synthetic review reason 
+Clinical notes: LONG_NOTE_BEGIN Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 10
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 11 ---
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries.  LONG_NOTE_END 
+Revised interpretation: LONG_REVISED_INTERPRETATION_SENTINEL 
+Reviewed by: synthetic-reviewing-clinician 
+Reviewed at: 28 Oct 2026, 09:30:00.123456789 UTC 
+ 
+Method and provenance 
+Rule/method: ADULT_HEMOGLOBIN | GOVCARE-CLINICAL-RULES-2.0 | KDIGO 2026 adult hemoglobin reference
+comparison 
+Model: LK-RENAL-HB-1.0 | 1.0.0 | Method: Persistence Baseline | Clinical validation: NOT_COMPLETED 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://example.govcare.test/reference/synthetic-reference-segment-synthetic-reference-segment-synthetic-r
+eference-segment-synthetic-reference-segment-synthetic-reference-segment-synthetic-reference-segment-synthetic-ref
+erence-segment-synthetic-reference-segment-synthetic-reference-segment-synthetic-reference-segment-synthetic-refer
+ence-segment-synthetic-reference-segment-synthetic-reference-segment-synthetic-reference-segment-synthetic-referen
+ce-segment-synthetic-reference-segment-synthetic-reference-segment-synthetic-reference-segment-synthetic-reference-
+segment-synthetic-reference-segment-synthetic-reference-segment-synthetic-reference-segment-synthetic-reference-se
+gment-synthetic-reference-segment-URL_END_SENTINEL 
+ 
+Recorded potassium: 2 mmol/L | Severe low potassium 
+Severe low potassium: recorded potassium 2.0 mmol/L. Interpret the recorded collection time and sample
+context. Promptly verify the source/date and arrange clinical review under the institution's protocol;
+prediction unavailability does not remove this finding. 
+Explanation: Severe low potassium: recorded potassium 2.0 mmol/L. Interpret the recorded collection time
+and sample context. Promptly verify the source/date and arrange clinical review under the institution's
+protocol; prediction unavailability does not remove this finding. 
+Explanation: Use unrounded values: severe low <2.5; moderate low [2.5,3.0); mild low [3.0,3.5); no adopted
+low/high band [3.5,5.5); mild high [5.5,6.0); moderate high [6.0,6.5); severe high >=6.5 mmol/L. No
+treatment order or future probability.
+Potassium Assessment
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 11
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 12 ---
+Recorded evidence 
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: 0 mmol/L | relative change 0% 
+Observed dated pair: 2 to 2 mmol/L | 22 Oct 2026, 07:16:02.949 UTC to 23 Oct 2026, 01:16:03.706 UTC 
+Elapsed: 0.75 days 
+Value change only; not event probability, treatment effect or recovery. 
+ 
+Input coverage and supporting investigations 
+Coverage: 1 of 1 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Serum Potassium: recorded; requirement satisfied. 2.00 mmol/L; source date recorded 
+ 
+Research output - separate from measured findings 
+Prediction readiness: missing required information. Extreme measured potassium requires source
+reconciliation and prompt clinician review; research inference is blocked. 
+Future output: Next-observed pre-dialysis potassium >=5.5 mmol/L | Horizon: Immediate next observation within 14-62
+days; +30 days is a display anchor 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: awaiting review | version 0 
+Clinical notes: None recorded. 
+ 
+Method and provenance 
+Rule/method: POTASSIUM_SEVERITY | GOVCARE-CLINICAL-RULES-2.0 | Recorded low/high potassium severity 
+Model: LK-RENAL-HYPERK-1.0 | 1.0.0 | Method: Longitudinal Research Model | Clinical validation: NOT_COMPLETED 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://www.sps.nhs.uk/articles/hypokalaemia/ 
+Reference: https://www.ukkidney.org/sites/default/files/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20
+GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20191223.pdf 
+Measurement / value Collection time (UTC) Source and identifier
+Serum Potassium
+2 mmol/L
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 74155217-431f-433f-80fe-77
+dc1e8906e6
+sourceVerified: false
+Serum Potassium
+2 mmol/L
+22 Oct 2026, 07:16:02.949 UTC fhir observation
+synthetic-19521c13-7489-4588-8708-6776c
+a5f92e7
+entrySource: FHIR_OBSERVATION
+sourceVerified: false
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 12
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 13 ---
+Missing or invalid same-session evidence; review the named requirements. No unrelated urea/BUN value is
+substituted. 
+Explanation: A positive pre-dialysis urea measurement is required 
+Explanation: Post-dialysis urea must be nonnegative and no greater than pre-dialysis urea; reconcile the
+source 
+Explanation: Patient/session identifiers are missing or disagree 
+Explanation: Actual ordered pre-/post-dialysis collection times are required 
+Explanation: Post-dialysis collection must follow pre-dialysis collection and not be in the future 
+Explanation: Use urea mmol/L or urea mg/dL; unrelated BUN cannot substitute 
+Explanation: Verify the source record and sampling context 
+Measured change: unavailable. Two comparable finite values are required. 
+ 
+Input coverage and supporting investigations 
+Coverage: 0 of 7 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Missing or unverified requirements: Pre-dialysis urea; Post-dialysis urea; Same patient and dialysis session; Pre-dialysis
+collection time; Post-dialysis collection time; Compatible urea units; Verified source record 
+Pre-dialysis urea: missing; requires review. A positive pre-dialysis urea measurement is required 
+Post-dialysis urea: missing; requires review. Post-dialysis urea must be nonnegative and no greater than pre-dialysis
+urea; reconcile the source 
+Same patient and dialysis session: missing; requires review. Patient/session identifiers are missing or disagree 
+Pre-dialysis collection time: missing; requires review. Actual ordered pre-/post-dialysis collection times are required 
+Post-dialysis collection time: missing; requires review. Post-dialysis collection must follow pre-dialysis collection and not
+be in the future 
+Compatible urea units: missing; requires review. Use urea mmol/L or urea mg/dL; unrelated BUN cannot substitute 
+Verified source record: missing; requires review. Verify the source record and sampling context 
+ 
+Research output - separate from measured findings 
+Prediction readiness: missing required information. Verified same-session urea collection timing, source,
+patient and units are required before a URR forecast can run. 
+Future output: Next-observed URR | Horizon: Immediate next observation within 14-62 days; +30 days is a display
+anchor 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: awaiting review | version 0 
+Clinical notes: None recorded. 
+ 
+Method and provenance 
+Rule/method: MEASURED_URR | GOVCARE-CLINICAL-RULES-2.0 | Verified same-session urea reduction ratio 
+Model: LK-RENAL-URR-1.0 | 1.0.0 | Method: Longitudinal Research Model | Clinical validation: NOT_COMPLETED 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://www.kidney.org/kidney-topics/hemodialysis 
+Dialysis Adequacy
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 13
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 14 ---
+Recorded result: 1.5 mg/dL | Observed creatinine change calculated 
+An observed dated change is available. No validated five-year laboratory forecast, AKI diagnosis or dialysis
+start date is inferred. 
+Explanation: Creatinine 1.5 to 1.5 mg/dL between 2026-10-22T07:16:02.949Z and 2026-10-
+23T01:16:03.706Z; elapsed 0.750008761574074 days; absolute change 0.0; percentage change 0.0%. This
+is not a probability or forecast. 
+ 
+Recorded evidence 
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: 0 mg/dL | relative change 0% 
+Observed dated pair: 1.5 to 1.5 mg/dL | 22 Oct 2026, 07:16:02.949 UTC to 23 Oct 2026, 01:16:03.706 UTC 
+Elapsed: 0.75 days 
+Value change only; not event probability, treatment effect or recovery. 
+ 
+Input coverage and supporting investigations 
+Coverage: 4 of 4 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Serum Creatinine: recorded; requirement satisfied. 1.50 mg/dL; source date recorded 
+Previous comparable creatinine: recorded; requirement satisfied. A comparable previous creatinine is required 
+Creatinine collection time: recorded; requirement satisfied. Actual current collection time 
+Previous collection time: recorded; requirement satisfied. A different actual previous collection time is required 
+ 
+Research output - separate from measured findings 
+Prediction readiness: model unavailable. No appropriate event prediction model is installed for this output. 
+Future output: No supported event model | Horizon: Not applicable 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: awaiting review | version 0 
+Clinical notes: None recorded. 
+Renal Function and Progression
+Measurement / value Collection time (UTC) Source and identifier
+Serum Creatinine
+1.5 mg/dL
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 00597d9a-4382-4871-80ef-00
+fe20fcd212
+sourceVerified: false
+Serum Creatinine
+1.5 mg/dL
+22 Oct 2026, 07:16:02.949 UTC fhir observation
+synthetic-6dcdf244-cd19-4218-8033-451474
+0e9101
+entrySource: FHIR_OBSERVATION
+sourceVerified: false
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 14
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 15 ---
+Method and provenance 
+Rule/method: CREATININE_CHANGE | GOVCARE-CLINICAL-RULES-2.0 | Comparable dated creatinine change 
+Model: Unavailable | null | Method: Longitudinal Trend | Clinical validation: NOT_COMPLETED 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+ 
+Creatinine change is a measured trend. It does not establish AKI; timing, urine output and clinical context
+require review. 
+Explanation: Creatinine 1.50 → 1.50 mg/dL over 0.75 days; 0.00% change (not probability). 
+ 
+Recorded evidence 
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: 0 mg/dL | relative change 0% 
+Observed dated pair: 1.5 to 1.5 mg/dL | 22 Oct 2026, 07:16:02.949 UTC to 23 Oct 2026, 01:16:03.706 UTC 
+Elapsed: 0.75 days 
+Value change only; not event probability, treatment effect or recovery. 
+ 
+Input coverage and supporting investigations 
+Coverage: 4 of 4 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Serum Creatinine: recorded; requirement satisfied. 1.50 mg/dL; source date recorded 
+Previous creatinine: recorded; requirement satisfied. Baseline creatinine required for AKI trend calculation 
+Current creatinine measurement date: recorded; requirement satisfied. Current and previous results need distinct actual
+dates 
+Previous creatinine measurement date: recorded; requirement satisfied. A recorded baseline date is required 
+ 
+Research output - separate from measured findings 
+Prediction readiness: model unavailable. No appropriate event prediction model is installed for this output. 
+Future output: No supported event model | Horizon: Not applicable 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+Acute Creatinine Review
+Measurement / value Collection time (UTC) Source and identifier
+Serum Creatinine
+1.5 mg/dL
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 00597d9a-4382-4871-80ef-00
+fe20fcd212
+sourceVerified: false
+Serum Creatinine
+1.5 mg/dL
+22 Oct 2026, 07:16:02.949 UTC fhir observation
+synthetic-6dcdf244-cd19-4218-8033-451474
+0e9101
+entrySource: FHIR_OBSERVATION
+sourceVerified: false
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 15
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 16 ---
+Clinician review 
+Clinician review: awaiting review | version 0 
+Clinical notes: None recorded. 
+ 
+Method and provenance 
+Rule/method: ACUTE_CREATININE_REVIEW | GOVCARE-CLINICAL-RULES-2.0 | Dated creatinine change / acute review rule 
+Model: Unavailable | null | Method: Transparent Composite | Clinical validation: NOT_COMPLETED 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf 
+ 
+High monitoring signal requires eGFR <15 or verified chronic dialysis; creatinine alone cannot establish
+G5D. 
+Explanation: eGFR 42.00 mL/min/1.73 m² does not meet the <15 high-signal threshold. 
+ 
+Recorded evidence 
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: unavailable. Two comparable finite values are required. 
+Recorded Kidney / Dialysis Status
+Measurement / value Collection time (UTC) Source and identifier
+eGFR
+42 mL/min/1.73m²
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 6126bfda-6a55-4eeb-9e0f-3d
+7bcdfe6fa3
+sourceVerified: false
+Serum Creatinine
+1.5 mg/dL
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 00597d9a-4382-4871-80ef-00
+fe20fcd212
+sourceVerified: false
+Protein in urine
+20 mg/dL
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 75425084-23bf-4f5a-9a66-37
+3a369cdfd6
+sourceVerified: false
+Urine ACR
+85 mg/g
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 4fac2b35-4898-4753-bd38-47
+8004819d18
+sourceVerified: false
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 16
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 17 ---
+Input coverage and supporting investigations 
+Coverage: 4 of 5 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Missing or unverified requirements: Verified dialysis status 
+eGFR: recorded; requirement satisfied. 42.00 mL/min/1.73m²; source date recorded 
+Serum Creatinine: recorded; requirement satisfied. 1.50 mg/dL; source date recorded 
+Protein in urine: recorded; requirement satisfied. 20.00 mg/dL; source date recorded 
+Urine ACR: recorded; requirement satisfied. 85.00 mg/g; source date recorded 
+Verified dialysis status: missing; requires review. Dialysis verification required 
+ 
+Research output - separate from measured findings 
+Prediction readiness: model unavailable. No appropriate event prediction model is installed for this output. 
+Future output: No supported event model | Horizon: Not applicable 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: awaiting review | version 0 
+Clinical notes: None recorded. 
+ 
+Method and provenance 
+Rule/method: KIDNEY_STATUS_REVIEW | GOVCARE-CLINICAL-RULES-2.0 | Clinical evidence / monitoring rule 
+Model: Unavailable | null | Method: Clinical Rule | Clinical validation: NOT_COMPLETED 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+ 
+Cardiovascular event risk not estimated; risk-factor review available. 
+Explanation: The dashboard presents actual blood pressure, potassium, creatinine and age when available,
+with their source dates. 
+Explanation: Missing diabetes status remains unknown. A low recorded potassium or creatinine does not
+establish low cardiovascular risk. 
+ 
+Recorded evidence 
+Cardiovascular Surveillance
+Measurement / value Collection time (UTC) Source and identifier
+Systolic Blood Pressure
+138 mmHg
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 767ecf72-d752-4e6b-a2ba-00
+5867e67b0c
+sourceVerified: false
+Diastolic Blood Pressure
+86 mmHg
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 14374cab-c9d3-45a4-8e86-4
+4ea86cefa9e
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 17
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 18 ---
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: unavailable. Two comparable finite values are required. 
+ 
+Input coverage and supporting investigations 
+Coverage: 4 of 5 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Missing or unverified requirements: Clinical diabetes status 
+Blood pressure: recorded; requirement satisfied. Systolic 138.00 / diastolic 86.00 mmHg; same recorded measurement
+time 
+Serum Potassium: recorded; requirement satisfied. 2.00 mmol/L; source date recorded 
+Serum Creatinine: recorded; requirement satisfied. 1.50 mg/dL; source date recorded 
+Age: recorded; requirement satisfied. 46.00 years; undated snapshot only 
+Clinical diabetes status: missing; requires review. Confirm clinical diabetes context; HbA1c / glucose alone do not
+establish a diagnosis. 
+Paired blood pressure: 138.0/86.0 mmHg. Shared source/pair and verified collection time 
+ 
+Research output - separate from measured findings 
+Prediction readiness: model unavailable. Cardiovascular event risk not estimated-risk-factor review
+available. 
+Future output: No supported event model | Horizon: Not applicable 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: awaiting review | version 0
+Measurement / value Collection time (UTC) Source and identifier
+sourceVerified: false
+Serum Potassium
+2 mmol/L
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 74155217-431f-433f-80fe-77
+dc1e8906e6
+sourceVerified: false
+Serum Creatinine
+1.5 mg/dL
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 00597d9a-4382-4871-80ef-00
+fe20fcd212
+sourceVerified: false
+Age
+46 years
+Not recorded / unverified ckd assessment
+a618f2f2-a428-4a46-bffd-c40170d7e714
+entrySource: CALCULATED
+qualityFlags [1]: MISSING_CLINICAL_DATE
+observationId: 4bf69cbf-b5b7-4b63-b33a-d1
+27e4a9937e
+sourceVerified: false
+Original: 46
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 18
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 19 ---
+Clinical notes: None recorded. 
+ 
+Method and provenance 
+Rule/method: CARDIOVASCULAR_SURVEILLANCE | GOVCARE-CLINICAL-RULES-2.0 | Recorded cardiovascular factor
+surveillance 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 19
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 20 ---
+10.0
+11.1
+12.2
+13.3
+2026-10-03 2026-10-22
+0.9
+1.2
+1.6
+1.9
+2026-10-19 2026-10-21
+Source snapshot: 6372ad3b-23b7-446f-b5a0-a8ba06d0162c | Verified dated observations: 8 
+Actual collection dates and source units. All timestamps are shown in UTC with their recorded precision.
+Solid lines / circles are measured; dashed estimates are research forecasts. No inference runs during export. 
+Hemoglobin - SERUM | latest verified: 10.5 g/dL 
+Collection dates: 2026-10-03 to 2026-10-22 UTC | 3 recorded observations | Y-axis: g/dL 
+creatinine - SERUM | latest verified: 1.4 mg/dL 
+Collection dates: 2026-10-20 UTC | 1 recorded observations | Y-axis: mg/dL 
+Single measured point. No measured trend established. 
+Renal Intelligence - Clinical Trends & Research Forecasts
+Recorded value Collection time (UTC) Evidence source
+11 g/dL 03 Oct 2026, 07:16:03.49 UTC CLINICIAN ENTERED
+10fe0c12-e9ca-4cd2-83f8-9c1b992e7006
+12.8 g/dL 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+10.5 g/dL 22 Oct 2026, 19:16:03.525 UTC CLINICIAN ENTERED
+a9aaed16-d791-4ed6-8618-71ae6ad72c05
+Recorded value Collection time (UTC) Evidence source
+1.4 mg/dL 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 20
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 21 ---
+53.5
+53.8
+54.2
+54.5
+2026-10-19 2026-10-21
+4.1
+4.4
+4.8
+5.1
+2026-10-19 2026-10-21
+25.5
+25.8
+26.2
+26.5
+2026-10-19 2026-10-21
+eGFR - SERUM | latest verified: 54 mL/min/1.73m² 
+Collection dates: 2026-10-20 UTC | 1 recorded observations | Y-axis: mL/min/1.73m² 
+Single measured point. No measured trend established. 
+potassium - SERUM | latest verified: 4.6 mmol/L 
+Collection dates: 2026-10-20 UTC | 1 recorded observations | Y-axis: mmol/L 
+Single measured point. No measured trend established. 
+urr: graph unavailable - no verified dated measurements. Add two comparable collection dates with supported units; one
+valid result can be shown as a point. 
+BUN - SERUM | latest verified: 26 mg/dL 
+Collection dates: 2026-10-20 UTC | 1 recorded observations | Y-axis: mg/dL
+Recorded value Collection time (UTC) Evidence source
+54 mL/min/1.73m² 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+Recorded value Collection time (UTC) Evidence source
+4.6 mmol/L 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 21
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 22 ---
+Single measured point. No measured trend established. 
+ 
+Recorded value Collection time (UTC) Evidence source
+26 mg/dL 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+Clinical Data Sources - excluded values
+Source record Excluded measurements Reason
+CKD ASSESSMENT
+5a1b2376-2076-4059-b51f-bd
+8565d3d677
+23 Oct 2026, 01:16:03.706
+UTC
+creatinine, eGFR, acr, potassium,
+Hemoglobin, BUN
+SOURCE NOT VERIFIED
+CLINICIAN ENTERED
+37db4a03-22f9-497a-8280-239
+d706117e7
+20 Oct 2026, 03:00:00 UTC
+potassium DUPLICATE SOURCE RESULT
+CLINICIAN ENTERED
+3d438e61-430f-49fa-bd4c-32e
+b367a78f3
+20 Oct 2026, 03:00:00 UTC
+eGFR DUPLICATE SOURCE RESULT
+CLINICIAN ENTERED
+8205b03d-f4f2-4d57-9762-d02
+7de327995
+20 Oct 2026, 03:00:00 UTC
+acr DUPLICATE SOURCE RESULT
+CLINICIAN ENTERED
+91b4bcd2-87e6-4c9a-8784-01
+8a2889c349
+20 Oct 2026, 03:00:00 UTC
+creatinine DUPLICATE SOURCE RESULT
+CLINICIAN ENTERED
+b2872ee2-821a-44bf-8870-8a1
+32fdbedeb
+20 Oct 2026, 03:00:00 UTC
+BUN DUPLICATE SOURCE RESULT
+CLINICIAN ENTERED
+dd5bb716-15d6-4b9f-a315-0a1
+22fe6513d
+20 Oct 2026, 03:00:00 UTC
+Hemoglobin DUPLICATE SOURCE RESULT
+MANUAL
+00597d9a-4382-4871-80ef-00f
+e20fcd212
+23 Oct 2026, 01:16:03.706
+UTC
+creatinine SOURCE NOT VERIFIED
+MANUAL
+3114710c-7b4e-46ec-8afc-267
+Hemoglobin SOURCE NOT VERIFIED
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 22
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 23 ---
+Source record Excluded measurements Reason
+c4b5b7b5f
+23 Oct 2026, 01:16:03.706
+UTC
+MANUAL
+4fac2b35-4898-4753-bd38-478
+004819d18
+23 Oct 2026, 01:16:03.706
+UTC
+acr SOURCE NOT VERIFIED
+MANUAL
+6126bfda-6a55-4eeb-9e0f-3d7
+bcdfe6fa3
+23 Oct 2026, 01:16:03.706
+UTC
+eGFR SOURCE NOT VERIFIED
+MANUAL
+74155217-431f-433f-80fe-77dc
+1e8906e6
+23 Oct 2026, 01:16:03.706
+UTC
+potassium SOURCE NOT VERIFIED
+MANUAL
+9a074156-f514-4730-9032-8f9
+4f962348e
+23 Oct 2026, 01:16:03.706
+UTC
+BUN SOURCE NOT VERIFIED
+FHIR OBSERVATION
+3d438e61-430f-49fa-bd4c-32e
+b367a78f3
+20 Oct 2026, 03:00:00 UTC
+eGFR DUPLICATE SOURCE RESULT
+FHIR OBSERVATION
+dd5bb716-15d6-4b9f-a315-0a1
+22fe6513d
+20 Oct 2026, 03:00:00 UTC
+Hemoglobin DUPLICATE SOURCE RESULT
+FHIR OBSERVATION
+91b4bcd2-87e6-4c9a-8784-01
+8a2889c349
+20 Oct 2026, 03:00:00 UTC
+creatinine DUPLICATE SOURCE RESULT
+FHIR OBSERVATION
+37db4a03-22f9-497a-8280-239
+d706117e7
+20 Oct 2026, 03:00:00 UTC
+potassium DUPLICATE SOURCE RESULT
+FHIR OBSERVATION
+b2872ee2-821a-44bf-8870-8a1
+32fdbedeb
+20 Oct 2026, 03:00:00 UTC
+BUN DUPLICATE SOURCE RESULT
+FHIR OBSERVATION
+a9aaed16-d791-4ed6-8618-71
+Hemoglobin DUPLICATE SOURCE RESULT
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 23
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 24 ---
+Clinician review context: Review source snapshot. Stored forecast reviews and model limitations remain in the clinical
+evidence section. 
+  
+CLINICAL DATA USED FOR ASSESSMENT 
+  
+KEY FACTORS IN THIS MODEL OUTPUT 
+Contribution direction describes this model's prediction, not whether a clinical value is healthy, safe or protective. 
+  
+RECOMMENDED CLINICAL REVIEW 
+No recommendation was returned by the prediction service.
+  
+CLINICIAN REVIEW 
+Source record Excluded measurements Reason
+ae6ad72c05
+22 Oct 2026, 19:16:03.525
+UTC
+FHIR OBSERVATION
+10fe0c12-e9ca-4cd2-83f8-9c1b
+992e7006
+03 Oct 2026, 07:16:03.49 UTC
+Hemoglobin DUPLICATE SOURCE RESULT
+FHIR OBSERVATION
+synthetic-19521c13-7489-458
+8-8708-6776ca5f92e7
+22 Oct 2026, 07:16:02.949
+UTC
+potassium SOURCE NOT VERIFIED
+FHIR OBSERVATION
+synthetic-6dcdf244-cd19-4218
+-8033-4514740e9101
+22 Oct 2026, 07:16:02.949
+UTC
+creatinine SOURCE NOT VERIFIED
+FHIR OBSERVATION
+synthetic-d1ae4596-6a35-4c1d
+-b6e0-8bd789cc29f2
+23 Sep 2026, 07:16:02.949
+UTC
+creatinine SOURCE NOT VERIFIED
+FHIR OBSERVATION
+synthetic-527851b4-aab8-4ad
+2-bed3-0fdaa6e3a2d7
+22 Oct 2026, 07:16:02.72 UTC
+Hemoglobin SOURCE NOT VERIFIED
+Suggested classification Not assigned
+Suggested code Not assigned
+Coding decision [ ] Confirm     [ ] Modify     [ ] Reject
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 24
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 25 ---
+ 
+This output does not diagnose disease or replace professional medical judgement. AI-assisted coding must be reviewed
+before a confirmed FHIR Condition is created.
+Final clinician-selected code ________________________________________
+Clinical notes ________________________________________
+________________________________________
+Reviewed by / date ________________________________________
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 25
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

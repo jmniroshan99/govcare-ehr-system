@@ -1,0 +1,49 @@
+These sections use the assessment-linked snapshot identified above. No inference is run during export. 
+ 
+Recorded hemoglobin: 10.5 g/dL | Below adult hemoglobin reference threshold 
+Recorded Hb, observed change, a future Hb forecast and a future anemia-event probability are different
+outputs. No anemia-event model is installed. 
+Explanation: Recorded Hb 10.5 g/dL compared with the KDIGO adult male threshold <13.0 g/dL. This
+reference comparison does not establish iron deficiency or a treatment indication. 
+Explanation: Ferritin and TSAT support iron evaluation; hemoglobin alone does not identify iron deficiency.
+Missing supporting investigations are not counted as recorded Hb inputs. 
+ 
+Recorded evidence 
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: 0 g/dL | relative change 0% 
+Observed dated pair: 10.5 to 10.5 g/dL | 22 Oct 2026, 19:16:03.525 UTC to 23 Oct 2026, 01:16:03.706 UTC 
+Elapsed: 0.25 days 
+Value change only; not event probability, treatment effect or recovery. 
+ 
+Input coverage and supporting investigations 
+Coverage: 1 of 1 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Hemoglobin: recorded; requirement satisfied. 10.50 g/dL; source date recorded 
+Supporting investigations not linked: ferritin, tsat, reticulocytes, pcv, rbc. Source review required. 
+ 
+Research output - separate from measured findings 
+Prediction readiness: missing required information. Extreme measured potassium requires source
+reconciliation and prompt clinician review; research inference is blocked. 
+Future output: Next-observed hemoglobin | Horizon: Immediate next observation within 14-62 days; +30 days is a
+display anchor 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+SAVED CLINICAL EVIDENCE AND REVIEW
+Hemoglobin Assessment
+Measurement / value Collection time (UTC) Source and identifier
+Hemoglobin
+10.5 g/dL
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 3114710c-7b4e-46ec-8afc-26
+7c4b5b7b5f
+sourceVerified: false
+Hemoglobin
+10.5 g/dL
+22 Oct 2026, 19:16:03.525 UTC clinician entered
+a9aaed16-d791-4ed6-8618-71ae6ad72c05
+entrySource: CLINICIAN_ENTERED
+sourceVerified: true
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 4
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

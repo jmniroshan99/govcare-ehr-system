@@ -1,0 +1,21 @@
+CKD CLINICAL SUMMARY
+GovCare EHR | SYNTHETIC-FOUR-PAGE-QA | 28 Oct 2026 10:09 UTC
+Patient SYNTHETIC SOFTWARE FIXTURE - NOT A REAL PATIENT
+DOB / sex 1981-01-01 | male
+Assessment / facility 28 Oct 2026 10:09 UTC | Not recorded
+CKD classification and key findings
+Classification: Stage 3a G category: G3a Suggested ICD: Not recorded
+Recorded screening category: moderate Screening score: 0.2710 | Selected-class score:
+0.8100 (uncalibrated)
+Clinical area Saved measured finding / review priority
+Hemoglobin Not assessed / no saved clinical snapshot
+Potassium Not assessed / no saved clinical snapshot
+Dialysis adequacy Not assessed / no saved clinical snapshot
+Renal function Not assessed / no saved clinical snapshot
+Acute creatinine review Not assessed / no saved clinical snapshot
+Kidney / dialysis status Not assessed / no saved clinical snapshot
+Cardiovascular Not assessed / no saved clinical snapshot
+Clinical findings require clinician review. A single eGFR does not establish chronicity or ESRD.
+Concise summary. Complete evidence, identifiers and unabridged notes are retained in the EHR and saved-c
+linical-snapshot.json attachment.
+GovCare EHR | Clinical summary | Page 1 of 4

@@ -1,0 +1,27 @@
+{
+  "status": "ready",
+  "old_launcher_pid": 14852,
+  "new_launcher_pid": 20712,
+  "frontend": "http://127.0.0.1:5300",
+  "api": "http://127.0.0.1:4002",
+  "ml_port": 8001,
+  "scope": "Verified workspace launcher and its descendants only; preserved service ports and inherited environment; no assessment or report record changed.",
+  "health": {
+    "frontend": {
+      "http": 200,
+      "ready": true
+    },
+    "api": {
+      "http": 200,
+      "ready": true
+    },
+    "ml": {
+      "http": 200,
+      "ready": true
+    }
+  },
+  "pdf_generator_source": "spring-api/src/main/java/lk/gov/health/govcare/ai/CkdAssessmentReportService.java",
+  "source_sha256": "a611274f90cf873f584dfeb7346e21cae8962560dd21b678b7372c68beb4ce69",
+  "compiled_class_sha256": "288a865f9259d62d0ca895036bc961cd9dd449cbcc1ea529b9c9a374af118b2c",
+  "compiled_layout_markers_verified": true
+}

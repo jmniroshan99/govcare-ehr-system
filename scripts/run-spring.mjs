@@ -63,9 +63,12 @@ if (env.GOVCARE_FRONTEND_PORT) {
   origins.add(`http://localhost:${port}`);
   env.CORS_ORIGIN = [...origins].join(",");
 }
-// Always rebuild: extracted/copied projects can retain stale target/classes and
-// Maven incremental-compiler metadata from a different source version.
-const goals = mode === "build" ? ["clean", "package", "-DskipTests"] : ["clean", "spring-boot:run"];
+// Always rebuild copied/extracted projects. VS Code's Java auto-builder also
+// cleans target/classes, so development startup needs a separate output tree.
+// Normal Maven packaging keeps its default target directory.
+const goals = mode === "build"
+  ? ["clean", "package", "-DskipTests"]
+  : ["-Dgovcare.build.directory=target-runtime", "clean", "spring-boot:run"];
 
 // Windows batch files need cmd.exe. Only fixed goals above enter this command;
 // paths and .env values are passed through cwd/env, not shell interpolation.

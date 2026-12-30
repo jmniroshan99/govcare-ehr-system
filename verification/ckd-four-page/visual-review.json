@@ -1,0 +1,23 @@
+{
+    "status":  "passed",
+    "pdfSha256":  "e1e125512c22228e69512550d505b09d1a0f0281b355d7e46f9ecfbc59c7073b",
+    "pages":  [
+                  1,
+                  2,
+                  3,
+                  4
+              ],
+    "visualReview":  "All four final page PNGs inspected at original resolution",
+    "checks":  {
+                   "bodyAtLeast9pt":  true,
+                   "finalCopyMatches":  true,
+                   "noClippingOrOverlap":  true,
+                   "selectableText":  true,
+                   "maximumFourPages":  true,
+                   "noOrphanHeadings":  true,
+                   "fullSourceAttachment":  true
+               },
+    "blockingFindings":  [
+
+                         ]
+}

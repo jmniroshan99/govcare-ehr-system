@@ -1,0 +1,1337 @@
+{
+  "status": "passed",
+  "scope": "Ten patient-neutral fixtures previewed for each of two differently identified, authorized synthetic patients; no application, save or assessment performed",
+  "clinicalCountsUnchanged": true,
+  "clinicalCountsBefore": [
+    {
+      "reports": 6,
+      "documents": 6,
+      "observations": 31,
+      "fhirObservations": 0,
+      "documentReferences": 6,
+      "provenance": 10,
+      "predictions": 4
+    },
+    {
+      "reports": 0,
+      "documents": 0,
+      "observations": 0,
+      "fhirObservations": 0,
+      "documentReferences": 0,
+      "provenance": 0,
+      "predictions": 0
+    }
+  ],
+  "clinicalCountsAfter": [
+    {
+      "reports": 6,
+      "documents": 6,
+      "observations": 31,
+      "fhirObservations": 0,
+      "documentReferences": 6,
+      "provenance": 10,
+      "predictions": 4
+    },
+    {
+      "reports": 0,
+      "documents": 0,
+      "observations": 0,
+      "fhirObservations": 0,
+      "documentReferences": 0,
+      "provenance": 0,
+      "predictions": 0
+    }
+  ],
+  "results": [
+    {
+      "syntheticPatient": 1,
+      "reports": [
+        {
+          "file": "01_comprehensive_numeric_report.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 12,
+          "fingerprint": "656950b62d5807e388a5b735869ff978ba66f30292ddbe4a0c58c29c07521794",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "12 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "02_partial_renal_panel.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 5,
+          "fingerprint": "b2cc4e8e7fad4df4e4e5021af8b14d8a044907a0debb89295f50e3b8077a140c",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "5 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "03_alternative_units_conversion.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 8,
+          "fingerprint": "4b49553f0ca94798aa591bad65cbec4e0419ee3564786e4d8e5823af58471f18",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "8 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "04_same_time_conflicting_results.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 5,
+          "fingerprint": "e07435e53265eda188b3cfc8c32f75cd7b708903b26ad93e732f734d1947f9c7",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "5 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "05_unsupported_parameters_only.pdf",
+          "status": "NO_SUPPORTED_MEASUREMENTS",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 0,
+          "fingerprint": "2cd58bc31e3206fa1609ac1c4b2b231b7a7063b9009556fefaef7b656974eaec",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "0 supported measurement types recognized.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "3 results retained for manual review.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "06_image_only_scanned_report.pdf",
+          "status": "OCR_REQUIRED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 0,
+          "fingerprint": "d36af2200da535ba6ee1bbb94aa32186752c4cf03dc3424ddb2f6416eb1aec15",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Some pages have no embedded text.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "OCR",
+              "message": "This scan needs OCR. Local OCR is not enabled; enter measured values manually or use a text-based report.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No readable text is available; OCR or manual review is required.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "No readable text is available; OCR or manual review is required.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "No readable text is available; OCR or manual review is required.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "No readable text is available; OCR or manual review is required.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review the scan and supply measured values manually until OCR is available.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "07_identity_free_review.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 3,
+          "fingerprint": "1f0e427ae835532ea7c9661cdd48583bce58c5d484b7afa79741c73ce60e0523",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "3 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "08_qualified_invalid_and_missing_units.pdf",
+          "status": "PARTIAL",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 1,
+          "fingerprint": "2245d390d77039fb69e166326c8774901620c2aff2efc2bad014e7b2f551d751",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "1 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "4 results retained for manual review.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "09_exact_duplicate_of_01.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 12,
+          "fingerprint": "656950b62d5807e388a5b735869ff978ba66f30292ddbe4a0c58c29c07521794",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "12 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "10_reviewed_correction_version_2.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 12,
+          "fingerprint": "157099aeb9af2868ecaeb0b84b8069056b35b4c57b7df288a1845790c397637c",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "12 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "syntheticPatient": 2,
+      "reports": [
+        {
+          "file": "01_comprehensive_numeric_report.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 12,
+          "fingerprint": "656950b62d5807e388a5b735869ff978ba66f30292ddbe4a0c58c29c07521794",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "12 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "02_partial_renal_panel.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 5,
+          "fingerprint": "b2cc4e8e7fad4df4e4e5021af8b14d8a044907a0debb89295f50e3b8077a140c",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "5 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "03_alternative_units_conversion.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 8,
+          "fingerprint": "4b49553f0ca94798aa591bad65cbec4e0419ee3564786e4d8e5823af58471f18",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "8 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "04_same_time_conflicting_results.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 5,
+          "fingerprint": "e07435e53265eda188b3cfc8c32f75cd7b708903b26ad93e732f734d1947f9c7",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "5 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "05_unsupported_parameters_only.pdf",
+          "status": "NO_SUPPORTED_MEASUREMENTS",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 0,
+          "fingerprint": "2cd58bc31e3206fa1609ac1c4b2b231b7a7063b9009556fefaef7b656974eaec",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "0 supported measurement types recognized.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "3 results retained for manual review.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "06_image_only_scanned_report.pdf",
+          "status": "OCR_REQUIRED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 0,
+          "fingerprint": "d36af2200da535ba6ee1bbb94aa32186752c4cf03dc3424ddb2f6416eb1aec15",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Some pages have no embedded text.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "OCR",
+              "message": "This scan needs OCR. Local OCR is not enabled; enter measured values manually or use a text-based report.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No readable text is available; OCR or manual review is required.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "No readable text is available; OCR or manual review is required.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "No readable text is available; OCR or manual review is required.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "No readable text is available; OCR or manual review is required.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review the scan and supply measured values manually until OCR is available.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "07_identity_free_review.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 3,
+          "fingerprint": "1f0e427ae835532ea7c9661cdd48583bce58c5d484b7afa79741c73ce60e0523",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "3 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "08_qualified_invalid_and_missing_units.pdf",
+          "status": "PARTIAL",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 1,
+          "fingerprint": "2245d390d77039fb69e166326c8774901620c2aff2efc2bad014e7b2f551d751",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "1 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "4 results retained for manual review.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "09_exact_duplicate_of_01.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 12,
+          "fingerprint": "656950b62d5807e388a5b735869ff978ba66f30292ddbe4a0c58c29c07521794",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "12 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "file": "10_reviewed_correction_version_2.pdf",
+          "status": "COMPLETED",
+          "identityStatus": "UNVERIFIED",
+          "detectedCount": 12,
+          "fingerprint": "157099aeb9af2868ecaeb0b84b8069056b35b4c57b7df288a1845790c397637c",
+          "processingStages": [
+            {
+              "stage": "PATIENT_ACCESS",
+              "message": "Patient and document access checked before reading.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "PDF_VALIDATION",
+              "message": "PDF signature and size checked.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "TEXT_EXTRACTION",
+              "message": "Selectable text extracted locally.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "OCR",
+              "message": "Embedded text is available.",
+              "status": "SKIPPED"
+            },
+            {
+              "stage": "MEASUREMENT_RECOGNITION",
+              "message": "12 supported measurement types recognized.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "NORMALIZATION_AND_VALIDATION",
+              "message": "0 results retained for manual review.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CONFLICT_REVIEW",
+              "message": "0 measurement types have competing results.",
+              "status": "SUCCESS"
+            },
+            {
+              "stage": "CLINICIAN_REVIEW",
+              "message": "Review and approve values before applying them. No observations were saved.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "IDENTIFIERS_AND_DATES",
+              "message": "No printed identity; confirm the selected patient.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "PATIENT_IDENTITY",
+              "message": "No identity match is assumed; clinician confirmation is required.",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "stage": "DUPLICATE_CHECK",
+              "message": "No matching saved source found for this patient.",
+              "status": "SUCCESS"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

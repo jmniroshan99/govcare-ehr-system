@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checks": [
+    "1440px: five cards, measured vs forecast change, explicit baseline zero, raw potassium score, URR pp and no horizontal overflow",
+    "768px: five cards, measured vs forecast change, explicit baseline zero, raw potassium score, URR pp and no horizontal overflow",
+    "390px: five cards, measured vs forecast change, explicit baseline zero, raw potassium score, URR pp and no horizontal overflow",
+    "Run, review and report controls keep module identity and displayed snapshot; model factors retain their contribution unit",
+    "Superseded output remains historical, with the actual next observation, 30-day interval and forecast error",
+    "Full existing renal workspace: legacy potassium output also remains a raw 0-1 research score",
+    "Dark mobile view and keyboard navigation; no browser runtime errors"
+  ],
+  "errors": []
+}

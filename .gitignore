@@ -2,3 +2,30 @@ node_modules/
 .env 
 dist/ 
 build/ 
+.venv/
+.venv-cdss/
+.venv-cdss312/
+__pycache__/
+*.pyc
+/verification/cdss-enhancement/frontend-build/
+/spring-api/target/
+/spring-api/target-runtime/
+/spring-api/target-pdf-qa/
+/spring-api/target-pdf-data/
+/spring-api/target-four-page-qa/
+
+# Local runtime data and uploaded documents
+/spring-api/govcare-storage/
+/verification/**/storage/
+/logs/
+/spring-api/logs/
+/debug.log
+
+# Local account setup
+/LOCAL_ROLE_CREDENTIALS.md
+/database/postgresql/demo-network-credentials.csv
+/database/postgresql/local-role-accounts.sql
+/database/postgresql/local-role-credentials.json
+
+# 12ui improve kits: candidates, captures and targets are not source
+.improve/

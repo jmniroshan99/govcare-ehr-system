@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "scope": "Real application login and file picker, drag/drop and saved-file checkbox against Spring and native PostgreSQL; no request mocks",
+  "checks": [
+    "File picker starts extraction without clicking Read",
+    "Appending files reads only new files and retains earlier previews",
+    "Drag and drop starts extraction automatically",
+    "Selecting an authorized saved report starts a reusable read automatically",
+    "Explicit re-read remains available",
+    "All ten generated PDFs auto-read with independent OCR, mismatch and unsupported states"
+  ],
+  "requests": [
+    {
+      "path": "/api/ai-cdss/ckd/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/documents/9e43ce22-d1b0-40ff-b949-ade8913af609/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/documents/9e43ce22-d1b0-40ff-b949-ade8913af609/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    }
+  ],
+  "runtimeErrors": [],
+  "clinicalCountsBefore": {
+    "reports": 6,
+    "documents": 6,
+    "observations": 10,
+    "fhirObservations": 0,
+    "documentReferences": 6,
+    "provenance": 7,
+    "predictions": 1
+  },
+  "clinicalCountsAfter": {
+    "reports": 6,
+    "documents": 6,
+    "observations": 10,
+    "fhirObservations": 0,
+    "documentReferences": 6,
+    "provenance": 7,
+    "predictions": 1
+  }
+}

@@ -1,0 +1,55 @@
+SAVED CLINICAL EVIDENCE AND REVIEW 
+ 
+Hemoglobin Assessment 
+Recorded Hb, observed change, a future Hb forecast and a future anemia-event probability are different outputs. No anemia-event
+model is installed. 
+Rule/method: ADULT_HEMOGLOBIN | GOVCARE-CLINICAL-RULES-2.0 | KDIGO 2026 adult hemoglobin reference comparison 
+Coverage: 1 of 1 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+Hemoglobin: recorded | requirement satisfied | 10.50 g/dL; source date recorded 
+Explanation: Recorded Hb 10.5 g/dL compared with the KDIGO adult male threshold <13.0 g/dL. This reference comparison does not establish
+iron deficiency or a treatment indication. 
+Explanation: Ferritin and TSAT support iron evaluation; hemoglobin alone does not identify iron deficiency. Missing supporting investigations are
+not counted as recorded Hb inputs. 
+Hemoglobin: 10.5 g/dL | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Hemoglobin: 10.5 g/dL | Collected: 2026-10-22T19:16:03.525Z | Source: CLINICIAN_ENTERED / a9aaed16-d791-4ed6-8618-71ae6ad72c05 
+Hemoglobin: 10.5 g/dL | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Supporting investigation ferritin: not linked; source review required 
+Supporting investigation tsat: not linked; source review required 
+Supporting investigation reticulocytes: not linked; source review required 
+Supporting investigation pcv: not linked; source review required 
+Supporting investigation rbc: not linked; source review required 
+Observed dated pair: 10.5 to 10.5 g/dL | 2026-10-22T19:16:03.525Z to 2026-10-23T01:16:03.706Z | elapsed 0.25 days | absolute change 0 |
+percentage change 0%. Dated trend calculated 
+Future output: Next-observed hemoglobin | Horizon: Immediate next observation within 14-62 days; +30 days is a display anchor | Extreme
+measured potassium requires source reconciliation and prompt clinician review; research inference is blocked. 
+Model: LK-RENAL-HB-1.0 | 1.0.0 | Method: Persistence Baseline | Clinical validation: NOT_COMPLETED 
+Prediction source: Not recorded | Input fingerprint: Unavailable | Origin: Unknown | Evaluated: Not recorded 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2026-Anemia-in-CKD-Guideline.pdf 
+Source assessment snapshot: 6372ad3b-23b7-446f-b5a0-a8ba06d0162c 
+ 
+Potassium Assessment 
+Severe low potassium: recorded potassium 2.0 mmol/L. Interpret the recorded collection time and sample context. Promptly verify
+the source/date and arrange clinical review under the institution's protocol; prediction unavailability does not remove this finding. 
+Rule/method: POTASSIUM_SEVERITY | GOVCARE-CLINICAL-RULES-2.0 | Recorded low/high potassium severity 
+Coverage: 1 of 1 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+Serum Potassium: recorded | requirement satisfied | 2.00 mmol/L; source date recorded 
+Explanation: Severe low potassium: recorded potassium 2.0 mmol/L. Interpret the recorded collection time and sample context. Promptly verify the
+source/date and arrange clinical review under the institution's protocol; prediction unavailability does not remove this finding. 
+Explanation: Use unrounded values: severe low <2.5; moderate low [2.5,3.0); mild low [3.0,3.5); no adopted low/high band [3.5,5.5); mild high
+[5.5,6.0); moderate high [6.0,6.5); severe high >=6.5 mmol/L. No treatment order or future probability. 
+Serum Potassium: 2 mmol/L | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Serum Potassium: 2 mmol/L | Collected: 2026-10-22T07:16:02.949Z | Source: FHIR_OBSERVATION / synthetic-19521c13-7489-4588-8708-
+6776ca5f92e7 
+Serum Potassium: 2 mmol/L | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Observed dated pair: 2 to 2 mmol/L | 2026-10-22T07:16:02.949Z to 2026-10-23T01:16:03.706Z | elapsed 0.75 days | absolute change 0 |
+percentage change 0%. Dated trend calculated 
+Future output: Next-observed pre-dialysis potassium >=5.5 mmol/L | Horizon: Immediate next observation within 14-62 days; +30 days is a display
+anchor | Extreme measured potassium requires source reconciliation and prompt clinician review; research inference is blocked. 
+Model: LK-RENAL-HYPERK-1.0 | 1.0.0 | Method: Longitudinal Research Model | Clinical validation: NOT_COMPLETED 
+Measured change: 0 g/dL | relative change 0%
+Dated pair: 10.5 to 10.5 g/dL | 2026-10-22T19:16:03.525Z to 2026-10-23T01:16:03.706Z
+Value change only; not event probability, treatment effect or recovery.
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 5
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

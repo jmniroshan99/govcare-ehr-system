@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "additionalChecks": [
+    "Visible observation plot at all three widths",
+    "Expanded learned-model readiness and next action",
+    "Patient switching without React remount"
+  ],
+  "checks": 13,
+  "widths": [
+    1440,
+    900,
+    390
+  ],
+  "runtimeErrors": [],
+  "browser": "155.0.8059.80",
+  "scope": "Actual React components and forms; Java-generated research equation/eligibility responses; captured synthetic API requests. No live hospital database or clinical validation.",
+  "checksDetail": [
+    "1440px: correct two/five-year risks, cohort, five disease modules, explainability and isolated scenario reset",
+    "1440px: append-only review/version contract, revised interpretation, saved year-three plan and prior assessment comparison",
+    "1440px: clinical confirmation uses server evidence fingerprint and missing ACR follows the existing dated, unit-aware observation pipeline",
+    "1440px: dialysis, stale, changed-evidence, read-only and service-error states remain truthful",
+    "900px: correct two/five-year risks, cohort, five disease modules, explainability and isolated scenario reset",
+    "900px: append-only review/version contract, revised interpretation, saved year-three plan and prior assessment comparison",
+    "900px: clinical confirmation uses server evidence fingerprint and missing ACR follows the existing dated, unit-aware observation pipeline",
+    "900px: dialysis, stale, changed-evidence, read-only and service-error states remain truthful",
+    "390px: correct two/five-year risks, cohort, five disease modules, explainability and isolated scenario reset",
+    "390px: append-only review/version contract, revised interpretation, saved year-three plan and prior assessment comparison",
+    "390px: clinical confirmation uses server evidence fingerprint and missing ACR follows the existing dated, unit-aware observation pipeline",
+    "390px: dialysis, stale, changed-evidence, read-only and service-error states remain truthful",
+    "Actual report/download route, assessment navigation, dark theme and cancellation across patient selection"
+  ]
+}

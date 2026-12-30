@@ -1,0 +1,10 @@
+Why this result? The saved rule, equation or model and its evidence are documented below. Coverage is not
+evidence quality or event risk. Unavailable predictions do not suppress relevant recorded abnormalities. 
+Clinical area Recorded finding Research output / review
+Recorded-input coverage: 4 of 5 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 4
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

@@ -1,0 +1,58 @@
+ 
+ 
+No renal measurements were saved with this assessment. 
+ 
+Recorded measurements, observed changes, research predictions and input coverage are separate outputs. 
+Assessment-linked snapshot: 6372ad3b-23b7-446f-b5a0-a8ba06d0162c 
+Evaluated: 28 Oct 2026, 10:09:14.448692 UTC | Rules: GOVCARE-CLINICAL-RULES-2.0 
+Times use UTC with recorded precision. The unchanged saved source, including original timestamps and provenance, is
+attached as saved-clinical-snapshot.json. 
+○ G1 ○ G2 ○ G3a ○ G3b ○ G4 ○ G5
+RENAL & ASSOCIATED FINDINGS
+CKD Related Clinical Intelligence Summary
+Clinical area Recorded finding Research output / review
+Hemoglobin
+Assessment
+Below adult hemoglobin
+reference threshold
+Recorded hemoglobin: 10.5 g/dL
+Collected: 23 Oct 2026, 01:16:03.706 UTC
+Recorded-input coverage: 1 of 1 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+Prediction readiness: missing
+required information
+Extreme measured potassium requires
+source reconciliation and prompt clinician
+review; research inference is blocked.
+Review: modify
+Potassium
+Assessment
+Severe low potassium
+Recorded potassium: 2 mmol/L
+Collected: 23 Oct 2026, 01:16:03.706 UTC
+Recorded-input coverage: 1 of 1 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+Prediction readiness: missing
+required information
+Extreme measured potassium requires
+source reconciliation and prompt clinician
+review; research inference is blocked.
+Review: awaiting review
+Dialysis Adequacy URR not calculated
+Result not calculated / not established.
+Recorded-input coverage: 0 of 7 listed
+inputs recorded
+Evidence quality: not assessed
+Prediction readiness: missing
+required information
+Verified same-session urea collection
+timing, source, patient and units are
+required before a URR forecast can run.
+Review: awaiting review
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 2
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

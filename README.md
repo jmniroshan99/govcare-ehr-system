@@ -1,3 +1,21 @@
+# GovCare V61 - potassium percentage display
+
+Potassium research outputs now display as **Research score (%)**, using the saved raw score x 100 in the clinical cards, historical/research views and PDFs. This does not calibrate the score or turn it into a patient event probability. The canonical raw output, eligibility gates, original dataset and model artifacts are unchanged.
+
+See [V61 update and upgrade instructions](V61_POTASSIUM_PERCENTAGE_UPDATE.md) and [fresh verification](verification/v61/VERIFICATION.md). Earlier release information follows.
+
+# GovCare V60 - calculated CKD clinical results
+
+The V59 PDF verification workflow now feeds clearer measured changes, next-observed research forecasts, percentage-point/relative changes, frozen source validity and subsequent-result comparisons. Hb remains persistence, URR remains the packaged XGBoost research model, and potassium remains an uncalibrated raw 0-1 score. No new database migration is required.
+
+Start with [V60 upgrade, behavior, calibration study and reproducible checks](V60_CLINICAL_RESULTS_UPGRADE.md) and [fresh verification evidence](verification/v60/VERIFICATION.md). Original dataset and serving artifacts are unchanged. Existing dated evidence, clinical eligibility, safety, KFRE, clinician review and immutable PDF/FHIR workflows are retained.
+
+Earlier release notes below are project history.
+
+# GovCare CDSS research enhancement
+
+Start with [the CDSS handover](docs/cdss/README.md) for the dataset audit, seven-family benchmark, algorithm documentation, five-year readiness and reproduction commands. The source dataset is preserved; learned five-year training is blocked by absent outcome/follow-up data, while eligible published KFRE remains available. [Verification evidence](verification/cdss-enhancement/VERIFICATION_REPORT.md) distinguishes passed checks from the remaining live-browser PDF export limitation.
+
 # GovCare V55 - established evidence and synthetic research cases
 
 The CKD intelligence dashboard now has source-confirmed dated-pair entry, verified diabetes context, useful historical trends when a separate snapshot is undated, and an optional Super Admin workflow that creates two new labeled synthetic patients. Monitoring coverage is **% available** in the UI and PDF, with prediction eligibility kept separate.

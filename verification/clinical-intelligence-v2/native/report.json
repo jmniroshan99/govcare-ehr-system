@@ -1,0 +1,16 @@
+{
+  "database": "govcare_cdss_qa_0d3bfbb729",
+  "scope": "Synthetic software QA only; native PostgreSQL; existing database untouched",
+  "migrations": 47,
+  "checks": [
+    "Unauthenticated, nurse and cross-hospital requests denied",
+    "KFRE calculation, idempotency, PostgreSQL persistence/reload, review and milestone",
+    "Spring to dedicated-JWT Django inference and persisted Hb/URR/hyperkalemia responses; HD excluded from first-KRT outlook",
+    "V48 same-session metadata, measured URR, saved v4 contracts and idempotent append-only review",
+    "Native API screenshot regression: undated potassium 2.0 retained as severe low; inference withheld; selected saved snapshot exported as PDF",
+    "Native persisted FHIR: continuous forecasts in ClinicalImpression; research score extension only; no unsupported event probability"
+  ],
+  "status": "passed",
+  "five_year_risk": 0.30627437347101205,
+  "clinical_validation": "NOT_COMPLETED"
+}

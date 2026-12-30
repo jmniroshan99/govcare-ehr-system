@@ -1,0 +1,55 @@
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: unavailable. Two comparable finite values are required. 
+ 
+Input coverage and supporting investigations 
+Coverage: 4 of 5 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Missing or unverified requirements: Clinical diabetes status 
+Blood pressure: recorded; requirement satisfied. Systolic 138.00 / diastolic 86.00 mmHg; same recorded measurement
+time 
+Serum Potassium: recorded; requirement satisfied. 2.00 mmol/L; source date recorded 
+Serum Creatinine: recorded; requirement satisfied. 1.50 mg/dL; source date recorded 
+Age: recorded; requirement satisfied. 46.00 years; undated snapshot only 
+Clinical diabetes status: missing; requires review. Confirm clinical diabetes context; HbA1c / glucose alone do not
+establish a diagnosis. 
+Paired blood pressure: 138.0/86.0 mmHg. Shared source/pair and verified collection time 
+ 
+Research output - separate from measured findings 
+Prediction readiness: model unavailable. Cardiovascular event risk not estimated-risk-factor review
+available. 
+Future output: No supported event model | Horizon: Not applicable 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: awaiting review | version 0
+Measurement / value Collection time (UTC) Source and identifier
+sourceVerified: false
+Serum Potassium
+2 mmol/L
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 74155217-431f-433f-80fe-77
+dc1e8906e6
+sourceVerified: false
+Serum Creatinine
+1.5 mg/dL
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 00597d9a-4382-4871-80ef-00
+fe20fcd212
+sourceVerified: false
+Age
+46 years
+Not recorded / unverified ckd assessment
+a618f2f2-a428-4a46-bffd-c40170d7e714
+entrySource: CALCULATED
+qualityFlags [1]: MISSING_CLINICAL_DATE
+observationId: 4bf69cbf-b5b7-4b63-b33a-d1
+27e4a9937e
+sourceVerified: false
+Original: 46
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 18
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

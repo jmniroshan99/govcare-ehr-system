@@ -1,0 +1,34 @@
+10.0
+11.1
+12.2
+13.3
+2026-10-03 2026-10-22
+0.9
+1.2
+1.6
+1.9
+2026-10-19 2026-10-21
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+ 
+Source snapshot: 6372ad3b-23b7-446f-b5a0-a8ba06d0162c | Verified dated observations: 8 
+Actual collection dates and source units. All timestamps are shown in UTC with their recorded precision.
+Solid lines / circles are measured; dashed estimates are research forecasts. No inference runs during export. 
+Hemoglobin - SERUM | latest verified: 10.5 g/dL 
+Collection dates: 2026-10-03 to 2026-10-22 UTC | 3 recorded observations | Y-axis: g/dL 
+creatinine - SERUM | latest verified: 1.4 mg/dL 
+Collection dates: 2026-10-20 UTC | 1 recorded observations | Y-axis: mg/dL 
+Single measured point. No measured trend established. 
+Renal Intelligence - Clinical Trends & Research Forecasts
+Recorded value Collection time (UTC) Evidence source
+11 g/dL 03 Oct 2026, 07:16:03.49 UTC CLINICIAN ENTERED
+10fe0c12-e9ca-4cd2-83f8-9c1b992e7006
+12.8 g/dL 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+10.5 g/dL 22 Oct 2026, 19:16:03.525 UTC CLINICIAN ENTERED
+a9aaed16-d791-4ed6-8618-71ae6ad72c05
+Recorded value Collection time (UTC) Evidence source
+1.4 mg/dL 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 13
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

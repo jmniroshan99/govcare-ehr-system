@@ -1,0 +1,33 @@
+✔ unknown and absent monitoring evidence cannot become 100% complete or low risk (1.136168ms)
+✔ one reassuring Hb snapshot is monitoring, not a demonstrated stable trajectory (0.172732ms)
+✔ historical evidence and urgent review signals remain explicit (0.119594ms)
+✔ all measured trend charts require a dated pair and use chronological observations (0.384882ms)
+✔ readiness denominator follows the declared monitoring inputs rather than a risk score (0.147285ms)
+✔ CKD assessment save retains the real feature/source/date payload at its existing endpoint (149.142749ms)
+✔ Historical generic creatinine is sent through the existing verified-measurement API without HD relabeling (19.145841ms)
+✔ The schema-three feature mapping uses the existing six-module API path (15.001355ms)
+✔ re-reading the same content deduplicates candidates without mutating the source or form (17.604812ms)
+✔ different content with the same filename preserves competing candidates and does not select a winner (1.24132ms)
+✔ OCR failure, identity mismatch, invalid values and missing features never become candidates (0.261562ms)
+✔ saved source references and original values survive normalization without inventing a collection date (0.214153ms)
+✔ competing values from one PDF remain separate candidates requiring source selection (0.410038ms)
+✔ mismatched reports cannot contribute candidates through either response representation (0.182356ms)
+✔ only explicit server-designated test documents retain mismatched measurements for review (0.218719ms)
+✔ clinical overview uses the existing intelligence endpoint and forwards cancellation (131.492441ms)
+✔ six-module overview retains the predictive-intelligence endpoint (21.370797ms)
+✔ six-module clinician review posts the unchanged review payload to its dedicated route (12.451074ms)
+✔ clinical dialysis verification uses its patient-scoped endpoint without fabricated lab values (16.264828ms)
+✔ active assessment replaces the legacy disease probability panel with the authorized renal workspace (2.482982ms)
+✔ live six modules are sourced from the patient-scoped Spring contract (0.490756ms)
+✔ missing data and directional percentages are labelled without manufactured probabilities (0.421886ms)
+✔ research illustration is retained and six cards have desktop tablet mobile layouts (0.642388ms)
+✔ research score percentage is a single scale conversion with a finite bounded input (18.07552ms)
+✔ exact endpoints are retained while nonzero tiny scores are not displayed as zero (0.279047ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 705.913559

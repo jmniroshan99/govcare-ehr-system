@@ -1,0 +1,66 @@
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: 0 g/dL | relative change 0% 
+Observed dated pair: 10.5 to 10.5 g/dL | 22 Oct 2026, 19:16:03.525 UTC to 23 Oct 2026, 01:16:03.706 UTC 
+Elapsed: 0.25 days 
+Value change only; not event probability, treatment effect or recovery. 
+ 
+Input coverage and supporting investigations 
+Coverage: 1 of 1 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk.
+Measurement / value Collection time (UTC) Source and identifier
+Synthetic stress Hb 66
+11.16 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW066
+Synthetic stress Hb 67
+11.17 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW067
+Synthetic stress Hb 68
+11.18 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW068
+Synthetic stress Hb 69
+11.19 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW069
+Synthetic stress Hb 70
+11.2 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW070
+Synthetic stress Hb 71
+11.21 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW071
+Synthetic stress Hb 72
+11.22 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW072
+Synthetic stress Hb 73
+11.23 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW073
+Synthetic stress Hb 74
+11.24 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW074
+Long source identifier
+10.5 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+LONG_IDENTIFIER_BEGINabcdef0123456789
+abcdef0123456789abcdef0123456789abcde
+f0123456789abcdef0123456789abcdef0123
+456789abcdef0123456789abcdef01234567
+89abcdef0123456789abcdef0123456789abc
+def0123456789abcdef0123456789abcdef01
+23456789abcdef0123456789abcdef012345
+6789abcdef0123456789abcdef0123456789
+abcdef0123456789abcdef0123456789abcde
+f0123456789abcdef0123456789abcdef0123
+456789abcdef0123456789abcdef01234567
+89abcdef0123456789abcdef0123456789abc
+def0123456789abcdef0123456789LONG_ID
+ENTIFIER_END
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 9
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

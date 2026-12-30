@@ -1,0 +1,908 @@
+{
+  "01_full_ckd_text_report.pdf" : {
+    "success" : true,
+    "source" : "UPLOADED_PDF",
+    "extractionMethod" : "LOCAL_TEXT",
+    "status" : "COMPLETED",
+    "extractedValues" : {
+      "SerumCreatinine" : {
+        "feature" : "SerumCreatinine",
+        "value" : 1.4,
+        "unit" : "mg/dL",
+        "loinc" : "2160-0",
+        "display" : "Creatinine [Mass/volume] in Serum or Plasma",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mg/dL -> mg/dL",
+        "source" : "PDF",
+        "originalValue" : 1.40,
+        "originalUnit" : "mg/dL",
+        "originalText" : "Serum Creatinine 1.40 mg/dL 0.60 - 1.30"
+      },
+      "GFR" : {
+        "feature" : "GFR",
+        "value" : 54,
+        "unit" : "mL/min/1.73m²",
+        "loinc" : "48642-3",
+        "display" : "Glomerular filtration rate/1.73 sq M predicted",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mL/min/1.73 m2 -> mL/min/1.73m²",
+        "source" : "PDF",
+        "originalValue" : 54,
+        "originalUnit" : "mL/min/1.73 m2",
+        "originalText" : "eGFR 54 mL/min/1.73 m2 >= 60"
+      },
+      "HbA1c" : {
+        "feature" : "HbA1c",
+        "value" : 7.2,
+        "unit" : "%",
+        "loinc" : "4548-4",
+        "display" : "Hemoglobin A1c/Hemoglobin.total in Blood",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: % -> %",
+        "source" : "PDF",
+        "originalValue" : 7.2,
+        "originalUnit" : "%",
+        "originalText" : "HbA1c 7.2 % 4.0 - 5.6"
+      },
+      "BMI" : {
+        "feature" : "BMI",
+        "value" : 27.4,
+        "unit" : "kg/m²",
+        "loinc" : "39156-5",
+        "display" : "Body mass index (BMI)",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: kg/m2 -> kg/m²",
+        "source" : "PDF",
+        "originalValue" : 27.4,
+        "originalUnit" : "kg/m2",
+        "originalText" : "BMI 27.4 kg/m2 18.5 - 24.9"
+      },
+      "SystolicBP" : {
+        "feature" : "SystolicBP",
+        "value" : 146,
+        "unit" : "mmHg",
+        "loinc" : "8480-6",
+        "display" : "Systolic blood pressure",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mmHg -> mmHg",
+        "source" : "PDF",
+        "originalValue" : 146,
+        "originalUnit" : "mmHg",
+        "originalText" : "Systolic Blood Pressure 146 mmHg 90 - 120"
+      },
+      "DiastolicBP" : {
+        "feature" : "DiastolicBP",
+        "value" : 92,
+        "unit" : "mmHg",
+        "loinc" : "8462-4",
+        "display" : "Diastolic blood pressure",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mmHg -> mmHg",
+        "source" : "PDF",
+        "originalValue" : 92,
+        "originalUnit" : "mmHg",
+        "originalText" : "Diastolic Blood Pressure 92 mmHg 60 - 80"
+      },
+      "ACR" : {
+        "feature" : "ACR",
+        "value" : 42,
+        "unit" : "mg/g",
+        "loinc" : null,
+        "display" : "Urine albumin/creatinine ratio",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mg/g -> mg/g",
+        "source" : "PDF",
+        "originalValue" : 42,
+        "originalUnit" : "mg/g",
+        "originalText" : "Urine Albumin/Creatinine Ratio (ACR) 42 mg/g < 30"
+      }
+    },
+    "detectedCount" : 7,
+    "unrecognizedResults" : [ ],
+    "warnings" : [ "Urine albumin/creatinine ratio was extracted but no LOINC code was assigned because report semantics/specimen are not sufficiently specific." ],
+    "measurementCandidates" : {
+      "SerumCreatinine" : [ {
+        "feature" : "SerumCreatinine",
+        "value" : 1.4,
+        "unit" : "mg/dL",
+        "loinc" : "2160-0",
+        "display" : "Creatinine [Mass/volume] in Serum or Plasma",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mg/dL -> mg/dL",
+        "source" : "PDF",
+        "originalValue" : 1.40,
+        "originalUnit" : "mg/dL",
+        "originalText" : "Serum Creatinine 1.40 mg/dL 0.60 - 1.30"
+      } ],
+      "GFR" : [ {
+        "feature" : "GFR",
+        "value" : 54,
+        "unit" : "mL/min/1.73m²",
+        "loinc" : "48642-3",
+        "display" : "Glomerular filtration rate/1.73 sq M predicted",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mL/min/1.73 m2 -> mL/min/1.73m²",
+        "source" : "PDF",
+        "originalValue" : 54,
+        "originalUnit" : "mL/min/1.73 m2",
+        "originalText" : "eGFR 54 mL/min/1.73 m2 >= 60"
+      } ],
+      "HbA1c" : [ {
+        "feature" : "HbA1c",
+        "value" : 7.2,
+        "unit" : "%",
+        "loinc" : "4548-4",
+        "display" : "Hemoglobin A1c/Hemoglobin.total in Blood",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: % -> %",
+        "source" : "PDF",
+        "originalValue" : 7.2,
+        "originalUnit" : "%",
+        "originalText" : "HbA1c 7.2 % 4.0 - 5.6"
+      } ],
+      "BMI" : [ {
+        "feature" : "BMI",
+        "value" : 27.4,
+        "unit" : "kg/m²",
+        "loinc" : "39156-5",
+        "display" : "Body mass index (BMI)",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: kg/m2 -> kg/m²",
+        "source" : "PDF",
+        "originalValue" : 27.4,
+        "originalUnit" : "kg/m2",
+        "originalText" : "BMI 27.4 kg/m2 18.5 - 24.9"
+      } ],
+      "SystolicBP" : [ {
+        "feature" : "SystolicBP",
+        "value" : 146,
+        "unit" : "mmHg",
+        "loinc" : "8480-6",
+        "display" : "Systolic blood pressure",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mmHg -> mmHg",
+        "source" : "PDF",
+        "originalValue" : 146,
+        "originalUnit" : "mmHg",
+        "originalText" : "Systolic Blood Pressure 146 mmHg 90 - 120"
+      } ],
+      "DiastolicBP" : [ {
+        "feature" : "DiastolicBP",
+        "value" : 92,
+        "unit" : "mmHg",
+        "loinc" : "8462-4",
+        "display" : "Diastolic blood pressure",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mmHg -> mmHg",
+        "source" : "PDF",
+        "originalValue" : 92,
+        "originalUnit" : "mmHg",
+        "originalText" : "Diastolic Blood Pressure 92 mmHg 60 - 80"
+      } ],
+      "ACR" : [ {
+        "feature" : "ACR",
+        "value" : 42,
+        "unit" : "mg/g",
+        "loinc" : null,
+        "display" : "Urine albumin/creatinine ratio",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mg/g -> mg/g",
+        "source" : "PDF",
+        "originalValue" : 42,
+        "originalUnit" : "mg/g",
+        "originalText" : "Urine Albumin/Creatinine Ratio (ACR) 42 mg/g < 30"
+      } ]
+    },
+    "conflicts" : [ ],
+    "processingStages" : [ {
+      "stage" : "PATIENT_ACCESS",
+      "message" : "Patient and document access checked before reading.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "PDF_VALIDATION",
+      "message" : "PDF signature and size checked.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "TEXT_EXTRACTION",
+      "message" : "Selectable text extracted locally.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "OCR",
+      "message" : "Embedded text is available.",
+      "status" : "SKIPPED"
+    }, {
+      "stage" : "MEASUREMENT_RECOGNITION",
+      "message" : "7 supported measurement types recognized.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "NORMALIZATION_AND_VALIDATION",
+      "message" : "0 results retained for manual review.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "CONFLICT_REVIEW",
+      "message" : "0 measurement types have competing results.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "CLINICIAN_REVIEW",
+      "message" : "Review and approve values before applying them. No observations were saved.",
+      "status" : "REVIEW_REQUIRED"
+    }, {
+      "stage" : "IDENTIFIERS_AND_DATES",
+      "message" : "Printed identity retained for comparison.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "PATIENT_IDENTITY",
+      "message" : "Printed identity matches the selected patient.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "DUPLICATE_CHECK",
+      "message" : "No matching saved source found for this patient.",
+      "status" : "SUCCESS"
+    } ],
+    "identityConflict" : false,
+    "patientIdentity" : {
+      "patientNumber" : "TEST-PAT-001",
+      "patientName" : "TEST PATIENT"
+    },
+    "reportDates" : {
+      "reportDate" : "2026-09-28"
+    },
+    "patientId" : "e99db613-0a47-4aa3-8a6a-3fc5d1652c39",
+    "fileName" : "01_full_ckd_text_report.pdf",
+    "fingerprint" : "2cad674f3fd1a15d8cde2dc20df1888781f54040eed1636296a18bb068c9a041",
+    "reportId" : "2cad674f3fd1a15d8cde2dc20df1888781f54040eed1636296a18bb068c9a041",
+    "verificationStatus" : "UNVERIFIED_EXTRACTION",
+    "identityStatus" : "MATCHED",
+    "syntheticPatient" : false,
+    "documentClassification" : "CLINICAL_DOCUMENT",
+    "identityReviewRequired" : false,
+    "saved" : false,
+    "duplicate" : false,
+    "workflowStatus" : "EXTRACTION_COMPLETED"
+  },
+  "02_partial_ckd_text_report.pdf" : {
+    "success" : true,
+    "source" : "UPLOADED_PDF",
+    "extractionMethod" : "LOCAL_TEXT",
+    "status" : "COMPLETED",
+    "extractedValues" : {
+      "SerumCreatinine" : {
+        "feature" : "SerumCreatinine",
+        "value" : 1.1,
+        "unit" : "mg/dL",
+        "loinc" : "2160-0",
+        "display" : "Creatinine [Mass/volume] in Serum or Plasma",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mg/dL -> mg/dL",
+        "source" : "PDF",
+        "originalValue" : 1.10,
+        "originalUnit" : "mg/dL",
+        "originalText" : "Serum Creatinine 1.10 mg/dL 0.60 - 1.30"
+      },
+      "GFR" : {
+        "feature" : "GFR",
+        "value" : 72,
+        "unit" : "mL/min/1.73m²",
+        "loinc" : "48642-3",
+        "display" : "Glomerular filtration rate/1.73 sq M predicted",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mL/min/1.73 m2 -> mL/min/1.73m²",
+        "source" : "PDF",
+        "originalValue" : 72,
+        "originalUnit" : "mL/min/1.73 m2",
+        "originalText" : "eGFR 72 mL/min/1.73 m2 >= 60"
+      },
+      "HbA1c" : {
+        "feature" : "HbA1c",
+        "value" : 6.4,
+        "unit" : "%",
+        "loinc" : "4548-4",
+        "display" : "Hemoglobin A1c/Hemoglobin.total in Blood",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: % -> %",
+        "source" : "PDF",
+        "originalValue" : 6.4,
+        "originalUnit" : "%",
+        "originalText" : "HbA1c 6.4 % 4.0 - 5.6"
+      }
+    },
+    "detectedCount" : 3,
+    "unrecognizedResults" : [ ],
+    "warnings" : [ ],
+    "measurementCandidates" : {
+      "SerumCreatinine" : [ {
+        "feature" : "SerumCreatinine",
+        "value" : 1.1,
+        "unit" : "mg/dL",
+        "loinc" : "2160-0",
+        "display" : "Creatinine [Mass/volume] in Serum or Plasma",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mg/dL -> mg/dL",
+        "source" : "PDF",
+        "originalValue" : 1.10,
+        "originalUnit" : "mg/dL",
+        "originalText" : "Serum Creatinine 1.10 mg/dL 0.60 - 1.30"
+      } ],
+      "GFR" : [ {
+        "feature" : "GFR",
+        "value" : 72,
+        "unit" : "mL/min/1.73m²",
+        "loinc" : "48642-3",
+        "display" : "Glomerular filtration rate/1.73 sq M predicted",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mL/min/1.73 m2 -> mL/min/1.73m²",
+        "source" : "PDF",
+        "originalValue" : 72,
+        "originalUnit" : "mL/min/1.73 m2",
+        "originalText" : "eGFR 72 mL/min/1.73 m2 >= 60"
+      } ],
+      "HbA1c" : [ {
+        "feature" : "HbA1c",
+        "value" : 6.4,
+        "unit" : "%",
+        "loinc" : "4548-4",
+        "display" : "Hemoglobin A1c/Hemoglobin.total in Blood",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: % -> %",
+        "source" : "PDF",
+        "originalValue" : 6.4,
+        "originalUnit" : "%",
+        "originalText" : "HbA1c 6.4 % 4.0 - 5.6"
+      } ]
+    },
+    "conflicts" : [ ],
+    "processingStages" : [ {
+      "stage" : "PATIENT_ACCESS",
+      "message" : "Patient and document access checked before reading.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "PDF_VALIDATION",
+      "message" : "PDF signature and size checked.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "TEXT_EXTRACTION",
+      "message" : "Selectable text extracted locally.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "OCR",
+      "message" : "Embedded text is available.",
+      "status" : "SKIPPED"
+    }, {
+      "stage" : "MEASUREMENT_RECOGNITION",
+      "message" : "3 supported measurement types recognized.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "NORMALIZATION_AND_VALIDATION",
+      "message" : "0 results retained for manual review.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "CONFLICT_REVIEW",
+      "message" : "0 measurement types have competing results.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "CLINICIAN_REVIEW",
+      "message" : "Review and approve values before applying them. No observations were saved.",
+      "status" : "REVIEW_REQUIRED"
+    }, {
+      "stage" : "IDENTIFIERS_AND_DATES",
+      "message" : "Printed identity retained for comparison.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "PATIENT_IDENTITY",
+      "message" : "Printed identity matches the selected patient.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "DUPLICATE_CHECK",
+      "message" : "No matching saved source found for this patient.",
+      "status" : "SUCCESS"
+    } ],
+    "identityConflict" : false,
+    "patientIdentity" : {
+      "patientNumber" : "TEST-PAT-001",
+      "patientName" : "TEST PATIENT"
+    },
+    "reportDates" : {
+      "reportDate" : "2026-09-28"
+    },
+    "patientId" : "e99db613-0a47-4aa3-8a6a-3fc5d1652c39",
+    "fileName" : "02_partial_ckd_text_report.pdf",
+    "fingerprint" : "37aedfc4593e9e096062ccdd2f835fd3843eb610e0d2e5279253488a185731da",
+    "reportId" : "37aedfc4593e9e096062ccdd2f835fd3843eb610e0d2e5279253488a185731da",
+    "verificationStatus" : "UNVERIFIED_EXTRACTION",
+    "identityStatus" : "MATCHED",
+    "syntheticPatient" : false,
+    "documentClassification" : "CLINICAL_DOCUMENT",
+    "identityReviewRequired" : false,
+    "saved" : false,
+    "duplicate" : false,
+    "workflowStatus" : "EXTRACTION_COMPLETED"
+  },
+  "03_unit_conversion_and_unrecognized_report.pdf" : {
+    "success" : true,
+    "source" : "UPLOADED_PDF",
+    "extractionMethod" : "LOCAL_TEXT",
+    "status" : "PARTIAL",
+    "extractedValues" : {
+      "SerumCreatinine" : {
+        "feature" : "SerumCreatinine",
+        "value" : 1.403,
+        "unit" : "mg/dL",
+        "loinc" : "2160-0",
+        "display" : "Creatinine [Mass/volume] in Serum or Plasma",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "DIVIDE_BY_88.4",
+        "source" : "PDF",
+        "originalValue" : 124,
+        "originalUnit" : "umol/L",
+        "originalText" : "Creatinine, Serum 124 umol/L 53 - 106"
+      },
+      "GFR" : {
+        "feature" : "GFR",
+        "value" : 48,
+        "unit" : "mL/min/1.73m²",
+        "loinc" : "48642-3",
+        "display" : "Glomerular filtration rate/1.73 sq M predicted",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mL/min/1.73 m2 -> mL/min/1.73m²",
+        "source" : "PDF",
+        "originalValue" : 48,
+        "originalUnit" : "mL/min/1.73 m2",
+        "originalText" : "Estimated GFR 48 mL/min/1.73 m2 >= 60"
+      },
+      "ACR" : {
+        "feature" : "ACR",
+        "value" : 55,
+        "unit" : "mg/g",
+        "loinc" : null,
+        "display" : "Urine albumin/creatinine ratio",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mg/g -> mg/g",
+        "source" : "PDF",
+        "originalValue" : 55,
+        "originalUnit" : "mg/g",
+        "originalText" : "Urine ACR 55 mg/g < 30"
+      }
+    },
+    "detectedCount" : 3,
+    "unrecognizedResults" : [ {
+      "text" : "C-Reactive Protein 8.2 mg/L < 5",
+      "reason" : "No mapping to the configured CKD model input contract"
+    }, {
+      "text" : "ALT 31 U/L 7 - 56",
+      "reason" : "No mapping to the configured CKD model input contract"
+    }, {
+      "text" : "CRP and ALT as unrecognized/unsupported rather than inventing CKD mappings.",
+      "reason" : "No mapping to the configured CKD model input contract"
+    } ],
+    "warnings" : [ "Urine albumin/creatinine ratio was extracted but no LOINC code was assigned because report semantics/specimen are not sufficiently specific." ],
+    "measurementCandidates" : {
+      "SerumCreatinine" : [ {
+        "feature" : "SerumCreatinine",
+        "value" : 1.403,
+        "unit" : "mg/dL",
+        "loinc" : "2160-0",
+        "display" : "Creatinine [Mass/volume] in Serum or Plasma",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "DIVIDE_BY_88.4",
+        "source" : "PDF",
+        "originalValue" : 124,
+        "originalUnit" : "umol/L",
+        "originalText" : "Creatinine, Serum 124 umol/L 53 - 106"
+      } ],
+      "GFR" : [ {
+        "feature" : "GFR",
+        "value" : 48,
+        "unit" : "mL/min/1.73m²",
+        "loinc" : "48642-3",
+        "display" : "Glomerular filtration rate/1.73 sq M predicted",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mL/min/1.73 m2 -> mL/min/1.73m²",
+        "source" : "PDF",
+        "originalValue" : 48,
+        "originalUnit" : "mL/min/1.73 m2",
+        "originalText" : "Estimated GFR 48 mL/min/1.73 m2 >= 60"
+      } ],
+      "ACR" : [ {
+        "feature" : "ACR",
+        "value" : 55,
+        "unit" : "mg/g",
+        "loinc" : null,
+        "display" : "Urine albumin/creatinine ratio",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: mg/g -> mg/g",
+        "source" : "PDF",
+        "originalValue" : 55,
+        "originalUnit" : "mg/g",
+        "originalText" : "Urine ACR 55 mg/g < 30"
+      } ]
+    },
+    "conflicts" : [ ],
+    "processingStages" : [ {
+      "stage" : "PATIENT_ACCESS",
+      "message" : "Patient and document access checked before reading.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "PDF_VALIDATION",
+      "message" : "PDF signature and size checked.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "TEXT_EXTRACTION",
+      "message" : "Selectable text extracted locally.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "OCR",
+      "message" : "Embedded text is available.",
+      "status" : "SKIPPED"
+    }, {
+      "stage" : "MEASUREMENT_RECOGNITION",
+      "message" : "3 supported measurement types recognized.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "NORMALIZATION_AND_VALIDATION",
+      "message" : "3 results retained for manual review.",
+      "status" : "REVIEW_REQUIRED"
+    }, {
+      "stage" : "CONFLICT_REVIEW",
+      "message" : "0 measurement types have competing results.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "CLINICIAN_REVIEW",
+      "message" : "Review and approve values before applying them. No observations were saved.",
+      "status" : "REVIEW_REQUIRED"
+    }, {
+      "stage" : "IDENTIFIERS_AND_DATES",
+      "message" : "Printed identity retained for comparison.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "PATIENT_IDENTITY",
+      "message" : "Printed identity matches the selected patient.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "DUPLICATE_CHECK",
+      "message" : "No matching saved source found for this patient.",
+      "status" : "SUCCESS"
+    } ],
+    "identityConflict" : false,
+    "patientIdentity" : {
+      "patientNumber" : "TEST-PAT-001",
+      "patientName" : "TEST PATIENT"
+    },
+    "reportDates" : {
+      "reportDate" : "2026-09-28"
+    },
+    "patientId" : "e99db613-0a47-4aa3-8a6a-3fc5d1652c39",
+    "fileName" : "03_unit_conversion_and_unrecognized_report.pdf",
+    "fingerprint" : "185a9a7339903a7231f83320d78aca67198c49a4767eb988bf16844a0a099535",
+    "reportId" : "185a9a7339903a7231f83320d78aca67198c49a4767eb988bf16844a0a099535",
+    "verificationStatus" : "UNVERIFIED_EXTRACTION",
+    "identityStatus" : "MATCHED",
+    "syntheticPatient" : false,
+    "documentClassification" : "CLINICAL_DOCUMENT",
+    "identityReviewRequired" : false,
+    "saved" : false,
+    "duplicate" : false,
+    "workflowStatus" : "PARTIAL_EXTRACTION"
+  },
+  "04_image_only_scanned_ckd_report.pdf" : {
+    "success" : false,
+    "source" : "UPLOADED_PDF",
+    "extractionMethod" : "LOCAL_TEXT",
+    "status" : "OCR_REQUIRED",
+    "extractedValues" : { },
+    "detectedCount" : 0,
+    "unrecognizedResults" : [ ],
+    "warnings" : [ "This scan needs OCR. Local OCR is not enabled; enter measured values manually or use a text-based report." ],
+    "processingStages" : [ {
+      "stage" : "PATIENT_ACCESS",
+      "message" : "Patient and document access checked before reading.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "PDF_VALIDATION",
+      "message" : "PDF signature and size checked.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "TEXT_EXTRACTION",
+      "message" : "Some pages have no embedded text.",
+      "status" : "REVIEW_REQUIRED"
+    }, {
+      "stage" : "OCR",
+      "message" : "This scan needs OCR. Local OCR is not enabled; enter measured values manually or use a text-based report.",
+      "status" : "REVIEW_REQUIRED"
+    }, {
+      "stage" : "IDENTIFIERS_AND_DATES",
+      "message" : "No readable text is available; OCR or manual review is required.",
+      "status" : "SKIPPED"
+    }, {
+      "stage" : "MEASUREMENT_RECOGNITION",
+      "message" : "No readable text is available; OCR or manual review is required.",
+      "status" : "SKIPPED"
+    }, {
+      "stage" : "NORMALIZATION_AND_VALIDATION",
+      "message" : "No readable text is available; OCR or manual review is required.",
+      "status" : "SKIPPED"
+    }, {
+      "stage" : "CONFLICT_REVIEW",
+      "message" : "No readable text is available; OCR or manual review is required.",
+      "status" : "SKIPPED"
+    }, {
+      "stage" : "CLINICIAN_REVIEW",
+      "message" : "Review the scan and supply measured values manually until OCR is available.",
+      "status" : "REVIEW_REQUIRED"
+    }, {
+      "stage" : "PATIENT_IDENTITY",
+      "message" : "No identity match is assumed; clinician confirmation is required.",
+      "status" : "REVIEW_REQUIRED"
+    }, {
+      "stage" : "DUPLICATE_CHECK",
+      "message" : "No matching saved source found for this patient.",
+      "status" : "SUCCESS"
+    } ],
+    "ocrStatus" : "NOT_CONFIGURED",
+    "patientId" : "e99db613-0a47-4aa3-8a6a-3fc5d1652c39",
+    "fileName" : "04_image_only_scanned_ckd_report.pdf",
+    "fingerprint" : "eaabd9eb64c0d14e931639499b394374d4899822432b3d72d7657733b036d604",
+    "reportId" : "eaabd9eb64c0d14e931639499b394374d4899822432b3d72d7657733b036d604",
+    "verificationStatus" : "UNVERIFIED_EXTRACTION",
+    "identityStatus" : "UNVERIFIED",
+    "syntheticPatient" : false,
+    "documentClassification" : "CLINICAL_DOCUMENT",
+    "identityReviewRequired" : true,
+    "saved" : false,
+    "duplicate" : false,
+    "workflowStatus" : "MANUAL_REVIEW_REQUIRED"
+  },
+  "05_no_ckd_values_report.pdf" : {
+    "success" : true,
+    "source" : "UPLOADED_PDF",
+    "extractionMethod" : "LOCAL_TEXT",
+    "status" : "PARTIAL",
+    "extractedValues" : {
+      "HemoglobinLevels" : {
+        "feature" : "HemoglobinLevels",
+        "value" : 13.8,
+        "unit" : "g/dL",
+        "loinc" : "718-7",
+        "display" : "Hemoglobin [Mass/volume] in Blood",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: g/dL -> g/dL",
+        "source" : "PDF",
+        "originalValue" : 13.8,
+        "originalUnit" : "g/dL",
+        "originalText" : "Hemoglobin 13.8 g/dL 12.0 - 17.0"
+      },
+      "PlateletCount" : {
+        "feature" : "PlateletCount",
+        "value" : 255,
+        "unit" : "10^9/L",
+        "loinc" : null,
+        "display" : "Platelet count",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: 10^9/L -> 10^9/L",
+        "source" : "PDF",
+        "originalValue" : 255,
+        "originalUnit" : "10^9/L",
+        "originalText" : "Platelet Count 255 10^9/L 150 - 400"
+      }
+    },
+    "detectedCount" : 2,
+    "unrecognizedResults" : [ {
+      "text" : "ALT 29 U/L 7 - 56",
+      "reason" : "No mapping to the configured CKD model input contract"
+    } ],
+    "warnings" : [ "Platelet count was extracted but no LOINC code was assigned because report semantics/specimen are not sufficiently specific." ],
+    "measurementCandidates" : {
+      "HemoglobinLevels" : [ {
+        "feature" : "HemoglobinLevels",
+        "value" : 13.8,
+        "unit" : "g/dL",
+        "loinc" : "718-7",
+        "display" : "Hemoglobin [Mass/volume] in Blood",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: g/dL -> g/dL",
+        "source" : "PDF",
+        "originalValue" : 13.8,
+        "originalUnit" : "g/dL",
+        "originalText" : "Hemoglobin 13.8 g/dL 12.0 - 17.0"
+      } ],
+      "PlateletCount" : [ {
+        "feature" : "PlateletCount",
+        "value" : 255,
+        "unit" : "10^9/L",
+        "loinc" : null,
+        "display" : "Platelet count",
+        "confidence" : 0.95,
+        "confidenceBasis" : "TEXT_MAPPING_HEURISTIC_NOT_CLINICAL_VERIFICATION",
+        "sourcePage" : 1,
+        "sourceVerified" : false,
+        "requiresReview" : true,
+        "conversionMethod" : "IDENTITY_OR_EQUIVALENT_UNIT: 10^9/L -> 10^9/L",
+        "source" : "PDF",
+        "originalValue" : 255,
+        "originalUnit" : "10^9/L",
+        "originalText" : "Platelet Count 255 10^9/L 150 - 400"
+      } ]
+    },
+    "conflicts" : [ ],
+    "processingStages" : [ {
+      "stage" : "PATIENT_ACCESS",
+      "message" : "Patient and document access checked before reading.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "PDF_VALIDATION",
+      "message" : "PDF signature and size checked.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "TEXT_EXTRACTION",
+      "message" : "Selectable text extracted locally.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "OCR",
+      "message" : "Embedded text is available.",
+      "status" : "SKIPPED"
+    }, {
+      "stage" : "MEASUREMENT_RECOGNITION",
+      "message" : "2 supported measurement types recognized.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "NORMALIZATION_AND_VALIDATION",
+      "message" : "1 results retained for manual review.",
+      "status" : "REVIEW_REQUIRED"
+    }, {
+      "stage" : "CONFLICT_REVIEW",
+      "message" : "0 measurement types have competing results.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "CLINICIAN_REVIEW",
+      "message" : "Review and approve values before applying them. No observations were saved.",
+      "status" : "REVIEW_REQUIRED"
+    }, {
+      "stage" : "IDENTIFIERS_AND_DATES",
+      "message" : "Printed identity retained for comparison.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "PATIENT_IDENTITY",
+      "message" : "Printed identity matches the selected patient.",
+      "status" : "SUCCESS"
+    }, {
+      "stage" : "DUPLICATE_CHECK",
+      "message" : "No matching saved source found for this patient.",
+      "status" : "SUCCESS"
+    } ],
+    "identityConflict" : false,
+    "patientIdentity" : {
+      "patientNumber" : "TEST-PAT-001",
+      "patientName" : "TEST PATIENT"
+    },
+    "reportDates" : {
+      "reportDate" : "2026-09-28"
+    },
+    "patientId" : "e99db613-0a47-4aa3-8a6a-3fc5d1652c39",
+    "fileName" : "05_no_ckd_values_report.pdf",
+    "fingerprint" : "49c7c40a07c29f8b571b11005c21a0c256990e0737135ab81bf85d121a111104",
+    "reportId" : "49c7c40a07c29f8b571b11005c21a0c256990e0737135ab81bf85d121a111104",
+    "verificationStatus" : "UNVERIFIED_EXTRACTION",
+    "identityStatus" : "MATCHED",
+    "syntheticPatient" : false,
+    "documentClassification" : "CLINICAL_DOCUMENT",
+    "identityReviewRequired" : false,
+    "saved" : false,
+    "duplicate" : false,
+    "workflowStatus" : "PARTIAL_EXTRACTION"
+  }
+}

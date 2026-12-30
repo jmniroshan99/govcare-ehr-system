@@ -1,0 +1,23 @@
+MEASUREMENTS AND TRENDS
+GovCare EHR | SYNTHETIC-FOUR-PAGE-QA | 28 Oct 2026 10:09 UTC
+Latest recorded measurements; collection times are UTC. Source verification remains explicit.
+Measurement Latest value Collected (UTC) Prior value Source quality
+Hemoglobin Not recorded Date unverified Not established Not recorded
+Potassium Not recorded Date unverified Not established Not recorded
+Creatinine Not recorded Date unverified Not established Not recorded
+eGFR Not recorded Date unverified Not established Not recorded
+Urine ACR Not recorded Date unverified Not established Not recorded
+Urea Not recorded Date unverified Not established Not recorded
+BUN Not recorded Date unverified Not established Not recorded
+Measured URR Not recorded Date unverified Not established Not recorded
+Albumin Not recorded Date unverified Not established Not recorded
+Systolic BP Not recorded Date unverified Not established Not recorded
+Diastolic BP Not recorded Date unverified Not established Not recorded
+HbA1c Not recorded Date unverified Not established Not recorded
+BMI Not recorded Date unverified Not established Not recorded
+Glucose Not recorded Date unverified Not established Not recorded
+One prior comparable dated result per metric is shown. Complete measurements, dates, units and source
+records remain attached.
+Compact measured trend
+Trend not established: no comparable verified dated series. No forecast or collection date has been inferred.
+GovCare EHR | Clinical summary | Page 2 of 4

@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "scope": "Actual authorized Spring report generation and download; existing explicitly synthetic patient only",
+  "api": "http://127.0.0.1:14002",
+  "patientId": "2c5edc6b-7fc8-4962-b694-6a686593a7ae",
+  "assessmentId": "a618f2f2-a428-4a46-bffd-c40170d7e714",
+  "clinicalSnapshotId": "6372ad3b-23b7-446f-b5a0-a8ba06d0162c",
+  "reportId": "30dc2f57-2ac2-45f0-b4d5-8612ead281ad",
+  "pdfPath": "C:\\Users\\JM PC\\Desktop\\GovCare_EHR_Clinical_Results_V61\\output\\pdf\\ckd-export-fixed\\govcare-ckd-corrected-synthetic.pdf",
+  "pdfBytes": 132439,
+  "sha256": "20a85ccc754dec218487406b0c279e8b2608cb923eaa434602de7fb00692c710",
+  "checks": {
+    "anonymousDenied": 401,
+    "downloadStatus": 200,
+    "pdfSignature": true,
+    "attachment": true,
+    "noStore": true,
+    "contentLengthMatches": true,
+    "reportListed": true,
+    "savedClinicalStateUnchanged": true
+  },
+  "before": {
+    "ckdAssessments": 2,
+    "predictions": 0,
+    "observations": 36,
+    "snapshots": 4,
+    "savedSnapshotDigest": "6fd9024de34eb5e2920fa7b45e094435"
+  },
+  "after": {
+    "ckdAssessments": 2,
+    "predictions": 0,
+    "observations": 36,
+    "snapshots": 4,
+    "savedSnapshotDigest": "6fd9024de34eb5e2920fa7b45e094435"
+  }
+}

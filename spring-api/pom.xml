@@ -18,6 +18,8 @@
 
   <properties>
     <java.version>21</java.version>
+    <!-- The local launcher overrides this so VS Code can keep using target. -->
+    <govcare.build.directory>${project.basedir}/target</govcare.build.directory>
     <jjwt.version>0.12.6</jjwt.version>
     <openpdf.version>2.0.3</openpdf.version>
     <pdfbox.version>3.0.3</pdfbox.version>
@@ -113,6 +115,7 @@
   </dependencies>
 
   <build>
+    <directory>${govcare.build.directory}</directory>
     <plugins>
       <!-- Load Mockito at test JVM startup; Java 21 self-attachment is not reliable. -->
       <plugin>

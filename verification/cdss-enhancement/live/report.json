@@ -1,0 +1,12 @@
+{
+  "database": "govcare_cdss_qa_1bd5268569",
+  "scope": "Synthetic software QA only; native PostgreSQL; existing database untouched",
+  "migrations": 46,
+  "checks": [
+    "Unauthenticated, nurse and cross-hospital requests denied",
+    "KFRE calculation, idempotency, PostgreSQL persistence/reload, review and milestone",
+    "Spring to dedicated-JWT Django inference and persisted Hb/URR/hyperkalemia responses; HD excluded from first-KRT outlook"
+  ],
+  "status": "failed",
+  "reason": "Live browser failed; inspect live/browser.log"
+}

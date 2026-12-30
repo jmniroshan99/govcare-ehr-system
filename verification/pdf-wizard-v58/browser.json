@@ -1,0 +1,146 @@
+{
+  "status": "passed",
+  "scope": "Real browser, Spring, PostgreSQL and CKD model; no API mocks. One explicitly requested synthetic QA prediction was created.",
+  "checks": [
+    "Single upload automatically reads, with review and manual inputs hidden in selection step",
+    "PDF preview drawer closes with Escape and restores focus to report options",
+    "Reviewed edit retains original source; unknown history and invalid values block Run; readiness API creates no clinical records",
+    "Actual model prediction and existing result workflow succeed; original edit provenance and FHIR RiskAssessment retained, no PDF auto-verification",
+    "Mixed valid, conflicting, scanned, unsupported and mismatched reports processed independently; one consolidated mismatch warning; tablet/mobile layouts have no overflow",
+    "Saved source reuse and repeated reads add no reports, observations, FHIR observations or predictions",
+    "Unassigned doctor is forbidden from validating this patient"
+  ],
+  "requests": [
+    {
+      "path": "/api/ai-cdss/ckd/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/validate",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/validate",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/validate",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/predict",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/predictive-intelligence",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/predictive-intelligence",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/ckd/patients",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/documents/9e43ce22-d1b0-40ff-b949-ade8913af609/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/documents/9e43ce22-d1b0-40ff-b949-ade8913af609/extract",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/documents/9e43ce22-d1b0-40ff-b949-ade8913af609/extract",
+      "method": "POST"
+    }
+  ],
+  "runtimeErrors": [],
+  "clinicalCountsBefore": {
+    "reports": 6,
+    "documents": 6,
+    "observations": 31,
+    "fhirObservations": 0,
+    "documentReferences": 6,
+    "provenance": 10,
+    "predictions": 4
+  },
+  "clinicalCountsAfter": {
+    "reports": 6,
+    "documents": 6,
+    "observations": 38,
+    "fhirObservations": 0,
+    "documentReferences": 6,
+    "provenance": 11,
+    "predictions": 5
+  }
+}

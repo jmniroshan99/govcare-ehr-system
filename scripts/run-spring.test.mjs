@@ -69,11 +69,11 @@ function succeeded(result) {
   assert.equal(result.status, 0, result.stderr || result.stdout);
 }
 
-test("startup cleans stale Maven output before launching Spring Boot", (t) => {
+test("startup cleans an isolated Maven output tree before launching Spring Boot", (t) => {
   const f = fixture(t);
   const result = f.run();
   succeeded(result);
-  assert.deepEqual(f.invocation().args, ["clean", "spring-boot:run"]);
+  assert.deepEqual(f.invocation().args, ["-Dgovcare.build.directory=target-runtime", "clean", "spring-boot:run"]);
   assert.equal(f.invocation().cwd, f.api);
   assert.doesNotMatch(result.stderr, /DEP0190/);
 });

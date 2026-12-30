@@ -1,0 +1,21 @@
+{
+  "release": "V61",
+  "backend": {
+    "tests": 343,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 5,
+    "passed": 338
+  },
+  "node_tests_passed": 25,
+  "browser_check_groups_passed": 7,
+  "frontend_build": "passed",
+  "backend_package": "passed",
+  "display_example": {
+    "raw_score": 0.0691742990165768,
+    "display": "6.92%",
+    "meaning": "uncalibrated research score percentage, not a calibrated patient event probability"
+  },
+  "canonical_raw_outputs_changed": false,
+  "clinical_probability_enabled": false
+}

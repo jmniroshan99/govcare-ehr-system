@@ -1,0 +1,52 @@
+15
+30
+45
+60
+90
+PREDICTIVE CLINICAL INTELLIGENCE - LONGITUDINAL REVIEW 
+Live authorized EHR history at report generation time. Projected values are statistical extrapolations and are never stored or presented as
+laboratory observations. 
+  
+HISTORICAL eGFR & PROJECTED TRAJECTORY 
+Blue solid line/points: measured eGFR. Teal dashed line: projected eGFR. Teal vertical bars: approximate prediction interval when estimable. Horizontal guides: eGFR
+category boundaries.
+ 
+  
+EXPLAINABILITY & DATA-QUALITY LIMITATIONS 
+Renal safety: INSUFFICIENT DATA. eGFR fell by more than 20% between recent results no more than 30 days apart. GovCare review policy
+blocks long-term projection until abrupt deterioration is reviewed; this does not establish a diagnosis. At least two dated eGFR measurements
+spanning 90 days are required by the longitudinal sufficiency policy.
+- DUPLICATE IMPORT: Repeated Hemoglobin import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Systolic blood pressure import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Urine ACR import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Creatinine import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated eGFR import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated HbA1c import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Hemoglobin import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Potassium import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Body mass index import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Diastolic blood pressure import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Hemoglobin import does not create another longitudinal point.
+Recorded G / A category
+G3b / A2
+Latest eGFR
+42.0
+mL/min/1.73m2
+Latest creatinine
+1.5 mg/dL
+Data completeness
+100% · HIGH
+Measured date eGFR Source Evidence identifier
+2026-10-20T03:00:00Z 54.0 mL/min/1.73m2 CLINICIAN ENTERED 561a0ffa-bb7d-4d64-bd5e-d76f1912730f
+2026-10-23T01:16:03.706Z 42.0 mL/min/1.73m2 MANUAL 6126bfda-6a55-4eeb-9e0f-3d7bcdfe6fa3
+Horizon Current Projected Projected range Trend Reliability Status / interval method
+3 months 42.0 Unavailable Not estimated UNAVAILABLE LOW INSUFFICIENT DATA
+NOT ESTIMATED
+6 months 42.0 Unavailable Not estimated UNAVAILABLE LOW INSUFFICIENT DATA
+NOT ESTIMATED
+12
+months
+42.0 Unavailable Not estimated UNAVAILABLE LOW INSUFFICIENT DATA
+NOT ESTIMATED
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 12
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

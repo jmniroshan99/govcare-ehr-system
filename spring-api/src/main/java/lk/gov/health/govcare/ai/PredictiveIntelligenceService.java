@@ -116,6 +116,14 @@ public class PredictiveIntelligenceService {
                 context.medications().limitation(), context.medications());
     }
 
+    /** PDF export reads measured evidence and saved reviews without invoking risk calculators. */
+    @Transactional(readOnly = true)
+    public Overview reportOverview(GovCarePrincipal actor, UUID patient) {
+        Context context = load(actor, patient, false);
+        return new Overview(context.patient(), context.analysis(), recommendations(context, patient),
+                List.of(), List.of(), false, context.truncated(), context.medications().limitation(), context.medications());
+    }
+
     @Transactional
     public Map<String,Object> forecast(GovCarePrincipal actor, UUID patient, ForecastRequest request) {
         if (request == null || request.requestId() == null || !Set.of(3,6,12).contains(request.horizonMonths()))
@@ -235,26 +243,71 @@ public class PredictiveIntelligenceService {
                 Map.of("status", context.analysis().safety().status(), "reasons", context.analysis().safety().reasons()));
         return result;
     }
-    @Transactional
+    @Transactional(readOnly = true)
     public Map<Integer,CkdProgressionForecastService.Forecast> reportForecasts(GovCarePrincipal actor, UUID patient) {
+        return reportForecasts(actor, patient, Instant.now());
+    }
+
+    /**
+     * Reads previously saved eGFR outputs as of the report's assessment time.
+     * Missing or malformed historical output stays unavailable; export never
+     * calculates a replacement or depends on the current inference runtime.
+     */
+    @Transactional(readOnly = true)
+    public Map<Integer,CkdProgressionForecastService.Forecast> reportForecasts(GovCarePrincipal actor, UUID patient, Instant cutoff) {
+        Objects.requireNonNull(cutoff, "A saved assessment cutoff is required.");
         Context context = load(actor, patient, false);
-        boolean active = sql.one("""
-                select id from predictive_model_registry
-                where model_key='egfr_trajectory' and version=:version and runtime_status='ACTIVE'
-                """, Map.of("version", CkdProgressionForecastService.MODEL_VERSION)).isPresent();
-        if (!active) {
-            audit(actor, context, patient, "MODEL_UNAVAILABLE", null, Map.of(
-                    "view", "PDF_REPORT", "modelKey", CkdProgressionForecastService.MODEL_KEY,
-                    "modelVersion", CkdProgressionForecastService.MODEL_VERSION));
-            return Map.of();
-        }
+        Map<String,Object> query = new HashMap<>(params(context, patient));
+        query.put("cutoff", cutoff.atOffset(java.time.ZoneOffset.UTC));
+        query.put("modelKey", CkdProgressionForecastService.MODEL_KEY);
+        query.put("version", CkdProgressionForecastService.MODEL_VERSION);
+        List<Map<String,Object>> saved = sql.list("""
+                select s.horizon_months,s.outputs::text as outputs_json,s.created_at,
+                       s.model_version,s.model_key,r.model_key as registry_model_key
+                  from predictive_prediction_snapshots s
+                  join predictive_model_registry r on r.id=s.model_id
+                 where s.hospital_id=:h and s.patient_id=:p
+                   and r.model_key=:modelKey and r.version=:version and s.model_version=:version
+                   and (s.model_key is null or s.model_key=:modelKey)
+                   and s.horizon_months in (3,6,12) and s.status='AVAILABLE'
+                   and s.created_at<=:cutoff
+                 order by s.horizon_months,s.created_at desc,s.id desc
+                """, query);
         Map<Integer,CkdProgressionForecastService.Forecast> forecasts = new LinkedHashMap<>();
-        for (int horizon : List.of(3, 6, 12)) forecasts.put(horizon,
-                ckdForecast.calculate(context.analysis(), horizon, context.truncated()));
-        audit(actor, context, patient, "PREDICTION_VIEWED", null, Map.of(
-                "view", "PDF_REPORT_FORECASTS", "modelVersion", CkdProgressionForecastService.MODEL_VERSION,
-                "statuses", forecasts.values().stream().map(CkdProgressionForecastService.Forecast::status).distinct().toList()));
+        for (Map<String,Object> row : saved) {
+            if (!(row.get("horizon_months") instanceof Number horizonValue)) continue;
+            int horizon = horizonValue.intValue();
+            Instant created = instant(row.get("created_at"));
+            if (!Set.of(3,6,12).contains(horizon) || forecasts.containsKey(horizon)
+                    || created == null || created.isAfter(cutoff)
+                    || !CkdProgressionForecastService.MODEL_KEY.equals(text(row.get("registry_model_key")))
+                    || !CkdProgressionForecastService.MODEL_VERSION.equals(text(row.get("model_version")))
+                    || row.get("model_key") != null && !CkdProgressionForecastService.MODEL_KEY.equals(text(row.get("model_key")))) continue;
+            try {
+                String raw = text(row.get("outputs_json"));
+                JsonNode output = raw == null ? null : mapper.readTree(raw);
+                if (output == null || !output.isObject()) continue;
+                CkdProgressionForecastService.Forecast forecast = mapper.treeToValue(output, CkdProgressionForecastService.Forecast.class);
+                if (!validSavedForecast(forecast, horizon, cutoff)) continue;
+                forecasts.put(horizon, forecast);
+            } catch (Exception ignored) {
+                // A historical contract that cannot be read is never replaced by new inference.
+            }
+        }
         return Collections.unmodifiableMap(forecasts);
+    }
+
+    private static boolean validSavedForecast(CkdProgressionForecastService.Forecast value, int horizon, Instant cutoff) {
+        return value != null && "AVAILABLE".equals(value.status()) && value.horizonMonths() == horizon
+                && CkdProgressionForecastService.MODEL_VERSION.equals(value.modelVersion())
+                && CkdProgressionForecastService.METHOD.equals(value.method())
+                && value.currentEgfr() != null && Double.isFinite(value.currentEgfr())
+                && value.projectedEgfr() != null && Double.isFinite(value.projectedEgfr())
+                && (value.projectedEgfrLow() == null || Double.isFinite(value.projectedEgfrLow()))
+                && (value.projectedEgfrHigh() == null || Double.isFinite(value.projectedEgfrHigh()))
+                && (value.slopePerYear() == null || Double.isFinite(value.slopePerYear()))
+                && value.forecastOriginDate() != null && !value.forecastOriginDate().isAfter(cutoff)
+                && value.forecastDate() != null && value.forecastDate().isAfter(value.forecastOriginDate());
     }
     @Transactional
     public RiskCapability risk(GovCarePrincipal actor, UUID patient, String key) {
@@ -274,7 +327,9 @@ public class PredictiveIntelligenceService {
         if (request==null || request.requestId()==null || request.observedAt()==null || request.value()==null || !request.sourceVerified())
             throw ApiException.badRequest("A request UUID, verified source, measurement time and numeric result are required.");
         GovCarePrincipal scoped=access.clinicalScope(actor,patient,true);
-        String key=metric(request.metric(),null);
+        var definition=ClinicalFeatureNormalizer.definition(Objects.toString(request.metric(),""));
+        boolean renalChemistry=definition!=null;
+        String key=renalChemistry?definition.key():metric(request.metric(),null);
         if (key==null) throw ApiException.badRequest("Select a supported clinical measurement.");
         String note=request.sourceNote()==null?"":request.sourceNote().trim();
         if (note.isBlank()||note.length()>2000) throw ApiException.badRequest("Document the verified source in 1–2000 characters.");
@@ -283,7 +338,13 @@ public class PredictiveIntelligenceService {
             throw ApiException.badRequest("Enter a valid reference range in the same units as the recorded result.");
         RawObservation input=new RawObservation("new",key,request.value(),request.unit(),request.observedAt().toString(),"CLINICIAN_ENTERED",null,request.referenceLow(),request.referenceHigh(),null);
         Analysis checked=analyze(List.of(input),Instant.now(),null);
-        ClinicalIntelligenceEngine.Observation normalized=checked.trends().stream().filter(t->t.metric().equals(key)).findFirst().orElseThrow().latest();
+        ClinicalIntelligenceEngine.Observation normalized;
+        if(renalChemistry){
+            var meta=mapper.createObjectNode().put("unit",request.unit()).put("observedAt",request.observedAt().toString()).put("sourceVerified",true);
+            var value=ClinicalFeatureNormalizer.measurement(ClinicalFeatureNormalizer.definition(key),mapper.valueToTree(request.value()),meta,null,"CLINICIAN_ENTERED","new",null,Instant.now());
+            if(!value.path("available").asBoolean()||!value.path("observedAt").isTextual())throw ApiException.badRequest("A valid value, supported explicit unit and actual past collection date are required.");
+            normalized=new ClinicalIntelligenceEngine.Observation("new",key,value.path("value").asDouble(),value.path("unit").asText(),request.observedAt(),"CLINICIAN_ENTERED",null,request.referenceLow(),request.referenceHigh(),null,request.value(),request.unit());
+        }else normalized=checked.trends().stream().filter(t->t.metric().equals(key)).findFirst().orElseThrow().latest();
         if (normalized==null) throw ApiException.badRequest(checked.quality().flags().getFirst().message());
         Map<String,Object> payload=new LinkedHashMap<>();payload.put("metric",key);payload.put("value",request.value());payload.put("unit",request.unit());payload.put("observedAt",request.observedAt().toString());payload.put("referenceLow",request.referenceLow());payload.put("referenceHigh",request.referenceHigh());payload.put("sourceNote",note);
         String fingerprint=sha256(json.write(payload));

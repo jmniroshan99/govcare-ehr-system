@@ -1,0 +1,14 @@
+
+SYNTHETIC TEST REPORT - NOT FOR CLINICAL USE
+GovCare AI-CDSS PDF Import Test
+Report ID: TEST-CKD-005
+Patient: TEST PATIENT
+Patient ID: TEST-PAT-001
+Report Date: 28/09/2026
+Laboratory: GovCare Synthetic Test Laboratory
+Test Result Unit Reference Range
+Hemoglobin 13.8 g/dL 12.0 - 17.0
+Platelet Count 255 10^9/L 150 - 400
+ALT 29 U/L 7 - 56
+Expected test: show "No recognized CKD laboratory values were found" and keep manual entry available.
+This document contains synthetic values solely for software testing. It must not be used for diagnosis, treatment, or patient care.

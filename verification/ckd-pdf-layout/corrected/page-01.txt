@@ -1,0 +1,51 @@
+GOVCARE EHR
+CKD AI CLINICAL DECISION SUPPORT REPORT
+Clinical decision support only - clinician review required
+  
+PATIENT & REPORT DETAILS 
+  
+CKD RISK SUMMARY 
+  
+CKD CLASSIFICATION & CLINICAL CODING 
+ 
+A single eGFR result does not independently establish chronic kidney disease or chronicity. N18.6 (ESRD) is not inferred
+from eGFR alone.
+ 
+  
+Patient SYNTHETIC SOFTWARE QA CKD
+ENHANCEMENT
+Patient number SYNTH-ENHANCE-2c5edc6b
+DOB 1980-01-01 Sex male
+Assessment ID a618f2f2-a428-4a46-bffd-c40170d
+7e714
+Assessment
+time (UTC)
+2026-10-28 15:39:14.102283
+(time unverified)
+Hospital SYNTHETIC SOFTWARE QA - PDF
+reuse; not a clinical facility
+Department Not recorded
+Clinician /
+operator
+Local Super Admin Model GOVCARE-CKD-LOGISTIC-1.0
+CKD screening model score
+0.9999
+(0-1; calibration unverified)
+Risk category
+URGENT REVIEW
+Selected-class model score
+0.9997
+(0-1; calibration unverified)
+Suggested CKD classification Stage 3a
+G category G3a
+Suggested ICD code N18.31
+Clinical description Chronic kidney disease, stage 3a
+Terminology system http://hl7.org/fhir/sid/icd-10-cm
+Basis Reviewed eGFR 54 mL/min/1.73m²; chronicity and diagnosis require
+clinician confirmation
+Coding status AI_ASSISTED_SUGGESTION
+Confirmation Clinician confirmation required
+○ G1 ○ G2 ● G3a ○ G3b ○ G4 ○ G5
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 1
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

@@ -1,0 +1,29 @@
+Serum creatinine 1.4 mg/dL EHR
+01_comprehensive_numeric_report.pd
+f
+Urine albumin/creatinine ratio (ACR) 42 mg/g EHR
+01_comprehensive_numeric_report.pd
+f
+Urine protein 30 mg/dL EHR
+01_comprehensive_numeric_report.pd
+f
+Systolic blood pressure 146 mmHg EHR
+01_comprehensive_numeric_report.pd
+f
+Diastolic blood pressure 92 mmHg EHR
+01_comprehensive_numeric_report.pd
+f
+HbA1c 7.2 % EHR
+01_comprehensive_numeric_report.pd
+f
+BMI 27.4 kg/m² EHR
+01_comprehensive_numeric_report.pd
+f
+Serum potassium 4.6 mmol/L EHR
+01_comprehensive_numeric_report.pd
+f
+Hemoglobin 12.8 g/dL EHR
+01_comprehensive_numeric_report.pd
+f
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 2
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

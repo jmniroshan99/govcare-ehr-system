@@ -1,0 +1,109 @@
+{
+  "decision": "KEEP_EXISTING_UNCALIBRATED_RESEARCH_SCORE",
+  "results": {
+    "validation": {
+      "patients": 8,
+      "observations": 63,
+      "positive_observations": 19,
+      "patients_with_positive_observation": 5,
+      "raw_brier": 0.2026664648776791,
+      "sigmoid_brier": 0.19031006551788815,
+      "training_prevalence_brier": 0.21847696631492722,
+      "raw_auc": 0.75,
+      "calibration_bins": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "observations": 32,
+          "patients": 7,
+          "mean_output": 0.13349042125847016,
+          "observed_fraction": 0.09375
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "observations": 28,
+          "patients": 7,
+          "mean_output": 0.2915692726602745,
+          "observed_fraction": 0.5357142857142857
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "observations": 2,
+          "patients": 2,
+          "mean_output": 0.45099160672787686,
+          "observed_fraction": 0.0
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "observations": 1,
+          "patients": 1,
+          "mean_output": 0.6419851526155529,
+          "observed_fraction": 1.0
+        }
+      ],
+      "raw_minus_sigmoid_brier_patient_bootstrap_95CI": [
+        -0.006526873516132489,
+        0.03164461916444858
+      ]
+    },
+    "test": {
+      "patients": 8,
+      "observations": 69,
+      "positive_observations": 11,
+      "patients_with_positive_observation": 6,
+      "raw_brier": 0.2010712912349295,
+      "sigmoid_brier": 0.16583810476754213,
+      "training_prevalence_brier": 0.13687814893015665,
+      "raw_auc": 0.6363636363636364,
+      "calibration_bins": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "observations": 32,
+          "patients": 7,
+          "mean_output": 0.12683362441557727,
+          "observed_fraction": 0.125
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "observations": 28,
+          "patients": 6,
+          "mean_output": 0.29751264877309463,
+          "observed_fraction": 0.17857142857142858
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "observations": 6,
+          "patients": 2,
+          "mean_output": 0.4365176519502279,
+          "observed_fraction": 0.3333333333333333
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "observations": 1,
+          "patients": 1,
+          "mean_output": 0.6415551080847343,
+          "observed_fraction": 0.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "observations": 2,
+          "patients": 2,
+          "mean_output": 0.9589476884472576,
+          "observed_fraction": 0.0
+        }
+      ],
+      "raw_minus_sigmoid_brier_patient_bootstrap_95CI": [
+        0.006392545024449455,
+        0.06157845481104348
+      ]
+    }
+  }
+}

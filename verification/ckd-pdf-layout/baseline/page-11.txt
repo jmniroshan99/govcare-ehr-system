@@ -1,0 +1,34 @@
+acr | MANUAL / 4fac2b35-4898-4753-bd38-478004819d18 | SOURCE_NOT_VERIFIED
+ 
+egfr | MANUAL / 6126bfda-6a55-4eeb-9e0f-3d7bcdfe6fa3 | SOURCE_NOT_VERIFIED
+ 
+potassium | MANUAL / 74155217-431f-433f-80fe-77dc1e8906e6 | SOURCE_NOT_VERIFIED
+ 
+bun | MANUAL / 9a074156-f514-4730-9032-8f94f962348e | SOURCE_NOT_VERIFIED
+ 
+egfr | FHIR_OBSERVATION / 3d438e61-430f-49fa-bd4c-32eb367a78f3 | DUPLICATE_SOURCE_RESULT
+ 
+hemoglobin | FHIR_OBSERVATION / dd5bb716-15d6-4b9f-a315-0a122fe6513d | DUPLICATE_SOURCE_RESULT
+ 
+creatinine | FHIR_OBSERVATION / 91b4bcd2-87e6-4c9a-8784-018a2889c349 | DUPLICATE_SOURCE_RESULT
+ 
+potassium | FHIR_OBSERVATION / 37db4a03-22f9-497a-8280-239d706117e7 | DUPLICATE_SOURCE_RESULT
+ 
+bun | FHIR_OBSERVATION / b2872ee2-821a-44bf-8870-8a132fdbedeb | DUPLICATE_SOURCE_RESULT
+ 
+hemoglobin | FHIR_OBSERVATION / a9aaed16-d791-4ed6-8618-71ae6ad72c05 | DUPLICATE_SOURCE_RESULT
+ 
+hemoglobin | FHIR_OBSERVATION / 10fe0c12-e9ca-4cd2-83f8-9c1b992e7006 | DUPLICATE_SOURCE_RESULT
+ 
+potassium | FHIR_OBSERVATION / synthetic-19521c13-7489-4588-8708-6776ca5f92e7 | SOURCE_NOT_VERIFIED
+ 
+creatinine | FHIR_OBSERVATION / synthetic-6dcdf244-cd19-4218-8033-4514740e9101 | SOURCE_NOT_VERIFIED
+ 
+creatinine | FHIR_OBSERVATION / synthetic-d1ae4596-6a35-4c1d-b6e0-8bd789cc29f2 | SOURCE_NOT_VERIFIED
+ 
+hemoglobin | FHIR_OBSERVATION / synthetic-527851b4-aab8-4ad2-bed3-0fdaa6e3a2d7 | SOURCE_NOT_VERIFIED
+ 
+Clinician review context: AWAITING_REVIEW. Stored forecast reviews and model limitations remain in the clinical evidence section.
+ 
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 11
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

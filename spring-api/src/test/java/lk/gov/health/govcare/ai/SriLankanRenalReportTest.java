@@ -13,7 +13,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SriLankanRenalReportTest {
-    @Test void exportedReportIncludesStoredModelMethodValidationExplanationAndReviewProvenance() throws Exception {
+    @Test void conciseReportRetainsStoredOutputAndReviewProvenance() throws Exception {
         var mapper = new ObjectMapper(); UUID id = UUID.randomUUID();
         var output = mapper.readTree("""
                 {"status":"AVAILABLE","model":"LK-RENAL-HB-1.0","model_key":"hb","model_version":"1.0.0",
@@ -29,16 +29,20 @@ class SriLankanRenalReportTest {
                 "probability", .1, "risk_category", "LOW", "confidence", .8);
         byte[] pdf = CkdAssessmentReportService.pdf(identity, List.of(), List.of(), List.of(), UUID.randomUUID(), null, Map.of(), List.of(prediction));
         try (var document = Loader.loadPDF(pdf)) {
-            String text = new PDFTextStripper().getText(document);
-            assertTrue(text.contains("SRI LANKAN RENAL PREDICTIVE INTELLIGENCE"));
-            assertTrue(text.contains("LK-RENAL-HB-1.0")); assertTrue(text.contains("PERSISTENCE_BASELINE"));
-            assertTrue(text.contains("Clinical validation: NOT COMPLETED")); assertTrue(text.contains("Dataset permission: UNVERIFIED"));
-            assertTrue(text.contains("10.5 g/dL (PREDICTED)")); assertTrue(text.contains("DEFER / version 2"));
-            assertTrue(text.contains("RiskAssessment/" + id)); assertTrue(text.contains("Candidate model failed to beat persistence"));
-            assertTrue(document.getNumberOfPages() >= 3);
+            String text=CkdPdfTestSupport.concise(document);
+            var source=CkdPdfTestSupport.source(document);
+            var stored=source.path("renalPredictions").get(0);
+            CkdPdfTestSupport.assertSourceEquals(output,stored.path("outputs"));
+            assertEquals(id.toString(),stored.path("id").asText());
+            assertEquals("DEFER",stored.path("review_state").asText());
+            assertEquals(2,stored.path("review_version").asInt());
+            assertTrue(text.contains("10.5"),"Saved Hb result remains visible");
+            assertTrue(text.toLowerCase().contains("defer"),"Saved clinician decision remains visible");
+            assertFalse(text.contains(id.toString()),"Long provenance identifiers belong in the attachment");
+
         }
     }
-    @Test void exportedReportAutomaticallyIncludesFourRenalGraphicsAndCompositeResearchSignals() throws Exception {
+    @Test void conciseReportRetainsStoredRenalHistoryAndCompositeSource() throws Exception {
         var mapper = new ObjectMapper(); UUID hyperId = UUID.randomUUID();
         var hyperOutput = mapper.readTree("""
                 {"status":"AVAILABLE","model":"LK-RENAL-HYPERK-1.0","model_key":"hyperkalemia","model_version":"1.0.0",
@@ -74,12 +78,17 @@ class SriLankanRenalReportTest {
                 "probability", .2, "risk_category", "MODERATE", "confidence", .7);
         byte[] pdf = CkdAssessmentReportService.pdf(identity, List.of(), List.of(), List.of(), UUID.randomUUID(), null, Map.of(), List.of(hyper), overview);
         try (var document = Loader.loadPDF(pdf)) {
-            String text = new PDFTextStripper().getText(document);
-            assertTrue(text.contains("CKD-RELATED CLINICAL RISKS & PREDICTIVE INTELLIGENCE"));
-            assertTrue(text.contains("Anemia / Hb Deterioration")); assertTrue(text.contains("Hyperkalemia Monitoring"));
-            assertTrue(text.contains("Dialysis Adequacy / URR")); assertTrue(text.contains("Renal Clinical Deterioration"));
-            assertTrue(text.contains("Renal Clinical Trajectory")); assertTrue(text.contains("Kidney Failure / G5D"));
+            String text=CkdPdfTestSupport.concise(document);
+            var source=CkdPdfTestSupport.source(document);
+            CkdPdfTestSupport.assertSourceEquals(hyperOutput,source.path("renalPredictions").get(0).path("outputs"));
+            var retained=source.path("renalOverview");
+            assertEquals(2,retained.path("observations").size());
+            assertEquals(100,retained.path("deteriorationComposite").path("scorePercent").asInt());
+            assertEquals(6,retained.path("deteriorationComposite").path("components").size());
+            assertEquals("G5D",retained.path("currentRenalStatus").path("stage").asText());
+            assertTrue(text.contains("42"),"The saved research score is still summarized");
             assertFalse(text.contains("RELATED DISEASE PROBABILITIES"));
+
         }
     }
 

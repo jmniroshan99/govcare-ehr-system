@@ -1,0 +1,48 @@
+CKD-RELATED CLINICAL RISKS & PREDICTIVE INTELLIGENCE 
+Sri Lankan Longitudinal Renal & Hemodialysis Data
+No six-module snapshot has been stored. Open the authorized renal workspace to capture current evidence. No
+inference was performed for this export.
+ 
+Clinical Decision Support / Research Use. Outputs require clinician interpretation. Research-model outputs
+are not independently validated diagnoses.
+  
+CLINICAL DATA USED FOR ASSESSMENT 
+  
+KEY FACTORS IN THIS MODEL OUTPUT 
+Contribution direction describes this model's prediction, not whether a clinical value is healthy, safe or protective. 
+  
+RECOMMENDED CLINICAL REVIEW 
+No recommendation was returned by the prediction service.
+  
+CLINICIAN REVIEW 
+ 
+This output does not diagnose disease or replace professional medical judgement. AI-assisted coding must be reviewed
+before a confirmed FHIR Condition is created.
+Renal Clinical Trajectory
+Result not calculated - insufficient longitudinal
+data.
+Kidney Failure / G5D
+Result not calculated - insufficient longitudinal
+data.
+Hyperkalemia Monitoring
+Result not calculated - insufficient longitudinal
+data.
+Anemia / Hb Deterioration
+Result not calculated - insufficient longitudinal
+data.
+Dialysis Adequacy / URR
+Result not calculated - insufficient longitudinal
+data.
+Renal Clinical Deterioration
+Result not calculated - insufficient longitudinal
+data.
+Suggested classification Not assigned
+Suggested code Not assigned
+Coding decision [ ] Confirm     [ ] Modify     [ ] Reject
+Final clinician-selected code ________________________________________
+Clinical notes ________________________________________
+________________________________________
+Reviewed by / date ________________________________________
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 3
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

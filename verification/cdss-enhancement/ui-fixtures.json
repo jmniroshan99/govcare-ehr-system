@@ -1,0 +1,2989 @@
+{
+  "ready" : {
+    "patientId" : "00000000-0000-4000-8000-000000000001",
+    "hospitalId" : "00000000-0000-4000-8000-000000000002",
+    "generatedAt" : "2026-10-20T09:29:15.974166700Z",
+    "canWrite" : true,
+    "reportAssessmentId" : "031739a1-b8ee-4e11-b24c-1c151ce0ce9f",
+    "evidence" : {
+      "inputs" : {
+        "age" : {
+          "label" : "Age",
+          "unit" : "years",
+          "source" : "Patient date of birth",
+          "value" : 65,
+          "state" : "AVAILABLE"
+        },
+        "sex" : {
+          "label" : "Equation sex variable",
+          "source" : "Recorded demographic field; clinician confirmation required",
+          "recordedValue" : "Male",
+          "state" : "REQUIRES_CONFIRMATION",
+          "value" : "MALE"
+        },
+        "egfr" : {
+          "value" : 25,
+          "unit" : "mL/min/1.73m2",
+          "observedAt" : "2026-10-19T09:29:15.974166700Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-egfr",
+          "label" : "eGFR"
+        },
+        "acr" : {
+          "value" : 300,
+          "unit" : "mg/g",
+          "observedAt" : "2026-10-19T09:29:15.974166700Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-acr",
+          "label" : "Urine ACR"
+        }
+      },
+      "history" : {
+        "egfr" : [ {
+          "value" : 45,
+          "observedAt" : "2025-10-24T09:29:15.974166700Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-0"
+        }, {
+          "value" : 40,
+          "observedAt" : "2026-01-22T09:29:15.974166700Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-1"
+        }, {
+          "value" : 35,
+          "observedAt" : "2026-04-22T09:29:15.974166700Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-2"
+        }, {
+          "value" : 30,
+          "observedAt" : "2026-07-21T09:29:15.974166700Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-3"
+        }, {
+          "value" : 25,
+          "observedAt" : "2026-10-19T09:29:15.974166700Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-4"
+        } ],
+        "acr" : [ {
+          "value" : 300,
+          "unit" : "mg/g",
+          "observedAt" : "2026-10-19T09:29:15.974166700Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-acr"
+        } ]
+      },
+      "excludedData" : [ ],
+      "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+      "dialysisVerifiedAt" : null,
+      "maintenanceDialysis" : false,
+      "historyTruncated" : false,
+      "recentAdmission" : false,
+      "acuteReviewSignal" : false,
+      "creatinineSourceInvalid" : false,
+      "stage" : "G4",
+      "sourceSnapshotId" : "6a46d97e-4b5c-41fb-a2dc-9c1473f884c9",
+      "fingerprint" : "47476668a896f26d9be2f8607a2d9264c02074dc659d86de12dd2f95c13473a4",
+      "monitoring" : [ {
+        "key" : "anemia",
+        "title" : "anemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 11.3,
+        "unit" : "g/dL"
+      }, {
+        "key" : "hyperkalemia",
+        "title" : "hyperkalemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 5.1,
+        "unit" : "mmol/L"
+      }, {
+        "key" : "dialysisAdequacy",
+        "title" : "dialysisAdequacy",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "renalDeterioration",
+        "title" : "renalDeterioration",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "cardiovascularMonitoring",
+        "title" : "cardiovascularMonitoring",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      } ]
+    },
+    "readiness" : {
+      "schemaVersion" : 1,
+      "ruleVersion" : "GOVCARE-CKD-OUTLOOK-1.1",
+      "assessedAt" : "2026-10-20T09:29:15.974166700Z",
+      "model" : {
+        "key" : "kfre_four_variable_nna",
+        "version" : "KFRE4-NNA-2016-GOVCARE-1.0",
+        "name" : "Four-variable KFRE",
+        "method" : "PUBLISHED_RISK_EQUATION",
+        "outcome" : "Kidney failure requiring dialysis or transplantation within the stated horizon",
+        "population" : "Adults with confirmed CKD G3–G5 who have not received kidney replacement therapy",
+        "calibration" : "Published non-North American calibration (2016); not calibrated to this hospital",
+        "externalValidation" : "Published multinational validation; implementation accuracy checked independently",
+        "localValidation" : "NOT_COMPLETED",
+        "deploymentStatus" : "RESEARCH_PREVIEW",
+        "riskUnit" : "PROBABILITY_0_1",
+        "reference" : "https://doi.org/10.1371/journal.pmed.1002955.s008",
+        "calculatorReference" : "https://kidneyfailurerisk.com/",
+        "horizonsYears" : [ 2, 5 ],
+        "confidenceInterval" : null,
+        "uncertainty" : "No individual prediction interval is supplied. Local calibration and competing mortality may affect interpretation; these are not survival probabilities.",
+        "inputPolicy" : "GovCare policy: age 18–120; eGFR >0 and <60; positive quantified urine ACR ≤100000 mg/g. Dated eGFR/ACR within 90 days and no more than 30 days apart. Verify CKD, equation sex variable, absence of all KRT, and stable context.",
+        "thresholdReference" : "KDIGO 2024 practice points 2.2.1–2.2.3; thresholds guide clinical review alongside other criteria."
+      },
+      "evidence" : {
+        "inputs" : {
+          "age" : {
+            "label" : "Age",
+            "unit" : "years",
+            "source" : "Patient date of birth",
+            "value" : 65,
+            "state" : "AVAILABLE"
+          },
+          "sex" : {
+            "label" : "Equation sex variable",
+            "source" : "Recorded demographic field; clinician confirmation required",
+            "recordedValue" : "Male",
+            "state" : "REQUIRES_CONFIRMATION",
+            "value" : "MALE"
+          },
+          "egfr" : {
+            "value" : 25,
+            "unit" : "mL/min/1.73m2",
+            "observedAt" : "2026-10-19T09:29:15.974166700Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-egfr",
+            "label" : "eGFR"
+          },
+          "acr" : {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.974166700Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr",
+            "label" : "Urine ACR"
+          }
+        },
+        "history" : {
+          "egfr" : [ {
+            "value" : 45,
+            "observedAt" : "2025-10-24T09:29:15.974166700Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-0"
+          }, {
+            "value" : 40,
+            "observedAt" : "2026-01-22T09:29:15.974166700Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-1"
+          }, {
+            "value" : 35,
+            "observedAt" : "2026-04-22T09:29:15.974166700Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-2"
+          }, {
+            "value" : 30,
+            "observedAt" : "2026-07-21T09:29:15.974166700Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-3"
+          }, {
+            "value" : 25,
+            "observedAt" : "2026-10-19T09:29:15.974166700Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-4"
+          } ],
+          "acr" : [ {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.974166700Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr"
+          } ]
+        },
+        "excludedData" : [ ],
+        "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+        "dialysisVerifiedAt" : null,
+        "maintenanceDialysis" : false,
+        "historyTruncated" : false,
+        "recentAdmission" : false,
+        "acuteReviewSignal" : false,
+        "creatinineSourceInvalid" : false,
+        "stage" : "G4",
+        "sourceSnapshotId" : "6a46d97e-4b5c-41fb-a2dc-9c1473f884c9",
+        "fingerprint" : "47476668a896f26d9be2f8607a2d9264c02074dc659d86de12dd2f95c13473a4",
+        "monitoring" : [ {
+          "key" : "anemia",
+          "title" : "anemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 11.3,
+          "unit" : "g/dL"
+        }, {
+          "key" : "hyperkalemia",
+          "title" : "hyperkalemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 5.1,
+          "unit" : "mmol/L"
+        }, {
+          "key" : "dialysisAdequacy",
+          "title" : "dialysisAdequacy",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "renalDeterioration",
+          "title" : "renalDeterioration",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "cardiovascularMonitoring",
+          "title" : "cardiovascularMonitoring",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        } ]
+      },
+      "learnedModel" : {
+        "schema_version" : "CDSS-SURVIVAL-1",
+        "status" : "INSUFFICIENT_LONG_TERM_OUTCOME_DATA",
+        "missing_fields" : [ "age", "censoring_reason", "ckd_confirmed", "clinically_stable", "death_date", "egfr", "event_source_id", "followup_end_date", "index_date", "kidney_failure_ascertainment_complete", "kidney_failure_date", "kidney_failure_event", "kidney_failure_type", "maintenance_dialysis_at_index", "mortality_ascertainment_complete", "predictors_observed_at", "prior_krt", "sex", "urine_acr_mg_g" ],
+        "reasons" : [ "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.", "Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.", "Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation." ],
+        "dataset_sha256" : "683e3ce49330922c91581e3f49896c611af0bc2da52abf1f9faea9567aff3da9",
+        "clinical_validation" : "NOT_COMPLETED",
+        "candidates" : {
+          "cox_elastic_net" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/cox_elastic_net.py"
+          },
+          "weibull_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/weibull_aft.py"
+          },
+          "random_survival_forest" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/random_survival_forest.py"
+          },
+          "extra_survival_trees" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/extra_survival_trees.py"
+          },
+          "gradient_boosting_survival" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/gradient_boosting_survival.py"
+          },
+          "xgboost_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/xgboost_aft.py"
+          },
+          "logistic_hazard" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/logistic_hazard.py"
+          }
+        },
+        "probability" : null,
+        "modelVersion" : null,
+        "curve" : null,
+        "method" : "NOT_INSTALLED",
+        "horizonYears" : 5,
+        "endpoint" : "First maintenance kidney replacement therapy",
+        "validationStatus" : "NOT_COMPLETED",
+        "unit" : "probability"
+      },
+      "twoYearRisk" : null,
+      "fiveYearRisk" : null,
+      "riskCategory" : null,
+      "missingInputs" : [ ],
+      "reasons" : [ "Confirm chronic CKD, the equation sex variable, absence of any previous/current kidney replacement therapy, and stable clinical context." ],
+      "completeness" : {
+        "available" : 4,
+        "required" : 4,
+        "percent" : 100,
+        "meaning" : "Presence of four equation inputs; separate from eligibility and validation"
+      },
+      "canCalculateAfterConfirmation" : true,
+      "status" : "CLINICAL_CONTEXT_REQUIRED",
+      "eligibility" : "CLINICIAN_CONFIRMATION_REQUIRED",
+      "interpretation" : "A five-year probability is not available from the current eligible evidence and clinical confirmation.",
+      "limitations" : [ "Local clinical validation is not completed; this integration is a research preview.", "No five-year eGFR, anemia, potassium, cardiovascular, dialysis adequacy or survival model is installed.", "Two- and five-year risks are separate event estimates, not annual rates or dates of dialysis.", "Current treatment, competing mortality and population calibration require clinician interpretation." ],
+      "resultType" : "INSUFFICIENT_EVIDENCE"
+    },
+    "assessment" : null,
+    "previousAssessments" : [ ]
+  },
+  "available" : {
+    "patientId" : "00000000-0000-4000-8000-000000000001",
+    "hospitalId" : "00000000-0000-4000-8000-000000000002",
+    "generatedAt" : "2026-10-20T09:29:15.976256100Z",
+    "canWrite" : true,
+    "reportAssessmentId" : "3e211970-5058-45cd-b3bb-2e9dfab1b27c",
+    "evidence" : {
+      "inputs" : {
+        "age" : {
+          "label" : "Age",
+          "unit" : "years",
+          "source" : "Patient date of birth",
+          "value" : 65,
+          "state" : "AVAILABLE"
+        },
+        "sex" : {
+          "label" : "Equation sex variable",
+          "source" : "Recorded demographic field; clinician confirmation required",
+          "recordedValue" : "Male",
+          "state" : "REQUIRES_CONFIRMATION",
+          "value" : "MALE"
+        },
+        "egfr" : {
+          "value" : 25,
+          "unit" : "mL/min/1.73m2",
+          "observedAt" : "2026-10-19T09:29:15.976256100Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-egfr",
+          "label" : "eGFR"
+        },
+        "acr" : {
+          "value" : 300,
+          "unit" : "mg/g",
+          "observedAt" : "2026-10-19T09:29:15.976256100Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-acr",
+          "label" : "Urine ACR"
+        }
+      },
+      "history" : {
+        "egfr" : [ {
+          "value" : 45,
+          "observedAt" : "2025-10-24T09:29:15.976256100Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-0"
+        }, {
+          "value" : 40,
+          "observedAt" : "2026-01-22T09:29:15.976256100Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-1"
+        }, {
+          "value" : 35,
+          "observedAt" : "2026-04-22T09:29:15.976256100Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-2"
+        }, {
+          "value" : 30,
+          "observedAt" : "2026-07-21T09:29:15.976256100Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-3"
+        }, {
+          "value" : 25,
+          "observedAt" : "2026-10-19T09:29:15.976256100Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-4"
+        } ],
+        "acr" : [ {
+          "value" : 300,
+          "unit" : "mg/g",
+          "observedAt" : "2026-10-19T09:29:15.976256100Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-acr"
+        } ]
+      },
+      "excludedData" : [ ],
+      "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+      "dialysisVerifiedAt" : null,
+      "maintenanceDialysis" : false,
+      "historyTruncated" : false,
+      "recentAdmission" : false,
+      "acuteReviewSignal" : false,
+      "creatinineSourceInvalid" : false,
+      "stage" : "G4",
+      "sourceSnapshotId" : "57137df1-4740-48e0-ac60-07ff297175c6",
+      "fingerprint" : "d03b5afa1261f0aa82e2341ca7243eaa4fcf8746d9bbe78eb41c2dae0d761a32",
+      "monitoring" : [ {
+        "key" : "anemia",
+        "title" : "anemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 11.3,
+        "unit" : "g/dL"
+      }, {
+        "key" : "hyperkalemia",
+        "title" : "hyperkalemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 5.1,
+        "unit" : "mmol/L"
+      }, {
+        "key" : "dialysisAdequacy",
+        "title" : "dialysisAdequacy",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "renalDeterioration",
+        "title" : "renalDeterioration",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "cardiovascularMonitoring",
+        "title" : "cardiovascularMonitoring",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      } ]
+    },
+    "readiness" : {
+      "schemaVersion" : 1,
+      "ruleVersion" : "GOVCARE-CKD-OUTLOOK-1.1",
+      "assessedAt" : "2026-10-20T09:29:15.976256100Z",
+      "model" : {
+        "key" : "kfre_four_variable_nna",
+        "version" : "KFRE4-NNA-2016-GOVCARE-1.0",
+        "name" : "Four-variable KFRE",
+        "method" : "PUBLISHED_RISK_EQUATION",
+        "outcome" : "Kidney failure requiring dialysis or transplantation within the stated horizon",
+        "population" : "Adults with confirmed CKD G3–G5 who have not received kidney replacement therapy",
+        "calibration" : "Published non-North American calibration (2016); not calibrated to this hospital",
+        "externalValidation" : "Published multinational validation; implementation accuracy checked independently",
+        "localValidation" : "NOT_COMPLETED",
+        "deploymentStatus" : "RESEARCH_PREVIEW",
+        "riskUnit" : "PROBABILITY_0_1",
+        "reference" : "https://doi.org/10.1371/journal.pmed.1002955.s008",
+        "calculatorReference" : "https://kidneyfailurerisk.com/",
+        "horizonsYears" : [ 2, 5 ],
+        "confidenceInterval" : null,
+        "uncertainty" : "No individual prediction interval is supplied. Local calibration and competing mortality may affect interpretation; these are not survival probabilities.",
+        "inputPolicy" : "GovCare policy: age 18–120; eGFR >0 and <60; positive quantified urine ACR ≤100000 mg/g. Dated eGFR/ACR within 90 days and no more than 30 days apart. Verify CKD, equation sex variable, absence of all KRT, and stable context.",
+        "thresholdReference" : "KDIGO 2024 practice points 2.2.1–2.2.3; thresholds guide clinical review alongside other criteria."
+      },
+      "evidence" : {
+        "inputs" : {
+          "age" : {
+            "label" : "Age",
+            "unit" : "years",
+            "source" : "Patient date of birth",
+            "value" : 65,
+            "state" : "AVAILABLE"
+          },
+          "sex" : {
+            "label" : "Equation sex variable",
+            "source" : "Recorded demographic field; clinician confirmation required",
+            "recordedValue" : "Male",
+            "state" : "REQUIRES_CONFIRMATION",
+            "value" : "MALE"
+          },
+          "egfr" : {
+            "value" : 25,
+            "unit" : "mL/min/1.73m2",
+            "observedAt" : "2026-10-19T09:29:15.976256100Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-egfr",
+            "label" : "eGFR"
+          },
+          "acr" : {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.976256100Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr",
+            "label" : "Urine ACR"
+          }
+        },
+        "history" : {
+          "egfr" : [ {
+            "value" : 45,
+            "observedAt" : "2025-10-24T09:29:15.976256100Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-0"
+          }, {
+            "value" : 40,
+            "observedAt" : "2026-01-22T09:29:15.976256100Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-1"
+          }, {
+            "value" : 35,
+            "observedAt" : "2026-04-22T09:29:15.976256100Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-2"
+          }, {
+            "value" : 30,
+            "observedAt" : "2026-07-21T09:29:15.976256100Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-3"
+          }, {
+            "value" : 25,
+            "observedAt" : "2026-10-19T09:29:15.976256100Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-4"
+          } ],
+          "acr" : [ {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.976256100Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr"
+          } ]
+        },
+        "excludedData" : [ ],
+        "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+        "dialysisVerifiedAt" : null,
+        "maintenanceDialysis" : false,
+        "historyTruncated" : false,
+        "recentAdmission" : false,
+        "acuteReviewSignal" : false,
+        "creatinineSourceInvalid" : false,
+        "stage" : "G4",
+        "sourceSnapshotId" : "57137df1-4740-48e0-ac60-07ff297175c6",
+        "fingerprint" : "d03b5afa1261f0aa82e2341ca7243eaa4fcf8746d9bbe78eb41c2dae0d761a32",
+        "monitoring" : [ {
+          "key" : "anemia",
+          "title" : "anemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 11.3,
+          "unit" : "g/dL"
+        }, {
+          "key" : "hyperkalemia",
+          "title" : "hyperkalemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 5.1,
+          "unit" : "mmol/L"
+        }, {
+          "key" : "dialysisAdequacy",
+          "title" : "dialysisAdequacy",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "renalDeterioration",
+          "title" : "renalDeterioration",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "cardiovascularMonitoring",
+          "title" : "cardiovascularMonitoring",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        } ]
+      },
+      "learnedModel" : {
+        "schema_version" : "CDSS-SURVIVAL-1",
+        "status" : "INSUFFICIENT_LONG_TERM_OUTCOME_DATA",
+        "missing_fields" : [ "age", "censoring_reason", "ckd_confirmed", "clinically_stable", "death_date", "egfr", "event_source_id", "followup_end_date", "index_date", "kidney_failure_ascertainment_complete", "kidney_failure_date", "kidney_failure_event", "kidney_failure_type", "maintenance_dialysis_at_index", "mortality_ascertainment_complete", "predictors_observed_at", "prior_krt", "sex", "urine_acr_mg_g" ],
+        "reasons" : [ "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.", "Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.", "Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation." ],
+        "dataset_sha256" : "683e3ce49330922c91581e3f49896c611af0bc2da52abf1f9faea9567aff3da9",
+        "clinical_validation" : "NOT_COMPLETED",
+        "candidates" : {
+          "cox_elastic_net" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/cox_elastic_net.py"
+          },
+          "weibull_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/weibull_aft.py"
+          },
+          "random_survival_forest" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/random_survival_forest.py"
+          },
+          "extra_survival_trees" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/extra_survival_trees.py"
+          },
+          "gradient_boosting_survival" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/gradient_boosting_survival.py"
+          },
+          "xgboost_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/xgboost_aft.py"
+          },
+          "logistic_hazard" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/logistic_hazard.py"
+          }
+        },
+        "probability" : null,
+        "modelVersion" : null,
+        "curve" : null,
+        "method" : "NOT_INSTALLED",
+        "horizonYears" : 5,
+        "endpoint" : "First maintenance kidney replacement therapy",
+        "validationStatus" : "NOT_COMPLETED",
+        "unit" : "probability"
+      },
+      "twoYearRisk" : null,
+      "fiveYearRisk" : null,
+      "riskCategory" : null,
+      "missingInputs" : [ ],
+      "reasons" : [ "Confirm chronic CKD, the equation sex variable, absence of any previous/current kidney replacement therapy, and stable clinical context." ],
+      "completeness" : {
+        "available" : 4,
+        "required" : 4,
+        "percent" : 100,
+        "meaning" : "Presence of four equation inputs; separate from eligibility and validation"
+      },
+      "canCalculateAfterConfirmation" : true,
+      "status" : "CLINICAL_CONTEXT_REQUIRED",
+      "eligibility" : "CLINICIAN_CONFIRMATION_REQUIRED",
+      "interpretation" : "A five-year probability is not available from the current eligible evidence and clinical confirmation.",
+      "limitations" : [ "Local clinical validation is not completed; this integration is a research preview.", "No five-year eGFR, anemia, potassium, cardiovascular, dialysis adequacy or survival model is installed.", "Two- and five-year risks are separate event estimates, not annual rates or dates of dialysis.", "Current treatment, competing mortality and population calibration require clinician interpretation." ],
+      "resultType" : "INSUFFICIENT_EVIDENCE"
+    },
+    "assessment" : {
+      "schemaVersion" : 1,
+      "ruleVersion" : "GOVCARE-CKD-OUTLOOK-1.1",
+      "assessedAt" : "2026-10-20T09:29:15.976256100Z",
+      "model" : {
+        "key" : "kfre_four_variable_nna",
+        "version" : "KFRE4-NNA-2016-GOVCARE-1.0",
+        "name" : "Four-variable KFRE",
+        "method" : "PUBLISHED_RISK_EQUATION",
+        "outcome" : "Kidney failure requiring dialysis or transplantation within the stated horizon",
+        "population" : "Adults with confirmed CKD G3–G5 who have not received kidney replacement therapy",
+        "calibration" : "Published non-North American calibration (2016); not calibrated to this hospital",
+        "externalValidation" : "Published multinational validation; implementation accuracy checked independently",
+        "localValidation" : "NOT_COMPLETED",
+        "deploymentStatus" : "RESEARCH_PREVIEW",
+        "riskUnit" : "PROBABILITY_0_1",
+        "reference" : "https://doi.org/10.1371/journal.pmed.1002955.s008",
+        "calculatorReference" : "https://kidneyfailurerisk.com/",
+        "horizonsYears" : [ 2, 5 ],
+        "confidenceInterval" : null,
+        "uncertainty" : "No individual prediction interval is supplied. Local calibration and competing mortality may affect interpretation; these are not survival probabilities.",
+        "inputPolicy" : "GovCare policy: age 18–120; eGFR >0 and <60; positive quantified urine ACR ≤100000 mg/g. Dated eGFR/ACR within 90 days and no more than 30 days apart. Verify CKD, equation sex variable, absence of all KRT, and stable context.",
+        "thresholdReference" : "KDIGO 2024 practice points 2.2.1–2.2.3; thresholds guide clinical review alongside other criteria."
+      },
+      "evidence" : {
+        "inputs" : {
+          "age" : {
+            "label" : "Age",
+            "unit" : "years",
+            "source" : "Patient date of birth",
+            "value" : 65,
+            "state" : "AVAILABLE"
+          },
+          "sex" : {
+            "label" : "Equation sex variable",
+            "source" : "Clinician-confirmed equation variable",
+            "recordedValue" : "Male",
+            "state" : "CLINICIAN_CONFIRMED",
+            "value" : "MALE",
+            "observedAt" : "2026-10-20T09:29:15.976256100Z"
+          },
+          "egfr" : {
+            "value" : 25,
+            "unit" : "mL/min/1.73m2",
+            "observedAt" : "2026-10-19T09:29:15.976256100Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-egfr",
+            "label" : "eGFR"
+          },
+          "acr" : {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.976256100Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr",
+            "label" : "Urine ACR"
+          }
+        },
+        "history" : {
+          "egfr" : [ {
+            "value" : 45,
+            "observedAt" : "2025-10-24T09:29:15.976256100Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-0"
+          }, {
+            "value" : 40,
+            "observedAt" : "2026-01-22T09:29:15.976256100Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-1"
+          }, {
+            "value" : 35,
+            "observedAt" : "2026-04-22T09:29:15.976256100Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-2"
+          }, {
+            "value" : 30,
+            "observedAt" : "2026-07-21T09:29:15.976256100Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-3"
+          }, {
+            "value" : 25,
+            "observedAt" : "2026-10-19T09:29:15.976256100Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-4"
+          } ],
+          "acr" : [ {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.976256100Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr"
+          } ]
+        },
+        "excludedData" : [ ],
+        "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+        "dialysisVerifiedAt" : null,
+        "maintenanceDialysis" : false,
+        "historyTruncated" : false,
+        "recentAdmission" : false,
+        "acuteReviewSignal" : false,
+        "creatinineSourceInvalid" : false,
+        "stage" : "G4",
+        "sourceSnapshotId" : "57137df1-4740-48e0-ac60-07ff297175c6",
+        "fingerprint" : "d03b5afa1261f0aa82e2341ca7243eaa4fcf8746d9bbe78eb41c2dae0d761a32",
+        "monitoring" : [ {
+          "key" : "anemia",
+          "title" : "anemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 11.3,
+          "unit" : "g/dL"
+        }, {
+          "key" : "hyperkalemia",
+          "title" : "hyperkalemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 5.1,
+          "unit" : "mmol/L"
+        }, {
+          "key" : "dialysisAdequacy",
+          "title" : "dialysisAdequacy",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "renalDeterioration",
+          "title" : "renalDeterioration",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "cardiovascularMonitoring",
+          "title" : "cardiovascularMonitoring",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        } ]
+      },
+      "learnedModel" : {
+        "schema_version" : "CDSS-SURVIVAL-1",
+        "status" : "INSUFFICIENT_LONG_TERM_OUTCOME_DATA",
+        "missing_fields" : [ "age", "censoring_reason", "ckd_confirmed", "clinically_stable", "death_date", "egfr", "event_source_id", "followup_end_date", "index_date", "kidney_failure_ascertainment_complete", "kidney_failure_date", "kidney_failure_event", "kidney_failure_type", "maintenance_dialysis_at_index", "mortality_ascertainment_complete", "predictors_observed_at", "prior_krt", "sex", "urine_acr_mg_g" ],
+        "reasons" : [ "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.", "Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.", "Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation." ],
+        "dataset_sha256" : "683e3ce49330922c91581e3f49896c611af0bc2da52abf1f9faea9567aff3da9",
+        "clinical_validation" : "NOT_COMPLETED",
+        "candidates" : {
+          "cox_elastic_net" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/cox_elastic_net.py"
+          },
+          "weibull_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/weibull_aft.py"
+          },
+          "random_survival_forest" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/random_survival_forest.py"
+          },
+          "extra_survival_trees" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/extra_survival_trees.py"
+          },
+          "gradient_boosting_survival" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/gradient_boosting_survival.py"
+          },
+          "xgboost_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/xgboost_aft.py"
+          },
+          "logistic_hazard" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/logistic_hazard.py"
+          }
+        },
+        "probability" : null,
+        "modelVersion" : null,
+        "curve" : null,
+        "method" : "NOT_INSTALLED",
+        "horizonYears" : 5,
+        "endpoint" : "First maintenance kidney replacement therapy",
+        "validationStatus" : "NOT_COMPLETED",
+        "unit" : "probability"
+      },
+      "twoYearRisk" : 0.09011469495037817,
+      "fiveYearRisk" : 0.30627437347101205,
+      "riskCategory" : "NEPHROLOGY_REVIEW",
+      "missingInputs" : [ ],
+      "reasons" : [ ],
+      "completeness" : {
+        "available" : 4,
+        "required" : 4,
+        "percent" : 100,
+        "meaning" : "Presence of four equation inputs; separate from eligibility and validation"
+      },
+      "canCalculateAfterConfirmation" : true,
+      "status" : "AVAILABLE",
+      "eligibility" : "CLINICIAN_CONFIRMED",
+      "confirmation" : {
+        "sexForEquation" : "MALE",
+        "confirmedChronicCkd" : true,
+        "noKidneyReplacementTherapy" : true,
+        "clinicallyStable" : true,
+        "sourceNote" : "Synthetic verified clinical context"
+      },
+      "interpretation" : "Published equation estimate of treated kidney failure within two and five years. Clinical events, future laboratory values and survival are not determined by this estimate.",
+      "limitations" : [ "Local clinical validation is not completed; this integration is a research preview.", "No five-year eGFR, anemia, potassium, cardiovascular, dialysis adequacy or survival model is installed.", "Two- and five-year risks are separate event estimates, not annual rates or dates of dialysis.", "Current treatment, competing mortality and population calibration require clinician interpretation." ],
+      "resultType" : "PUBLISHED_EQUATION_ESTIMATE",
+      "id" : "d07703e7-327b-4fe6-93db-1c11162c0e31",
+      "patientId" : "00000000-0000-4000-8000-000000000001",
+      "hospitalId" : "00000000-0000-4000-8000-000000000002",
+      "evidenceFingerprint" : "d03b5afa1261f0aa82e2341ca7243eaa4fcf8746d9bbe78eb41c2dae0d761a32",
+      "reviewState" : "ACCEPT",
+      "reviewVersion" : 1,
+      "review" : {
+        "reason" : "Synthetic operational clinical review",
+        "clinical_note" : "Software demonstration only; not a clinical subject.",
+        "modified_interpretation" : null,
+        "reviewedAt" : "2026-10-20T09:29:15.976256100Z",
+        "milestones" : [ {
+          "year" : 1,
+          "title" : "Review verified renal measurements and the individualized follow-up interval"
+        } ]
+      }
+    },
+    "previousAssessments" : [ {
+      "id" : "d07703e7-327b-4fe6-93db-1c11162c0e31",
+      "assessedAt" : "2026-10-20T09:29:15.976256100Z",
+      "status" : "AVAILABLE",
+      "twoYearRisk" : 0.09011469495037817,
+      "fiveYearRisk" : 0.30627437347101205,
+      "evidenceFingerprint" : "d03b5afa1261f0aa82e2341ca7243eaa4fcf8746d9bbe78eb41c2dae0d761a32"
+    }, {
+      "id" : "dbadd882-3d95-4670-835e-afd7b42dc4da",
+      "assessedAt" : "2026-07-22T09:29:15.976256100Z",
+      "status" : "AVAILABLE",
+      "twoYearRisk" : 0.07,
+      "fiveYearRisk" : 0.25,
+      "evidenceFingerprint" : "d03b5afa1261f0aa82e2341ca7243eaa4fcf8746d9bbe78eb41c2dae0d761a32"
+    } ]
+  },
+  "missing" : {
+    "patientId" : "00000000-0000-4000-8000-000000000001",
+    "hospitalId" : "00000000-0000-4000-8000-000000000002",
+    "generatedAt" : "2026-10-20T09:29:15.977881400Z",
+    "canWrite" : true,
+    "reportAssessmentId" : "e9022432-5d3a-4c55-86c6-32c747c3196b",
+    "evidence" : {
+      "inputs" : {
+        "age" : {
+          "label" : "Age",
+          "unit" : "years",
+          "source" : "Patient date of birth",
+          "value" : 65,
+          "state" : "AVAILABLE"
+        },
+        "sex" : {
+          "label" : "Equation sex variable",
+          "source" : "Recorded demographic field; clinician confirmation required",
+          "recordedValue" : "Male",
+          "state" : "REQUIRES_CONFIRMATION",
+          "value" : "MALE"
+        },
+        "egfr" : {
+          "value" : 25,
+          "unit" : "mL/min/1.73m2",
+          "observedAt" : "2026-10-19T09:29:15.977881400Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-egfr",
+          "label" : "eGFR"
+        },
+        "acr" : {
+          "value" : null,
+          "unit" : "mg/g",
+          "observedAt" : "2026-10-19T09:29:15.977881400Z",
+          "state" : "MISSING",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-acr",
+          "label" : "Urine ACR"
+        }
+      },
+      "history" : {
+        "egfr" : [ {
+          "value" : 45,
+          "observedAt" : "2025-10-24T09:29:15.977881400Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-0"
+        }, {
+          "value" : 40,
+          "observedAt" : "2026-01-22T09:29:15.977881400Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-1"
+        }, {
+          "value" : 35,
+          "observedAt" : "2026-04-22T09:29:15.977881400Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-2"
+        }, {
+          "value" : 30,
+          "observedAt" : "2026-07-21T09:29:15.977881400Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-3"
+        }, {
+          "value" : 25,
+          "observedAt" : "2026-10-19T09:29:15.977881400Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-4"
+        } ],
+        "acr" : [ ]
+      },
+      "excludedData" : [ ],
+      "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+      "dialysisVerifiedAt" : null,
+      "maintenanceDialysis" : false,
+      "historyTruncated" : false,
+      "recentAdmission" : false,
+      "acuteReviewSignal" : false,
+      "creatinineSourceInvalid" : false,
+      "stage" : "G4",
+      "sourceSnapshotId" : "845231d9-dcf8-473a-a9c9-f6071c7284f4",
+      "fingerprint" : "657b2f1c57fcfc0a037fa069f539ce7b91ab58399b36232b20109a5335efd9e7",
+      "monitoring" : [ {
+        "key" : "anemia",
+        "title" : "anemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 11.3,
+        "unit" : "g/dL"
+      }, {
+        "key" : "hyperkalemia",
+        "title" : "hyperkalemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 5.1,
+        "unit" : "mmol/L"
+      }, {
+        "key" : "dialysisAdequacy",
+        "title" : "dialysisAdequacy",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "renalDeterioration",
+        "title" : "renalDeterioration",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "cardiovascularMonitoring",
+        "title" : "cardiovascularMonitoring",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      } ]
+    },
+    "readiness" : {
+      "schemaVersion" : 1,
+      "ruleVersion" : "GOVCARE-CKD-OUTLOOK-1.1",
+      "assessedAt" : "2026-10-20T09:29:15.977881400Z",
+      "model" : {
+        "key" : "kfre_four_variable_nna",
+        "version" : "KFRE4-NNA-2016-GOVCARE-1.0",
+        "name" : "Four-variable KFRE",
+        "method" : "PUBLISHED_RISK_EQUATION",
+        "outcome" : "Kidney failure requiring dialysis or transplantation within the stated horizon",
+        "population" : "Adults with confirmed CKD G3–G5 who have not received kidney replacement therapy",
+        "calibration" : "Published non-North American calibration (2016); not calibrated to this hospital",
+        "externalValidation" : "Published multinational validation; implementation accuracy checked independently",
+        "localValidation" : "NOT_COMPLETED",
+        "deploymentStatus" : "RESEARCH_PREVIEW",
+        "riskUnit" : "PROBABILITY_0_1",
+        "reference" : "https://doi.org/10.1371/journal.pmed.1002955.s008",
+        "calculatorReference" : "https://kidneyfailurerisk.com/",
+        "horizonsYears" : [ 2, 5 ],
+        "confidenceInterval" : null,
+        "uncertainty" : "No individual prediction interval is supplied. Local calibration and competing mortality may affect interpretation; these are not survival probabilities.",
+        "inputPolicy" : "GovCare policy: age 18–120; eGFR >0 and <60; positive quantified urine ACR ≤100000 mg/g. Dated eGFR/ACR within 90 days and no more than 30 days apart. Verify CKD, equation sex variable, absence of all KRT, and stable context.",
+        "thresholdReference" : "KDIGO 2024 practice points 2.2.1–2.2.3; thresholds guide clinical review alongside other criteria."
+      },
+      "evidence" : {
+        "inputs" : {
+          "age" : {
+            "label" : "Age",
+            "unit" : "years",
+            "source" : "Patient date of birth",
+            "value" : 65,
+            "state" : "AVAILABLE"
+          },
+          "sex" : {
+            "label" : "Equation sex variable",
+            "source" : "Recorded demographic field; clinician confirmation required",
+            "recordedValue" : "Male",
+            "state" : "REQUIRES_CONFIRMATION",
+            "value" : "MALE"
+          },
+          "egfr" : {
+            "value" : 25,
+            "unit" : "mL/min/1.73m2",
+            "observedAt" : "2026-10-19T09:29:15.977881400Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-egfr",
+            "label" : "eGFR"
+          },
+          "acr" : {
+            "value" : null,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.977881400Z",
+            "state" : "MISSING",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr",
+            "label" : "Urine ACR"
+          }
+        },
+        "history" : {
+          "egfr" : [ {
+            "value" : 45,
+            "observedAt" : "2025-10-24T09:29:15.977881400Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-0"
+          }, {
+            "value" : 40,
+            "observedAt" : "2026-01-22T09:29:15.977881400Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-1"
+          }, {
+            "value" : 35,
+            "observedAt" : "2026-04-22T09:29:15.977881400Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-2"
+          }, {
+            "value" : 30,
+            "observedAt" : "2026-07-21T09:29:15.977881400Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-3"
+          }, {
+            "value" : 25,
+            "observedAt" : "2026-10-19T09:29:15.977881400Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-4"
+          } ],
+          "acr" : [ ]
+        },
+        "excludedData" : [ ],
+        "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+        "dialysisVerifiedAt" : null,
+        "maintenanceDialysis" : false,
+        "historyTruncated" : false,
+        "recentAdmission" : false,
+        "acuteReviewSignal" : false,
+        "creatinineSourceInvalid" : false,
+        "stage" : "G4",
+        "sourceSnapshotId" : "845231d9-dcf8-473a-a9c9-f6071c7284f4",
+        "fingerprint" : "657b2f1c57fcfc0a037fa069f539ce7b91ab58399b36232b20109a5335efd9e7",
+        "monitoring" : [ {
+          "key" : "anemia",
+          "title" : "anemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 11.3,
+          "unit" : "g/dL"
+        }, {
+          "key" : "hyperkalemia",
+          "title" : "hyperkalemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 5.1,
+          "unit" : "mmol/L"
+        }, {
+          "key" : "dialysisAdequacy",
+          "title" : "dialysisAdequacy",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "renalDeterioration",
+          "title" : "renalDeterioration",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "cardiovascularMonitoring",
+          "title" : "cardiovascularMonitoring",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        } ]
+      },
+      "learnedModel" : {
+        "schema_version" : "CDSS-SURVIVAL-1",
+        "status" : "INSUFFICIENT_LONG_TERM_OUTCOME_DATA",
+        "missing_fields" : [ "age", "censoring_reason", "ckd_confirmed", "clinically_stable", "death_date", "egfr", "event_source_id", "followup_end_date", "index_date", "kidney_failure_ascertainment_complete", "kidney_failure_date", "kidney_failure_event", "kidney_failure_type", "maintenance_dialysis_at_index", "mortality_ascertainment_complete", "predictors_observed_at", "prior_krt", "sex", "urine_acr_mg_g" ],
+        "reasons" : [ "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.", "Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.", "Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation." ],
+        "dataset_sha256" : "683e3ce49330922c91581e3f49896c611af0bc2da52abf1f9faea9567aff3da9",
+        "clinical_validation" : "NOT_COMPLETED",
+        "candidates" : {
+          "cox_elastic_net" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/cox_elastic_net.py"
+          },
+          "weibull_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/weibull_aft.py"
+          },
+          "random_survival_forest" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/random_survival_forest.py"
+          },
+          "extra_survival_trees" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/extra_survival_trees.py"
+          },
+          "gradient_boosting_survival" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/gradient_boosting_survival.py"
+          },
+          "xgboost_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/xgboost_aft.py"
+          },
+          "logistic_hazard" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/logistic_hazard.py"
+          }
+        },
+        "probability" : null,
+        "modelVersion" : null,
+        "curve" : null,
+        "method" : "NOT_INSTALLED",
+        "horizonYears" : 5,
+        "endpoint" : "First maintenance kidney replacement therapy",
+        "validationStatus" : "NOT_COMPLETED",
+        "unit" : "probability"
+      },
+      "twoYearRisk" : null,
+      "fiveYearRisk" : null,
+      "riskCategory" : null,
+      "missingInputs" : [ "acr" ],
+      "reasons" : [ "Required equation inputs are missing. Missing information is not zero risk." ],
+      "completeness" : {
+        "available" : 3,
+        "required" : 4,
+        "percent" : 75,
+        "meaning" : "Presence of four equation inputs; separate from eligibility and validation"
+      },
+      "canCalculateAfterConfirmation" : false,
+      "status" : "INSUFFICIENT_DATA",
+      "eligibility" : "NOT_ESTABLISHED",
+      "interpretation" : "A five-year probability is not available from the current eligible evidence and clinical confirmation.",
+      "limitations" : [ "Local clinical validation is not completed; this integration is a research preview.", "No five-year eGFR, anemia, potassium, cardiovascular, dialysis adequacy or survival model is installed.", "Two- and five-year risks are separate event estimates, not annual rates or dates of dialysis.", "Current treatment, competing mortality and population calibration require clinician interpretation." ],
+      "resultType" : "INSUFFICIENT_EVIDENCE"
+    },
+    "assessment" : null,
+    "previousAssessments" : [ ]
+  },
+  "stale" : {
+    "patientId" : "00000000-0000-4000-8000-000000000001",
+    "hospitalId" : "00000000-0000-4000-8000-000000000002",
+    "generatedAt" : "2026-10-20T09:29:15.978881400Z",
+    "canWrite" : true,
+    "reportAssessmentId" : "8bd44137-4fa7-4577-905d-548f278cf132",
+    "evidence" : {
+      "inputs" : {
+        "age" : {
+          "label" : "Age",
+          "unit" : "years",
+          "source" : "Patient date of birth",
+          "value" : 65,
+          "state" : "AVAILABLE"
+        },
+        "sex" : {
+          "label" : "Equation sex variable",
+          "source" : "Recorded demographic field; clinician confirmation required",
+          "recordedValue" : "Male",
+          "state" : "REQUIRES_CONFIRMATION",
+          "value" : "MALE"
+        },
+        "egfr" : {
+          "value" : 25,
+          "unit" : "mL/min/1.73m2",
+          "observedAt" : "2026-10-19T09:29:15.978881400Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-egfr",
+          "label" : "eGFR"
+        },
+        "acr" : {
+          "value" : 300,
+          "unit" : "mg/g",
+          "observedAt" : "2026-07-12T09:29:15.978881400Z",
+          "state" : "STALE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-acr",
+          "label" : "Urine ACR"
+        }
+      },
+      "history" : {
+        "egfr" : [ {
+          "value" : 45,
+          "observedAt" : "2025-10-24T09:29:15.978881400Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-0"
+        }, {
+          "value" : 40,
+          "observedAt" : "2026-01-22T09:29:15.978881400Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-1"
+        }, {
+          "value" : 35,
+          "observedAt" : "2026-04-22T09:29:15.978881400Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-2"
+        }, {
+          "value" : 30,
+          "observedAt" : "2026-07-21T09:29:15.978881400Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-3"
+        }, {
+          "value" : 25,
+          "observedAt" : "2026-10-19T09:29:15.978881400Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-4"
+        } ],
+        "acr" : [ {
+          "value" : 300,
+          "unit" : "mg/g",
+          "observedAt" : "2026-10-19T09:29:15.978881400Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-acr"
+        } ]
+      },
+      "excludedData" : [ ],
+      "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+      "dialysisVerifiedAt" : null,
+      "maintenanceDialysis" : false,
+      "historyTruncated" : false,
+      "recentAdmission" : false,
+      "acuteReviewSignal" : false,
+      "creatinineSourceInvalid" : false,
+      "stage" : "G4",
+      "sourceSnapshotId" : "8e8a0c32-cba5-4ee0-8c58-d62ccd2a1b47",
+      "fingerprint" : "af805e9cbc9ae5330de9af15624d02cf44eb683181c08c4ac2869a2f9e3c8a0c",
+      "monitoring" : [ {
+        "key" : "anemia",
+        "title" : "anemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 11.3,
+        "unit" : "g/dL"
+      }, {
+        "key" : "hyperkalemia",
+        "title" : "hyperkalemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 5.1,
+        "unit" : "mmol/L"
+      }, {
+        "key" : "dialysisAdequacy",
+        "title" : "dialysisAdequacy",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "renalDeterioration",
+        "title" : "renalDeterioration",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "cardiovascularMonitoring",
+        "title" : "cardiovascularMonitoring",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      } ]
+    },
+    "readiness" : {
+      "schemaVersion" : 1,
+      "ruleVersion" : "GOVCARE-CKD-OUTLOOK-1.1",
+      "assessedAt" : "2026-10-20T09:29:15.978881400Z",
+      "model" : {
+        "key" : "kfre_four_variable_nna",
+        "version" : "KFRE4-NNA-2016-GOVCARE-1.0",
+        "name" : "Four-variable KFRE",
+        "method" : "PUBLISHED_RISK_EQUATION",
+        "outcome" : "Kidney failure requiring dialysis or transplantation within the stated horizon",
+        "population" : "Adults with confirmed CKD G3–G5 who have not received kidney replacement therapy",
+        "calibration" : "Published non-North American calibration (2016); not calibrated to this hospital",
+        "externalValidation" : "Published multinational validation; implementation accuracy checked independently",
+        "localValidation" : "NOT_COMPLETED",
+        "deploymentStatus" : "RESEARCH_PREVIEW",
+        "riskUnit" : "PROBABILITY_0_1",
+        "reference" : "https://doi.org/10.1371/journal.pmed.1002955.s008",
+        "calculatorReference" : "https://kidneyfailurerisk.com/",
+        "horizonsYears" : [ 2, 5 ],
+        "confidenceInterval" : null,
+        "uncertainty" : "No individual prediction interval is supplied. Local calibration and competing mortality may affect interpretation; these are not survival probabilities.",
+        "inputPolicy" : "GovCare policy: age 18–120; eGFR >0 and <60; positive quantified urine ACR ≤100000 mg/g. Dated eGFR/ACR within 90 days and no more than 30 days apart. Verify CKD, equation sex variable, absence of all KRT, and stable context.",
+        "thresholdReference" : "KDIGO 2024 practice points 2.2.1–2.2.3; thresholds guide clinical review alongside other criteria."
+      },
+      "evidence" : {
+        "inputs" : {
+          "age" : {
+            "label" : "Age",
+            "unit" : "years",
+            "source" : "Patient date of birth",
+            "value" : 65,
+            "state" : "AVAILABLE"
+          },
+          "sex" : {
+            "label" : "Equation sex variable",
+            "source" : "Recorded demographic field; clinician confirmation required",
+            "recordedValue" : "Male",
+            "state" : "REQUIRES_CONFIRMATION",
+            "value" : "MALE"
+          },
+          "egfr" : {
+            "value" : 25,
+            "unit" : "mL/min/1.73m2",
+            "observedAt" : "2026-10-19T09:29:15.978881400Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-egfr",
+            "label" : "eGFR"
+          },
+          "acr" : {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-07-12T09:29:15.978881400Z",
+            "state" : "STALE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr",
+            "label" : "Urine ACR"
+          }
+        },
+        "history" : {
+          "egfr" : [ {
+            "value" : 45,
+            "observedAt" : "2025-10-24T09:29:15.978881400Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-0"
+          }, {
+            "value" : 40,
+            "observedAt" : "2026-01-22T09:29:15.978881400Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-1"
+          }, {
+            "value" : 35,
+            "observedAt" : "2026-04-22T09:29:15.978881400Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-2"
+          }, {
+            "value" : 30,
+            "observedAt" : "2026-07-21T09:29:15.978881400Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-3"
+          }, {
+            "value" : 25,
+            "observedAt" : "2026-10-19T09:29:15.978881400Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-4"
+          } ],
+          "acr" : [ {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.978881400Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr"
+          } ]
+        },
+        "excludedData" : [ ],
+        "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+        "dialysisVerifiedAt" : null,
+        "maintenanceDialysis" : false,
+        "historyTruncated" : false,
+        "recentAdmission" : false,
+        "acuteReviewSignal" : false,
+        "creatinineSourceInvalid" : false,
+        "stage" : "G4",
+        "sourceSnapshotId" : "8e8a0c32-cba5-4ee0-8c58-d62ccd2a1b47",
+        "fingerprint" : "af805e9cbc9ae5330de9af15624d02cf44eb683181c08c4ac2869a2f9e3c8a0c",
+        "monitoring" : [ {
+          "key" : "anemia",
+          "title" : "anemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 11.3,
+          "unit" : "g/dL"
+        }, {
+          "key" : "hyperkalemia",
+          "title" : "hyperkalemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 5.1,
+          "unit" : "mmol/L"
+        }, {
+          "key" : "dialysisAdequacy",
+          "title" : "dialysisAdequacy",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "renalDeterioration",
+          "title" : "renalDeterioration",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "cardiovascularMonitoring",
+          "title" : "cardiovascularMonitoring",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        } ]
+      },
+      "learnedModel" : {
+        "schema_version" : "CDSS-SURVIVAL-1",
+        "status" : "INSUFFICIENT_LONG_TERM_OUTCOME_DATA",
+        "missing_fields" : [ "age", "censoring_reason", "ckd_confirmed", "clinically_stable", "death_date", "egfr", "event_source_id", "followup_end_date", "index_date", "kidney_failure_ascertainment_complete", "kidney_failure_date", "kidney_failure_event", "kidney_failure_type", "maintenance_dialysis_at_index", "mortality_ascertainment_complete", "predictors_observed_at", "prior_krt", "sex", "urine_acr_mg_g" ],
+        "reasons" : [ "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.", "Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.", "Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation." ],
+        "dataset_sha256" : "683e3ce49330922c91581e3f49896c611af0bc2da52abf1f9faea9567aff3da9",
+        "clinical_validation" : "NOT_COMPLETED",
+        "candidates" : {
+          "cox_elastic_net" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/cox_elastic_net.py"
+          },
+          "weibull_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/weibull_aft.py"
+          },
+          "random_survival_forest" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/random_survival_forest.py"
+          },
+          "extra_survival_trees" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/extra_survival_trees.py"
+          },
+          "gradient_boosting_survival" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/gradient_boosting_survival.py"
+          },
+          "xgboost_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/xgboost_aft.py"
+          },
+          "logistic_hazard" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/logistic_hazard.py"
+          }
+        },
+        "probability" : null,
+        "modelVersion" : null,
+        "curve" : null,
+        "method" : "NOT_INSTALLED",
+        "horizonYears" : 5,
+        "endpoint" : "First maintenance kidney replacement therapy",
+        "validationStatus" : "NOT_COMPLETED",
+        "unit" : "probability"
+      },
+      "twoYearRisk" : null,
+      "fiveYearRisk" : null,
+      "riskCategory" : null,
+      "missingInputs" : [ ],
+      "reasons" : [ "Urine ACR requires a valid, verified source date within 90 days.", "eGFR and urine ACR are more than 30 days apart; reconcile the clinical assessment period (GovCare policy)." ],
+      "completeness" : {
+        "available" : 4,
+        "required" : 4,
+        "percent" : 100,
+        "meaning" : "Presence of four equation inputs; separate from eligibility and validation"
+      },
+      "canCalculateAfterConfirmation" : false,
+      "status" : "SOURCE_REVIEW_REQUIRED",
+      "eligibility" : "NOT_ESTABLISHED",
+      "interpretation" : "A five-year probability is not available from the current eligible evidence and clinical confirmation.",
+      "limitations" : [ "Local clinical validation is not completed; this integration is a research preview.", "No five-year eGFR, anemia, potassium, cardiovascular, dialysis adequacy or survival model is installed.", "Two- and five-year risks are separate event estimates, not annual rates or dates of dialysis.", "Current treatment, competing mortality and population calibration require clinician interpretation." ],
+      "resultType" : "INSUFFICIENT_EVIDENCE"
+    },
+    "assessment" : null,
+    "previousAssessments" : [ ]
+  },
+  "dialysis" : {
+    "patientId" : "00000000-0000-4000-8000-000000000001",
+    "hospitalId" : "00000000-0000-4000-8000-000000000002",
+    "generatedAt" : "2026-10-20T09:29:15.979882700Z",
+    "canWrite" : true,
+    "reportAssessmentId" : "80095fc8-b1cb-4e99-b862-e2fe49a7e0d8",
+    "evidence" : {
+      "inputs" : {
+        "age" : {
+          "label" : "Age",
+          "unit" : "years",
+          "source" : "Patient date of birth",
+          "value" : 65,
+          "state" : "AVAILABLE"
+        },
+        "sex" : {
+          "label" : "Equation sex variable",
+          "source" : "Recorded demographic field; clinician confirmation required",
+          "recordedValue" : "Male",
+          "state" : "REQUIRES_CONFIRMATION",
+          "value" : "MALE"
+        },
+        "egfr" : {
+          "value" : 25,
+          "unit" : "mL/min/1.73m2",
+          "observedAt" : "2026-10-19T09:29:15.979882700Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-egfr",
+          "label" : "eGFR"
+        },
+        "acr" : {
+          "value" : 300,
+          "unit" : "mg/g",
+          "observedAt" : "2026-10-19T09:29:15.979882700Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-acr",
+          "label" : "Urine ACR"
+        }
+      },
+      "history" : {
+        "egfr" : [ {
+          "value" : 45,
+          "observedAt" : "2025-10-24T09:29:15.979882700Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-0"
+        }, {
+          "value" : 40,
+          "observedAt" : "2026-01-22T09:29:15.979882700Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-1"
+        }, {
+          "value" : 35,
+          "observedAt" : "2026-04-22T09:29:15.979882700Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-2"
+        }, {
+          "value" : 30,
+          "observedAt" : "2026-07-21T09:29:15.979882700Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-3"
+        }, {
+          "value" : 25,
+          "observedAt" : "2026-10-19T09:29:15.979882700Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-4"
+        } ],
+        "acr" : [ {
+          "value" : 300,
+          "unit" : "mg/g",
+          "observedAt" : "2026-10-19T09:29:15.979882700Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-acr"
+        } ]
+      },
+      "excludedData" : [ ],
+      "dialysisStatus" : "VERIFIED_MAINTENANCE_HEMODIALYSIS",
+      "dialysisVerifiedAt" : "2026-10-19T09:29:15.979882700Z",
+      "maintenanceDialysis" : true,
+      "historyTruncated" : false,
+      "recentAdmission" : false,
+      "acuteReviewSignal" : false,
+      "creatinineSourceInvalid" : false,
+      "stage" : "G5D",
+      "sourceSnapshotId" : "cab7b57a-7a0c-4cb4-bbb7-7d5030fffd92",
+      "fingerprint" : "7b73abe42a6bc2ca87774468736ec9d25677a122a987dec28a0dfcdc66084715",
+      "monitoring" : [ {
+        "key" : "anemia",
+        "title" : "anemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 11.3,
+        "unit" : "g/dL"
+      }, {
+        "key" : "hyperkalemia",
+        "title" : "hyperkalemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 5.1,
+        "unit" : "mmol/L"
+      }, {
+        "key" : "dialysisAdequacy",
+        "title" : "dialysisAdequacy",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "renalDeterioration",
+        "title" : "renalDeterioration",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "cardiovascularMonitoring",
+        "title" : "cardiovascularMonitoring",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      } ]
+    },
+    "readiness" : {
+      "schemaVersion" : 1,
+      "ruleVersion" : "GOVCARE-CKD-OUTLOOK-1.1",
+      "assessedAt" : "2026-10-20T09:29:15.979882700Z",
+      "model" : {
+        "key" : "kfre_four_variable_nna",
+        "version" : "KFRE4-NNA-2016-GOVCARE-1.0",
+        "name" : "Four-variable KFRE",
+        "method" : "PUBLISHED_RISK_EQUATION",
+        "outcome" : "Kidney failure requiring dialysis or transplantation within the stated horizon",
+        "population" : "Adults with confirmed CKD G3–G5 who have not received kidney replacement therapy",
+        "calibration" : "Published non-North American calibration (2016); not calibrated to this hospital",
+        "externalValidation" : "Published multinational validation; implementation accuracy checked independently",
+        "localValidation" : "NOT_COMPLETED",
+        "deploymentStatus" : "RESEARCH_PREVIEW",
+        "riskUnit" : "PROBABILITY_0_1",
+        "reference" : "https://doi.org/10.1371/journal.pmed.1002955.s008",
+        "calculatorReference" : "https://kidneyfailurerisk.com/",
+        "horizonsYears" : [ 2, 5 ],
+        "confidenceInterval" : null,
+        "uncertainty" : "No individual prediction interval is supplied. Local calibration and competing mortality may affect interpretation; these are not survival probabilities.",
+        "inputPolicy" : "GovCare policy: age 18–120; eGFR >0 and <60; positive quantified urine ACR ≤100000 mg/g. Dated eGFR/ACR within 90 days and no more than 30 days apart. Verify CKD, equation sex variable, absence of all KRT, and stable context.",
+        "thresholdReference" : "KDIGO 2024 practice points 2.2.1–2.2.3; thresholds guide clinical review alongside other criteria."
+      },
+      "evidence" : {
+        "inputs" : {
+          "age" : {
+            "label" : "Age",
+            "unit" : "years",
+            "source" : "Patient date of birth",
+            "value" : 65,
+            "state" : "AVAILABLE"
+          },
+          "sex" : {
+            "label" : "Equation sex variable",
+            "source" : "Recorded demographic field; clinician confirmation required",
+            "recordedValue" : "Male",
+            "state" : "REQUIRES_CONFIRMATION",
+            "value" : "MALE"
+          },
+          "egfr" : {
+            "value" : 25,
+            "unit" : "mL/min/1.73m2",
+            "observedAt" : "2026-10-19T09:29:15.979882700Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-egfr",
+            "label" : "eGFR"
+          },
+          "acr" : {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.979882700Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr",
+            "label" : "Urine ACR"
+          }
+        },
+        "history" : {
+          "egfr" : [ {
+            "value" : 45,
+            "observedAt" : "2025-10-24T09:29:15.979882700Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-0"
+          }, {
+            "value" : 40,
+            "observedAt" : "2026-01-22T09:29:15.979882700Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-1"
+          }, {
+            "value" : 35,
+            "observedAt" : "2026-04-22T09:29:15.979882700Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-2"
+          }, {
+            "value" : 30,
+            "observedAt" : "2026-07-21T09:29:15.979882700Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-3"
+          }, {
+            "value" : 25,
+            "observedAt" : "2026-10-19T09:29:15.979882700Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-4"
+          } ],
+          "acr" : [ {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.979882700Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr"
+          } ]
+        },
+        "excludedData" : [ ],
+        "dialysisStatus" : "VERIFIED_MAINTENANCE_HEMODIALYSIS",
+        "dialysisVerifiedAt" : "2026-10-19T09:29:15.979882700Z",
+        "maintenanceDialysis" : true,
+        "historyTruncated" : false,
+        "recentAdmission" : false,
+        "acuteReviewSignal" : false,
+        "creatinineSourceInvalid" : false,
+        "stage" : "G5D",
+        "sourceSnapshotId" : "cab7b57a-7a0c-4cb4-bbb7-7d5030fffd92",
+        "fingerprint" : "7b73abe42a6bc2ca87774468736ec9d25677a122a987dec28a0dfcdc66084715",
+        "monitoring" : [ {
+          "key" : "anemia",
+          "title" : "anemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 11.3,
+          "unit" : "g/dL"
+        }, {
+          "key" : "hyperkalemia",
+          "title" : "hyperkalemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 5.1,
+          "unit" : "mmol/L"
+        }, {
+          "key" : "dialysisAdequacy",
+          "title" : "dialysisAdequacy",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "renalDeterioration",
+          "title" : "renalDeterioration",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "cardiovascularMonitoring",
+          "title" : "cardiovascularMonitoring",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        } ]
+      },
+      "learnedModel" : {
+        "schema_version" : "CDSS-SURVIVAL-1",
+        "status" : "INSUFFICIENT_LONG_TERM_OUTCOME_DATA",
+        "missing_fields" : [ "age", "censoring_reason", "ckd_confirmed", "clinically_stable", "death_date", "egfr", "event_source_id", "followup_end_date", "index_date", "kidney_failure_ascertainment_complete", "kidney_failure_date", "kidney_failure_event", "kidney_failure_type", "maintenance_dialysis_at_index", "mortality_ascertainment_complete", "predictors_observed_at", "prior_krt", "sex", "urine_acr_mg_g" ],
+        "reasons" : [ "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.", "Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.", "Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation." ],
+        "dataset_sha256" : "683e3ce49330922c91581e3f49896c611af0bc2da52abf1f9faea9567aff3da9",
+        "clinical_validation" : "NOT_COMPLETED",
+        "candidates" : {
+          "cox_elastic_net" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/cox_elastic_net.py"
+          },
+          "weibull_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/weibull_aft.py"
+          },
+          "random_survival_forest" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/random_survival_forest.py"
+          },
+          "extra_survival_trees" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/extra_survival_trees.py"
+          },
+          "gradient_boosting_survival" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/gradient_boosting_survival.py"
+          },
+          "xgboost_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/xgboost_aft.py"
+          },
+          "logistic_hazard" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/logistic_hazard.py"
+          }
+        },
+        "probability" : null,
+        "modelVersion" : null,
+        "curve" : null,
+        "method" : "NOT_INSTALLED",
+        "horizonYears" : 5,
+        "endpoint" : "First maintenance kidney replacement therapy",
+        "validationStatus" : "NOT_COMPLETED",
+        "unit" : "probability"
+      },
+      "twoYearRisk" : null,
+      "fiveYearRisk" : null,
+      "riskCategory" : null,
+      "missingInputs" : [ ],
+      "reasons" : [ "Kidney-failure initiation risk is not applicable: maintenance hemodialysis is already verified. Continue dialysis follow-up; no long-term dialysis outcome model is installed." ],
+      "completeness" : {
+        "available" : 4,
+        "required" : 4,
+        "percent" : 100,
+        "meaning" : "Presence of four equation inputs; separate from eligibility and validation"
+      },
+      "canCalculateAfterConfirmation" : false,
+      "status" : "NOT_APPLICABLE",
+      "eligibility" : "OUTSIDE_POPULATION",
+      "interpretation" : "Continue dialysis-specific monitoring and clinical planning. A future dialysis start is not a meaningful outcome for this context.",
+      "limitations" : [ "Local clinical validation is not completed; this integration is a research preview.", "No five-year eGFR, anemia, potassium, cardiovascular, dialysis adequacy or survival model is installed.", "Two- and five-year risks are separate event estimates, not annual rates or dates of dialysis.", "Current treatment, competing mortality and population calibration require clinician interpretation." ],
+      "resultType" : "INSUFFICIENT_EVIDENCE"
+    },
+    "assessment" : null,
+    "previousAssessments" : [ ]
+  },
+  "changed" : {
+    "patientId" : "00000000-0000-4000-8000-000000000001",
+    "hospitalId" : "00000000-0000-4000-8000-000000000002",
+    "generatedAt" : "2026-10-20T09:29:15.980882500Z",
+    "canWrite" : true,
+    "reportAssessmentId" : "e9a4c9f6-efa0-4130-8da0-ff734b11f96b",
+    "evidence" : {
+      "inputs" : {
+        "age" : {
+          "label" : "Age",
+          "unit" : "years",
+          "source" : "Patient date of birth",
+          "value" : 65,
+          "state" : "AVAILABLE"
+        },
+        "sex" : {
+          "label" : "Equation sex variable",
+          "source" : "Recorded demographic field; clinician confirmation required",
+          "recordedValue" : "Male",
+          "state" : "REQUIRES_CONFIRMATION",
+          "value" : "MALE"
+        },
+        "egfr" : {
+          "value" : 25,
+          "unit" : "mL/min/1.73m2",
+          "observedAt" : "2026-10-19T09:29:15.980882500Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-egfr",
+          "label" : "eGFR"
+        },
+        "acr" : {
+          "value" : 400,
+          "unit" : "mg/g",
+          "observedAt" : "2026-10-19T09:29:15.980882500Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-acr",
+          "label" : "Urine ACR"
+        }
+      },
+      "history" : {
+        "egfr" : [ {
+          "value" : 45,
+          "observedAt" : "2025-10-24T09:29:15.980882500Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-0"
+        }, {
+          "value" : 40,
+          "observedAt" : "2026-01-22T09:29:15.980882500Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-1"
+        }, {
+          "value" : 35,
+          "observedAt" : "2026-04-22T09:29:15.980882500Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-2"
+        }, {
+          "value" : 30,
+          "observedAt" : "2026-07-21T09:29:15.980882500Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-3"
+        }, {
+          "value" : 25,
+          "observedAt" : "2026-10-19T09:29:15.980882500Z",
+          "unit" : "mL/min/1.73m²",
+          "source" : "SYNTHETIC VERIFIED SOURCE",
+          "sourceId" : "synthetic-egfr-4"
+        } ],
+        "acr" : [ {
+          "value" : 300,
+          "unit" : "mg/g",
+          "observedAt" : "2026-10-19T09:29:15.980882500Z",
+          "state" : "AVAILABLE",
+          "source" : "VERIFIED_CLINICAL_OBSERVATION",
+          "sourceId" : "synthetic-acr"
+        } ]
+      },
+      "excludedData" : [ ],
+      "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+      "dialysisVerifiedAt" : null,
+      "maintenanceDialysis" : false,
+      "historyTruncated" : false,
+      "recentAdmission" : false,
+      "acuteReviewSignal" : false,
+      "creatinineSourceInvalid" : false,
+      "stage" : "G4",
+      "sourceSnapshotId" : "fd077ef1-31d4-46d9-b7bc-75ff8b8898ec",
+      "fingerprint" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "monitoring" : [ {
+        "key" : "anemia",
+        "title" : "anemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 11.3,
+        "unit" : "g/dL"
+      }, {
+        "key" : "hyperkalemia",
+        "title" : "hyperkalemia",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : 5.1,
+        "unit" : "mmol/L"
+      }, {
+        "key" : "dialysisAdequacy",
+        "title" : "dialysisAdequacy",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "renalDeterioration",
+        "title" : "renalDeterioration",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      }, {
+        "key" : "cardiovascularMonitoring",
+        "title" : "cardiovascularMonitoring",
+        "status" : "Current monitoring",
+        "longTermStatus" : "NOT_INSTALLED",
+        "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+        "currentValue" : null,
+        "unit" : ""
+      } ]
+    },
+    "readiness" : {
+      "schemaVersion" : 1,
+      "ruleVersion" : "GOVCARE-CKD-OUTLOOK-1.1",
+      "assessedAt" : "2026-10-20T09:29:15.980882500Z",
+      "model" : {
+        "key" : "kfre_four_variable_nna",
+        "version" : "KFRE4-NNA-2016-GOVCARE-1.0",
+        "name" : "Four-variable KFRE",
+        "method" : "PUBLISHED_RISK_EQUATION",
+        "outcome" : "Kidney failure requiring dialysis or transplantation within the stated horizon",
+        "population" : "Adults with confirmed CKD G3–G5 who have not received kidney replacement therapy",
+        "calibration" : "Published non-North American calibration (2016); not calibrated to this hospital",
+        "externalValidation" : "Published multinational validation; implementation accuracy checked independently",
+        "localValidation" : "NOT_COMPLETED",
+        "deploymentStatus" : "RESEARCH_PREVIEW",
+        "riskUnit" : "PROBABILITY_0_1",
+        "reference" : "https://doi.org/10.1371/journal.pmed.1002955.s008",
+        "calculatorReference" : "https://kidneyfailurerisk.com/",
+        "horizonsYears" : [ 2, 5 ],
+        "confidenceInterval" : null,
+        "uncertainty" : "No individual prediction interval is supplied. Local calibration and competing mortality may affect interpretation; these are not survival probabilities.",
+        "inputPolicy" : "GovCare policy: age 18–120; eGFR >0 and <60; positive quantified urine ACR ≤100000 mg/g. Dated eGFR/ACR within 90 days and no more than 30 days apart. Verify CKD, equation sex variable, absence of all KRT, and stable context.",
+        "thresholdReference" : "KDIGO 2024 practice points 2.2.1–2.2.3; thresholds guide clinical review alongside other criteria."
+      },
+      "evidence" : {
+        "inputs" : {
+          "age" : {
+            "label" : "Age",
+            "unit" : "years",
+            "source" : "Patient date of birth",
+            "value" : 65,
+            "state" : "AVAILABLE"
+          },
+          "sex" : {
+            "label" : "Equation sex variable",
+            "source" : "Recorded demographic field; clinician confirmation required",
+            "recordedValue" : "Male",
+            "state" : "REQUIRES_CONFIRMATION",
+            "value" : "MALE"
+          },
+          "egfr" : {
+            "value" : 25,
+            "unit" : "mL/min/1.73m2",
+            "observedAt" : "2026-10-19T09:29:15.980882500Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-egfr",
+            "label" : "eGFR"
+          },
+          "acr" : {
+            "value" : 400,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.980882500Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr",
+            "label" : "Urine ACR"
+          }
+        },
+        "history" : {
+          "egfr" : [ {
+            "value" : 45,
+            "observedAt" : "2025-10-24T09:29:15.980882500Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-0"
+          }, {
+            "value" : 40,
+            "observedAt" : "2026-01-22T09:29:15.980882500Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-1"
+          }, {
+            "value" : 35,
+            "observedAt" : "2026-04-22T09:29:15.980882500Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-2"
+          }, {
+            "value" : 30,
+            "observedAt" : "2026-07-21T09:29:15.980882500Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-3"
+          }, {
+            "value" : 25,
+            "observedAt" : "2026-10-19T09:29:15.980882500Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-4"
+          } ],
+          "acr" : [ {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.980882500Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr"
+          } ]
+        },
+        "excludedData" : [ ],
+        "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+        "dialysisVerifiedAt" : null,
+        "maintenanceDialysis" : false,
+        "historyTruncated" : false,
+        "recentAdmission" : false,
+        "acuteReviewSignal" : false,
+        "creatinineSourceInvalid" : false,
+        "stage" : "G4",
+        "sourceSnapshotId" : "fd077ef1-31d4-46d9-b7bc-75ff8b8898ec",
+        "fingerprint" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "monitoring" : [ {
+          "key" : "anemia",
+          "title" : "anemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 11.3,
+          "unit" : "g/dL"
+        }, {
+          "key" : "hyperkalemia",
+          "title" : "hyperkalemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 5.1,
+          "unit" : "mmol/L"
+        }, {
+          "key" : "dialysisAdequacy",
+          "title" : "dialysisAdequacy",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "renalDeterioration",
+          "title" : "renalDeterioration",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "cardiovascularMonitoring",
+          "title" : "cardiovascularMonitoring",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        } ]
+      },
+      "learnedModel" : {
+        "schema_version" : "CDSS-SURVIVAL-1",
+        "status" : "INSUFFICIENT_LONG_TERM_OUTCOME_DATA",
+        "missing_fields" : [ "age", "censoring_reason", "ckd_confirmed", "clinically_stable", "death_date", "egfr", "event_source_id", "followup_end_date", "index_date", "kidney_failure_ascertainment_complete", "kidney_failure_date", "kidney_failure_event", "kidney_failure_type", "maintenance_dialysis_at_index", "mortality_ascertainment_complete", "predictors_observed_at", "prior_krt", "sex", "urine_acr_mg_g" ],
+        "reasons" : [ "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.", "Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.", "Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation." ],
+        "dataset_sha256" : "683e3ce49330922c91581e3f49896c611af0bc2da52abf1f9faea9567aff3da9",
+        "clinical_validation" : "NOT_COMPLETED",
+        "candidates" : {
+          "cox_elastic_net" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/cox_elastic_net.py"
+          },
+          "weibull_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/weibull_aft.py"
+          },
+          "random_survival_forest" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/random_survival_forest.py"
+          },
+          "extra_survival_trees" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/extra_survival_trees.py"
+          },
+          "gradient_boosting_survival" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/gradient_boosting_survival.py"
+          },
+          "xgboost_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/xgboost_aft.py"
+          },
+          "logistic_hazard" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/logistic_hazard.py"
+          }
+        },
+        "probability" : null,
+        "modelVersion" : null,
+        "curve" : null,
+        "method" : "NOT_INSTALLED",
+        "horizonYears" : 5,
+        "endpoint" : "First maintenance kidney replacement therapy",
+        "validationStatus" : "NOT_COMPLETED",
+        "unit" : "probability"
+      },
+      "twoYearRisk" : null,
+      "fiveYearRisk" : null,
+      "riskCategory" : null,
+      "missingInputs" : [ ],
+      "reasons" : [ "Confirm chronic CKD, the equation sex variable, absence of any previous/current kidney replacement therapy, and stable clinical context." ],
+      "completeness" : {
+        "available" : 4,
+        "required" : 4,
+        "percent" : 100,
+        "meaning" : "Presence of four equation inputs; separate from eligibility and validation"
+      },
+      "canCalculateAfterConfirmation" : true,
+      "status" : "CLINICAL_CONTEXT_REQUIRED",
+      "eligibility" : "CLINICIAN_CONFIRMATION_REQUIRED",
+      "interpretation" : "A five-year probability is not available from the current eligible evidence and clinical confirmation.",
+      "limitations" : [ "Local clinical validation is not completed; this integration is a research preview.", "No five-year eGFR, anemia, potassium, cardiovascular, dialysis adequacy or survival model is installed.", "Two- and five-year risks are separate event estimates, not annual rates or dates of dialysis.", "Current treatment, competing mortality and population calibration require clinician interpretation." ],
+      "resultType" : "INSUFFICIENT_EVIDENCE"
+    },
+    "assessment" : {
+      "schemaVersion" : 1,
+      "ruleVersion" : "GOVCARE-CKD-OUTLOOK-1.1",
+      "assessedAt" : "2026-10-20T09:29:15.980882500Z",
+      "model" : {
+        "key" : "kfre_four_variable_nna",
+        "version" : "KFRE4-NNA-2016-GOVCARE-1.0",
+        "name" : "Four-variable KFRE",
+        "method" : "PUBLISHED_RISK_EQUATION",
+        "outcome" : "Kidney failure requiring dialysis or transplantation within the stated horizon",
+        "population" : "Adults with confirmed CKD G3–G5 who have not received kidney replacement therapy",
+        "calibration" : "Published non-North American calibration (2016); not calibrated to this hospital",
+        "externalValidation" : "Published multinational validation; implementation accuracy checked independently",
+        "localValidation" : "NOT_COMPLETED",
+        "deploymentStatus" : "RESEARCH_PREVIEW",
+        "riskUnit" : "PROBABILITY_0_1",
+        "reference" : "https://doi.org/10.1371/journal.pmed.1002955.s008",
+        "calculatorReference" : "https://kidneyfailurerisk.com/",
+        "horizonsYears" : [ 2, 5 ],
+        "confidenceInterval" : null,
+        "uncertainty" : "No individual prediction interval is supplied. Local calibration and competing mortality may affect interpretation; these are not survival probabilities.",
+        "inputPolicy" : "GovCare policy: age 18–120; eGFR >0 and <60; positive quantified urine ACR ≤100000 mg/g. Dated eGFR/ACR within 90 days and no more than 30 days apart. Verify CKD, equation sex variable, absence of all KRT, and stable context.",
+        "thresholdReference" : "KDIGO 2024 practice points 2.2.1–2.2.3; thresholds guide clinical review alongside other criteria."
+      },
+      "evidence" : {
+        "inputs" : {
+          "age" : {
+            "label" : "Age",
+            "unit" : "years",
+            "source" : "Patient date of birth",
+            "value" : 65,
+            "state" : "AVAILABLE"
+          },
+          "sex" : {
+            "label" : "Equation sex variable",
+            "source" : "Clinician-confirmed equation variable",
+            "recordedValue" : "Male",
+            "state" : "CLINICIAN_CONFIRMED",
+            "value" : "MALE",
+            "observedAt" : "2026-10-20T09:29:15.980882500Z"
+          },
+          "egfr" : {
+            "value" : 25,
+            "unit" : "mL/min/1.73m2",
+            "observedAt" : "2026-10-19T09:29:15.980882500Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-egfr",
+            "label" : "eGFR"
+          },
+          "acr" : {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.980882500Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr",
+            "label" : "Urine ACR"
+          }
+        },
+        "history" : {
+          "egfr" : [ {
+            "value" : 45,
+            "observedAt" : "2025-10-24T09:29:15.980882500Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-0"
+          }, {
+            "value" : 40,
+            "observedAt" : "2026-01-22T09:29:15.980882500Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-1"
+          }, {
+            "value" : 35,
+            "observedAt" : "2026-04-22T09:29:15.980882500Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-2"
+          }, {
+            "value" : 30,
+            "observedAt" : "2026-07-21T09:29:15.980882500Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-3"
+          }, {
+            "value" : 25,
+            "observedAt" : "2026-10-19T09:29:15.980882500Z",
+            "unit" : "mL/min/1.73m²",
+            "source" : "SYNTHETIC VERIFIED SOURCE",
+            "sourceId" : "synthetic-egfr-4"
+          } ],
+          "acr" : [ {
+            "value" : 300,
+            "unit" : "mg/g",
+            "observedAt" : "2026-10-19T09:29:15.980882500Z",
+            "state" : "AVAILABLE",
+            "source" : "VERIFIED_CLINICAL_OBSERVATION",
+            "sourceId" : "synthetic-acr"
+          } ]
+        },
+        "excludedData" : [ ],
+        "dialysisStatus" : "NOT_ON_MAINTENANCE_HD",
+        "dialysisVerifiedAt" : null,
+        "maintenanceDialysis" : false,
+        "historyTruncated" : false,
+        "recentAdmission" : false,
+        "acuteReviewSignal" : false,
+        "creatinineSourceInvalid" : false,
+        "stage" : "G4",
+        "sourceSnapshotId" : "fd077ef1-31d4-46d9-b7bc-75ff8b8898ec",
+        "fingerprint" : "1a117e1be6ccfa51c4d8c46b16fcffc351d4dc71f435eb617ca96f60b59ed7d8",
+        "monitoring" : [ {
+          "key" : "anemia",
+          "title" : "anemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 11.3,
+          "unit" : "g/dL"
+        }, {
+          "key" : "hyperkalemia",
+          "title" : "hyperkalemia",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : 5.1,
+          "unit" : "mmol/L"
+        }, {
+          "key" : "dialysisAdequacy",
+          "title" : "dialysisAdequacy",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current monitoring; eligible HD research targets the next 14–62-day observation (+30-day display anchor).",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "renalDeterioration",
+          "title" : "renalDeterioration",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        }, {
+          "key" : "cardiovascularMonitoring",
+          "title" : "cardiovascularMonitoring",
+          "status" : "Current monitoring",
+          "longTermStatus" : "NOT_INSTALLED",
+          "horizon" : "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon" : "Current surveillance; no validated future-event model installed.",
+          "currentValue" : null,
+          "unit" : ""
+        } ]
+      },
+      "learnedModel" : {
+        "schema_version" : "CDSS-SURVIVAL-1",
+        "status" : "INSUFFICIENT_LONG_TERM_OUTCOME_DATA",
+        "missing_fields" : [ "age", "censoring_reason", "ckd_confirmed", "clinically_stable", "death_date", "egfr", "event_source_id", "followup_end_date", "index_date", "kidney_failure_ascertainment_complete", "kidney_failure_date", "kidney_failure_event", "kidney_failure_type", "maintenance_dialysis_at_index", "mortality_ascertainment_complete", "predictors_observed_at", "prior_krt", "sex", "urine_acr_mg_g" ],
+        "reasons" : [ "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.", "Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.", "Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation." ],
+        "dataset_sha256" : "683e3ce49330922c91581e3f49896c611af0bc2da52abf1f9faea9567aff3da9",
+        "clinical_validation" : "NOT_COMPLETED",
+        "candidates" : {
+          "cox_elastic_net" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/cox_elastic_net.py"
+          },
+          "weibull_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/weibull_aft.py"
+          },
+          "random_survival_forest" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/random_survival_forest.py"
+          },
+          "extra_survival_trees" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/extra_survival_trees.py"
+          },
+          "gradient_boosting_survival" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/gradient_boosting_survival.py"
+          },
+          "xgboost_aft" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/xgboost_aft.py"
+          },
+          "logistic_hazard" : {
+            "status" : "BLOCKED_MISSING_ENDPOINT",
+            "registered" : true,
+            "trained" : false,
+            "evaluated" : false,
+            "served" : false,
+            "reason" : "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+            "module" : "training/algorithms/survival/logistic_hazard.py"
+          }
+        },
+        "probability" : null,
+        "modelVersion" : null,
+        "curve" : null,
+        "method" : "NOT_INSTALLED",
+        "horizonYears" : 5,
+        "endpoint" : "First maintenance kidney replacement therapy",
+        "validationStatus" : "NOT_COMPLETED",
+        "unit" : "probability"
+      },
+      "twoYearRisk" : 0.09011469495037817,
+      "fiveYearRisk" : 0.30627437347101205,
+      "riskCategory" : "NEPHROLOGY_REVIEW",
+      "missingInputs" : [ ],
+      "reasons" : [ ],
+      "completeness" : {
+        "available" : 4,
+        "required" : 4,
+        "percent" : 100,
+        "meaning" : "Presence of four equation inputs; separate from eligibility and validation"
+      },
+      "canCalculateAfterConfirmation" : true,
+      "status" : "AVAILABLE",
+      "eligibility" : "CLINICIAN_CONFIRMED",
+      "confirmation" : {
+        "sexForEquation" : "MALE",
+        "confirmedChronicCkd" : true,
+        "noKidneyReplacementTherapy" : true,
+        "clinicallyStable" : true,
+        "sourceNote" : "Synthetic verified clinical context"
+      },
+      "interpretation" : "Published equation estimate of treated kidney failure within two and five years. Clinical events, future laboratory values and survival are not determined by this estimate.",
+      "limitations" : [ "Local clinical validation is not completed; this integration is a research preview.", "No five-year eGFR, anemia, potassium, cardiovascular, dialysis adequacy or survival model is installed.", "Two- and five-year risks are separate event estimates, not annual rates or dates of dialysis.", "Current treatment, competing mortality and population calibration require clinician interpretation." ],
+      "resultType" : "PUBLISHED_EQUATION_ESTIMATE",
+      "id" : "0b814d43-d3c3-4b3a-9d72-bd018c454579",
+      "patientId" : "00000000-0000-4000-8000-000000000001",
+      "hospitalId" : "00000000-0000-4000-8000-000000000002",
+      "evidenceFingerprint" : "1a117e1be6ccfa51c4d8c46b16fcffc351d4dc71f435eb617ca96f60b59ed7d8",
+      "reviewState" : "ACCEPT",
+      "reviewVersion" : 1,
+      "review" : {
+        "reason" : "Synthetic operational clinical review",
+        "clinical_note" : "Software demonstration only; not a clinical subject.",
+        "modified_interpretation" : null,
+        "reviewedAt" : "2026-10-20T09:29:15.980882500Z",
+        "milestones" : [ {
+          "year" : 1,
+          "title" : "Review verified renal measurements and the individualized follow-up interval"
+        } ]
+      }
+    },
+    "previousAssessments" : [ {
+      "id" : "0b814d43-d3c3-4b3a-9d72-bd018c454579",
+      "assessedAt" : "2026-10-20T09:29:15.980882500Z",
+      "status" : "AVAILABLE",
+      "twoYearRisk" : 0.09011469495037817,
+      "fiveYearRisk" : 0.30627437347101205,
+      "evidenceFingerprint" : "1a117e1be6ccfa51c4d8c46b16fcffc351d4dc71f435eb617ca96f60b59ed7d8"
+    }, {
+      "id" : "cdc0ba5e-f7a4-4c4f-b493-cf9fd7caae96",
+      "assessedAt" : "2026-07-22T09:29:15.980882500Z",
+      "status" : "AVAILABLE",
+      "twoYearRisk" : 0.07,
+      "fiveYearRisk" : 0.25,
+      "evidenceFingerprint" : "1a117e1be6ccfa51c4d8c46b16fcffc351d4dc71f435eb617ca96f60b59ed7d8"
+    } ]
+  },
+  "scenarioReference" : {
+    "hypothetical" : true,
+    "persisted" : false,
+    "snapshotId" : "d07703e7-327b-4fe6-93db-1c11162c0e31",
+    "twoYearRisk" : 0.05975920408213444,
+    "fiveYearRisk" : 0.21227221514131694,
+    "label" : "Hypothetical input sensitivity; not a treatment effect",
+    "recordedAsOf" : "2026-10-20T09:29:15.976256100Z",
+    "assumptions" : {
+      "egfr" : 30,
+      "acrMgG" : 400
+    }
+  }
+}

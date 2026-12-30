@@ -1,0 +1,50 @@
+25.5
+25.8
+26.2
+26.5
+2026-10-19 2026-10-21
+BUN - SERUM | latest verified: 26 mg/dL 
+Collection dates: 2026-10-20 UTC | 1 recorded observations | Y-axis: mg/dL 
+Single measured point. No measured trend established. 
+ 
+Recorded value Collection time (UTC) Evidence source
+26 mg/dL 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+Clinical Data Sources - excluded values
+Source record Excluded measurements Reason
+CKD ASSESSMENT
+5a1b2376-2076-4059-b51f-bd
+8565d3d677
+23 Oct 2026, 01:16:03.706
+UTC
+creatinine, eGFR, acr, potassium,
+Hemoglobin, BUN
+SOURCE NOT VERIFIED
+CLINICIAN ENTERED
+37db4a03-22f9-497a-8280-239
+d706117e7
+20 Oct 2026, 03:00:00 UTC
+potassium DUPLICATE SOURCE RESULT
+CLINICIAN ENTERED
+3d438e61-430f-49fa-bd4c-32e
+b367a78f3
+20 Oct 2026, 03:00:00 UTC
+eGFR DUPLICATE SOURCE RESULT
+CLINICIAN ENTERED
+8205b03d-f4f2-4d57-9762-d02
+7de327995
+20 Oct 2026, 03:00:00 UTC
+acr DUPLICATE SOURCE RESULT
+CLINICIAN ENTERED
+91b4bcd2-87e6-4c9a-8784-01
+8a2889c349
+20 Oct 2026, 03:00:00 UTC
+creatinine DUPLICATE SOURCE RESULT
+CLINICIAN ENTERED
+b2872ee2-821a-44bf-8870-8a1
+32fdbedeb
+20 Oct 2026, 03:00:00 UTC
+BUN DUPLICATE SOURCE RESULT
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 15
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

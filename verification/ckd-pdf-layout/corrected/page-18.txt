@@ -1,0 +1,19 @@
+Clinician review context: AWAITING_REVIEW. Stored forecast reviews and model limitations remain in the clinical
+evidence section. 
+Source record Excluded measurements Reason
+22 Oct 2026, 07:16:02.949
+UTC
+FHIR OBSERVATION
+synthetic-d1ae4596-6a35-4c1d
+-b6e0-8bd789cc29f2
+23 Sep 2026, 07:16:02.949
+UTC
+creatinine SOURCE NOT VERIFIED
+FHIR OBSERVATION
+synthetic-527851b4-aab8-4ad
+2-bed3-0fdaa6e3a2d7
+22 Oct 2026, 07:16:02.72 UTC
+Hemoglobin SOURCE NOT VERIFIED
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 18
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

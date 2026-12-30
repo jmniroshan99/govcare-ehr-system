@@ -1,0 +1,16 @@
+{
+  "scope": "Read-only aggregate counts across the local database; no patient identifiers or measurements exported.",
+  "sourceCounts": {
+    "renal_verified_sessions": 0,
+    "ckd_assessments": 41,
+    "clinical_features": 41,
+    "clinical_observations": 748,
+    "clinical_observations_without_collection_date": 726,
+    "verified_manual_entries": 0,
+    "lab_results": 18,
+    "lab_results_with_verified_collection": 1,
+    "cbc_reports": 0,
+    "cbc_with_verified_collection": 0,
+    "fhir_observations": 284
+  }
+}

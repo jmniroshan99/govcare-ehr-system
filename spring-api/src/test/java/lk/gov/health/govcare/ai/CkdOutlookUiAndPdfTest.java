@@ -48,11 +48,18 @@ class CkdOutlookUiAndPdfTest {
         }
         return out;
     }
-    @Test void exportedPdfUsesTheStoredSnapshotAndPreservesTheExistingReport() throws Exception {
+    @Test void concisePdfShowsSavedOutlookAndPreservesItsFullSource() throws Exception {
         var data=fixture("available");var snapshot=data.path("assessment");
         var row=new HashMap<String,Object>();row.put("patient_id",PATIENT.toString());row.put("patient_no","SYNTHETIC-OUTLOOK-QA");row.put("full_name","SYNTHETIC SOFTWARE DEMONSTRATION - NOT A CLINICAL RECORD");row.put("probability",.32);row.put("confidence",.8);row.put("risk_category","MODERATE");row.put("model_version","SOFTWARE-QA");row.put("created_at",Instant.now().toString());
         byte[] bytes=CkdAssessmentReportService.pdf(row,List.of(),List.of(),List.of(),UUID.randomUUID(),null,Map.of(),List.of(),null,null,snapshot);
-        try(var pdf=Loader.loadPDF(bytes)){String text=new PDFTextStripper().getText(pdf);assertTrue(text.contains("FIVE-YEAR CKD OUTLOOK"));assertTrue(text.contains("30.63%"));assertTrue(text.contains("9.01%"));assertTrue(text.contains("NOT COMPLETED"));assertTrue(text.contains("Observed kidney history"));assertTrue(text.contains("individualized follow-up interval"));assertTrue(text.contains("CKD RISK SUMMARY"));assertTrue(text.contains("No inference was performed"));assertFalse(text.contains("Projected eGFR in five years"));}
+        try(var pdf=Loader.loadPDF(bytes)){
+            String text=CkdPdfTestSupport.concise(pdf);
+            CkdPdfTestSupport.assertSourceEquals(snapshot,CkdPdfTestSupport.source(pdf).path("outlookSnapshot"));
+            assertTrue(text.contains("30.63%"),"Saved five-year risk remains visible");
+            assertTrue(text.contains("9.01%"),"Saved two-year risk remains visible");
+            assertTrue(text.contains("Review verified renal measurements"),"Saved follow-up action is summarized");
+            assertFalse(text.contains("Projected eGFR in five years"));
+        }
         String output=System.getProperty("govcare.outlook.fixtureDir");
         if(output!=null){Path folder=Path.of(output);Files.createDirectories(folder);Files.write(folder.resolve("GovCare_V54_Synthetic_Five_Year_Outlook.pdf"),bytes);}
     }

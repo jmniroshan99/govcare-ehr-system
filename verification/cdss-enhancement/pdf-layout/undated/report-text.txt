@@ -1,0 +1,311 @@
+GOVCARE EHR
+CKD AI CLINICAL DECISION SUPPORT REPORT
+Clinical decision support only - clinician review required
+  
+PATIENT & REPORT DETAILS 
+  
+CKD RISK SUMMARY 
+  
+CKD CLASSIFICATION & CLINICAL CODING 
+ 
+A single eGFR result does not independently establish chronic kidney disease or chronicity. N18.6 (ESRD) is not inferred from eGFR alone.
+ 
+  
+RENAL & ASSOCIATED FINDINGS 
+Patient Operational software QA; not a clinical subject
+Patient number OPERATIONAL-FEATURE-QA
+DOB Not recorded
+Sex Not recorded
+Assessment ID 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Assessment time Not recorded
+Hospital Not recorded
+Department Not recorded
+Clinician / operator Not recorded
+Model Software verification only
+Predicted CKD risk
+N/A
+Risk category
+N/A
+AI confidence
+N/A
+Suggested CKD classification Unable to classify
+G category Not assigned
+Suggested ICD code Not assigned
+Clinical description Not assigned
+Terminology system Not assigned
+Basis Reviewed eGFR unavailable
+Coding status AI-assisted suggestion
+Confirmation Clinician confirmation required
+○ G1 ○ G2 ○ G3a ○ G3b ○ G4 ○ G5
+Parameter Result Unit Source
+eGFR 35.0 mL/min/1.73m² MANUAL
+Serum creatinine 2.0 mg/dL MANUAL
+Urine albumin/creatinine ratio (ACR) 420.0 mg/g MANUAL
+Urine protein 2.0 mg/dL MANUAL
+Systolic blood pressure 148.0 mmHg MANUAL
+GovCare EHR · CKD Clinical Decision Support · Patient: OPERATIONAL-FEATURE-QA Assessment: 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e · Page 1
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+Diastolic blood pressure 92.0 mmHg MANUAL
+HbA1c 7.1 % MANUAL
+Serum potassium 5.8 mmol/L MANUAL
+Hemoglobin 9.8 g/dL MANUAL
+GovCare EHR · CKD Clinical Decision Support · Patient: OPERATIONAL-FEATURE-QA Assessment: 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e · Page 2
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+CKD Related Clinical Intelligence Summary 
+Source evidence, monitoring status and next clinical actions
+Assessment-linked snapshot: 410ec0e6-fba7-4ab7-81a7-081c5288a10f 
+Evaluated: 20 Oct 2026, 10:43 UTC 
+ 
+ 
+Data completeness is not diagnostic certainty, forecast eligibility or disease probability. No inference is run during export.
+Anemia Monitoring
+Monitoring status: Source review recommended
+Current Hb: 9.8 g/dL
+Measurement date: Undated snapshot; verify date
+Monitoring inputs: 100% available (1/1)
+Listed monitoring inputs recorded.
+Extended workup: CBC / iron-study sources (PCV, RBC count,
+ferritin, iron profile) are not linked.
+AI explanation / clinical rule: Hemoglobin 9.80 g/dL; configured
+bands: <10, 10-12 inclusive, >12. These are monitoring bands, not
+universal normal ranges or an anemia diagnosis.
+Research prediction: Eligible dialysis context not verified
+Clinical action: Add historical Hb result
+Clinician notes: No notes stored for this module snapshot.
+Hyperkalemia Risk Monitoring
+Monitoring status: Source review recommended
+Current potassium: 5.8 mmol/L
+Measurement date: Undated snapshot; verify date
+Monitoring inputs: 100% available (1/1)
+Listed monitoring inputs recorded.
+AI explanation / clinical rule: Serum potassium 5.80 mmol/L;
+configured bands: <5.0, 5.0-5.5 inclusive, >5.5.
+Research prediction: Eligible dialysis context not verified
+Clinical action: Add historical potassium result
+Clinician notes: No notes stored for this module snapshot.
+Dialysis Effectiveness Monitoring
+Monitoring status: Data required
+URR: Not calculated
+Monitoring inputs: 0% available (0/3)
+Clinical indicators: Source measurements required
+Missing information: Pre-HD Urea; Post-HD Urea; Dialysis date
+AI explanation / clinical rule: Insufficient source evidence for
+interpretation.
+URR = ((Pre-HD urea - Post-HD urea) / Pre-HD urea) x 100
+Research prediction: Eligible dialysis context not verified
+Clinical action: Add dialysis-session data
+Clinician notes: No notes stored for this module snapshot.
+Renal Function Progression
+Monitoring status: Verify measurement date
+Monitoring inputs: 25% available (1/4)
+Clinical indicators: Serum Creatinine 2 mg/dL
+Missing information: Previous creatinine; Current creatinine
+measurement date; Previous creatinine measurement date
+AI explanation / clinical rule: Insufficient source evidence for
+interpretation.
+Clinical action: Add baseline creatinine history
+Clinician notes: No notes stored for this module snapshot.
+CKD Cardiovascular Monitoring
+Monitoring status: Surveillance recommended
+Risk not estimated
+Monitoring inputs: 80% available (4/5)
+Clinical indicators: Systolic Blood Pressure 148 mmHg; Diastolic
+Blood Pressure 92 mmHg; Serum Potassium 5.8 mmol/L; Serum
+Creatinine 2 mg/dL; Age 56 years
+Missing information: Clinical diabetes status
+AI explanation / clinical rule: The dashboard presents actual blood
+pressure, potassium, creatinine and age when available, with their
+source dates.
+Diabetes context: Unconfirmed
+Prediction readiness: cardiovascular model unavailable; factor
+completeness is not a risk probability.
+Clinical action: Review cardiovascular factors
+Clinician notes: Review / record findings in the existing patient
+clinical record.
+Why this result?
+Interpret recorded creatinine, eGFR, potassium and
+hemoglobin with their actual source dates. Arrows and
+trends require repeated dated observations. Missing values
+do not imply low risk.
+Clinical monitoring uses transparent existing measurement
+rules. Research forecasts remain separately gated.
+Detailed source evidence, model information, limitations
+and stored clinician reviews follow.
+GovCare EHR · CKD Clinical Decision Support · Patient: OPERATIONAL-FEATURE-QA Assessment: 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e · Page 3
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+CKD-RELATED CLINICAL RISKS & PREDICTIVE INTELLIGENCE 
+Sri Lankan Longitudinal Renal & Hemodialysis Data
+Saved snapshot: 410ec0e6-fba7-4ab7-81a7-081c5288a10f | Evaluated 2026-10-20T10:43:39.876245400Z. Export reads saved clinical evidence; no inference is
+performed.
+ 
+Clinical Decision Support / Research Use. Outputs require clinician interpretation. Research-model outputs are not independently
+validated diagnoses.
+Prediction generated from available clinical measurements. Longitudinal forecasting requires repeated dated observations. Clinical data readiness
+is input completeness, not diagnostic certainty or disease probability. 
+SIX-MODULE EVIDENCE & CLINICIAN REVIEW  
+CKD Progression / Renal Trajectory 
+CALCULATED - High CKD progression monitoring signal
+Mapping rule: GOVCARE-CKD-FEATURE-MAPPING-1.1 | Transparent snapshot monitoring rule
+Qualitative measurement-based monitoring band; no future-event probability or forecast horizon is estimated.
+Single clinical snapshot available. Longitudinal trend requires previous dated observations.
+Monitoring inputs: 89% available | 8/9 parameters | Missing: 1
+GovCare qualitative eGFR/ACR grid: High if eGFR <45, ACR >300, or eGFR <60 with ACR ≥30; Moderate if eGFR <60 or ACR ≥30; Low requires eGFR ≥60 AND
+ACR <30. Categories condense high/very-high monitoring; not a validated progression model.
+Serum Creatinine: 2 mg/dL | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+eGFR: 35 mL/min/1.73m² | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Protein in urine: 2 mg/dL | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Urine ACR: 420 mg/g | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Age: 56 years | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Systolic Blood Pressure: 148 mmHg | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Diastolic Blood Pressure: 92 mmHg | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+HbA1c: 7.1 % | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Clinical recommendations
+Clinician review of eGFR, ACR, urine findings and renal chronicity; obtain previous dated observations for longitudinal forecasting.
+Why: Reduced eGFR: 35.00 mL/min/1.73 m2.
+Why: Elevated ACR: 420.00 mg/g.
+Why: Serum creatinine: 2.00 mg/dL; interpret against the patient's source reference range.
+Why: HbA1c / glucose are supporting glycemic measurements; a diabetes diagnosis is not inferred.
+Available: Serum Creatinine | 1/1 | 2.00 mg/dL; undated snapshot only
+Available: eGFR | 1/1 | 35.00 mL/min/1.73m²; undated snapshot only
+Available: Protein in urine | 1/1 | 2.00 mg/dL; undated snapshot only
+Available: Urine ACR | 1/1 | 420.00 mg/g; undated snapshot only
+Available: Age | 1/1 | 56.00 years; undated snapshot only
+Available: Systolic Blood Pressure | 1/1 | 148.00 mmHg; undated snapshot only
+Available: Diastolic Blood Pressure | 1/1 | 92.00 mmHg; undated snapshot only
+Needs review / data: Fasting Blood Sugar | 0/1 | No recorded value
+Available: HbA1c | 1/1 | 7.10 %; undated snapshot only
+Next action: Add historical laboratory data
+Directions compare the two latest valid values per domain using a 1% neutral band; this is not a prognosis or a G1-to-G5 forecast.
+Dialysis timing, clinical context and measurement uncertainty require clinician interpretation.
+Clinical feature sources: 1 | Separately stored renal / HD observations: 0 | Reliability: INSUFFICIENT | Horizon: No probability horizon | Last run: Not recorded  
+Kidney Failure / G5D 
+CALCULATED - Kidney failure risk indicator calculated
+Mapping rule: GOVCARE-CKD-FEATURE-MAPPING-1.1 | Clinical evidence / monitoring rule
+High monitoring signal requires eGFR <15 or verified chronic dialysis; creatinine alone cannot establish G5D.
+Dialysis verification required
+Monitoring inputs: 80% available | 4/5 parameters | Missing: 1
+eGFR: 35 mL/min/1.73m² | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Serum Creatinine: 2 mg/dL | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Protein in urine: 2 mg/dL | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Urine ACR: 420 mg/g | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Clinical recommendations
+Review renal function and chronicity; verify dialysis status before G5D labeling or maintenance-HD model use.
+Why: eGFR 35.00 mL/min/1.73 m2 does not meet the <15 high-signal threshold.
+Available: eGFR | 1/1 | 35.00 mL/min/1.73m²; undated snapshot only
+Available: Serum Creatinine | 1/1 | 2.00 mg/dL; undated snapshot only
+Available: Protein in urine | 1/1 | 2.00 mg/dL; undated snapshot only
+Available: Urine ACR | 1/1 | 420.00 mg/g; undated snapshot only
+GovCare EHR · CKD Clinical Decision Support · Patient: OPERATIONAL-FEATURE-QA Assessment: 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e · Page 4
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+Needs review / data: Verified dialysis status | 0/1 | Dialysis verification required
+Next action: Verify dialysis status
+High creatinine alone does not establish G5D. This card reports recorded clinical evidence, not a diagnosis generated by AI.
+No 2-year or 5-year kidney-failure probability is calculated.
+Clinical feature sources: 1 | Separately stored renal / HD observations: 0 | Reliability: INSUFFICIENT | Horizon: No probability horizon | Last run: Not recorded  
+Hyperkalemia Monitoring 
+CALCULATED - High potassium monitoring signal
+Mapping rule: GOVCARE-CKD-FEATURE-MAPPING-1.1 | Current potassium monitoring rule
+Current measurement monitoring is independent of the maintenance-HD research forecast. The low band does not exclude hypokalemia or other abnormalities.
+Monitoring inputs: 100% available | 1/1 parameters | Missing: 0
+Serum Potassium: 5.8 mmol/L | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Clinical recommendations
+Review measured potassium with the clinician, source quality, medications and sampling context; use true paired pre/post-HD samples when available.
+Why: Serum potassium 5.80 mmol/L; configured bands: <5.0, 5.0-5.5 inclusive, >5.5.
+Available: Serum Potassium | 1/1 | 5.80 mmol/L; undated snapshot only
+Next action: Add historical potassium result
+Research outputs require clinician interpretation; internal evaluation is not independent clinical validation.
+Dataset permission status remains UNVERIFIED.
+This installed model is scoped to verified maintenance hemodialysis. No applicable dialysis context is recorded.
+Requires two fresh verified HD observations 14–62 days apart, a current target result and five supported predictor values.
+Clinical feature sources: 1 | Separately stored renal / HD observations: 0 | Reliability: INSUFFICIENT | Horizon: No probability horizon | Last run: Not recorded  
+Anemia / Hb Deterioration 
+CALCULATED - Anemia monitoring signal
+Mapping rule: GOVCARE-CKD-FEATURE-MAPPING-1.1 | Current hemoglobin monitoring rule
+Measured Hb monitoring and decline rate are separate from the installed persistence baseline; the baseline is not an anemia prognosis.
+Monitoring inputs: 100% available | 1/1 parameters | Missing: 0
+Hemoglobin: 9.8 g/dL | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Clinical recommendations
+Clinician review against age/sex-specific laboratory ranges, iron studies and clinical context; add a previous dated Hb result for deterioration monitoring.
+Why: Hemoglobin 9.80 g/dL; configured bands: <10, 10-12 inclusive, >12. These are monitoring bands, not universal normal ranges or an anemia diagnosis.
+Available: Hemoglobin | 1/1 | 9.80 g/dL; undated snapshot only
+Next action: Add historical Hb result
+Research outputs require clinician interpretation; internal evaluation is not independent clinical validation.
+Dataset permission status remains UNVERIFIED.
+Learned candidates failed the gate against persistence. Carries forward the last measured Hb; no anemia-classifier probability is installed.
+This installed model is scoped to verified maintenance hemodialysis. No applicable dialysis context is recorded.
+Requires two fresh verified HD observations 14–62 days apart, a current target result and five supported predictor values.
+Clinical feature sources: 1 | Separately stored renal / HD observations: 0 | Reliability: INSUFFICIENT | Horizon: No probability horizon | Last run: Not recorded  
+Dialysis Adequacy / URR 
+INSUFFICIENT DATA - Dialysis session measurements required
+Mapping rule: GOVCARE-CKD-FEATURE-MAPPING-1.1 | Measured same-session urea reduction ratio
+Requires hemodialysis session data
+Monitoring inputs: 0% available | 0/3 parameters | Missing: 3
+URR = ((Pre-HD Urea − Post-HD Urea) / Pre-HD Urea) × 100
+Clinical recommendations
+Review measured adequacy with the clinician; record actual pre-HD urea, post-HD urea and dialysis date. BUN from the CKD form is not a paired dialysis urea
+measurement.
+Needs review / data: Pre-HD Urea | 0/1 | Requires hemodialysis session data
+Needs review / data: Post-HD Urea | 0/1 | Requires hemodialysis session data
+Needs review / data: Dialysis date | 0/1 | Actual dialysis session date; upload time is not substituted
+Next action: Add dialysis-session data
+Research outputs require clinician interpretation; internal evaluation is not independent clinical validation.
+Dataset permission status remains UNVERIFIED.
+This installed model is scoped to verified maintenance hemodialysis. No applicable dialysis context is recorded.
+Requires two fresh verified HD observations 14–62 days apart, a current target result and five supported predictor values.
+Clinical feature sources: 0 | Separately stored renal / HD observations: 0 | Reliability: INSUFFICIENT | Horizon: No probability horizon | Last run: Not recorded  
+AKI / Renal Clinical Deterioration 
+PARTIALLY CALCULATED - AKI trend not calculated
+Mapping rule: GOVCARE-CKD-FEATURE-MAPPING-1.1 | Dated creatinine change / acute review rule
+Baseline creatinine required for AKI trend calculation
+Monitoring inputs: 25% available | 1/4 parameters | Missing: 3
+GovCare EHR · CKD Clinical Decision Support · Patient: OPERATIONAL-FEATURE-QA Assessment: 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e · Page 5
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+Creatinine-based clinical review only: rise ≥0.3 mg/dL within 48 h or ≥1.5 times a dated baseline within 7 days. No AKI staging, urine-output assessment or diagnosis is
+generated.
+Creatinine change (%) = ((Current Creatinine − Previous Creatinine) / Previous Creatinine) × 100
+Serum Creatinine: 2 mg/dL | Undated assessment snapshot | Source: CKD_ASSESSMENT / 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e
+Clinical recommendations
+Obtain previous creatinine with its actual measurement date; clinician review of timing, acute illness, medications and urine output is required.
+Available: Serum Creatinine | 1/1 | 2.00 mg/dL; undated snapshot only
+Needs review / data: Previous creatinine | 0/1 | Baseline creatinine required for AKI trend calculation
+Needs review / data: Current creatinine measurement date | 0/1 | Current and previous results need distinct actual dates
+Needs review / data: Previous creatinine measurement date | 0/1 | A recorded baseline date is required
+Next action: Add baseline creatinine history
+Directional composite – not a validated prognosis score.
+Equal weights; two latest valid observations per domain; 1% neutral stability band. Missing domains are excluded, never scored as zero.
+A directional percentage is not a disease probability.
+Clinical feature sources: 1 | Separately stored renal / HD observations: 0 | Reliability: INSUFFICIENT | Horizon: No probability horizon | Last run: Not recorded 
+  
+CLINICAL DATA USED FOR ASSESSMENT 
+  
+KEY FACTORS IN THIS MODEL OUTPUT 
+Contribution direction describes this model's prediction, not whether a clinical value is healthy, safe or protective. 
+  
+RECOMMENDED CLINICAL REVIEW 
+No recommendation was returned by the prediction service.
+  
+CLINICIAN REVIEW 
+ 
+This output does not diagnose disease or replace professional medical judgement. AI-assisted coding must be reviewed before a confirmed FHIR
+Condition is created.
+Parameter Result Unit Source Coding
+Serum creatinine 2.0 mg/dL MANUAL -
+eGFR 35.0 mL/min/1.73m² MANUAL -
+Urine albumin/creatinine ratio (ACR) 420.0 mg/g MANUAL -
+Serum potassium 5.8 mmol/L MANUAL -
+Hemoglobin 9.8 g/dL MANUAL -
+HbA1c 7.1 % MANUAL -
+Urine protein 2.0 mg/dL MANUAL -
+Age 56.0 years MANUAL -
+Systolic blood pressure 148.0 mmHg MANUAL -
+Diastolic blood pressure 92.0 mmHg MANUAL -
+Factor Value Unit Direction Contribution
+Suggested classification Not assigned
+Suggested code Not assigned
+Coding decision [ ] Confirm     [ ] Modify     [ ] Reject
+Final clinician-selected code ________________________________________
+Clinical notes ________________________________________
+________________________________________
+Reviewed by / date ________________________________________
+GovCare EHR · CKD Clinical Decision Support · Patient: OPERATIONAL-FEATURE-QA Assessment: 4d5f71af-dbcd-4b6b-8d36-52e724b9e58e · Page 6
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

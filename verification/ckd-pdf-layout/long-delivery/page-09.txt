@@ -1,0 +1,56 @@
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries.  LONG_NOTE_END 
+Revised interpretation: LONG_REVISED_INTERPRETATION_SENTINEL 
+Reviewed by: synthetic-reviewing-clinician 
+Reviewed at: 28 Oct 2026, 09:30:00.123456789 UTC
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 9
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

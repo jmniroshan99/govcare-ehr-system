@@ -1,0 +1,3805 @@
+{
+  "dataset_preserved": true,
+  "historical_split_preserved": true,
+  "moved_files": [],
+  "migration_map": "All existing source paths retained; additive entry points/modules",
+  "pre_existing_changes_excluded": [
+    "spring-api/logs/govcare-spring-api.log",
+    "spring-api/logs/govcare-spring-api.log.2026-10-15.0.gz"
+  ],
+  "generated_tracked_outputs_restored": [
+    "dist/",
+    "spring-api/target/",
+    "node_modules caches",
+    "tracked Python bytecode"
+  ],
+  "counts_by_kind": {
+    "source_test_configuration": 85,
+    "documentation": 21,
+    "serving_artifact": 18,
+    "research_run_artifact_or_source_snapshot": 550,
+    "verification_evidence": 82
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ML_Server/ml_server/urls.py",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ML_Server/renal_service/artifact_contract.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ML_Server/renal_service/inference.py",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ML_Server/renal_service/outlook/__init__.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ML_Server/renal_service/outlook/readiness.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ML_Server/renal_service/tests.py",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ML_Server/renal_service/views.py",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "README.md",
+      "change": "M",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/ALGORITHM_CATALOG.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/DIRECTORY_GUIDE.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/FIVE_YEAR_MODEL_READINESS.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/INITIAL_INVENTORY.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/README.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/REPRODUCIBILITY.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/short_horizon/extra_trees.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/short_horizon/hist_gradient_boosting.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/short_horizon/nearest_neighbors.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/short_horizon/random_forest.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/short_horizon/regularized_linear.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/short_horizon/support_vector.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/short_horizon/xgboost.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/survival/cox_elastic_net.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/survival/extra_survival_trees.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/survival/gradient_boosting_survival.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/survival/logistic_hazard.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/survival/random_survival_forest.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/survival/weibull_aft.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/cdss/algorithms/survival/xgboost_aft.md",
+      "change": "??",
+      "kind": "documentation"
+    },
+    {
+      "path": "ml-training/artifacts/hb-risk/manifest.json",
+      "change": "??",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/hb-risk/metadata.json",
+      "change": "M",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/hb-risk/metrics.json",
+      "change": "M",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/hb-risk/model.joblib",
+      "change": "M",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/hb-risk/model.joblib.manifest.json",
+      "change": "??",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/hb-risk/preprocessor.joblib",
+      "change": "M",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/hb-risk/preprocessor.joblib.manifest.json",
+      "change": "??",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/hb-risk/research_classifier.joblib",
+      "change": "M",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/hb-risk/research_classifier.joblib.manifest.json",
+      "change": "??",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/urr-risk/manifest.json",
+      "change": "??",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/urr-risk/metadata.json",
+      "change": "M",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/urr-risk/metrics.json",
+      "change": "M",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/urr-risk/model.joblib",
+      "change": "M",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/urr-risk/model.joblib.manifest.json",
+      "change": "??",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/urr-risk/preprocessor.joblib",
+      "change": "M",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/urr-risk/preprocessor.joblib.manifest.json",
+      "change": "??",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/urr-risk/research_classifier.joblib",
+      "change": "M",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/artifacts/urr-risk/research_classifier.joblib.manifest.json",
+      "change": "??",
+      "kind": "serving_artifact"
+    },
+    {
+      "path": "ml-training/benchmark_cdss.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/configs/algorithms/short_horizon.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/configs/algorithms/survival.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/configs/tasks/README.md",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/configs/tasks/short_horizon.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/configs/tasks/survival.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/data_contracts/current_five_year_readiness.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/data_contracts/survival_endpoint.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/evaluation/benchmark.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/evaluation/survival.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/model_registry/README.md",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/model_registry/cdss-20261020-final.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/model_registry/cdss-20261020-py312.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/model_registry/current.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/preprocessing/audit_packaged.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/preprocessing/longitudinal_features.py",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/preprocessing/survival.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/repair_serving_artifacts.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/reports/cdss/DATASET_AUDIT.md",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/reports/cdss/dataset_audit.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/reports/cdss/survival/readiness.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/requirements-cdss.txt",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/COMPARISON.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/audit/DATASET_AUDIT.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/audit/dataset_audit.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/configs/algorithms/short_horizon.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/configs/algorithms/survival.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/configs/tasks/README.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/configs/tasks/short_horizon.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/configs/tasks/survival.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/patient_split_manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/run_started.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/baselines.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/derived.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/extra_trees/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/extra_trees/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/extra_trees/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/extra_trees/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/extra_trees/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/extra_trees/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/hist_gradient_boosting/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/hist_gradient_boosting/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/hist_gradient_boosting/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/hist_gradient_boosting/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/hist_gradient_boosting/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/hist_gradient_boosting/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/nearest_neighbors/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/nearest_neighbors/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/nearest_neighbors/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/nearest_neighbors/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/nearest_neighbors/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/nearest_neighbors/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/random_forest/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/random_forest/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/random_forest/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/random_forest/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/random_forest/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/random_forest/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/regularized_linear/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/regularized_linear/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/regularized_linear/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/regularized_linear/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/regularized_linear/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/regularized_linear/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/results.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/selection_before_test.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/support_vector/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/support_vector/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/support_vector/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/support_vector/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/support_vector/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/support_vector/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/transformations.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/xgboost/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/xgboost/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/xgboost/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/xgboost/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/xgboost/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hb/xgboost/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/baselines.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/derived.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/extra_trees/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/extra_trees/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/extra_trees/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/extra_trees/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/extra_trees/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/extra_trees/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/hist_gradient_boosting/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/hist_gradient_boosting/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/hist_gradient_boosting/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/hist_gradient_boosting/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/hist_gradient_boosting/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/hist_gradient_boosting/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/nearest_neighbors/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/nearest_neighbors/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/nearest_neighbors/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/nearest_neighbors/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/nearest_neighbors/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/nearest_neighbors/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/random_forest/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/random_forest/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/random_forest/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/random_forest/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/random_forest/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/random_forest/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/regularized_linear/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/regularized_linear/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/regularized_linear/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/regularized_linear/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/regularized_linear/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/regularized_linear/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/results.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/selection_before_test.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/support_vector/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/support_vector/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/support_vector/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/support_vector/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/support_vector/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/support_vector/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/transformations.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/xgboost/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/xgboost/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/xgboost/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/xgboost/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/xgboost/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/hyperkalemia/xgboost/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/baselines.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/derived.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/extra_trees/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/extra_trees/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/extra_trees/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/extra_trees/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/extra_trees/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/extra_trees/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/hist_gradient_boosting/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/hist_gradient_boosting/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/hist_gradient_boosting/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/hist_gradient_boosting/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/hist_gradient_boosting/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/hist_gradient_boosting/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/nearest_neighbors/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/nearest_neighbors/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/nearest_neighbors/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/nearest_neighbors/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/nearest_neighbors/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/nearest_neighbors/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/random_forest/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/random_forest/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/random_forest/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/random_forest/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/random_forest/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/random_forest/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/regularized_linear/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/regularized_linear/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/regularized_linear/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/regularized_linear/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/regularized_linear/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/regularized_linear/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/results.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/selection_before_test.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/support_vector/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/support_vector/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/support_vector/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/support_vector/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/support_vector/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/support_vector/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/transformations.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/xgboost/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/xgboost/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/xgboost/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/xgboost/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/xgboost/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/short_horizon/urr/xgboost/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/benchmark_cdss.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/evaluation/__init__.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/evaluation/benchmark.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/evaluation/metrics.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/evaluation/survival.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/preprocessing/__init__.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/preprocessing/audit_packaged.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/preprocessing/clean_data.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/preprocessing/load_data.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/preprocessing/longitudinal_features.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/preprocessing/normalize_units.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/preprocessing/survival.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/preprocessing/validate_data.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/__init__.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithm_registry.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/__init__.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/short_horizon/__init__.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/short_horizon/extra_trees.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/short_horizon/hist_gradient_boosting.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/short_horizon/nearest_neighbors.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/short_horizon/random_forest.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/short_horizon/regularized_linear.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/short_horizon/support_vector.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/short_horizon/xgboost_model.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/survival/__init__.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/survival/common.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/survival/cox_elastic_net.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/survival/extra_survival_trees.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/survival/gradient_boosting_survival.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/survival/logistic_hazard.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/survival/random_survival_forest.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/survival/weibull_aft.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/algorithms/survival/xgboost_aft.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/baselines.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/common.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/tasks/__init__.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/tasks/short_horizon.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/source/training/tasks/survival.py",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/summary.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-final/survival/readiness.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/COMPARISON.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/audit/DATASET_AUDIT.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/audit/dataset_audit.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/configs/algorithms/short_horizon.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/configs/algorithms/survival.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/configs/tasks/README.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/configs/tasks/short_horizon.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/configs/tasks/survival.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/patient_split_manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/run_started.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/baselines.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/derived.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/extra_trees/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/extra_trees/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/extra_trees/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/extra_trees/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/extra_trees/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/extra_trees/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/hist_gradient_boosting/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/hist_gradient_boosting/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/hist_gradient_boosting/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/hist_gradient_boosting/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/hist_gradient_boosting/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/hist_gradient_boosting/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/nearest_neighbors/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/nearest_neighbors/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/nearest_neighbors/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/nearest_neighbors/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/nearest_neighbors/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/nearest_neighbors/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/random_forest/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/random_forest/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/random_forest/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/random_forest/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/random_forest/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/random_forest/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/regularized_linear/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/regularized_linear/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/regularized_linear/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/regularized_linear/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/regularized_linear/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/regularized_linear/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/results.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/selection_before_test.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/support_vector/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/support_vector/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/support_vector/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/support_vector/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/support_vector/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/support_vector/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/transformations.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/xgboost/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/xgboost/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/xgboost/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/xgboost/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/xgboost/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hb/xgboost/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/baselines.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/derived.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/extra_trees/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/extra_trees/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/extra_trees/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/extra_trees/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/extra_trees/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/extra_trees/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/hist_gradient_boosting/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/hist_gradient_boosting/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/hist_gradient_boosting/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/hist_gradient_boosting/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/hist_gradient_boosting/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/hist_gradient_boosting/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/nearest_neighbors/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/nearest_neighbors/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/nearest_neighbors/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/nearest_neighbors/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/nearest_neighbors/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/nearest_neighbors/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/random_forest/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/random_forest/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/random_forest/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/random_forest/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/random_forest/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/random_forest/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/regularized_linear/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/regularized_linear/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/regularized_linear/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/regularized_linear/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/regularized_linear/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/regularized_linear/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/results.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/selection_before_test.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/support_vector/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/support_vector/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/support_vector/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/support_vector/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/support_vector/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/support_vector/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/transformations.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/xgboost/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/xgboost/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/xgboost/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/xgboost/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/xgboost/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/hyperkalemia/xgboost/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/baselines.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/derived.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/extra_trees/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/extra_trees/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/extra_trees/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/extra_trees/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/extra_trees/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/extra_trees/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/hist_gradient_boosting/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/hist_gradient_boosting/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/hist_gradient_boosting/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/hist_gradient_boosting/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/hist_gradient_boosting/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/hist_gradient_boosting/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/nearest_neighbors/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/nearest_neighbors/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/nearest_neighbors/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/nearest_neighbors/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/nearest_neighbors/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/nearest_neighbors/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/random_forest/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/random_forest/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/random_forest/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/random_forest/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/random_forest/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/random_forest/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/regularized_linear/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/regularized_linear/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/regularized_linear/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/regularized_linear/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/regularized_linear/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/regularized_linear/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/results.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/selection_before_test.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/support_vector/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/support_vector/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/support_vector/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/support_vector/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/support_vector/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/support_vector/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/transformations.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/xgboost/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/xgboost/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/xgboost/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/xgboost/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/xgboost/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/short_horizon/urr/xgboost/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/summary.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-py312/survival/readiness.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hb-risk/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hb-risk/metadata.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hb-risk/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hb-risk/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hb-risk/model.joblib.manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hb-risk/preprocessor.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hb-risk/preprocessor.joblib.manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hb-risk/research_classifier.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hb-risk/research_classifier.joblib.manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hyperkalemia-risk/metadata.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hyperkalemia-risk/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hyperkalemia-risk/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/hyperkalemia-risk/model.joblib.manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/urr-risk/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/urr-risk/metadata.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/urr-risk/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/urr-risk/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/urr-risk/model.joblib.manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/urr-risk/preprocessor.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/urr-risk/preprocessor.joblib.manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/urr-risk/research_classifier.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/artifacts/urr-risk/research_classifier.joblib.manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/data/deidentified_monthly.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/original-artifacts/hb-risk/metadata.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/original-artifacts/hb-risk/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/original-artifacts/hb-risk/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/original-artifacts/hb-risk/preprocessor.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/original-artifacts/hb-risk/research_classifier.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/original-artifacts/urr-risk/metadata.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/original-artifacts/urr-risk/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/original-artifacts/urr-risk/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/original-artifacts/urr-risk/preprocessor.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/original-artifacts/urr-risk/research_classifier.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hb-risk/classification_curves.png",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hb-risk/shap_summary.png",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hb-risk/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hb-risk/top_features.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hb-risk/train_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hb-risk/validation_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hyperkalemia-risk/README.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hyperkalemia-risk/shap_summary.png",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hyperkalemia-risk/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hyperkalemia-risk/top_features.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hyperkalemia-risk/train_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/hyperkalemia-risk/validation_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/patient_split_manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/urr-risk/classification_curves.png",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/urr-risk/shap_summary.png",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/urr-risk/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/urr-risk/top_features.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/urr-risk/train_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/reports/urr-risk/validation_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/serving_repair.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-serving-repair/training_run_summary.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/COMPARISON.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/audit/DATASET_AUDIT.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/audit/dataset_audit.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/configs/algorithms/short_horizon.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/configs/algorithms/survival.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/configs/tasks/short_horizon.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/configs/tasks/survival.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/patient_split_manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/run_started.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/baselines.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/derived.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/extra_trees/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/extra_trees/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/extra_trees/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/extra_trees/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/extra_trees/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/extra_trees/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/hist_gradient_boosting/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/hist_gradient_boosting/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/hist_gradient_boosting/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/hist_gradient_boosting/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/hist_gradient_boosting/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/hist_gradient_boosting/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/nearest_neighbors/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/nearest_neighbors/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/nearest_neighbors/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/nearest_neighbors/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/nearest_neighbors/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/nearest_neighbors/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/random_forest/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/random_forest/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/random_forest/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/random_forest/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/random_forest/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/random_forest/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/regularized_linear/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/regularized_linear/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/regularized_linear/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/regularized_linear/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/regularized_linear/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/regularized_linear/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/results.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/selection_before_test.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/support_vector/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/support_vector/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/support_vector/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/support_vector/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/support_vector/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/support_vector/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/transformations.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/xgboost/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/xgboost/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/xgboost/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/xgboost/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/xgboost/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hb/xgboost/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/baselines.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/derived.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/extra_trees/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/extra_trees/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/extra_trees/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/extra_trees/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/extra_trees/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/extra_trees/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/hist_gradient_boosting/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/hist_gradient_boosting/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/hist_gradient_boosting/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/hist_gradient_boosting/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/hist_gradient_boosting/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/hist_gradient_boosting/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/nearest_neighbors/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/nearest_neighbors/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/nearest_neighbors/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/nearest_neighbors/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/nearest_neighbors/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/nearest_neighbors/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/random_forest/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/random_forest/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/random_forest/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/random_forest/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/random_forest/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/random_forest/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/regularized_linear/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/regularized_linear/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/regularized_linear/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/regularized_linear/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/regularized_linear/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/regularized_linear/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/results.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/selection_before_test.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/support_vector/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/support_vector/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/support_vector/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/support_vector/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/support_vector/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/support_vector/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/transformations.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/xgboost/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/xgboost/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/xgboost/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/xgboost/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/xgboost/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/hyperkalemia/xgboost/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/baselines.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/derived.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/extra_trees/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/extra_trees/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/extra_trees/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/extra_trees/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/extra_trees/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/extra_trees/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/hist_gradient_boosting/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/hist_gradient_boosting/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/hist_gradient_boosting/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/hist_gradient_boosting/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/hist_gradient_boosting/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/hist_gradient_boosting/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/nearest_neighbors/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/nearest_neighbors/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/nearest_neighbors/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/nearest_neighbors/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/nearest_neighbors/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/nearest_neighbors/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/random_forest/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/random_forest/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/random_forest/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/random_forest/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/random_forest/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/random_forest/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/regularized_linear/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/regularized_linear/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/regularized_linear/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/regularized_linear/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/regularized_linear/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/regularized_linear/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/results.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/selection_before_test.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/support_vector/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/support_vector/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/support_vector/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/support_vector/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/support_vector/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/support_vector/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/transformations.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/xgboost/MODEL_CARD.md",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/xgboost/manifest.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/xgboost/metrics.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/xgboost/model.joblib",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/xgboost/test_predictions.csv",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/short_horizon/urr/xgboost/training_status.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/summary.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/runs/cdss-20261020-system/survival/readiness.json",
+      "change": "??",
+      "kind": "research_run_artifact_or_source_snapshot"
+    },
+    {
+      "path": "ml-training/tests/test_cdss_enhancement.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithm_registry.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/__init__.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/short_horizon/__init__.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/short_horizon/extra_trees.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/short_horizon/hist_gradient_boosting.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/short_horizon/nearest_neighbors.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/short_horizon/random_forest.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/short_horizon/regularized_linear.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/short_horizon/support_vector.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/short_horizon/xgboost_model.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/survival/__init__.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/survival/common.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/survival/cox_elastic_net.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/survival/extra_survival_trees.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/survival/gradient_boosting_survival.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/survival/logistic_hazard.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/survival/random_survival_forest.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/survival/weibull_aft.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/algorithms/survival/xgboost_aft.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/baselines.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/common.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/tasks/__init__.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/tasks/short_horizon.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/training/tasks/survival.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "ml-training/write_cdss_handover.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "output/pdf/ckd-summary-fix/ckd-clinical-summary-dated.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "output/pdf/ckd-summary-fix/ckd-clinical-summary-long-notes.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "output/pdf/ckd-summary-fix/ckd-clinical-summary-undated.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "output/pdf/ckd-summary-fix/dated-page-1.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "output/pdf/ckd-summary-fix/dated-page-2.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "output/pdf/ckd-summary-fix/dated-text.txt",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "output/pdf/ckd-summary-fix/long-notes-page-1.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "output/pdf/ckd-summary-fix/long-notes-page-2.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "output/pdf/ckd-summary-fix/long-notes-text.txt",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "output/pdf/ckd-summary-fix/undated-page-1.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "output/pdf/ckd-summary-fix/undated-text.txt",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "package.json",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "scripts/InspectCdssPdf.java",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "scripts/InspectClinicalSummaryPdf.java",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "scripts/ckd-report-download.test.cjs",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "scripts/package-cdss-readiness.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "scripts/run-renal-ml.cjs",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "scripts/verify-cdss-browser.mjs",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "scripts/verify-cdss-live-browser.mjs",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "scripts/verify-cdss-stack.py",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "scripts/verify-ckd-route-browser.mjs",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/CkdAssessmentReportController.java",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/CkdAssessmentReportService.java",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/CkdOutlookEngine.java",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/CkdOutlookReport.java",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/CkdOutlookService.java",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/RenalClinicalModuleService.java",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/RenalDialysisContextService.java",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/main/resources/cdss/current_five_year_readiness.json",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/test/java/lk/gov/health/govcare/ai/CkdClinicalSummaryPdfLayoutTest.java",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/test/java/lk/gov/health/govcare/ai/CkdLearnedReadinessTest.java",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/test/java/lk/gov/health/govcare/ai/CkdOutlookServiceTest.java",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/test/java/lk/gov/health/govcare/ai/CkdReportDownloadTest.java",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "spring-api/src/test/java/lk/gov/health/govcare/ai/RenalDialysisContextServiceTest.java",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "src/components/ai/CkdClinicalWorkspace.tsx",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "src/components/ai/CkdFiveYearOutlook.tsx",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "src/components/ai/ckd-five-year-outlook.css",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "src/components/ai/outlook/LearnedModelReadiness.tsx",
+      "change": "??",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "src/services/aiCdssService.ts",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "src/services/ckdOutlookService.ts",
+      "change": "M",
+      "kind": "source_test_configuration"
+    },
+    {
+      "path": "verification/cdss-benchmark-bootstrap.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/GovCare_V54_Synthetic_Five_Year_Outlook.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/VERIFICATION_REPORT.md",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/artifact-integrity.json",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/benchmark-cli-help.txt",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/benchmark-system.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/benchmark.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/browser.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/browser/browser-report.json",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/browser/outlook-1440.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/browser/outlook-390.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/browser/outlook-900.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/browser/outlook-dark.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/changed-files.json",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/django-tests.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/environment-download.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/environment-install.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/frontend-build.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/frontend-contracts.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/initial-native-failures.md",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/legacy-cli-help.txt",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live-stack.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/browser-failure.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/browser.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/django.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/report.json",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/spring-runtime.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/spring.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/024d834b-f5f4-4db1-bd53-18583944a295/patients/25d6741f-bfc8-4eb0-bff8-d00afff6d5b8/other/55c44a59-4684-4334-b648-9473f71c69a8.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/024d834b-f5f4-4db1-bd53-18583944a295/patients/25d6741f-bfc8-4eb0-bff8-d00afff6d5b8/other/56b06581-b6f8-465d-aa7e-76e9f3cb2e7b.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/14f8210a-5658-4033-ada7-fb740c83c6d1/patients/427b5684-0df8-4075-98eb-44a49b07fa0a/other/75baf095-1f32-420e-8906-102c9ccd0d46.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/14f8210a-5658-4033-ada7-fb740c83c6d1/patients/427b5684-0df8-4075-98eb-44a49b07fa0a/other/db416f48-7a08-4753-93f5-daddb41d7909.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/4ae4c650-4400-40c1-80d6-35ac7cedd1e9/patients/c581112f-782e-4965-a461-2d09bfb6cb6e/other/6bac7431-b332-4dcc-b8b7-f71190d1ed78.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/4ae4c650-4400-40c1-80d6-35ac7cedd1e9/patients/c581112f-782e-4965-a461-2d09bfb6cb6e/other/75c53b66-ca9b-465e-9f40-d9ad2e0f1eea.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/65df2c09-e364-4c2c-8b70-2ce5ed2fe022/patients/f9320014-5463-4f3e-8985-6f570446b0ea/other/07dc40cb-d6fc-4259-95de-1fd1a102b2a3.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/65df2c09-e364-4c2c-8b70-2ce5ed2fe022/patients/f9320014-5463-4f3e-8985-6f570446b0ea/other/c12dd9d4-f5d1-4715-aea7-30b4adc7840a.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/6f613e6b-4683-47cd-910a-3fe827b08e90/patients/b51a77cd-995f-4175-9813-73a73203dd31/other/25afa470-3106-4807-a6b4-25bcdd00d1f4.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/a56eea1a-6027-4ed0-9c55-25acb877bf8c/patients/0afd789c-2fb5-4ec0-898f-58227a29e997/other/653ac910-68e9-4c0c-bf8b-9f7d2e17d1e7.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/a56eea1a-6027-4ed0-9c55-25acb877bf8c/patients/0afd789c-2fb5-4ec0-898f-58227a29e997/other/86af6fad-842a-4fc8-8495-a0e206a41cf1.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/abce5b7e-0770-4af4-8333-0e47964f824c/patients/9fc8ed3b-601d-4525-8cb4-c27c98f2b82f/other/e275d7c0-b4c0-44b7-a18a-b0ec10fdaab9.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/c726d430-1bf1-4f84-959c-fa2b50a50f65/patients/fe661af9-82e7-48cb-9809-9c9275b3cf1d/other/06c8419c-81f4-48ac-971f-f40e41304bde.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/c726d430-1bf1-4f84-959c-fa2b50a50f65/patients/fe661af9-82e7-48cb-9809-9c9275b3cf1d/other/7a598adf-9e6c-4ab0-aa1f-38e53418cbc4.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/storage/hospitals/e2d5f1f2-4517-4139-b135-e917038808cc/patients/d2a7dab4-a579-42e9-a43c-340bc24b0d13/other/786bfd1b-3e7c-4331-8e4a-58c1a2765c7f.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/synthetic-outlook.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/synthetic-ready.json",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/live/synthetic-reloaded.json",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/native-boundary-evidence.json",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-layout-tests.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-layout/README.md",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-layout/dated/full-report.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-layout/dated/report-text.txt",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-layout/dated/summary-page-3.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-layout/dated/summary-page-4.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-layout/runtime-reload.json",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-layout/undated/full-report.pdf",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-layout/undated/report-text.txt",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-layout/undated/summary-page-3.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-review.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-review/extracted-text.txt",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-review/outlook-page-10.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/pdf-review/outlook-page-11.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/python-tests.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/readiness-packaging.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/requirements-lock.txt",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/route/browser-report.json",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/route/route-1440.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/route/route-390.png",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/serving-repair-decision.json",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/serving-repair.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/spring-tests.log",
+      "change": "??",
+      "kind": "verification_evidence"
+    },
+    {
+      "path": "verification/cdss-enhancement/ui-fixtures.json",
+      "change": "??",
+      "kind": "verification_evidence"
+    }
+  ]
+}

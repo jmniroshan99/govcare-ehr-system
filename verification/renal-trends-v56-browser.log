@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "scope": "Production SriLankanRenalPanel and entry dialog; Java assembler fixtures at HTTP boundary. Operational synthetic test records are never used as patient results. Native authentication is checked separately.",
+  "widths": [
+    1366,
+    768,
+    375
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "runtimeErrors": [],
+  "checks": [
+    "1366px light: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+    "1366px dark: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+    "768px light: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+    "768px dark: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+    "375px light: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+    "375px dark: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+    "One point, compact zero state, exclusion reasons, patient switching and recoverable API failure"
+  ]
+}

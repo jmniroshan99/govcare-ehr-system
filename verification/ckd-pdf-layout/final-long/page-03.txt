@@ -1,0 +1,58 @@
+Why this result? The saved rule, equation or model and its evidence are documented below. Coverage is not
+evidence quality or event risk. Unavailable predictions do not suppress relevant recorded abnormalities. 
+ 
+These sections use the assessment-linked snapshot identified above. No inference is run during export. 
+ 
+Recorded hemoglobin: 10.5 g/dL | Below adult hemoglobin reference threshold 
+Recorded Hb, observed change, a future Hb forecast and a future anemia-event probability are different
+outputs. No anemia-event model is installed. 
+Explanation: Recorded Hb 10.5 g/dL compared with the KDIGO adult male threshold <13.0 g/dL. This
+reference comparison does not establish iron deficiency or a treatment indication. 
+Explanation: Ferritin and TSAT support iron evaluation; hemoglobin alone does not identify iron deficiency.
+Missing supporting investigations are not counted as recorded Hb inputs. 
+Clinical area Recorded finding Research output / review
+Renal Function and
+Progression
+Observed creatinine change
+calculated
+Recorded result: 1.5 mg/dL
+Collected: 23 Oct 2026, 01:16:03.706 UTC
+Recorded-input coverage: 4 of 4 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+Prediction readiness: model
+unavailable
+No appropriate event prediction model is
+installed for this output.
+Review: awaiting review
+Cardiovascular
+Surveillance
+Cardiovascular surveillance
+recommended
+Cardiovascular event risk not estimated -
+risk-factor review available.
+Recorded-input coverage: 4 of 5 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+Prediction readiness: model
+unavailable
+Cardiovascular event risk not estimated-
+risk-factor review available.
+Review: awaiting review
+SAVED CLINICAL EVIDENCE AND REVIEW
+Hemoglobin Assessment
+Recorded evidence
+Measurement / value Collection time (UTC) Source and identifier
+Synthetic stress Hb 0
+10.5 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW000
+Synthetic stress Hb 1
+10.51 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW001
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 3
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

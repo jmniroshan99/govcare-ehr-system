@@ -1,0 +1,155 @@
+{
+  "status": "passed",
+  "scope": "Actual Spring APIs, native PostgreSQL, protected documents, confirmed observations, existing renal/CKD services and FHIR; only isolated synthetic QA records used",
+  "checks": [
+    "Same mismatched source accepted separately for two explicitly synthetic patients; strict unmarked patient remains blocked",
+    "CBC, single-analyte, undated, unsupported, multipage and scanned PDFs accepted without model defaults; actual malformed and active-script PDFs rejected; filename/MIME do not cause false rejection",
+    "Explicit verification persists corrected values, original source metadata, patient-scoped observations, FHIR document linkage and TEST_DOCUMENT tags; repeated requests/uploads do not duplicate verified observations",
+    "Confirmed CBC evidence refreshes existing modules; individual urea values do not imply a dialysis pair; explicit same-session verification uses the existing renal service and measured URR",
+    "Missing inputs suppress prediction readiness; a complete verified source supports actual existing CKD prediction and downloadable report",
+    "Patient authorization and confirmation audit logging retained"
+  ],
+  "uploads": {
+    "a": {
+      "patientId": "660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "reportId": "b59e144d-2838-4571-9c12-26dc82ab5cb9",
+      "documentId": "ce618577-00f3-4177-963a-da59aaa99260",
+      "status": "COMPLETED",
+      "workflowStatus": "EXTRACTION_COMPLETED",
+      "detectedCount": 3,
+      "classification": "TEST_DOCUMENT"
+    },
+    "b": {
+      "patientId": "16bd881f-010d-4a73-81f6-6c9613e65594",
+      "reportId": "f420c321-ff81-48cf-8e70-d4c1a2265ce3",
+      "documentId": "5935bdc1-c9cb-43e1-9201-d45102f2294c",
+      "status": "COMPLETED",
+      "workflowStatus": "EXTRACTION_COMPLETED",
+      "detectedCount": 3,
+      "classification": "TEST_DOCUMENT"
+    },
+    "02_cbc_only.pdf": {
+      "patientId": "660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "reportId": "1da1ae85-22ee-484f-8d4f-f2af9444760d",
+      "documentId": "cc2e4e85-a7d0-44b0-a27a-a59305eb717f",
+      "status": "COMPLETED",
+      "workflowStatus": "EXTRACTION_COMPLETED",
+      "detectedCount": 5,
+      "classification": "TEST_DOCUMENT"
+    },
+    "03_creatinine_only.pdf": {
+      "patientId": "660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "reportId": "f28a4687-bec4-4982-8e18-309d2c959f47",
+      "documentId": "9b55e8c0-1d3e-4040-829e-7f4fb89b5526",
+      "status": "COMPLETED",
+      "workflowStatus": "EXTRACTION_COMPLETED",
+      "detectedCount": 1,
+      "classification": "TEST_DOCUMENT"
+    },
+    "04_missing_dates.pdf": {
+      "patientId": "660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "reportId": "34eb62cd-f965-4688-931b-15d2d502034f",
+      "documentId": "02bcc6da-f6e4-4b7b-af2d-a928a3e51554",
+      "status": "COMPLETED",
+      "workflowStatus": "EXTRACTION_COMPLETED",
+      "detectedCount": 3,
+      "classification": "TEST_DOCUMENT"
+    },
+    "05_unsupported_only.pdf": {
+      "patientId": "660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "reportId": "689ab788-33d8-4458-85c7-eed8b9fd05a9",
+      "documentId": "cb34a118-433c-4a2d-8338-d7bf2a747f5a",
+      "status": "NO_SUPPORTED_MEASUREMENTS",
+      "workflowStatus": "MANUAL_REVIEW_REQUIRED",
+      "detectedCount": 0,
+      "classification": "TEST_DOCUMENT"
+    },
+    "06_multi_page.pdf": {
+      "patientId": "660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "reportId": "6689940e-6c4a-4415-aafc-dfb73e38a074",
+      "documentId": "fc7032ff-b6ea-4050-a854-c257a8fff271",
+      "status": "COMPLETED",
+      "workflowStatus": "EXTRACTION_COMPLETED",
+      "detectedCount": 5,
+      "classification": "TEST_DOCUMENT"
+    },
+    "07_image_only.pdf": {
+      "patientId": "660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "reportId": "bb3d4fbf-75ad-46cc-a20c-1c01f0ab1b1a",
+      "documentId": "a85012b4-f399-4ac5-a865-420bfa54cdde",
+      "status": "OCR_REQUIRED",
+      "workflowStatus": "MANUAL_REVIEW_REQUIRED",
+      "detectedCount": 0,
+      "classification": "TEST_DOCUMENT"
+    },
+    "10_dialysis_pair.pdf": {
+      "patientId": "660071a2-ec84-4848-ac37-6f4ce0ef551e",
+      "reportId": "476faa22-6e8b-484d-a63d-a1fded26e0f2",
+      "documentId": "946a459f-fc03-4862-8e9b-7277d6fb9ab4",
+      "status": "COMPLETED",
+      "workflowStatus": "EXTRACTION_COMPLETED",
+      "detectedCount": 2,
+      "classification": "TEST_DOCUMENT"
+    }
+  },
+  "countsBefore": {
+    "a": {
+      "reports": 6,
+      "documents": 6,
+      "observations": 38,
+      "fhirObservations": 0,
+      "documentReferences": 6,
+      "provenance": 11,
+      "predictions": 5
+    },
+    "b": {
+      "reports": 0,
+      "documents": 0,
+      "observations": 0,
+      "fhirObservations": 0,
+      "documentReferences": 0,
+      "provenance": 0,
+      "predictions": 0
+    },
+    "strict": {
+      "reports": 0,
+      "documents": 0,
+      "observations": 0,
+      "fhirObservations": 0,
+      "documentReferences": 0,
+      "provenance": 0,
+      "predictions": 0
+    }
+  },
+  "countsAfter": {
+    "a": {
+      "reports": 15,
+      "documents": 16,
+      "observations": 65,
+      "fhirObservations": 24,
+      "documentReferences": 16,
+      "provenance": 45,
+      "predictions": 6
+    },
+    "b": {
+      "reports": 1,
+      "documents": 1,
+      "observations": 3,
+      "fhirObservations": 3,
+      "documentReferences": 1,
+      "provenance": 4,
+      "predictions": 0
+    },
+    "strict": {
+      "reports": 0,
+      "documents": 0,
+      "observations": 0,
+      "fhirObservations": 0,
+      "documentReferences": 0,
+      "provenance": 0,
+      "predictions": 0
+    }
+  },
+  "predictionId": "129197d8-770e-44d9-9624-514fdde62a2b",
+  "generatedReportId": "823d64fc-fa48-495e-af44-f0c568268a39"
+}

@@ -1,0 +1,22 @@
+{
+  "database": "govcare_cdss_qa_1bd5268569",
+  "scope": "Synthetic software QA only; native PostgreSQL; existing database untouched",
+  "migrations": 46,
+  "checks": [
+    "Unauthenticated, nurse and cross-hospital requests denied",
+    "KFRE calculation, idempotency, PostgreSQL persistence/reload, review and milestone",
+    "Spring to dedicated-JWT Django inference and persisted Hb/URR/hyperkalemia responses; HD excluded from first-KRT outlook"
+  ],
+  "status": "failed",
+  "reason": "Live browser failed; inspect live/browser.log",
+  "native_api_database_checks": "PASSED",
+  "browser_render_inference_review_reload": "PASSED_IN_EARLIER_COMPLETED_ATTEMPTS",
+  "native_http_pdf": "PASSED",
+  "complete_live_browser_export": "NOT_VERIFIED",
+  "observed_browser_errors": [
+    "No Access-Control-Allow-Origin header on live PDF fetch",
+    "page.goto timeout on an isolated QA loopback origin"
+  ],
+  "latest_startup_error": "No bindable port in stable QA range; dynamic fallback retained",
+  "authorization_policy": "Unchanged; no wildcard origin or authentication bypass"
+}

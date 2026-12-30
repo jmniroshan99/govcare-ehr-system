@@ -1,0 +1,42 @@
+Clinician review context: Review source snapshot. Stored forecast reviews and model limitations remain in the clinical
+evidence section. 
+  
+CLINICAL DATA USED FOR ASSESSMENT 
+No assessment inputs were saved with this assessment. 
+  
+KEY FACTORS IN THIS MODEL OUTPUT 
+Contribution direction describes this model's prediction, not whether a clinical value is healthy, safe or protective. 
+No model contribution factors were saved with this assessment. 
+  
+RECOMMENDED CLINICAL REVIEW 
+No recommendation was returned by the prediction service.
+  
+CLINICIAN REVIEW 
+ 
+This output does not diagnose disease or replace professional medical judgement. AI-assisted coding must be reviewed
+before a confirmed FHIR Condition is created.
+Source record Excluded measurements Reason
+-8033-4514740e9101
+22 Oct 2026, 07:16:02.949
+UTC
+FHIR OBSERVATION
+synthetic-d1ae4596-6a35-4c1d
+-b6e0-8bd789cc29f2
+23 Sep 2026, 07:16:02.949
+UTC
+creatinine SOURCE NOT VERIFIED
+FHIR OBSERVATION
+synthetic-527851b4-aab8-4ad
+2-bed3-0fdaa6e3a2d7
+22 Oct 2026, 07:16:02.72 UTC
+Hemoglobin SOURCE NOT VERIFIED
+Suggested classification Not assigned
+Suggested code Not assigned
+Coding decision [ ] Confirm     [ ] Modify     [ ] Reject
+Final clinician-selected code ________________________________________
+Clinical notes ________________________________________
+________________________________________
+Reviewed by / date ________________________________________
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 22
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

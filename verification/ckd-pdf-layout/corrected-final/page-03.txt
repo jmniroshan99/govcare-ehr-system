@@ -1,0 +1,78 @@
+Why this result? The saved rule, equation or model and its evidence are documented below. Coverage is not
+evidence quality or event risk. Unavailable predictions do not suppress relevant recorded abnormalities.
+Clinical area Recorded finding Research output / review
+Hemoglobin
+Assessment
+Below adult hemoglobin
+reference threshold
+Recorded hemoglobin: 10.5 g/dL
+Collected: 23 Oct 2026, 01:16:03.706 UTC
+Recorded-input coverage: 1 of 1 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+Prediction readiness: missing
+required information
+Extreme measured potassium requires
+source reconciliation and prompt clinician
+review; research inference is blocked.
+Review: awaiting review
+Potassium
+Assessment
+Severe low potassium
+Recorded potassium: 2 mmol/L
+Collected: 23 Oct 2026, 01:16:03.706 UTC
+Recorded-input coverage: 1 of 1 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+Prediction readiness: missing
+required information
+Extreme measured potassium requires
+source reconciliation and prompt clinician
+review; research inference is blocked.
+Review: awaiting review
+Dialysis Adequacy URR not calculated
+Result not calculated / not established.
+Recorded-input coverage: 0 of 7 listed
+inputs recorded
+Evidence quality: not assessed
+Prediction readiness: missing
+required information
+Verified same-session urea collection
+timing, source, patient and units are
+required before a URR forecast can run.
+Review: awaiting review
+Renal Function and
+Progression
+Observed creatinine change
+calculated
+Recorded result: 1.5 mg/dL
+Collected: 23 Oct 2026, 01:16:03.706 UTC
+Recorded-input coverage: 4 of 4 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+Prediction readiness: model
+unavailable
+No appropriate event prediction model is
+installed for this output.
+Review: awaiting review
+Cardiovascular
+Surveillance
+Cardiovascular surveillance
+recommended
+Cardiovascular event risk not estimated -
+risk-factor review available.
+Recorded-input coverage: 4 of 5 listed
+inputs recorded
+Evidence quality: dates units sources
+recorded
+Prediction readiness: model
+unavailable
+Cardiovascular event risk not estimated-
+risk-factor review available.
+Review: awaiting review
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 3
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

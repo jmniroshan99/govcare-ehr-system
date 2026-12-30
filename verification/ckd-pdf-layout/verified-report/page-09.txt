@@ -1,0 +1,51 @@
+Creatinine change is a measured trend. It does not establish AKI; timing, urine output and clinical context
+require review. 
+Explanation: Creatinine 1.50 → 1.50 mg/dL over 0.75 days; 0.00% change (not probability). 
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: 0 mg/dL | relative change 0% 
+Observed dated pair: 1.5 to 1.5 mg/dL | 22 Oct 2026, 07:16:02.949 UTC to 23 Oct 2026, 01:16:03.706 UTC 
+Elapsed: 0.75 days 
+Value change only; not event probability, treatment effect or recovery. 
+ 
+Input coverage and supporting investigations 
+Coverage: 4 of 4 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Serum Creatinine: recorded; requirement satisfied. 1.50 mg/dL; source date recorded 
+Previous creatinine: recorded; requirement satisfied. Baseline creatinine required for AKI trend calculation 
+Current creatinine measurement date: recorded; requirement satisfied. Current and previous results need distinct actual
+dates 
+Previous creatinine measurement date: recorded; requirement satisfied. A recorded baseline date is required 
+ 
+Research output - separate from measured findings 
+Prediction readiness: model unavailable. No appropriate event prediction model is installed for this output. 
+Future output: No supported event model | Horizon: Not applicable 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: awaiting review | version 0 
+Clinical notes: None recorded. 
+ 
+Method and provenance 
+Rule/method: ACUTE_CREATININE_REVIEW | GOVCARE-CLINICAL-RULES-2.0 | Dated creatinine change / acute review rule 
+Model: Unavailable | Version: Not recorded | Method: Transparent Composite | Clinical validation: NOT_COMPLETED 
+Acute Creatinine Review
+Recorded evidence
+Measurement / value Collection time (UTC) Source and identifier
+Serum Creatinine
+1.5 mg/dL
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 00597d9a-4382-4871-80ef-00
+fe20fcd212
+sourceVerified: false
+Serum Creatinine
+1.5 mg/dL
+22 Oct 2026, 07:16:02.949 UTC fhir observation
+synthetic-6dcdf244-cd19-4218-8033-451474
+0e9101
+entrySource: FHIR_OBSERVATION
+sourceVerified: false
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 9
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "scope": "Native PostgreSQL and actual authenticated Spring endpoints; synthetic corrected PDF from PDFBox",
+  "sameFilenameNewContent": true,
+  "reasonRequiredStatus": 400,
+  "newVersion": 2,
+  "originalVersionPreserved": 1,
+  "correctedValue": 1.55,
+  "concurrentRevisionRetries": 3,
+  "crossPatientDocumentStatus": 404,
+  "before": {
+    "reports": 5,
+    "documents": 5,
+    "observations": 10,
+    "fhirObservations": 0,
+    "documentReferences": 5,
+    "provenance": 6,
+    "predictions": 1
+  },
+  "after": {
+    "reports": 6,
+    "documents": 6,
+    "observations": 10,
+    "fhirObservations": 0,
+    "documentReferences": 6,
+    "provenance": 7,
+    "predictions": 1
+  },
+  "preliminaryDocumentReferenceReplacesOriginal": true
+}

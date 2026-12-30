@@ -1,0 +1,55 @@
+  
+KEY FACTORS IN THIS MODEL OUTPUT 
+Contribution direction describes this model's prediction, not whether a clinical value is healthy, safe or protective. 
+Parameter Result Unit Source Coding
+disease
+Fasting blood sugar 126 mg/dL EHR
+01_comprehensive_
+numeric_report.pdf
+-
+eGFR 54 mL/min/1.73
+m²
+EHR
+01_comprehensive_
+numeric_report.pdf
+-
+HbA1c 7.2 % EHR
+01_comprehensive_
+numeric_report.pdf
+-
+Hemoglobin 12.8 g/dL EHR
+01_comprehensive_
+numeric_report.pdf
+-
+NSAID use 1 - MANUAL -
+Previous acute kidney injury 1 - MANUAL -
+Urine protein 30 mg/dL EHR
+01_comprehensive_
+numeric_report.pdf
+-
+Serum creatinine 1.4 mg/dL EHR
+01_comprehensive_
+numeric_report.pdf
+-
+Serum potassium 4.6 mmol/L EHR
+01_comprehensive_
+numeric_report.pdf
+-
+Systolic blood pressure 146 mmHg EHR
+01_comprehensive_
+numeric_report.pdf
+-
+Factor Value Unit Direction Contribution
+Urine protein 30 mg/dL Increases prediction 7.6588
+Serum creatinine 1.4 mg/dL Reduces prediction -0.8219
+Edema 1 - Increases prediction 0.5688
+Family history of kidney
+disease
+1 - Increases prediction 0.3341
+eGFR 54 mL/min/1.73m
+²
+Increases prediction 0.2926
+Systolic blood pressure 146 mmHg Increases prediction 0.1761
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 21
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

@@ -1,0 +1,72 @@
+CKD Related Clinical Intelligence Summary 
+Assessment-linked snapshot: 6372ad3b-23b7-446f-b5a0-a8ba06d0162c 
+Evaluated: 2026-10-28T10:09:14.448692Z | Rules: GOVCARE-CLINICAL-RULES-2.0 
+Recorded measurements, severity, observed trends, research predictions and input coverage are separate outputs. 
+Hemoglobin Assessment
+Below adult hemoglobin reference threshold
+Recorded hemoglobin: 10.5 g/dL
+Collection: 2026-10-23T01:16:03.706Z
+Recorded-input coverage: 1 of 1 listed inputs recorded
+Evidence quality: dates units sources recorded
+Prediction readiness: missing required information
+Extreme measured potassium requires source reconciliation and
+prompt clinician review; research inference is blocked.
+Measured change: 0 g/dL | relative change 0%
+Dated pair: 10.5 to 10.5 g/dL | 2026-10-22T19:16:03.525Z to 2026-
+10-23T01:16:03.706Z
+Value change only; not event probability, treatment effect or
+recovery.
+Rule: ADULT_HEMOGLOBIN | GOVCARE-CLINICAL-RULES-2.0
+Review priority: clinical review
+Potassium Assessment
+Severe low potassium
+Recorded potassium: 2 mmol/L
+Collection: 2026-10-23T01:16:03.706Z
+Recorded-input coverage: 1 of 1 listed inputs recorded
+Evidence quality: dates units sources recorded
+Prompt source/date verification and clinical review
+required under the institutional protocol.
+Prediction readiness: missing required information
+Extreme measured potassium requires source reconciliation and
+prompt clinician review; research inference is blocked.
+Measured change: 0 mmol/L | relative change 0%
+Dated pair: 2 to 2 mmol/L | 2026-10-22T07:16:02.949Z to 2026-10-
+23T01:16:03.706Z
+Value change only; not event probability, treatment effect or
+recovery.
+Rule: POTASSIUM_SEVERITY | GOVCARE-CLINICAL-RULES-
+2.0
+Review priority: prompt verification and review
+Dialysis Adequacy
+URR not calculated
+Result not calculated
+Recorded-input coverage: 0 of 7 listed inputs recorded
+Evidence quality: not assessed
+Missing or unverified requirements: Pre-dialysis urea; Post-dialysis
+urea; Same patient and dialysis session; Pre-dialysis collection
+time; Post-dialysis collection time; Compatible urea units; Verified
+source record
+Prediction readiness: missing required information
+Verified same-session urea collection timing, source, patient and
+units are required before a URR forecast can run.
+Measured change: unavailable. Two comparable finite values are
+required.
+Rule: MEASURED_URR | GOVCARE-CLINICAL-RULES-2.0
+Review priority: evidence review
+Renal Function and Progression
+Observed creatinine change calculated
+Recorded result: 1.5 mg/dL
+Collection: 2026-10-23T01:16:03.706Z
+Recorded-input coverage: 4 of 4 listed inputs recorded
+Evidence quality: dates units sources recorded
+Prediction readiness: model unavailable
+No appropriate event prediction model is installed for this output.
+Measured change: 0 mg/dL | relative change 0%
+Dated pair: 1.5 to 1.5 mg/dL | 2026-10-22T07:16:02.949Z to 2026-
+10-23T01:16:03.706Z
+Value change only; not event probability, treatment effect or
+recovery.
+Rule: CREATININE_CHANGE | GOVCARE-CLINICAL-RULES-2.0
+Review priority: evidence review
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 3
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

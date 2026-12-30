@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "checks": [
+    "Image-only source without OCR supports actual explicit manual measurement verification and persistent source linkage",
+    "Future collection dates and ambiguous units rejected before saving",
+    "Manual source transcription is marked explicitly; repeat confirmation adds no observations or predictions"
+  ]
+}

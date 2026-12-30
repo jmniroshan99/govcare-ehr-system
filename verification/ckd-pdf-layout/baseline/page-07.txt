@@ -1,0 +1,53 @@
+Serum Creatinine: 1.5 mg/dL | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Observed dated pair: 1.5 to 1.5 mg/dL | 2026-10-22T07:16:02.949Z to 2026-10-23T01:16:03.706Z | elapsed 0.75 days | absolute change 0 |
+percentage change 0%. Dated trend calculated 
+Future output: No supported event model | Horizon: Not applicable | No appropriate event prediction model is installed for this output. 
+Model: Unavailable | null | Method: Longitudinal Trend | Clinical validation: NOT_COMPLETED 
+Prediction source: Not recorded | Input fingerprint: Unavailable | Origin: Unknown | Evaluated: Not recorded 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+Source assessment snapshot: 6372ad3b-23b7-446f-b5a0-a8ba06d0162c 
+ 
+Acute Creatinine Review 
+Creatinine change is a measured trend. It does not establish AKI; timing, urine output and clinical context require review. 
+Rule/method: ACUTE_CREATININE_REVIEW | GOVCARE-CLINICAL-RULES-2.0 | Dated creatinine change / acute review rule 
+Coverage: 4 of 4 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+Serum Creatinine: recorded | requirement satisfied | 1.50 mg/dL; source date recorded 
+Previous creatinine: recorded | requirement satisfied | Baseline creatinine required for AKI trend calculation 
+Current creatinine measurement date: recorded | requirement satisfied | Current and previous results need distinct actual dates 
+Previous creatinine measurement date: recorded | requirement satisfied | A recorded baseline date is required 
+Explanation: Creatinine 1.50  to  1.50 mg/dL over 0.75 days; 0.00% change (not probability). 
+Serum Creatinine: 1.5 mg/dL | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Serum Creatinine: 1.5 mg/dL | Collected: 2026-10-22T07:16:02.949Z | Source: FHIR_OBSERVATION / synthetic-6dcdf244-cd19-4218-8033-
+4514740e9101 
+Serum Creatinine: 1.5 mg/dL | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 
+Observed dated pair: 1.5 to 1.5 mg/dL | 2026-10-22T07:16:02.949Z to 2026-10-23T01:16:03.706Z | elapsed 0.75 days | absolute change 0 |
+percentage change 0%. Dated trend calculated 
+Future output: No supported event model | Horizon: Not applicable | No appropriate event prediction model is installed for this output. 
+Model: Unavailable | null | Method: Transparent Composite | Clinical validation: NOT_COMPLETED 
+Prediction source: Not recorded | Input fingerprint: Unavailable | Origin: Unknown | Evaluated: Not recorded 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf 
+Source assessment snapshot: 6372ad3b-23b7-446f-b5a0-a8ba06d0162c 
+ 
+Recorded Kidney / Dialysis Status 
+High monitoring signal requires eGFR <15 or verified chronic dialysis; creatinine alone cannot establish G5D. 
+Rule/method: KIDNEY_STATUS_REVIEW | GOVCARE-CLINICAL-RULES-2.0 | Clinical evidence / monitoring rule 
+Coverage: 4 of 5 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+eGFR: recorded | requirement satisfied | 42.00 mL/min/1.73m²; source date recorded 
+Serum Creatinine: recorded | requirement satisfied | 1.50 mg/dL; source date recorded 
+Protein in urine: recorded | requirement satisfied | 20.00 mg/dL; source date recorded 
+Urine ACR: recorded | requirement satisfied | 85.00 mg/g; source date recorded 
+Verified dialysis status: missing | requires review | Dialysis verification required 
+Explanation: eGFR 42.00 mL/min/1.73 m² does not meet the <15 high-signal threshold. 
+eGFR: 42 mL/min/1.73m² | Collected: 2026-10-23T01:16:03.706Z | Source: CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677
+Measured change: 0 mg/dL | relative change 0%
+Dated pair: 1.5 to 1.5 mg/dL | 2026-10-22T07:16:02.949Z to 2026-10-23T01:16:03.706Z
+Value change only; not event probability, treatment effect or recovery.
+Measured change: 0 mg/dL | relative change 0%
+Dated pair: 1.5 to 1.5 mg/dL | 2026-10-22T07:16:02.949Z to 2026-10-23T01:16:03.706Z
+Value change only; not event probability, treatment effect or recovery.
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 7
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

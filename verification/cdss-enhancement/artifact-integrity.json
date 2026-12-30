@@ -1,0 +1,10 @@
+{
+  "artifacts": 21,
+  "all_artifact_checksums_match": true,
+  "source_snapshot_matches_recorded_hashes": true,
+  "entrypoint_snapshot_matches": true,
+  "dataset_preserved": true,
+  "original_split_preserved": true,
+  "evaluated": 21,
+  "survival_status": "INSUFFICIENT_LONG_TERM_OUTCOME_DATA"
+}

@@ -1,0 +1,65 @@
+These sections use the assessment-linked snapshot identified above. No inference is run during export. 
+ 
+Recorded hemoglobin: 10.5 g/dL | Below adult hemoglobin reference threshold 
+Recorded Hb, observed change, a future Hb forecast and a future anemia-event probability are different
+outputs. No anemia-event model is installed. 
+Explanation: Recorded Hb 10.5 g/dL compared with the KDIGO adult male threshold <13.0 g/dL. This
+reference comparison does not establish iron deficiency or a treatment indication. 
+Explanation: Ferritin and TSAT support iron evaluation; hemoglobin alone does not identify iron deficiency.
+Missing supporting investigations are not counted as recorded Hb inputs. 
+ 
+Recorded evidence 
+SAVED CLINICAL EVIDENCE AND REVIEW
+Hemoglobin Assessment
+Measurement / value Collection time (UTC) Source and identifier
+Synthetic stress Hb 0
+10.5 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW000
+Synthetic stress Hb 1
+10.51 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW001
+Synthetic stress Hb 2
+10.52 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW002
+Synthetic stress Hb 3
+10.53 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW003
+Synthetic stress Hb 4
+10.54 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW004
+Synthetic stress Hb 5
+10.55 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW005
+Synthetic stress Hb 6
+10.56 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW006
+Synthetic stress Hb 7
+10.57 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW007
+Synthetic stress Hb 8
+10.58 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW008
+Synthetic stress Hb 9
+10.59 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW009
+Synthetic stress Hb 10
+10.6 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW010
+Synthetic stress Hb 11
+10.61 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW011
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 5
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

@@ -1,0 +1,98 @@
+[
+  {
+    "path": "README.md",
+    "change": "modified"
+  },
+  {
+    "path": "package.json",
+    "change": "modified"
+  },
+  {
+    "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/ClinicalIntelligencePdfSummary.java",
+    "change": "modified"
+  },
+  {
+    "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/ClinicalIntelligenceRules.java",
+    "change": "modified"
+  },
+  {
+    "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/RenalClinicalModules.java",
+    "change": "modified"
+  },
+  {
+    "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/SriLankanRenalIntelligenceService.java",
+    "change": "modified"
+  },
+  {
+    "path": "spring-api/src/test/java/lk/gov/health/govcare/ai/RenalClinicalModulesTest.java",
+    "change": "modified"
+  },
+  {
+    "path": "spring-api/src/test/java/lk/gov/health/govcare/ai/RenalSixModuleReportTest.java",
+    "change": "modified"
+  },
+  {
+    "path": "src/components/ai/CkdRelatedClinicalDashboard.tsx",
+    "change": "modified"
+  },
+  {
+    "path": "src/components/ai/SriLankanRenalPanel.tsx",
+    "change": "modified"
+  },
+  {
+    "path": "src/components/ai/ckd-related-clinical-dashboard.css",
+    "change": "modified"
+  },
+  {
+    "path": "src/services/renalIntelligenceService.ts",
+    "change": "modified"
+  },
+  {
+    "path": "V60_CLINICAL_RESULTS_UPGRADE.md",
+    "change": "added"
+  },
+  {
+    "path": "scripts/verify-clinical-results-v60.mjs",
+    "change": "added"
+  },
+  {
+    "path": "ml-training/evaluate_calibration_v60.py",
+    "change": "added"
+  },
+  {
+    "path": "src/components/ai/ClinicalResultDetails.tsx",
+    "change": "added"
+  },
+  {
+    "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/RenalPredictionEvidence.java",
+    "change": "added"
+  },
+  {
+    "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/ClinicalResultCalculations.java",
+    "change": "added"
+  },
+  {
+    "path": "spring-api/src/test/java/lk/gov/health/govcare/ai/ClinicalResultCalculationsTest.java",
+    "change": "added"
+  },
+  {
+    "path": "ml-training/reports/v60-calibration/feasibility.json",
+    "change": "added"
+  },
+  {
+    "path": "ml-training/reports/v60-calibration/validation_predictions.csv",
+    "change": "added"
+  },
+  {
+    "path": "ml-training/reports/v60-calibration/README.md",
+    "change": "added"
+  },
+  {
+    "path": "ml-training/reports/v60-calibration/test_predictions.csv",
+    "change": "added"
+  },
+  {
+    "path": "scripts/package-clinical-results-v60.py",
+    "change": "added"
+  }
+]
