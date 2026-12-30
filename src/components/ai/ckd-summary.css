@@ -1,0 +1,88 @@
+.ckd-result-print {color:var(--text-primary);overflow-wrap:anywhere;container-type:inline-size;min-width:0}
+.ckd-result-print :is(section,details,.ckd-related-grid,.ckd-risk-card){scroll-margin-top:8rem;min-width:0}
+.ckd-score-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px 20px 12px}
+.ckd-score-grid article {display:flex;flex-direction:column;gap:10px;justify-content:center;padding:clamp(14px,1.6cqw,22px);background:var(--bg-card);border:1px solid var(--border-color);border-radius:16px}
+.ckd-score-grid h3,.ckd-score-grid strong,.ckd-screening,.ckd-limit{display:flex;align-items:center;gap:10px}
+.ckd-score-grid h3 {font-size:1rem;font-weight:700;margin-bottom:auto}
+.ckd-score-grid h3 svg {color:var(--text-accent);flex-shrink:0}
+.ckd-score-grid strong {font-size:clamp(1.5rem,2.15cqw,2rem);font-weight:750;line-height:1.15}
+.ckd-score-grid p,.ckd-limit {font-size:.88rem}
+.ckd-score-grid small,.ckd-limit {font-size:.81rem;color:var(--text-secondary)}
+.ckd-score-grid small {display:block;margin-top:auto}
+.ckd-screening {margin-block:auto}
+.ckd-screening b {font-size:1.05rem}
+.ckd-score-ring {width:min(48%,150px);position:relative;flex-shrink:0;display:grid;place-items:center;container-type:inline-size}
+.ckd-score-ring svg {width:100%}
+.ckd-score-ring b {position:absolute;font-size:17cqw;letter-spacing:-.04em}
+.ckd-score-ring b:first-letter {text-transform:uppercase}
+.ckd-score-ring circle[stroke-dasharray]{animation:ckd-fill .75s ease-out}
+.ckd-segments {height:12px;border-radius:4px;background:var(--border-color);mask:repeating-linear-gradient(to right,black 0 calc(5% - 3px),transparent calc(5% - 3px) 5%)}
+.ckd-segments i {display:block;height:100%;background:var(--tone-info-text);transform-origin:left;animation:ckd-bar .65s ease-out}
+@keyframes ckd-fill{from{stroke-dashoffset:100}}
+@keyframes ckd-bar{from{transform:scaleX(0)}}
+.ckd-limit {margin:0 20px 14px}
+.ckd-limit svg {flex-shrink:0;color:var(--tone-info-text)}
+.ckd-panel {padding:0 20px 16px}
+.ckd-panel .sri-renal,.ckd-panel .renal-modules {padding:0;border:none;background:none;box-shadow:none;margin:0;gap:12px}
+.ckd-panel .sri-renal-header {align-items:center;border-block:1px solid var(--border-color);padding-block:10px}
+.ckd-navigation {display:flex;gap:4px;flex-wrap:wrap}
+.ckd-navigation button,.ckd-disclosure>summary {font-weight:650;color:var(--text-primary);font-size:.875rem;cursor:pointer;padding:9px 12px;border-radius:8px}
+.ckd-navigation button:is(:hover,:focus-visible),.ckd-navigation button:first-child {background:var(--tone-accent-surface);color:var(--text-accent)}
+.ckd-disclosure {margin:0 20px 12px;border:1px solid var(--border-color);border-radius:12px}
+.ckd-disclosure>summary{padding:16px}
+.ckd-panel .sri-renal-governance{margin:0;gap:6px}
+.ckd-result-print button {white-space:normal;min-height:36px;height:auto;max-width:100%}
+.ckd-result-print :is(summary,button,select):focus-visible {outline:3px solid var(--text-accent);outline-offset:2px}
+.ckd-panel .renal-trends-chart{min-width:0}
+@container (max-width:835px){
+ .ckd-score-grid {grid-template-columns:1fr;padding:10px;gap:10px}
+ .ckd-panel {padding:0 10px 10px}
+ .ckd-screening {gap:18px}
+ .ckd-result-print .sri-renal-actions,.ckd-panel .sri-renal-header {flex-wrap:wrap}
+ .ckd-panel .renal-trends,.ckd-panel .sri-renal-sources {padding:10px}
+}
+@media(prefers-reduced-motion:reduce){.ckd-score-ring circle[stroke-dasharray],.ckd-segments i{animation:none}}
+@media print{
+ .ckd-result-print {container-type:normal}
+ .ckd-result-print :is(.ckd-navigation,.sri-renal-actions,button,.sri-renal-header) {display:none!important}
+ .ckd-result-print .ckd-score-grid {grid-template-columns:repeat(3,1fr);padding:6px;gap:6px}
+ .ckd-score-grid article {padding:10px}
+ .ckd-score-grid :is(h3,p,small){font-size:9pt}
+ .ckd-score-grid strong {font-size:14pt}
+ .ckd-result-print :is(article,.ckd-review-priorities li,.renal-trends-plot,.ckd-score-grid){break-inside:avoid}
+ .ckd-panel .ckd-related-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ckd-panel .ckd-related-grid,.ckd-panel .ckd-review-priorities ul {display:block;columns:2;column-gap:12px}
+ .ckd-panel .ckd-risk-card {margin-bottom:12px}
+}
+
+.ckd-score-ring[data-available=false] b {font-size:12cqw}
+.ckd-result-print {scroll-margin-top:8rem}
+.ckd-result-print>div:first-child {border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ckd-timeline li {margin:.75rem 0;padding-left:14px;border-left:3px solid var(--text-accent)}
+.ckd-panel .ckd-totals progress::-webkit-progress-bar {background:var(--border-color);border-radius:6px}
+.ckd-panel .ckd-totals progress::-webkit-progress-value {background:var(--text-accent);border-radius:6px}
+.ckd-panel .ckd-totals progress {appearance:none;height:6px}
+@media print {
+ body:has(.ckd-result-print) :is(div,main,section):has(.ckd-result-print) {display:block!important;position:static!important;overflow:visible!important;max-height:none!important;height:auto!important;transform:none!important;padding:0!important;margin:0!important}
+ body:has(.ckd-result-print) :has(.ckd-result-print)>:not(:has(.ckd-result-print),.ckd-result-print) {display:none!important}
+ .ckd-result-print .ckd-score-ring circle,.ckd-result-print .ckd-segments i {animation:none}
+ .ckd-result-print .ckd-score-grid {break-inside:avoid}
+ .ckd-result-print :is(.sri-renal,.renal-modules,.ckd-related-dashboard) {display:block}
+ .ckd-result-print .ckd-totals {grid-template-columns:repeat(5,1fr)}
+}
+@media print {
+ .ckd-result-print details:not([open]) {display:none!important}
+ .ckd-result-print .ckd-risk-card {gap:6px;font-size:9pt;padding:12px}
+ .ckd-result-print .ckd-risk-current {padding:8px}
+ .ckd-result-print .ckd-risk-current strong {font-size:13pt}
+ .ckd-result-print .ckd-risk-trend {height:42px}
+ .ckd-result-print .ckd-risk-trend-empty {min-height:24px}
+}
+.ckd-disclaimer {margin:0 20px 14px}
+.ckd-result-print .ckd-limit {margin-bottom:5px}
+@media print{
+ .ckd-result-print .ckd-panel{padding-bottom:0}
+ .ckd-result-print .ckd-risk-card {gap:5px}
+ .ckd-result-print .ckd-risk-current strong {line-height:1.3}
+ .ckd-result-print .ckd-risk-trend-empty,.ckd-result-print .ckd-risk-readiness {font-size:8pt}
+}

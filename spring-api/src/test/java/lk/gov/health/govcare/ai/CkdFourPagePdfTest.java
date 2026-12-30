@@ -63,6 +63,10 @@ class CkdFourPagePdfTest {
         try(var pdf=Loader.loadPDF(bytes)){
             inspectPages(pdf);
             String printed=text(pdf);
+            assertTrue(printed.contains("27.10%") && printed.contains("81.00%"));
+            assertFalse(printed.contains("0.2710"));
+            assertTrue(printed.contains("SLST"));
+            assertFalse(printed.contains("Collected (UTC)"));
             assertTrue(printed.toLowerCase(java.util.Locale.ROOT).contains("potassium"));
             assertTrue(printed.contains("2 mmol/L")||printed.contains("2.0 mmol/L")||printed.contains("2.00 mmol/L")||printed.contains("Severe low potassium"));
             assertFalse(printed.contains(LONG_IDENTIFIER));

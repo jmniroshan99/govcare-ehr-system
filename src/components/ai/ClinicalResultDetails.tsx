@@ -1,10 +1,10 @@
+import { ckdDate as date } from "../../lib/ckdDisplay";
 import { formatResearchScorePercent } from "../../lib/researchScorePresentation";
 import type { ClinicalMappedAssessment, ClinicalValueChange } from "../../services/renalIntelligenceService";
 
 const number = (n: number | null | undefined, digits = 2) => typeof n === "number" && Number.isFinite(n)
   ? n.toLocaleString(undefined, { maximumFractionDigits: digits }) : "Unavailable";
 const signed = (n: number | null | undefined) => typeof n === "number" && Number.isFinite(n) ? `${n > 0 ? "+" : ""}${number(n)}` : "Unavailable";
-const date = (s?: string | null) => s && Number.isFinite(Date.parse(s)) ? new Date(s).toLocaleString() : "Collection time unverified";
 const readable = (s?: string | null) => s?.replaceAll("_", " ").toLowerCase() ?? "Not recorded";
 
 function Change({ value, label }: { value?: ClinicalValueChange; label: string }) {

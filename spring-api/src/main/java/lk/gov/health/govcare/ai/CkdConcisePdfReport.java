@@ -67,8 +67,16 @@ final class CkdConcisePdfReport {
     }
 
     private void header(int page,String title)throws DocumentException{
-        text(LEFT,794,WIDTH,28,title,16,Font.BOLD,TEAL);
-        text(LEFT,761,WIDTH,19,"GovCare EHR | "+shortText(value(assessment.get("patient_no")),38)+" | "+date(value(assessment.get("created_at"))),9,Font.NORMAL,GRAY);
+        try(var stream=CkdConcisePdfReport.class.getResourceAsStream("/ckd-report-logo.png")){
+            if(stream!=null){
+                Image logo=Image.getInstance(stream.readAllBytes());
+                logo.scaleToFit(44,46);
+                logo.setAbsolutePosition(LEFT+WIDTH-logo.getScaledWidth(),748);
+                canvas.addImage(logo);
+            }
+        }catch(java.io.IOException e){throw new DocumentException(e);}
+        text(LEFT,794,WIDTH-50,28,title,16,Font.BOLD,TEAL);
+        text(LEFT,761,WIDTH-50,19,"GovCare EHR | "+shortText(value(assessment.get("patient_no")),38)+" | "+date(value(assessment.get("created_at"))),9,Font.NORMAL,GRAY);
         canvas.setColorStroke(BORDER);canvas.setLineWidth(.6f);canvas.moveTo(LEFT,740);canvas.lineTo(LEFT+WIDTH,740);canvas.stroke();
         text(LEFT,48,WIDTH,16,"GovCare EHR | Clinical summary | Page "+page+" of 4",9,Font.NORMAL,GRAY);
     }
@@ -84,13 +92,13 @@ final class CkdConcisePdfReport {
             "G category: "+value(assessment.get("suggested_ckd_g_category")),
             "Suggested ICD: "+value(assessment.get("suggested_icd_code"))},false);y-=42;
         row(y,40,new float[]{1,1},new String[]{
-            "Recorded screening category: "+readable(value(assessment.get("risk_category"))),
-            "Screening score: "+score(assessment.get("probability"))+" | Selected-class score: "+score(assessment.get("confidence"))+" (uncalibrated)"},false);y-=47;
+            "Review band: "+readable(value(assessment.get("risk_category")))+" | Model: "+shortText(value(assessment.get("model_version")),44),
+            "Model Score (%) | Screening: "+score(assessment.get("probability"))+" | Selected-class score: "+score(assessment.get("confidence"))+" (uncalibrated)"},false);y-=47;
         row(y,25,new float[]{1.15f,2.85f},new String[]{"Clinical area","Saved measured finding / review priority"},true);y-=25;
         for(String key:MODULES){
             var c=clinical(key);String finding=val(c.path("clinicalSignal").path("label"),val(c.path("riskLevel"),"Not assessed"));
-            if(c.path("currentValue").isNumber())finding=number(c.path("currentValue"))+" "+c.path("unit").asText("")+" | "+finding;
-            else if(module(key).path("currentValue").isNumber())finding=number(module(key).path("currentValue"))+" "+module(key).path("unit").asText("")+" | "+val(module(key).path("label"),finding);
+            if(c.path("currentValue").isNumber())finding=measurement(key,c.path("currentValue"))+" "+c.path("unit").asText("")+" | "+finding;
+            else if(module(key).path("currentValue").isNumber())finding=measurement(key,module(key).path("currentValue"))+" "+module(key).path("unit").asText("")+" | "+val(module(key).path("label"),finding);
             if(c.path("clinicalSignal").path("reviewPriority").asText("").contains("PROMPT"))finding+=" | Prompt source verification and review";
             if(!c.isObject()&&!module(key).isObject())finding="Not assessed / no saved clinical snapshot";
             row(y,43,new float[]{1.15f,2.85f},new String[]{title(key),finding},false);y-=43;
@@ -100,17 +108,17 @@ final class CkdConcisePdfReport {
     }
 
     private void measurements()throws DocumentException{
-        text(LEFT,TOP,WIDTH,23,"Latest recorded measurements; collection times are UTC. Source verification remains explicit.",9.5f,Font.NORMAL,GRAY);
+        text(LEFT,TOP,WIDTH,23,"Latest recorded measurements with Sri Lankan collection times and source status.",9.5f,Font.NORMAL,GRAY);
         float y=TOP-28;
-        row(y,26,new float[]{1.1f,1.1f,1.2f,1.05f,1.15f},new String[]{"Measurement","Latest value","Collected (UTC)","Prior value","Source quality"},true);y-=26;
+        row(y,26,new float[]{1.1f,1.1f,1.2f,1.05f,1.15f},new String[]{"Measurement","Latest value","Collected (SLST)","Prior value","Source quality"},true);y-=26;
         for(String key:METRICS){
             JsonNode latest=latest(key);JsonNode prior=previous(key,latest);
             String unit=latest.path("unit").asText("");
             String quality=!latest.path("value").isNumber()?"Not recorded":instant(latest.path("observedAt").asText(""))==null?"Date unverified":latest.path("sourceVerified").asBoolean()?"Verified":"Source review";
             row(y,32,new float[]{1.1f,1.1f,1.2f,1.05f,1.15f},new String[]{metric(key),
-                latest.path("value").isNumber()?number(latest.path("value"))+" "+unit:"Not recorded",
+                latest.path("value").isNumber()?measurement(key,latest.path("value"))+" "+unit:"Not recorded",
                 date(latest.path("observedAt").asText("")),
-                prior.path("value").isNumber()?number(prior.path("value"))+" "+unit:"Not established",quality},false);y-=32;
+                prior.path("value").isNumber()?measurement(key,prior.path("value"))+" "+unit:"Not established",quality},false);y-=32;
         }
         text(LEFT,y-6,WIDTH,27,"One prior comparable dated result per metric is shown. Complete measurements, dates, units and source records remain attached.",9.5f,Font.NORMAL,GRAY);
         y-=42;band(y,"Compact measured trend");y-=23;trend(y);
@@ -249,8 +257,9 @@ final class CkdConcisePdfReport {
         }
         if(points.isEmpty()){text(LEFT,top,WIDTH,60,"Trend not established: no comparable verified dated series. No forecast or collection date has been inferred.",9.5f,Font.NORMAL,GRAY);return;}
         String unit=points.getLast().path("unit").asText("");
-        points=points.stream().filter(p->p.path("unit").asText("").equals(unit)).toList();
-        if(points.size()<2){text(LEFT,top,WIDTH,50,"Trend not established: recorded units are not comparable.",9.5f,Font.NORMAL,GRAY);return;}
+        String context=points.getLast().path("sampleContext").asText("");
+        points=points.stream().filter(p->p.path("unit").asText("").equals(unit)&&p.path("sampleContext").asText("").equals(context)).toList();
+        if(points.size()<2){text(LEFT,top,WIDTH,50,"Trend not established. Comparable units and sampling contexts required.",9.5f,Font.NORMAL,GRAY);return;}
         text(LEFT,top,WIDTH,16,metric(selected)+" | "+unit+" | last "+points.size()+" verified observations; measured values only",9.5f,Font.NORMAL,INK);top-=18;
         float left=LEFT+42,right=LEFT+WIDTH-12,bottom=top-61,upper=top-5;
         double low=points.stream().mapToDouble(p->p.path("value").asDouble()).min().orElse(0),high=points.stream().mapToDouble(p->p.path("value").asDouble()).max().orElse(1);
@@ -310,9 +319,18 @@ final class CkdConcisePdfReport {
     private static JsonNode parse(String value){try{return JSON.readTree(value);}catch(Exception ignored){return MissingNode.getInstance();}}
     private static String value(Object value){return value==null?"Not recorded":value instanceof java.sql.Timestamp at?at.toInstant().toString():value.toString();}
     private static String val(JsonNode value,String missing){return value.asText(missing).isBlank()?missing:value.asText(missing);}
+    private static String measurement(String key,JsonNode value){
+        if(!value.isNumber())return "Not recorded";
+        int digits=switch(key){
+            case "anemia","hemoglobin","hyperkalemia","potassium" -> 1;
+            case "renalTrajectory","creatinine" -> 2;
+            default -> -1;
+        };
+        return digits<0?number(value):value.decimalValue().setScale(digits,java.math.RoundingMode.HALF_UP).toPlainString();
+    }
     private static String number(JsonNode value){return value.isNumber()?value.decimalValue().setScale(3,java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString():"Not recorded";}
     private static String number(Double value){return value==null||!Double.isFinite(value)?"Not recorded":java.math.BigDecimal.valueOf(value).setScale(3,java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();}
-    private static String score(Object value){return value instanceof Number n?String.format(Locale.ROOT,"%.4f",n.doubleValue()):"Not recorded";}
+    private static String score(Object value){return ResearchScorePresentation.formatPercent(tree(value));}
     private static String briefReference(String value){
         String lower=value.toLowerCase(Locale.ROOT);
         if(lower.contains("kdigo")&&lower.contains("anemia"))return "KDIGO - anemia in CKD";
@@ -326,8 +344,8 @@ final class CkdConcisePdfReport {
     private static String risk(JsonNode value){return value.isNumber()?String.format(Locale.ROOT,"%.2f%%",value.asDouble()*100):"not estimated";}
     private static String readable(String value){return value.replace('_',' ').toLowerCase(Locale.ROOT);}
     private static Instant instant(String value){try{return Instant.parse(value);}catch(Exception ignored){return null;}}
-    private static String date(String value){var at=instant(value);return at==null?"Date unverified":DateTimeFormatter.ofPattern("dd MMM uuuu HH:mm 'UTC'",Locale.ROOT).withZone(ZoneOffset.UTC).format(at);}
-    private static String day(String value){var at=instant(value);return at==null?"Unverified":DateTimeFormatter.ofPattern("dd MMM uuuu",Locale.ROOT).withZone(ZoneOffset.UTC).format(at);}
+    private static String date(String value){var at=instant(value);return at==null?"Date unverified":DateTimeFormatter.ofPattern("dd MMM uuuu HH:mm 'SLST'",Locale.ROOT).withZone(ZoneId.of("Asia/Colombo")).format(at);}
+    private static String day(String value){var at=instant(value);return at==null?"Unverified":DateTimeFormatter.ofPattern("dd MMM uuuu",Locale.ROOT).withZone(ZoneId.of("Asia/Colombo")).format(at);}
     private static String safePrefix(String text,int length){int end=Math.min(length,text.length());if(end>0&&Character.isHighSurrogate(text.charAt(end-1)))end--;return text.substring(0,end);}
     private static String shortText(String value,int maximum){return value.length()<=maximum?value:safePrefix(value,Math.max(0,maximum-3))+"...";}
     private static String title(String key){return switch(key){case "anemia"->"Hemoglobin";case "hyperkalemia"->"Potassium";case "dialysisAdequacy"->"Dialysis adequacy";case "renalTrajectory"->"Renal function";case "renalDeterioration"->"Acute creatinine review";case "kidneyFailureStatus"->"Kidney / dialysis status";default->"Cardiovascular";};}

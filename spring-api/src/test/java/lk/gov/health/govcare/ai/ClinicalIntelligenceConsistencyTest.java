@@ -34,7 +34,7 @@ class ClinicalIntelligenceConsistencyTest {
         try(var document=Loader.loadPDF(bytes)){
             String text=CkdPdfTestSupport.concise(document);
             CkdPdfTestSupport.assertSourceEquals(output,CkdPdfTestSupport.source(document).path("clinicalSnapshot"));
-            for(String expected:List.of("Potassium","2 mmol/L","Severe low potassium","Date unverified","Not established"))assertTrue(text.contains(expected),expected);
+            for(String expected:List.of("Potassium","2.0 mmol/L","Severe low potassium","Date unverified","Not established"))assertTrue(text.contains(expected),expected);
             assertFalse(text.contains("Missing information: Listed monitoring inputs recorded"));assertFalse(text.contains("low hyperkalemia risk"));
             assertFalse(text.contains(SNAPSHOT),"Technical identifiers remain in the complete source attachment");
             String directory=System.getProperty("govcare.clinical.rules.qa.output");

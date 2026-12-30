@@ -1,10 +1,11 @@
+import { ckdDate } from "../../lib/ckdDisplay";
 import { formatResearchScorePercent } from "../../lib/researchScorePresentation";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Activity, BrainCircuit, Check, ChevronDown, Circle, ClipboardList, Droplets, HeartPulse, Info, Minus, ShieldCheck, TriangleAlert, Waves } from "lucide-react";
 import { Button } from "../ui/button";
 import { ApiRequestError } from "../../services/apiClient";
 import { RenalSideDrawer } from "./RenalSideDrawer";
-import { clinicalCompleteness, clinicalMonitoringPresentation, clinicalRiskLabels, clinicalTrendPoints, renalProgressionDomains, primaryClinicalRiskOrder, supplementaryRenalOrder } from "../../lib/ckdClinicalRiskDashboard";
+import { clinicalCompleteness, clinicalMonitoringPresentation, clinicalRiskLabels, clinicalTrendPoints, renalProgressionDomains, supplementaryRenalOrder } from "../../lib/ckdClinicalRiskDashboard";
 import { renalModuleOrder, reviewRenalModule, type RenalClinicalModule, type RenalPredictiveIntelligence,
   type RenalModelKey, type RenalReviewAction, type RenalDataAction, type RenalModuleKey, type RenalRequirement } from "../../services/renalIntelligenceService";
 import "./renal-clinical-modules.css";
@@ -12,7 +13,7 @@ import { CkdRelatedClinicalDashboard } from "./CkdRelatedClinicalDashboard";
 
 const readable = (s?: string | null) => s ? s.toLowerCase().replaceAll("_", " ") : "Not recorded";
 const number = (n?: number | null) => typeof n === "number" && Number.isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: 2 }) : "Not recorded";
-const date = (s?: string | null) => s && Number.isFinite(Date.parse(s)) ? new Date(s).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "Not recorded";
+const date = (s?: string | null) => s && Number.isFinite(Date.parse(s)) ? ckdDate(s,true) : "Not recorded";
 const statusLabels: Record<string,string> = { AVAILABLE:"Calculated", PARTIALLY_CALCULATED:"Partially calculated", INSUFFICIENT_DATA:"More clinical data required", NOT_APPLICABLE:"Eligible dialysis context not verified", NOT_INSTALLED:"Reviewed model not installed", BLOCKED_BY_SAFETY_GATE:"Clinical source review", RESEARCH_MODEL:"Research prediction ready", NOT_CLINICALLY_VALIDATED:"Not clinically validated", ERROR:"Service error" };
 const explanations: Record<string,string> = {
   INSUFFICIENT_DATA:"Additional valid clinical observations are needed. Open the evidence checklist for the exact requirements.",
@@ -121,10 +122,8 @@ export function RenalClinicalModules({ data, canWrite, busyModel, onRun, onRefre
     if(action.type==="VIEW_MODEL_STATUS"){const target=key??renalModuleOrder.find(k=>data[k].status==="NOT_INSTALLED");if(target&&supplementaryRenalOrder.includes(target)&&supplementary.current)supplementary.current.open=true;const details=document.getElementById(`renal-details-${target}`) as HTMLDetailsElement|null;if(details){details.open=true;details.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?"instant":"smooth",block:"center"});details.querySelector("summary")?.focus();}return;}
     onAction?.(action,key);
   };
-  const reviewSignals=primaryClinicalRiskOrder.filter(k=>clinicalMonitoringPresentation(data[k]).tone==="danger").length;
-  const modelReady=primaryClinicalRiskOrder.filter(k=>data[k].modelKey&&(data[k].researchReadiness??data[k].readiness).ready&&data[k].canRun).length;
   const card=(key:RenalModuleKey)=><RenalRiskCard key={key} data={data} module={data[key]} canWrite={canWrite} busyModel={busyModel} onRun={onRun} act={act} onReview={setReview}/>;
-  return <section className="renal-modules" aria-labelledby="renal-six-title"><header className="renal-modules-header"><div><span className="pci-kicker">Patient clinical intelligence</span><h3 id="renal-six-title">CKD Related Clinical Risks</h3><p>Five clinical risk areas · source evidence, monitoring and next actions</p></div><Button variant="outline" onClick={()=>setMissingOpen(true)}><ClipboardList size={15}/> Add missing data</Button></header><div className="renal-dashboard-summary" aria-label="Dashboard monitoring summary"><div><span>Clinical risk areas</span><b>5 <small>monitored domains</small></b></div><div data-review={reviewSignals>0}><span>Clinical review signals</span><b>{reviewSignals} <small>of 4 monitoring areas</small></b></div><div><span>Research models ready</span><b>{modelReady} <small>of 3 configured modules</small></b></div><div><span>Snapshot evaluated</span><b>{date(data.generatedAt)}</b><small>Model eligibility is assessed separately</small></div></div><CkdRelatedClinicalDashboard data={data} canWrite={canWrite} busyModel={busyModel} onAction={act} onRun={key=>{const model=data[key].modelKey;if(model)onRun(model);}} onShowTimeline={()=>act({type:"VIEW_HISTORY",label:"View dated renal timeline",focusKey:"creatinine"},"renalTrajectory")} onGenerateReport={onGenerateReport}/>
+  return <section className="renal-modules" aria-label="Renal clinical assessments"><CkdRelatedClinicalDashboard onMissing={()=>setMissingOpen(true)} data={data} canWrite={canWrite} busyModel={busyModel} onAction={act} onRun={key=>{const model=data[key].modelKey;if(model)onRun(model);}} onShowTimeline={()=>act({type:"VIEW_HISTORY",label:"View dated renal timeline",focusKey:"creatinine"},"renalTrajectory")} onGenerateReport={onGenerateReport}/>
     <details className="renal-supplementary" ref={supplementary}><summary><ShieldCheck size={17}/><span>Renal trajectory & verified dialysis status</span><small>Existing clinical modules</small><ChevronDown size={16}/></summary><div className="renal-module-grid renal-supplementary-grid">{supplementaryRenalOrder.map(card)}</div></details>
     <details className="renal-readiness-banner"><summary>Renal Intelligence Readiness · {data.readinessSummary.readyModules} of {data.readinessSummary.totalModules} existing modules ready</summary><div className="renal-readiness-banner-top"><h4>Renal Intelligence Readiness</h4><Button variant="outline" onClick={()=>setMissingOpen(true)}>View missing data</Button></div><ul>{data.readinessSummary.modules.map(m=><li key={m.key} data-ready={m.ready}><span aria-hidden="true">{m.ready?"✓":"○"}</span><span>{m.label}<small>{m.message}</small></span></li>)}</ul></details>
     <footer className="renal-module-footer"><ShieldCheck size={16}/><p>Clinical Decision Support / Research Use. Outputs require clinician interpretation. Research-model outputs are not independently validated diagnoses. Percentages of available data are not disease probabilities.</p></footer>

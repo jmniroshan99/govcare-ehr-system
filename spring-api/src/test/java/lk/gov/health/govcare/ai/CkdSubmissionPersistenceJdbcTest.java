@@ -85,7 +85,14 @@ class CkdSubmissionPersistenceJdbcTest {
         assertEquals(2,((Number)row.get("potassium")).doubleValue());assertEquals(3,((Number)row.get("hemoglobin")).doubleValue());assertNull(row.get("observation_date"));
         var audit=sql.required("select module,actor_role::text role,after_state from audit_logs where actor_id=:u and entity_id=:a",Map.of("u",user,"a",id),"Audit required");
         assertEquals("ai_cdss",audit.get("module"));assertEquals("super_admin",audit.get("role"));assertEquals(id.toString(),((Map<?,?>)audit.get("after_state")).get("assessmentId"));
-        var loaded=features.load(actor,patient,id);assertEquals(1,loaded.snapshots().size());assertEquals(0,loaded.observations().size());assertFalse(loaded.truncated());
+        var loaded=features.load(actor,patient,id);assertEquals(1,loaded.snapshots().size());assertFalse(loaded.truncated());
+        // The source list includes manual entries. None may become verified, dated trend points.
+        assertEquals(17,loaded.observations().size());
+        assertTrue(loaded.observations().stream().noneMatch(o->o.path("sourceVerified").asBoolean()));
+        assertTrue(loaded.observations().stream().noneMatch(o->o.hasNonNull("observedAt")));
+        var timeline=RenalTrendTimeline.assemble(new ObjectMapper().createObjectNode(),loaded,Instant.now());
+        assertEquals(0,timeline.required("verifiedDatedCount").intValue());
+        assertTrue(timeline.required("series").isEmpty());
         assertEquals(3,loaded.snapshots().getFirst().path("features").path("hemoglobin").path("value").asDouble());
     }
 

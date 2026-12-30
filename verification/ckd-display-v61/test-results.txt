@@ -1,0 +1,21 @@
+﻿Result position after assessment { x: 128.59375, y: 127.84375, width: 1190.8125, height: 3664.046875 }
+Production route passed. Synthetic draft, assessment, both percentages, priority alert and related risks.
+WebView2 159.0.4402.78 verified both scores, priority finding and trend.
+Contrast dark {"count":154,"worst":{"ratio":6.828582782696236,"text":"Recorded potassium","foreground":"rgb(168, 200, 192)","bg":[23,59,52],"tag":""}}
+Contrast light {"count":154,"worst":{"ratio":4.779211423514055,"text":"Recorded potassium","foreground":"rgb(82, 112, 106)","bg":[234,243,239],"tag":""}}
+{"checks":[{"theme":"dark","width":1920,"height":1080,"overflow":0},{"theme":"dark","width":1366,"height":768,"overflow":0},{"theme":"dark","width":1280,"height":720,"overflow":0},{"theme":"dark","width":1024,"height":768,"overflow":0},{"theme":"dark","width":390,"height":844,"overflow":0},{"theme":"light","width":1920,"height":1080,"overflow":0},{"theme":"light","width":1366,"height":768,"overflow":0},{"theme":"light","width":1280,"height":720,"overflow":0},{"theme":"light","width":1024,"height":768,"overflow":0},{"theme":"light","width":390,"height":844,"overflow":0}],"requests":1,"historyRequests":1,"errors":[]}
+ℹ tests 85
+ℹ suites 0
+ℹ pass 85
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2095.765
+✔ real Django starts on the coordinated fallback, serves health, and retains service authentication (2535.8623ms)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.324 s -- in lk.gov.health.govcare.ai.CkdFourPagePdfTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.617 s -- in lk.gov.health.govcare.ai.CkdSubmissionPersistenceJdbcTest
+[INFO] Tests run: 362, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+First start passed. Bed allocation verified. Local services stopped.
+Restart passed. Bed allocation verified. Local services stopped.

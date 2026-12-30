@@ -1,9 +1,12 @@
+import { getCkdHistory } from "../../services/aiCdssService";
 import { formatResearchScorePercent } from "../../lib/researchScorePresentation";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { Activity, BrainCircuit, CheckCircle2, FileCheck2, Download, Info, Plus, RefreshCw, ShieldCheck, TriangleAlert, X } from "lucide-react";
-import { RenalTrendsDashboard } from "./RenalTrendsDashboard";
+import { ckdDate, measurement, reviewFindings, type ReviewSummary } from "../../lib/ckdDisplay";
+const RenalTrendsDashboard=lazy(()=>import("./RenalTrendsDashboard").then(m=>({default:m.RenalTrendsDashboard})));
 import { Button } from "../ui/button";
+import { ClinicalExplanation } from "./CkdRelatedClinicalDashboard";
 import { RenalClinicalModules } from "./RenalClinicalModules";
 import { ClinicalMeasurementDialog } from "./ClinicalMeasurementDialog";
 import { CkdEvidenceDialog,CkdEvidenceSetup } from "./CkdEvidenceSetup";
@@ -40,8 +43,8 @@ const fields: Array<{ key: RenalMeasurementKey; label: string; unit: string }> =
 ];
 const readable = (value: string | null | undefined) => value ? value.toLowerCase().replaceAll("_", " ").replaceAll("-", " ") : "Unavailable";
 const formatNumber = (value: unknown, digits = 2) => typeof value === "number" && Number.isFinite(value) ? value.toLocaleString(undefined, { maximumFractionDigits: digits }) : "Unavailable";
-const formatDate = (value?: string | null) => value && Number.isFinite(Date.parse(value))
-  ? new Date(value).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "Date unavailable";
+const formatDate = ckdDate;
+
 const observedTime = (observation: RenalObservation) => Date.parse(observation.observed_at);
 const latestObservation = (observations: RenalObservation[], metric: RenalMeasurementKey) => observations
   .filter(row => Number.isFinite(row.measurements?.[metric]) && Number.isFinite(observedTime(row)))
@@ -56,12 +59,12 @@ const dryWeightLimitation = "Unavailable: the source dry-weight data do not esta
 
 
 /** The enclosing CKD workspace owns the selected and authorized patient. */
-type RenalPanelProps={patient:AuthorizedPatient;onGenerateReport?:(clinicalSnapshotId?:string)=>void;reportBusy?:boolean};
-export function SriLankanRenalPanel({ patient, onGenerateReport, reportBusy }: RenalPanelProps) {
-  return <RenalPatientWorkspace key={`${patient.id}:${patient.hospital_id ?? ""}`} patient={patient} onGenerateReport={onGenerateReport} reportBusy={reportBusy}/>;
+type RenalPanelProps={onSummary?:(s:ReviewSummary)=>void;patient:AuthorizedPatient;onGenerateReport?:(clinicalSnapshotId?:string)=>void;reportBusy?:boolean};
+export function SriLankanRenalPanel({ patient, onSummary, onGenerateReport, reportBusy }: RenalPanelProps) {
+  return <RenalPatientWorkspace key={`${patient.id}:${patient.hospital_id ?? ""}`} patient={patient} onSummary={onSummary} onGenerateReport={onGenerateReport} reportBusy={reportBusy}/>;
 }
 
-function RenalPatientWorkspace({ patient, onGenerateReport, reportBusy }: RenalPanelProps) {
+function RenalPatientWorkspace({ patient, onSummary, onGenerateReport, reportBusy }: RenalPanelProps) {
   const navigate=useNavigate();
   const [data, setData] = useState<RenalPredictiveIntelligence | null>(null);
   const [loading, setLoading] = useState(true);
@@ -111,6 +114,20 @@ function RenalPatientWorkspace({ patient, onGenerateReport, reportBusy }: RenalP
   }, [patient.id, patient.hospital_id, refresh]);
 
   const scopedData = data?.patientId === patient.id ? data : null;
+  const workspace=useRef<HTMLElement>(null);
+  const [showHistory,setShowHistory]=useState(false);
+  const [showTrends,setShowTrends]=useState(false);
+  useEffect(()=>{
+    onSummary?.({patient:patient.id,state:scopedData?.clinicianReviewStatus?.state,
+      count:scopedData?.patientReviewSummary?reviewFindings(scopedData).length:undefined});
+  },[scopedData,patient.id,onSummary]);
+  const jump=(target:string)=>{
+    const el=target==="ckd-related-dashboard"?workspace.current?.closest<HTMLElement>(".ckd-result-print")??workspace.current:workspace.current?.querySelector<HTMLElement>("."+target);
+    if(!el)return;
+    if(el instanceof HTMLDetailsElement)el.open=true;
+    el.scrollIntoView({block:"start"});
+    (el.querySelector<HTMLElement>(":scope > summary")??el).focus({preventScroll:true});
+  };
   const canWrite = Boolean(scopedData?.canReview && !loading && !busyModel);
   const latestRows = models.map(model => ({ ...model, snapshot: latestPrediction(scopedData?.predictions ?? [], model.key) }));
   const mutate = async <T,>(action: (signal: AbortSignal) => Promise<T>) => {
@@ -168,13 +185,16 @@ function RenalPatientWorkspace({ patient, onGenerateReport, reportBusy }: RenalP
     }else if(action.type==="ADD_LAB_RESULT"||action.type==="VERIFY_DIALYSIS_STATUS") {
       if(!canWrite)return;setEntryFocus(action.focusKey??(action.type==="VERIFY_DIALYSIS_STATUS"?"dialysis":"observedAt"));setObservationOpen(true);
     }else if(action.type==="VIEW_HISTORY") {
+      if(action.focusKey==="creatinine"){jump("ckd-charts");return;}
       if(history.current){history.current.open=true;history.current.scrollIntoView({behavior:"smooth",block:"start"});history.current.querySelector("summary")?.focus();}
     }else if(action.type==="OPEN_CLINICAL_RECORD")navigate(`/patients/${encodeURIComponent(patient.id)}`);
   };
 
-  return <section className="sri-renal" aria-label="Sri Lankan renal research intelligence" aria-busy={loading}>
-    <div className="pci-section-header sri-renal-header"><div><span className="pci-kicker">Sri Lankan longitudinal renal research</span><h2>CKD clinical monitoring workspace</h2>
-      <p className="pci-muted">Review related clinical risks, complete source evidence and access renal research forecasts.</p></div>
+  return <section ref={workspace} className="sri-renal" aria-label="Sri Lankan renal research intelligence" aria-busy={loading}>
+    <div className="pci-section-header sri-renal-header"><nav aria-label="Renal sections" className="ckd-navigation">{scopedData&&[
+        ["Overview","ckd-related-dashboard"],["Related risks","ckd-related-grid"],["Trends","ckd-charts"],
+        ["Predictions","ckd-predictions"],["Evidence","ckd-sources"],["History","ckd-history"]
+      ].map(([label,target])=><button key={target} type="button" onClick={()=>jump(target)}>{label}</button>)}</nav>
       <div className="sri-renal-actions">{onGenerateReport&&<Button variant="outline" disabled={reportBusy||loading||Boolean(busyModel)} onClick={()=>onGenerateReport(scopedData?.snapshotId)}><Download size={15}/>{reportBusy?"Preparing report…":"Generate report"}</Button>}{scopedData?.canReview && <Button disabled={!canWrite} onClick={() => {setEntryFocus("observedAt");setObservationOpen(true);}}><Plus size={15} /> Add verified renal results</Button>}
         <Button variant="outline" aria-label="Refresh renal research intelligence" disabled={loading || Boolean(busyModel) || observationOpen || Boolean(clinicalEntry) || Boolean(review)} onClick={() => { setNotice(""); setRefresh(value => value + 1); }}><RefreshCw size={15} className={loading ? "pci-spin" : ""} /> Refresh</Button></div>
     </div>
@@ -183,22 +203,31 @@ function RenalPatientWorkspace({ patient, onGenerateReport, reportBusy }: RenalP
     {error && <div className="sri-renal-message sri-renal-message-error" role="alert"><TriangleAlert size={18} /><div><strong>Renal intelligence request failed</strong><p>{error}</p>{errorReference&&<small>Request reference: {errorReference}</small>}</div><Button variant="outline" disabled={loading || Boolean(busyModel)} onClick={() => setRefresh(value => value + 1)}>Retry</Button></div>}
     {loading && <div className="sri-renal-empty" role="status"><Activity size={22} /><strong>Loading authorized renal history…</strong></div>}
     {scopedData && <>
+      <RenalClinicalModules data={scopedData} patientDisplay={`${patient.full_name||"Authorized patient"} · ${patient.patient_no||patient.id}`} canWrite={canWrite} busyModel={busyModel} onRun={key => void runPrediction(key)} onRefresh={() => setRefresh(value => value + 1)} onAction={takeDataAction}/>
+      <details className="sri-renal-sources ckd-charts" onToggle={event=>setShowTrends(event.currentTarget.open)}>
+        <summary>Trends · Verified measurements and forecast comparison</summary>
+        {showTrends&&<Suspense fallback={<p role="status">Loading charts…</p>}>
+      <RenalTrendsDashboard key={patient.id} data={scopedData} patientDisplay={`${patient.patient_no || patient.id}`} canWrite={canWrite} refreshing={loading || Boolean(busyModel)} onAction={takeDataAction} onRefresh={() => setRefresh(value => value + 1)} />
+        </Suspense>}
+      </details>
+      <details className="sri-renal-sources ckd-predictions"><summary>Research forecasts and saved model reviews</summary><div className="sri-renal-models">{latestRows.map(model => <RenalModelCard key={model.key} model={model} canWrite={canWrite} busy={busyModel === model.key}
+        onRun={() => void runPrediction(model.key)} onReview={setReview} />)}</div></details>
+      <ClinicalExplanation data={scopedData}/>
+      <details className="sri-renal-sources ckd-sources"><summary>Clinical evidence and missing information</summary>
       <CkdEvidenceSetup data={scopedData} canWrite={canWrite&&!busyModel&&!evidenceEntry} onTrend={metric=>setEvidenceEntry({kind:"trend",metric})} onDiabetes={()=>setEvidenceEntry({kind:"diabetes"})} onDialysis={()=>{setEntryFocus("urea_pre");setObservationOpen(true);}}/>
       <div className="sri-renal-status"><div><span className="pci-kicker">Recorded renal status</span><strong>{scopedData.currentRenalStatus?.stage ?? "Unconfirmed"}</strong><span>{scopedData.currentRenalStatus?.label ?? "Clinical status unavailable"}</span></div>
         <p>{scopedData.currentRenalStatus?.basis ?? "Confirm renal status from the clinical record."} G5D requires verified chronic maintenance hemodialysis; high creatinine alone does not establish it.</p></div>
-      {scopedData.clinicalFeatureData?<div className="sri-renal-latest" aria-label="Mapped CKD source measurements">{["creatinine","egfr","potassium","hemoglobin"].map(key=>{const value=scopedData.clinicalFeatureData!.current[key];return <div key={key}><span>{value.label}</span><strong>{value.available?formatNumber(value.value):"Result required"}{value.available&&<small> {value.unit}</small>}</strong><time dateTime={value.observedAt??undefined}>{value.observedAt?formatDate(value.observedAt):value.available?"Undated assessment snapshot":"No recorded value"}</time></div>;})}</div>:<div className="sri-renal-latest" aria-label="Latest source measurements">{(["potassium_pre", "sodium", "calcium", "albumin"] as const).map(key => {
+      {scopedData.clinicalFeatureData?<div className="sri-renal-latest" aria-label="Mapped CKD source measurements">{["creatinine","egfr","potassium","hemoglobin"].map(key=>{const value=scopedData.clinicalFeatureData!.current[key];return <div key={key}><span>{value.label}</span><strong>{value.available?measurement(key,value.value):"Result required"}{value.available&&<small> {value.unit}</small>}</strong><time dateTime={value.observedAt??undefined}>{value.observedAt?formatDate(value.observedAt):value.available?"Undated assessment snapshot":"No recorded value"}</time></div>;})}</div>:<div className="sri-renal-latest" aria-label="Latest source measurements">{(["potassium_pre", "sodium", "calcium", "albumin"] as const).map(key => {
         const source = latestObservation(scopedData.observations, key); const field = fields.find(item => item.key === key)!;
         return <div key={key}><span>{field.label}</span><strong>{formatNumber(source?.measurements[key])}{source && <small> {source.units[key] ?? "Unit unavailable"}</small>}</strong>
           <time dateTime={source?.observed_at}>{source ? formatDate(source.observed_at) : "No dated source result"}</time></div>;
       })}</div>}
       {!scopedData.canReview && <p className="sri-renal-permission"><ShieldCheck size={15} /> Read-only clinical access. Recording observations and reviewing predictions require clinical write permission.</p>}
       {!scopedData.observations.length && (!scopedData.clinicalFeatureData?.assessmentCount?<div className="sri-renal-empty"><FileCheck2 size={23} /><strong>No dated dialysis observations recorded</strong><p>Record verified source results with explicit units and a measurement date. Predictions require sufficient patient history.</p></div>:<p className="sri-renal-small">CKD assessment measurements support the monitoring results below. Dialysis adequacy and maintenance-HD forecasts require separately verified session data.</p>)}
-      <RenalClinicalModules data={scopedData} patientDisplay={`${patient.full_name||"Authorized patient"} · ${patient.patient_no||patient.id}`} canWrite={canWrite} busyModel={busyModel} onRun={key => void runPrediction(key)} onRefresh={() => setRefresh(value => value + 1)} onAction={takeDataAction} onGenerateReport={onGenerateReport}/>
-      <details className="sri-renal-sources"><summary>Stored research model history and legacy review</summary><div className="sri-renal-models">{latestRows.map(model => <RenalModelCard key={model.key} model={model} canWrite={canWrite} busy={busyModel === model.key}
-        onRun={() => void runPrediction(model.key)} onReview={setReview} />)}</div></details>
-      <RenalTrendsDashboard key={patient.id} data={scopedData} patientDisplay={`${patient.patient_no || patient.id}`} canWrite={canWrite} refreshing={loading || Boolean(busyModel)} onAction={takeDataAction} onRefresh={() => setRefresh(value => value + 1)} />
-      <details ref={history} className="sri-renal-sources"><summary>Dialysis session records ({scopedData.observations.length} sessions)</summary>
-        {scopedData.clinicalFeatureData&&<section><h4>Saved CKD assessment sources ({scopedData.clinicalFeatureData.assessmentCount})</h4><ul>{scopedData.clinicalFeatureData.assessmentSources.map(source=><li key={source.assessmentId}>Assessment {source.assessmentId} · recorded {formatDate(source.recordedAt)} · measurement date {source.observationDate?formatDate(source.observationDate):"Not verified"}</li>)}</ul><p>Recording time is distinct from laboratory measurement time. Each feature retains its own source date.</p></section>}
+      </details>
+      <details ref={history} onToggle={e=>{if(e.currentTarget.open)setShowHistory(true)}} className="sri-renal-sources ckd-history"><summary>Assessment history and dialysis records ({scopedData.observations.length} sessions)</summary>
+        {showHistory&&<ScreeningHistory patientId={patient.id}/>}
+        {scopedData.clinicalFeatureData&&<section><h4>Saved CKD assessment sources ({scopedData.clinicalFeatureData.assessmentCount})</h4><ul>{scopedData.clinicalFeatureData.assessmentSources.slice().sort((a,b)=>Date.parse(b.recordedAt)-Date.parse(a.recordedAt)).map((source,i)=><li key={source.assessmentId??i}>Assessment {source.assessmentId??"ID unavailable"} · recorded {formatDate(source.recordedAt)} · measurement date {source.observationDate?formatDate(source.observationDate):"Not verified"}</li>)}</ul><p>Recording time is distinct from laboratory measurement time. Each feature retains its own source date.</p></section>}
         {scopedData.currentRenalStatus.dialysisStatus&&<div className="sri-renal-status"><div><strong>Clinician-recorded dialysis context</strong><span>{readable(scopedData.currentRenalStatus.dialysisStatus)} · {formatDate(scopedData.currentRenalStatus.dialysisVerifiedAt)}</span></div><p>{scopedData.currentRenalStatus.dialysisEvidence}</p></div>}
         <div className="pci-table-wrap"><table className="sri-renal-table"><caption className="sr-only">Dated dialysis measurements and recorded source</caption><thead><tr><th scope="col">Observed date</th><th scope="col">Measurements</th><th scope="col">Clinical context and source</th></tr></thead>
           <tbody>{[...scopedData.observations].sort((a, b) => observedTime(b) - observedTime(a)).map(row => <tr key={row.id}><td><time dateTime={row.observed_at}>{formatDate(row.observed_at)}</time></td>
@@ -215,6 +244,29 @@ function RenalPatientWorkspace({ patient, onGenerateReport, reportBusy }: RenalP
     }}/>}
     {evidenceEntry&&<CkdEvidenceDialog patient={patient} kind={evidenceEntry.kind} initialMetric={evidenceEntry.metric} onClose={()=>setEvidenceEntry(null)} onSaved={()=>{setEvidenceEntry(null);setNotice("Verified evidence saved. Clinical calculations are refreshing from the source records.");setRefresh(value=>value+1);}}/>}
     {review && <RenalReviewDialog key={review.id} prediction={review} onClose={() => setReview(null)} onSave={saveReview} />}
+  </section>;
+}
+
+function ScreeningHistory({patientId}:{patientId:string}){
+  const [rows,setRows]=useState<Awaited<ReturnType<typeof getCkdHistory>>["items"]>();
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>{
+    const request=new AbortController();
+    getCkdHistory(patientId,request.signal).then(({items})=>{
+      if(!request.signal.aborted)setRows(items.filter(r=>!r.patientId||r.patientId===patientId));
+    }).catch(()=>{if(!request.signal.aborted)setFailed(true)});
+    return ()=>request.abort();
+  },[patientId]);
+  if(failed)return <p role="alert">Screening history unavailable. Refresh the renal workspace to retry.</p>;
+  if(!rows)return <p role="status">Loading screening history…</p>;
+  return <section><h4>Screening history · Model Score (%)</h4>
+    <p>Up to 50 recent assessments. Scores are uncalibrated classifier outputs.</p>
+    {!rows.length&&<p>No screening assessments recorded.</p>}
+    <ol className="ckd-timeline">{rows.map(r=><li key={r.predictionId}>
+      <strong>{ckdDate(r.createdAt)}</strong> · {r.riskCategory?.replaceAll("_"," ")} · {r.reviewStatus?.replaceAll("_"," ")}
+      <p>Screening {formatResearchScorePercent(r.probability)} · {r.predictedClass??"Selected class"} {formatResearchScorePercent(r.confidence)}</p>
+      <small>{r.modelVersion}</small>
+    </li>)}</ol>
   </section>;
 }
 
