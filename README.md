@@ -3,7 +3,14 @@
 ## Windows installer
 
 For a new Windows 10 or 11 x64 PC, run **GovCare-EHR-V61-Setup-x64.exe**.
-It creates a separate local database on first launch. See the
+Open **GovCare EHR** from the Start menu. The full installer creates a separate
+database for your Windows user. Sign in as `superadmin@govcare.gov.lk` with
+the password you chose in **Set up your administrator account** on first
+launch (at least 12 characters), or your current password if you changed it.
+Reinstalling keeps that database and password. The web demo credentials
+below are disabled in this installation.
+
+See the
 [first-launch guide](desktop/windows/INSTALL.txt) and
 [Windows build instructions](desktop/windows/README.md).
 
@@ -300,7 +307,9 @@ explicit unavailable ports fail before services start. See
 
 ## Local demonstration accounts and staff roles
 
-On a newly initialized database, Flyway creates three demonstration accounts:
+**Web development only.** For the full Windows EXE, use the
+[Windows sign-in instructions](#windows-installer). On a newly initialized
+development database, Flyway creates three demonstration accounts.
 
 | Role | Email | Initial password |
 | --- | --- | --- |
