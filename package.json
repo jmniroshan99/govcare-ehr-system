@@ -7,6 +7,8 @@
     "dev": "vite",
     "dev:detached": "node scripts/start-dev-detached.cjs",
     "build": "tsc -b && vite build",
+    "release:windows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows.ps1",
+    "installer:windows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-installer.ps1",
     "preview": "vite preview",
     "backup:local": "powershell -ExecutionPolicy Bypass -File scripts/local-backup.ps1",
     "backup:local:zip": "powershell -ExecutionPolicy Bypass -File scripts/local-backup.ps1 -Zip",

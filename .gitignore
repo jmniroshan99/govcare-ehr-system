@@ -2,6 +2,7 @@ node_modules/
 .env 
 dist/ 
 build/ 
+/release/windows/
 .venv/
 .venv-cdss/
 .venv-cdss312/
@@ -10,6 +11,7 @@ __pycache__/
 /verification/cdss-enhancement/frontend-build/
 /spring-api/target/
 /spring-api/target-runtime/
+/spring-api/target-windows/
 /spring-api/target-pdf-qa/
 /spring-api/target-pdf-data/
 /spring-api/target-four-page-qa/
