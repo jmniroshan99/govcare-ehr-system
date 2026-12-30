@@ -1,5 +1,34 @@
 # GovCare EHR V61 for Windows x64
 
+## Full installer for a new PC
+
+Use **GovCare-EHR-V61-Setup-x64.exe** to install the app, its API, a separate
+PostgreSQL 18 database, the renal service and their Java and Python runtimes.
+Read [the first-launch instructions](INSTALL.txt) before installing. The
+client-only instructions below apply only to the smaller ZIP.
+
+To build the installer, run `npm run installer:windows` in a configured Windows
+checkout with Node.js 24, npm dependencies, Java 21, Maven 3.9+, PostgreSQL 18,
+WebView2 and the .NET Framework compiler. Set `GOVCARE_PG_HOME` if PostgreSQL
+is outside its default installation directory. Prepare a Python 3.12
+environment in `ML_Server\.venv` using `ML_Server\requirements.txt`.
+The build fetches the packaging tools and redistribution runtimes on first use.
+It uses a dedicated Maven output directory. The final EXE and its SHA-256
+checksum are written to `release/windows`. This is an unsigned evaluation build.
+
+Run `powershell.exe -NoProfile -File scripts/verify-windows-installer.ps1` on
+a prepared build PC to check the installer checksum, perform a temporary
+installation, exercise first start and restart, and remove the test copy on
+success. This check uses its own test database and no existing accounts.
+
+The desktop launcher binds services only to loopback and starts a dedicated
+cluster for the current Windows user. It leaves an existing PostgreSQL service
+alone. The local database uses the project's migrations plus an installer-only
+migration to disable seeded accounts before initial administrator enrollment.
+The ML package excludes training datasets and includes the serving artifacts.
+
+## Desktop client for an existing server
+
 Extract the ZIP and double-click **GovCare-EHR.exe**. The desktop client includes
 the production interface and the animated Ministry of Health loading screen.
 No Node.js, Vite or administrator installation is needed to run the client.

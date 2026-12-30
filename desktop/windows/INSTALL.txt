@@ -1,0 +1,30 @@
+GovCare EHR V61 for Windows 10 and 11 x64
+
+This is a single-PC installation for evaluation. It includes the desktop
+application, Spring API, PostgreSQL 18, Java 21, Python 3.12 and the local
+renal research service. The research models have not been clinically validated.
+Use synthetic records for testing. Do not rely on this build for patient care.
+
+Allow at least 3 GB of free space plus room for your records and backups.
+If Microsoft Edge WebView2 is missing, Setup needs internet access to download
+it. Windows may request approval for Microsoft runtime installation.
+
+Open GovCare EHR from the Start menu or desktop shortcut. The first start
+creates a separate database and may take a few minutes. Choose a password
+with at least 12 characters and sign in as superadmin@govcare.gov.lk.
+The preconfigured demo logins are disabled. Existing hospital or development
+data is not imported. The project migrations include reference and demo data.
+
+The services listen on this PC only. Ports 17402, 17432 and 17801 must be free.
+Use GovCare-EHR.exe to launch the entire application. Sign out and close the
+desktop client to stop the local services. Close the application before
+installing updates, uninstalling or shutting down Windows.
+
+Local data and startup logs are under
+%LOCALAPPDATA%\GovCare EHR\Standalone
+
+The database key is protected for this Windows user. Keep the Windows profile
+and database key available. Arrange tested PostgreSQL and document backups
+before moving to another PC. Copying the program alone does not migrate data.
+Uninstalling removes program files and leaves the database and documents in
+place. Reinstalling for the same Windows user reuses that user's database.

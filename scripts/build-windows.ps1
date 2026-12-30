@@ -1,10 +1,17 @@
 param(
-    [string]$ApiUrl = 'http://127.0.0.1:4002'
+    [string]$ApiUrl = 'http://127.0.0.1:4002',
+    [switch]$Standalone
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $work = Join-Path $root 'build/windows'
 $release = Join-Path $root 'release/windows'
+$source = @("$root\desktop\windows\GovCare.cs")
+if ($Standalone) {
+    $ApiUrl = 'http://127.0.0.1:17402'
+    $release = Join-Path $work 'standalone'
+    $source += @('/define:STANDALONE','/reference:System.Security.dll',"$root\desktop\windows\LocalServer.cs")
+}
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 $sdkVersion = '1.0.4402.50'
 $sdkHash = 'CE932A5FC2E49A050839434EEC3D31F8FF0B7CB8E2FFCC79CB541B256F4B1F2B'
@@ -70,7 +77,7 @@ try {
         "/resource:$work/api-origin.txt,api-origin.txt" `
         "/resource:$core,Microsoft.Web.WebView2.Core.dll" "/resource:$forms,Microsoft.Web.WebView2.WinForms.dll" `
         "/resource:$sdk/LICENSE.txt,WebView2-LICENSE.txt" "/resource:$sdk/NOTICE.txt,WebView2-NOTICE.txt" `
-        "$root\desktop\windows\GovCare.cs"
+        @source
     if ($LASTEXITCODE) { throw 'Windows desktop compilation failed.' }
 
     $test = Start-Process -FilePath $exe -ArgumentList '--smoke-test' -PassThru -WindowStyle Hidden
@@ -80,6 +87,7 @@ try {
     Copy-Item -LiteralPath $exe -Destination $release -Force
     Copy-Item -LiteralPath "$sdk/LICENSE.txt" -Destination "$release/WebView2-LICENSE.txt" -Force
     Copy-Item -LiteralPath "$sdk/NOTICE.txt" -Destination "$release/WebView2-NOTICE.txt" -Force
+    if ($Standalone) { return }
     $hash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash
     "$hash  GovCare-EHR.exe" | Set-Content -Encoding ASCII -LiteralPath "$release/SHA256.txt"
     "API origin: $env:VITE_API_BASE_URL" | Set-Content -Encoding ASCII -LiteralPath "$release/Server.txt"

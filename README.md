@@ -1,5 +1,12 @@
 # GovCare V61 - potassium percentage display
 
+## Windows installer
+
+For a new Windows 10 or 11 x64 PC, run **GovCare-EHR-V61-Setup-x64.exe**.
+It creates a separate local database on first launch. See the
+[first-launch guide](desktop/windows/INSTALL.txt) and
+[Windows build instructions](desktop/windows/README.md).
+
 Potassium research outputs now display as **Research score (%)**, using the saved raw score x 100 in the clinical cards, historical/research views and PDFs. This does not calibrate the score or turn it into a patient event probability. The canonical raw output, eligibility gates, original dataset and model artifacts are unchanged.
 
 See [V61 update and upgrade instructions](V61_POTASSIUM_PERCENTAGE_UPDATE.md) and [fresh verification](verification/v61/VERIFICATION.md). Earlier release information follows.

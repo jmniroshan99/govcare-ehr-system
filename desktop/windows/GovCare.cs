@@ -24,7 +24,7 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        CheckServer = args.Length == 1 && args[0] == "--check-server";
+        CheckServer = args.Length == 1 && (args[0] == "--check-server" || args[0] == "--verify-install");
         SmokeTest = CheckServer || (args.Length == 1 && args[0] == "--smoke-test");
         AppDomain.CurrentDomain.AssemblyResolve += ResolveWebView;
         Application.EnableVisualStyles();
@@ -32,6 +32,22 @@ internal static class Program
         try
         {
             using (var reader = new StreamReader(Resource("api-origin.txt"))) ApiOrigin = reader.ReadToEnd().Trim();
+#if STANDALONE
+            if (!SmokeTest || args[0] == "--verify-install")
+            {
+                bool created;
+                using (var mutex = new System.Threading.Mutex(true, @"Local\GovCareEHRStandalone", out created))
+                {
+                    if (!created)
+                    {
+                        if (!SmokeTest) MessageBox.Show("GovCare is already running. Check the taskbar.");
+                        return 1;
+                    }
+                    Application.Run(new LocalServer(SmokeTest));
+                }
+            }
+            else
+#endif
             Application.Run(new GovCareWindow());
             return Environment.ExitCode;
         }

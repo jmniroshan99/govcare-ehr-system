@@ -3,7 +3,6 @@ from pathlib import Path
 from importlib import metadata
 import base64
 import hashlib
-import os
 import shutil
 import sys
 import zipfile
@@ -11,11 +10,15 @@ import zipfile
 root = Path(__file__).resolve().parents[2]
 cache = root / "build/installer"
 stage = cache / "payload"
-if stage.exists():
-    if stage.is_symlink() or stage.is_junction() or stage.resolve() != cache.resolve() / "payload":
-        raise RuntimeError("Unexpected staging path")
-    shutil.rmtree(stage)
-stage.mkdir()
+if stage.is_symlink() or stage.is_junction() or stage.resolve() != cache.resolve() / "payload":
+    raise RuntimeError("Unexpected staging path")
+stage.mkdir(exist_ok=True)
+for folder in ("java", "jre", "python", "ML_Server", "ml-training", "setup"):
+    previous = stage / folder
+    if previous.exists():
+        if previous.is_symlink() or previous.is_junction() or previous.resolve().parent != stage.resolve():
+            raise RuntimeError("Unexpected runtime directory")
+        shutil.rmtree(previous)
 
 
 def copy(source, target):
@@ -23,11 +26,6 @@ def copy(source, target):
     shutil.copyfile(source, target)
 
 
-pg = Path(os.getenv("GOVCARE_PG_HOME", r"C:\Program Files\PostgreSQL\18"))
-for folder in ("bin", "lib", "share"):
-    shutil.copytree(pg / folder, stage / "postgres" / folder)
-for file in ("server_license.txt", "commandlinetools_3rd_party_licenses.txt"):
-    copy(pg / file, stage / "postgres" / file)
 copy(root / "spring-api/target-windows/govcare-ehr-api-1.0.0.jar", stage / "server.jar")
 copy(Path(__file__).with_name("V62__local_setup.sql"), stage / "setup/V62__local_setup.sql")
 with zipfile.ZipFile(cache / "java.zip") as archive:
