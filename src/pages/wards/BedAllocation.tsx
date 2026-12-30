@@ -1,5 +1,6 @@
 import { CheckCircle2, Search, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Badge } from "../../components/ui/badge";
 import { Button } from "../../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card";
@@ -20,40 +21,108 @@ const TRANSFER_PRIORITY_OPTIONS: SelectOption[] = [
 
 export function BedAllocation() {
   const { showToast } = useToast();
-  const [admissionId, setAdmissionId] = useState("");
+  const initial = useLocation().state?.admission as SelectOption | undefined;
+  const [selection, setSelection] = useState<SelectOption | undefined>(initial);
+  const admissionId = selection?.value ?? "";
+  const assigned = Boolean(selection?.meta?.bed_id);
   const [wardType, setWardType] = useState("");
   const [priority, setPriority] = useState("ROUTINE");
   const [isolation, setIsolation] = useState(false);
   const [oxygen, setOxygen] = useState(false);
   const [ventilator, setVentilator] = useState(false);
   const [suggestions, setSuggestions] = useState<BedSuggestion[]>([]);
-  const [busy, setBusy] = useState(false);
+  const [operation, setOperation] = useState("");
+  const [message, setMessage] = useState("");
+  const [complete, setComplete] = useState(false);
+  const pending = useRef(false);
+  const busy = Boolean(operation);
+  const reserved = suggestions.find(b => b.reservationId);
 
-  async function findBeds() {
-    if (!admissionId.trim()) { showToast("Enter an admission UUID.", "warning"); return; }
-    setBusy(true);
-    try { setSuggestions(await getBedSuggestions(admissionId.trim(), { requiredWardType: wardType || undefined, isolationRequired: isolation, oxygenRequired: oxygen, ventilatorRequired: ventilator, accessibleRequired: false })); }
-    catch (error) { showToast(error instanceof Error ? error.message : "Unable to find beds.", "danger"); }
-    finally { setBusy(false); }
+  function clearResults() {
+    setSuggestions([]);
+    setMessage("");
   }
 
-  async function act(bed: BedSuggestion, action: "reserve" | "allocate") {
-    setBusy(true);
-    try { if (action === "reserve") await reserveAdmissionBed(admissionId, bed.id, priority); else await allocateAdmissionBed(admissionId, bed.id); showToast(`${bed.bedCode} ${action === "reserve" ? "reserved" : "allocated"} successfully.`, "success"); await findBeds(); }
-    catch (error) { showToast(error instanceof Error ? error.message : "Bed operation failed.", "danger"); }
-    finally { setBusy(false); }
+  async function run(action: "search" | "reserve" | "allocate", bed?: BedSuggestion) {
+    if (!admissionId || assigned || pending.current) return;
+    pending.current = true;
+    setOperation(action);
+    setMessage("");
+    const requirements = {
+      requiredWardType: wardType || undefined, isolationRequired: isolation,
+      oxygenRequired: oxygen, ventilatorRequired: ventilator, accessibleRequired: false,
+    };
+    let saved = false;
+    try {
+      if (bed && action === "allocate") {
+        await allocateAdmissionBed(admissionId, bed.id, bed.reservationId, requirements);
+        const confirmation = `Bed ${bed.bedCode} in ${bed.wardName} allocated to ${selection?.label}.`;
+        setSuggestions([]);
+        setComplete(true);
+        setMessage(confirmation);
+        showToast(confirmation, "success");
+        return;
+      }
+      if (bed && action === "reserve") {
+        await reserveAdmissionBed(admissionId, bed.id, priority, 30, requirements);
+        saved = true;
+        showToast(`Bed ${bed.bedCode} reserved. Confirm allocation before it expires.`, "success");
+      }
+      const items = await getBedSuggestions(admissionId, requirements);
+      const own = items.find(item => item.reservationId);
+      const matches = own ? [own] : items.filter(item => item.suitable);
+      setSuggestions(matches);
+      if (!matches.length) setMessage("No suitable beds are available. Check the requirements or refresh the bed board.");
+    } catch (error) {
+      setSuggestions([]);
+      const detail = error instanceof Error ? error.message : "Unable to load beds. Please refresh.";
+      setMessage(saved ? "Reservation saved. Search again to confirm it. " + detail : detail);
+      showToast(detail, "danger");
+    } finally {
+      pending.current = false;
+      setOperation("");
+    }
   }
 
   return (
-    <PageTransition><div className="space-y-5"><header className="page-hero"><p className="text-sm font-semibold text-accent">Admission workflow</p><h1 className="mt-1 text-2xl font-bold text-foreground">Suitable Bed Allocation</h1><p className="mt-2 text-sm text-muted-foreground">The backend ranks compatible beds and locks the selected row before reservation or allocation.</p></header>
+    <PageTransition><div className="space-y-5"><header className="page-hero"><p className="text-sm font-semibold text-accent">Admission workflow</p><h1 className="mt-1 text-2xl font-bold text-foreground">Suitable Bed Allocation</h1><p className="mt-2 text-sm text-muted-foreground">Choose an active admission without a bed. For a new patient, use <Link className="underline" to="/admissions/new">New admission</Link>.</p></header>
       <Card><CardHeader><CardTitle>Patient admission requirements</CardTitle></CardHeader><CardContent className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <label className="space-y-1 text-sm font-semibold">Active admission *<AdmissionSearchSelector required value={admissionId} onChange={setAdmissionId} /></label>
-        <label className="space-y-1 text-sm font-semibold">Required ward type<SearchableSelect value={wardType} options={WARD_TYPE_OPTIONS} onChange={setWardType} clearable={false} /></label>
-        <label className="space-y-1 text-sm font-semibold">Priority<SearchableSelect value={priority} options={TRANSFER_PRIORITY_OPTIONS} onChange={setPriority} clearable={false} /></label>
-        <div className="flex flex-wrap items-end gap-4 rounded-md border border-border p-3 text-sm"><label className="flex items-center gap-2"><input type="checkbox" checked={isolation} onChange={(event) => setIsolation(event.target.checked)} /> Isolation required</label><label className="flex items-center gap-2"><input type="checkbox" checked={oxygen} onChange={(event) => setOxygen(event.target.checked)} /> Oxygen required</label><label className="flex items-center gap-2"><input type="checkbox" checked={ventilator} onChange={(event) => setVentilator(event.target.checked)} /> Ventilator required</label></div>
-        <Button onClick={() => void findBeds()} disabled={busy}><Search className="h-4 w-4" />Find suitable beds</Button>
+        <label className="space-y-1 text-sm font-semibold">Active admission *<AdmissionSearchSelector required disabled={busy} value={admissionId} selectedOption={selection}
+          onChange={(_, option) => { clearResults(); setComplete(false); setSelection(option); }} /></label>
+        <label className="space-y-1 text-sm font-semibold">Required ward type<SearchableSelect value={wardType} options={WARD_TYPE_OPTIONS} disabled={busy} onChange={value => { clearResults(); setWardType(value); }} clearable={false} /></label>
+        <label className="space-y-1 text-sm font-semibold">Priority<SearchableSelect value={priority} options={TRANSFER_PRIORITY_OPTIONS} disabled={busy} onChange={setPriority} clearable={false} /></label>
+        <div className="flex flex-wrap items-end gap-4 rounded-md border border-border p-3 text-sm"><label className="flex items-center gap-2"><input type="checkbox" checked={isolation} disabled={busy} onChange={(event) => { clearResults(); setIsolation(event.target.checked); }} /> Isolation required</label><label className="flex items-center gap-2"><input type="checkbox" checked={oxygen} disabled={busy} onChange={(event) => { clearResults(); setOxygen(event.target.checked); }} /> Oxygen required</label><label className="flex items-center gap-2"><input type="checkbox" checked={ventilator} disabled={busy} onChange={(event) => { clearResults(); setVentilator(event.target.checked); }} /> Ventilator required</label></div>
+        <Button onClick={() => void run("search")} disabled={busy || !admissionId || assigned || complete}><Search className="h-4 w-4" />{busy ? "Working..." : "Find suitable beds"}</Button>
       </CardContent></Card>
-      <section className="grid gap-4 lg:grid-cols-2">{suggestions.map((bed) => <Card key={bed.id} className={bed.suitable ? "border-success-border" : "border-warning-border"}><CardHeader><CardTitle className="flex items-center justify-between"><span>{bed.bedCode} · {bed.wardName}</span><Badge tone={bed.suitable ? "success" : "warning"}>Score {bed.score}</Badge></CardTitle></CardHeader><CardContent className="space-y-3"><p className="text-sm text-muted-foreground">Room {bed.roomNumber ?? "—"} · {bed.bedType}</p><div className="space-y-1 text-sm">{bed.reasons.map((reason) => <p key={reason} className="flex gap-2 text-success"><CheckCircle2 className="mt-0.5 h-4 w-4" />{reason}</p>)}{bed.warnings.map((warning) => <p key={warning} className="text-warning">⚠ {warning}</p>)}</div><div className="flex gap-2"><Button variant="outline" disabled={busy || !bed.suitable} onClick={() => void act(bed, "reserve")}><ShieldCheck className="h-4 w-4" />Reserve</Button><Button disabled={busy || !bed.suitable} onClick={() => void act(bed, "allocate")}>Confirm Allocation</Button></div></CardContent></Card>)}{suggestions.length === 0 && <Card><CardContent className="text-sm text-muted-foreground">Search for a valid active admission to view ranked bed suggestions.</CardContent></Card>}</section>
+      {selection && <div className="text-sm font-semibold">{selection.label} &middot; {selection.description}</div>}
+      {assigned && <Card><CardContent>This admission already has a bed. <Link className="font-semibold text-accent underline" to="/transfers/internal" state={{ admission: selection }}>Request an internal transfer</Link></CardContent></Card>}
+      {message && <Card><CardContent role="status" className={complete ? "text-success" : "text-foreground"}>
+        {message} {complete && <Link className="underline" to="/wards/bed-board">View bed board</Link>}
+      </CardContent></Card>}
+      {reserved && <p className="text-sm font-semibold text-accent" role="status">
+        Reserved for this admission{reserved.reservedUntil && " until " + new Date(reserved.reservedUntil).toLocaleString()}.
+      </p>}
+      <section className="grid gap-4 lg:grid-cols-2" aria-busy={busy}>
+        {suggestions.map(bed => (
+          <Card key={bed.id} className={bed.suitable ? "border-success-border" : "border-warning-border"}>
+            <CardHeader><CardTitle className="flex items-center justify-between">
+              <span>{bed.bedCode} &middot; {bed.wardName}</span>
+              <Badge tone={bed.suitable ? "success" : "warning"}>{bed.reservationId ? "Reserved" : "Score " + bed.score}</Badge>
+            </CardTitle></CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground">Room {bed.roomNumber ?? "General"} &middot; {bed.bedType}</p>
+              <div className="space-y-1 text-sm">
+                {bed.reasons.map(reason => <p key={reason} className="flex gap-2 text-success"><CheckCircle2 className="mt-0.5 h-4 w-4" />{reason}</p>)}
+                {bed.warnings.map(warning => <p key={warning} className="text-warning">{warning}</p>)}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {!reserved && <Button variant="outline" disabled={busy || !bed.suitable} onClick={() => void run("reserve", bed)}><ShieldCheck className="h-4 w-4" />Reserve</Button>}
+                <Button disabled={busy || !bed.suitable} onClick={() => void run("allocate", bed)}>Confirm Allocation</Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
     </div></PageTransition>
   );
 }

@@ -15,6 +15,7 @@ export type AsyncSearchableSelectProps = {
   loadOptions: (query: string) => Promise<SelectOption[]>;
   placeholder?: string;
   minQueryLength?: number;
+  clearOnEdit?: boolean;
   disabled?: boolean;
   required?: boolean;
   invalid?: boolean;
@@ -31,6 +32,7 @@ export function AsyncSearchableSelect({
   loadOptions,
   placeholder = "Type to search…",
   minQueryLength = 2,
+  clearOnEdit = false,
   disabled,
   required,
   invalid,
@@ -48,7 +50,9 @@ export function AsyncSearchableSelect({
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const { menuPlacement, menuListMaxHeight } = useAdaptiveDropdownPlacement(open, wrapperRef);
+  const request = useRef(0);
   const debounced = useDebouncedValue(query, 300);
+  const searchTerm = clearOnEdit ? query : debounced;
 
   const selected = useMemo(
     () => options.find((item) => item.value === value) ?? selectedOption ?? null,
@@ -56,8 +60,10 @@ export function AsyncSearchableSelect({
   );
 
   async function runSearch(term: string) {
+    const ticket = ++request.current;
     const normalised = term.trim();
     if (normalised.length < minQueryLength) {
+      setLoading(false);
       setOptions(selectedOption ? [selectedOption] : []);
       setError("");
       return;
@@ -66,20 +72,28 @@ export function AsyncSearchableSelect({
     setError("");
     try {
       const next = await loadOptions(normalised);
+      if (ticket !== request.current) return;
       setOptions(next.filter((item, index, values) => values.findIndex((candidate) => candidate.value === item.value) === index));
     } catch (cause) {
+      if (ticket !== request.current) return;
       setError(cause instanceof Error ? cause.message : "Search failed.");
       setOptions([]);
     } finally {
-      setLoading(false);
+      if (ticket === request.current) setLoading(false);
     }
   }
 
   useEffect(() => {
-    void runSearch(debounced);
+    if (!clearOnEdit) {
+      void runSearch(searchTerm);
+      return;
+    }
+    if (value) return;
+    const timer = window.setTimeout(() => void runSearch(searchTerm), 300);
+    return () => { window.clearTimeout(timer); request.current++; };
     // loadOptions is intentionally controlled by the parent; the debounced term is the search trigger.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debounced]);
+  }, [clearOnEdit, searchTerm, value]);
 
   useEffect(() => {
     if (selectedOption && !query) setQuery(selectedOption.label);
@@ -138,7 +152,12 @@ export function AsyncSearchableSelect({
           onChange={(event) => {
             setQuery(event.target.value);
             setOpen(true);
-            if (!event.target.value) onChange("");
+            if (clearOnEdit) {
+              request.current++;
+              setOptions([]);
+              setLoading(false);
+            }
+            if (!event.target.value || (clearOnEdit && value)) onChange("");
           }}
           onKeyDown={(event) => {
             if (event.key === "ArrowDown") { event.preventDefault(); setOpen(true); moveActive(1); }

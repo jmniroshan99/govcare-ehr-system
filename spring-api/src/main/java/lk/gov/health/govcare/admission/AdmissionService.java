@@ -163,6 +163,7 @@ public class AdmissionService {
             throw ApiException.forbidden("The identity confirmation belongs to another hospital.");
         }
 
+        wardSupport.expireReservations(hospital);
         Map<String, Object> ward = wardForUpdate(input.wardId());
         Map<String, Object> bed = bedForUpdate(input.bedId());
         validateDepartment(hospital, input.referringDepartmentId());
@@ -256,16 +257,19 @@ public class AdmissionService {
         UUID patientId = uuid(admission.get("patientId"));
         wardSupport.requireHospitalAccess(actor, hospital);
         requireActive(admission);
+        wardSupport.requireNoTransfer(admissionId);
 
         Map<String, Object> currentAssignment = sql.required("select * from patient_bed_assignments where admission_id=:id and active=true for update", Map.of("id", admissionId), "No active bed assignment was found.");
         UUID oldWardId = uuid(currentAssignment.get("ward_id"));
         UUID oldBedId = uuid(currentAssignment.get("bed_id"));
+        wardSupport.requireSource(admissionId,patientId,oldBedId,oldWardId);
         if (oldBedId.equals(input.bedId())) throw ApiException.badRequest("Select a different destination bed.");
 
         Map<String, Object> patient = patientByIdForUpdate(patientId);
+        wardSupport.expireReservations(hospital);
         Map<String, Object> ward = wardForUpdate(input.wardId());
         Map<String, Object> bed = bedForUpdate(input.bedId());
-        validateLocation(patient, hospital, ward, bed, input.isolationRequired());
+        validateLocation(patient, hospital, ward, bed, input.isolationRequired() || Boolean.TRUE.equals(admission.get("isolationRequired")));
         if (sql.one("select id from patient_bed_assignments where bed_id=:bed and active=true for update", Map.of("bed", input.bedId())).isPresent()) {
             throw ApiException.conflict("The destination bed was allocated by another staff member.");
         }
@@ -309,9 +313,11 @@ public class AdmissionService {
         UUID patientId = uuid(admission.get("patientId"));
         wardSupport.requireHospitalAccess(actor, hospital);
         requireActive(admission);
+        wardSupport.requireNoTransfer(admissionId);
         Map<String, Object> assignment = sql.required("select * from patient_bed_assignments where admission_id=:id and active=true for update", Map.of("id", admissionId), "No active bed assignment was found.");
         UUID wardId = uuid(assignment.get("ward_id"));
         UUID bedId = uuid(assignment.get("bed_id"));
+        wardSupport.requireSource(admissionId,patientId,bedId,wardId);
         Map<String, Object> p = new HashMap<>();
         p.put("id", admissionId);
         p.put("bed", bedId);
@@ -345,11 +351,11 @@ public class AdmissionService {
                        p.blood_group "bloodGroup",p.phone,p.profile_photo_url "profilePhotoUrl",p.allergies,p.chronic_diseases "chronicDiseases",
                        p.risk_flags "riskFlags",p.status::text status
                 from patients p
-                where (:hospital is null or p.hospital_id=:hospital) and p.status<>'deleted' and
+                where (cast(:hospital as uuid) is null or p.hospital_id=:hospital) and p.status<>'deleted' and
                   (p.id::text=:identifier or p.patient_no=:identifier or upper(coalesce(p.nic,''))=upper(:identifier)
                    or upper(coalesce(p.passport_no,''))=upper(:identifier) or upper(coalesce(p.birth_certificate_no,''))=upper(:identifier)
-                   or regexp_replace(coalesce(p.phone,''),'[^0-9]','','g')=regexp_replace(:identifier,'[^0-9]','','g'))
-                order by p.created_at desc limit 1
+                   or (:identifier ~ '^[+()0-9 -]+$' and nullif(regexp_replace(coalesce(p.phone,''),'[^0-9]','','g'),'')=regexp_replace(:identifier,'[^0-9]','','g')))
+                order by (p.id::text=:identifier) desc,(p.patient_no=:identifier) desc,p.created_at desc limit 1
                 """ + suffix, params, "Patient not found.");
         wardSupport.requireHospitalAccess(actor, uuid(patient.get("hospitalId")));
         return patient;
@@ -427,6 +433,9 @@ public class AdmissionService {
         if (!"AVAILABLE".equals(upper(bed.get("status"))) || bed.get("current_patient_id") != null || bed.get("current_admission_id") != null) {
             throw ApiException.conflict("The selected bed is not available.");
         }
+        wardSupport.lockRoom(bed,patient.get("gender"));
+        if (sql.one("select b.id from beds b join wards w on w.id=b.ward_id where b.id=:id and " + WardWorkflowSupport.AVAILABLE,
+                Map.of("id",bed.get("id"))).isEmpty()) throw ApiException.conflict("The bed or its location is unavailable.");
         String gender = upper(patient.get("gender"));
         if (!compatible(String.valueOf(ward.get("gender_restriction")), gender) || !compatible(String.valueOf(bed.get("gender_restriction")), gender)) {
             throw ApiException.unprocessable("The selected ward or bed is not compatible with the patient's gender.");

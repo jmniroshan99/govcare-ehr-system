@@ -26,22 +26,24 @@ public class WardBedService {
 
     public Map<String,Object> dashboard(GovCarePrincipal actor, UUID hospitalId) {
         UUID hospital = support.scopedHospital(actor, hospitalId);
+        support.expireReservations(hospital);
         Map<String,Object> summary = sql.required("""
             select count(*) "totalBeds",
-                   count(*) filter(where status='AVAILABLE') "availableBeds",
-                   count(*) filter(where status='OCCUPIED') "occupiedBeds",
-                   count(*) filter(where status='RESERVED') "reservedBeds",
-                   count(*) filter(where status='CLEANING') "cleaningBeds",
-                   count(*) filter(where status in ('BLOCKED','INFECTION_CONTROL','OUT_OF_SERVICE')) "blockedBeds",
-                   count(*) filter(where status='MAINTENANCE') "maintenanceBeds",
-                   case when count(*)=0 then 0 else round(100.0*count(*) filter(where status='OCCUPIED')/count(*),1) end "occupancyPercent"
-            from beds where hospital_id=:hospital
-            """, Map.of("hospital", hospital), "Unable to load bed summary.");
+                   count(*) filter(where %s) "availableBeds",
+                   count(*) filter(where b.status='OCCUPIED') "occupiedBeds",
+                   count(*) filter(where b.status='RESERVED') "reservedBeds",
+                   count(*) filter(where b.status='CLEANING') "cleaningBeds",
+                   count(*) filter(where b.status in ('BLOCKED','INFECTION_CONTROL','OUT_OF_SERVICE')) "blockedBeds",
+                   count(*) filter(where b.status='MAINTENANCE') "maintenanceBeds",
+                   case when count(*)=0 then 0 else round(100.0*count(*) filter(where b.status='OCCUPIED')/count(*),1) end "occupancyPercent"
+            from beds b join wards w on w.id=b.ward_id where b.hospital_id=:hospital
+            """.formatted(WardWorkflowSupport.AVAILABLE), Map.of("hospital", hospital), "Unable to load bed summary.");
         return Map.of("hospitalId", hospital.toString(), "summary", summary, "wards", listWards(actor, hospital));
     }
 
     public List<Map<String,Object>> listWards(GovCarePrincipal actor, UUID hospitalId) {
         UUID hospital = support.scopedHospital(actor, hospitalId);
+        support.expireReservations(hospital);
         return sql.list("""
             select w.id::text id,w.hospital_id::text "hospitalId",h.name "hospitalName",
                    w.department_id::text "departmentId",d.name "departmentName",
@@ -50,19 +52,19 @@ public class WardBedService {
                    w.isolation_capable "isolationCapable",w.nurse_station "nurseStation",w.phone,
                    w.operational_status status,
                    count(b.id) "totalBeds",
-                   count(b.id) filter(where b.status='AVAILABLE') "availableBeds",
+                   count(b.id) filter(where %1$s) "availableBeds",
                    count(b.id) filter(where b.status='OCCUPIED') "occupiedBeds",
                    count(b.id) filter(where b.status='RESERVED') "reservedBeds",
                    count(b.id) filter(where b.status='CLEANING') "cleaningBeds",
                    count(b.id) filter(where b.status in ('BLOCKED','INFECTION_CONTROL','OUT_OF_SERVICE')) "blockedBeds",
                    count(b.id) filter(where b.status='MAINTENANCE') "maintenanceBeds",
-                   count(b.id) filter(where b.isolation_support=true and b.status='AVAILABLE') "isolationBeds",
+                   count(b.id) filter(where (b.isolation_support or w.isolation_capable) and %1$s) "isolationBeds",
                    case when count(b.id)=0 then 0 else round(100.0*count(b.id) filter(where b.status='OCCUPIED')/count(b.id),1) end "occupancyPercent"
             from wards w join hospitals h on h.id=w.hospital_id
               left join departments d on d.id=w.department_id left join beds b on b.ward_id=w.id
             where w.hospital_id=:hospital
             group by w.id,h.name,d.name order by w.name
-            """, Map.of("hospital", hospital));
+            """.formatted(WardWorkflowSupport.AVAILABLE), Map.of("hospital", hospital));
     }
 
     public Map<String,Object> wardDetail(GovCarePrincipal actor, UUID wardId) {
@@ -139,16 +141,17 @@ public class WardBedService {
     public List<Map<String,Object>> listRooms(GovCarePrincipal actor, UUID wardId) {
         Map<String,Object> ward = support.ward(wardId);
         support.requireHospitalAccess(actor,support.uuid(ward.get("hospital_id")));
+        support.expireReservations(support.uuid(ward.get("hospital_id")));
         return sql.list("""
             select r.id::text id,r.ward_id::text "wardId",r.room_number "roomNumber",r.room_name "roomName",
               r.room_type "roomType",r.floor,r.maximum_beds "maximumBeds",r.gender_restriction "genderRestriction",
               r.isolation_room "isolationRoom",r.negative_pressure_room "negativePressureRoom",
               r.oxygen_available "oxygenAvailable",r.ventilator_support "ventilatorSupport",
               r.bathroom_available "bathroomAvailable",r.status,
-              count(b.id) "bedCount",count(b.id) filter(where b.status='AVAILABLE') "availableBeds"
-            from ward_rooms r left join beds b on b.room_id=r.id where r.ward_id=:ward
+              count(b.id) "bedCount",count(b.id) filter(where %1$s) "availableBeds"
+            from ward_rooms r join wards w on w.id=r.ward_id left join beds b on b.room_id=r.id and b.ward_id=w.id where r.ward_id=:ward
             group by r.id order by r.room_number
-            """, Map.of("ward",wardId));
+            """.formatted(WardWorkflowSupport.AVAILABLE), Map.of("ward",wardId));
     }
 
     @Transactional
@@ -184,29 +187,31 @@ public class WardBedService {
     public List<Map<String,Object>> listBeds(GovCarePrincipal actor, UUID hospitalId, UUID wardId, UUID roomId,
                                              String status, String bedType, boolean availableOnly) {
         UUID hospital=support.scopedHospital(actor,hospitalId);
+        support.expireReservations(hospital);
         Map<String,Object> p=new HashMap<>(); p.put("hospital",hospital); p.put("ward",wardId); p.put("room",roomId);
         p.put("status",status==null?null:support.upper(status,null)); p.put("type",bedType==null?null:support.upper(bedType,null));
         StringBuilder q=new StringBuilder("""
             select b.id::text id,b.hospital_id::text "hospitalId",b.ward_id::text "wardId",b.room_id::text "roomId",
               b.bed_no "bedNumber",b.bed_code "bedCode",b.bed_type "bedType",b.status,
               b.gender_restriction "genderRestriction",b.age_restriction "ageRestriction",
-              b.isolation_support "isolationSupport",b.oxygen_support "oxygenSupport",b.ventilator_support "ventilatorSupport",
+              (b.isolation_support or w.isolation_capable) "isolationSupport",b.oxygen_support "oxygenSupport",b.ventilator_support "ventilatorSupport",
               b.monitor_support "monitorSupport",b.electric_bed "electricBed",b.accessible_bed "accessibleBed",
               b.current_patient_id::text "currentPatientId",b.current_admission_id::text "currentAdmissionId",
               b.reserved_patient_id::text "reservedPatientId",b.reserved_until "reservedUntil",b.blocked_reason "blockedReason",
               w.name "wardName",w.ward_code "wardCode",r.room_number "roomNumber",r.room_name "roomName",
               p.patient_no "patientNumber",p.full_name "patientName",p.gender::text "patientGender",p.date_of_birth "patientDateOfBirth",
-              a.admission_no "admissionNumber",a.admitted_at "admittedAt",u.full_name "responsibleDoctor"
+              a.admission_no "admissionNumber",a.admitted_at "admittedAt",u.full_name "responsibleDoctor",
+              (%s) "allocatable"
             from beds b join wards w on w.id=b.ward_id left join ward_rooms r on r.id=b.room_id
               left join patients p on p.id=b.current_patient_id left join admissions a on a.id=b.current_admission_id
               left join app_users u on u.id=a.consultant_id
             where b.hospital_id=:hospital
-            """);
+            """.formatted(WardWorkflowSupport.AVAILABLE));
         if(wardId!=null) q.append(" and b.ward_id=:ward");
         if(roomId!=null) q.append(" and b.room_id=:room");
         if(status!=null&&!status.isBlank()) q.append(" and b.status=:status");
         if(bedType!=null&&!bedType.isBlank()) q.append(" and b.bed_type=:type");
-        if(availableOnly) q.append(" and b.status='AVAILABLE'");
+        if(availableOnly || "AVAILABLE".equals(p.get("status"))) q.append(" and ").append(WardWorkflowSupport.AVAILABLE);
         q.append(" order by w.name,r.room_number,b.bed_no");
         return sql.list(q.toString(),p);
     }
@@ -215,6 +220,7 @@ public class WardBedService {
         Map<String,Object> ward=support.ward(wardId);
         UUID hospital=support.uuid(ward.get("hospital_id"));
         support.requireHospitalAccess(actor,hospital);
+        support.expireReservations(hospital);
         Map<String,Object> params=new HashMap<>();
         params.put("hospital",hospital);
         params.put("ward",wardId);
@@ -224,13 +230,12 @@ public class WardBedService {
             select b.id::text id,b.hospital_id::text "hospitalId",b.ward_id::text "wardId",b.room_id::text "roomId",
               b.bed_no "bedNumber",b.bed_code "bedCode",b.bed_type "bedType",b.status,
               b.gender_restriction "genderRestriction",b.age_restriction "ageRestriction",
-              b.isolation_support "isolationSupport",b.oxygen_support "oxygenSupport",b.ventilator_support "ventilatorSupport",
+              (b.isolation_support or w.isolation_capable) "isolationSupport",b.oxygen_support "oxygenSupport",b.ventilator_support "ventilatorSupport",
               b.monitor_support "monitorSupport",b.electric_bed "electricBed",b.accessible_bed "accessibleBed",
               w.name "wardName",w.ward_code "wardCode",r.room_number "roomNumber",r.room_name "roomName"
             from beds b join wards w on w.id=b.ward_id left join ward_rooms r on r.id=b.room_id
-            where b.hospital_id=:hospital and b.ward_id=:ward and b.status='AVAILABLE'
-              and b.current_patient_id is null and b.current_admission_id is null
-            """);
+            where b.hospital_id=:hospital and b.ward_id=:ward and %s
+            """.formatted(WardWorkflowSupport.AVAILABLE));
         if(bedType!=null&&!bedType.isBlank()) query.append(" and b.bed_type=:type");
         if(isolationRequired) query.append(" and (b.isolation_support=true or w.isolation_capable=true)");
         query.append(" order by r.room_number,b.bed_no");
@@ -387,8 +392,15 @@ public class WardBedService {
         Map<String,Object> bed=support.bed(bedId,true); support.requireHospitalAccess(actor,support.uuid(bed.get("hospital_id")));
         String next=support.upper(input.status(),null); if(!BED_STATUSES.contains(next)) throw ApiException.badRequest("Unsupported bed status.");
         String current=Objects.toString(bed.get("status"),"");
-        if("OCCUPIED".equals(current)&&!Set.of("PENDING_DISCHARGE","CLEANING").contains(next)) throw ApiException.conflict("Release or transfer the current patient before changing this occupied bed.");
-        if("AVAILABLE".equals(next)&&bed.get("current_patient_id")!=null) throw ApiException.conflict("An assigned patient must be released before marking the bed available.");
+        if ("RESERVED".equals(current) || "RESERVED".equals(next) || "OCCUPIED".equals(next))
+            throw ApiException.conflict("Use the reservation and allocation workflow for this bed.");
+        boolean assigned=bed.get("current_patient_id")!=null || bed.get("current_admission_id")!=null
+                || sql.one("select id from patient_bed_assignments where bed_id=:bed and active",Map.of("bed",bedId)).isPresent();
+        if ("PENDING_DISCHARGE".equals(next)) {
+            if (!assigned || !"OCCUPIED".equals(current))
+                throw ApiException.conflict("Only an occupied bed can be marked pending discharge.");
+        } else if (assigned || "OCCUPIED".equals(current) || "PENDING_DISCHARGE".equals(current))
+            throw ApiException.conflict("Release or transfer the patient before changing the bed status.");
         Map<String,Object> p=new HashMap<>();p.put("id",bedId);p.put("status",next);p.put("reason",support.clean(input.reason()));p.put("actor",actor.id());
         sql.update("update beds set status=:status,blocked_reason=case when :status in ('BLOCKED','MAINTENANCE','INFECTION_CONTROL','OUT_OF_SERVICE') then :reason else null end,updated_by=:actor,version=version+1 where id=:id",p);
         String action=switch(next){case "BLOCKED","INFECTION_CONTROL","OUT_OF_SERVICE"->"BED_BLOCKED";case "CLEANING"->"BED_MARKED_CLEANING";case "AVAILABLE"->"BED_MARKED_AVAILABLE";default->"BED_UPDATED";};

@@ -76,7 +76,8 @@ public class AdmissionController {
     @PreAuthorize("hasAuthority('ADMISSION_CREATE')")
     public Map<String, Object> assignBedAlias(@PathVariable UUID admissionId) {
         // Admissions created through the atomic endpoint are already assigned to a bed.
-        return Map.of("admission", admissions.detail(current.get(), admissionId), "alreadyAssigned", true);
+        var admission = admissions.detail(current.get(), admissionId);
+        return Map.of("admission", admission, "alreadyAssigned", admission.get("bedId") != null);
     }
 
     @PostMapping("/admissions/{admissionId}/transfer")

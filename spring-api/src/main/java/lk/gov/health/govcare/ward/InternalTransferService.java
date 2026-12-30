@@ -37,11 +37,14 @@ public class InternalTransferService {
     @Transactional
     public Map<String,Object> create(GovCarePrincipal actor, InternalTransferRequest input) {
         Map<String,Object> assignment=sql.required("""
-            select x.*,a.department_id source_department_id from patient_bed_assignments x
-              join admissions a on a.id=x.admission_id
-            where x.admission_id=:admission and x.active=true for update
+            select x.*,w.department_id source_department_id from patient_bed_assignments x
+              join admissions a on a.id=x.admission_id join wards w on w.id=x.ward_id
+            where x.admission_id=:admission and x.active=true and a.status='active' and a.discharged_at is null
+              and a.bed_id=x.bed_id and a.patient_id=x.patient_id and a.hospital_id=x.hospital_id
+            for update of a,x
             """,Map.of("admission",input.admissionId()),"The admission has no active bed assignment.");
         UUID hospital=support.uuid(assignment.get("hospital_id"));support.requireHospitalAccess(actor,hospital);
+        support.requireNoTransfer(input.admissionId());
         Map<String,Object> destinationWard=support.ward(input.destinationWardId());
         if(!hospital.equals(support.uuid(destinationWard.get("hospital_id"))))throw ApiException.badRequest("Internal transfers must remain within the same hospital.");
         UUID sourceWard=support.uuid(assignment.get("ward_id"));if(sourceWard.equals(input.destinationWardId())&&input.destinationBedId()==null)throw ApiException.badRequest("Select a destination bed for a same-ward transfer.");
@@ -66,8 +69,9 @@ public class InternalTransferService {
     public Map<String,Object> reserveBed(GovCarePrincipal actor, UUID id, TransferBedRequest input) {
         Map<String,Object> t=locked(id);UUID hospital=support.uuid(t.get("hospital_id"));support.requireHospitalAccess(actor,hospital);
         String status=Objects.toString(t.get("status"),"");if(!Set.of("ACCEPTED","APPROVED").contains(status))throw ApiException.conflict("The transfer must be accepted before reserving a bed.");
-        Map<String,Object> bed=support.bed(input.bedId(),true);if(!support.uuid(t.get("destination_ward_id")).equals(support.uuid(bed.get("ward_id"))))throw ApiException.badRequest("The bed does not belong to the destination ward.");
-        Map<String,Object> reservation=allocation.reserve(actor,support.uuid(t.get("admission_id")),new ReserveBedRequest(input.bedId(),Objects.toString(t.get("priority"),"ROUTINE"),input.reservationMinutes(),null));
+        Map<String,Object> bed=support.bed(input.bedId(),false);if(!support.uuid(t.get("destination_ward_id")).equals(support.uuid(bed.get("ward_id"))))throw ApiException.badRequest("The bed does not belong to the destination ward.");
+        Map<String,Object> reservation=allocation.reserve(actor,support.uuid(t.get("admission_id")),new ReserveBedRequest(input.bedId(),Objects.toString(t.get("priority"),"ROUTINE"),input.reservationMinutes(),null,
+                new BedSuggestionRequest(null,null,null,Boolean.TRUE.equals(t.get("isolation_required")),false,false,false)),true);
         sql.update("update internal_transfer_requests set destination_bed_id=:bed,status='BED_RESERVED' where id=:id",Map.of("bed",input.bedId(),"id",id));
         support.audit(actor,"INTERNAL_TRANSFER_BED_RESERVED","internal_transfer_requests",id,Map.of("status",status),Map.of("status","BED_RESERVED","bedId",input.bedId()));
         Map<String,Object> result=new LinkedHashMap<>(detail(actor,id));result.put("reservation",reservation);return result;
@@ -77,6 +81,7 @@ public class InternalTransferService {
     public Map<String,Object> start(GovCarePrincipal actor, UUID id) {
         Map<String,Object> t=locked(id);support.requireHospitalAccess(actor,support.uuid(t.get("hospital_id")));
         String status=Objects.toString(t.get("status"),"");if(!Set.of("BED_RESERVED","READY_FOR_TRANSFER").contains(status))throw ApiException.conflict("Reserve the destination bed before starting the transfer.");
+        allocation.checkTransferReservation(actor,t);
         sql.update("update internal_transfer_requests set status='IN_TRANSIT',started_at=now() where id=:id",Map.of("id",id));
         support.audit(actor,"INTERNAL_TRANSFER_STARTED","internal_transfer_requests",id,Map.of("status",status),Map.of("status","IN_TRANSIT"));return detail(actor,id);
     }
@@ -85,6 +90,7 @@ public class InternalTransferService {
     public Map<String,Object> complete(GovCarePrincipal actor, UUID id) {
         Map<String,Object> t=locked(id);UUID hospital=support.uuid(t.get("hospital_id"));support.requireHospitalAccess(actor,hospital);
         if(!"IN_TRANSIT".equals(Objects.toString(t.get("status"),"")))throw ApiException.conflict("The transfer must be in transit before completion.");
+        allocation.checkTransferReservation(actor,t);
         UUID sourceBedId=support.uuid(t.get("source_bed_id"));UUID destinationBedId=support.uuid(t.get("destination_bed_id"));if(destinationBedId==null)throw ApiException.conflict("A destination bed has not been reserved.");
         Map<String,Object> sourceBed=support.bed(sourceBedId,true);Map<String,Object> destinationBed=support.bed(destinationBedId,true);
         UUID patient=support.uuid(t.get("patient_id"));UUID admission=support.uuid(t.get("admission_id"));
@@ -100,7 +106,7 @@ public class InternalTransferService {
         sql.update("update beds set status='CLEANING',current_patient_id=null,current_admission_id=null,reserved_patient_id=null,reserved_until=null,updated_by=:actor,version=version+1 where id=:sourceBed",p);
         sql.update("update beds set status='OCCUPIED',current_patient_id=:patient,current_admission_id=:admission,reserved_patient_id=null,reserved_until=null,updated_by=:actor,version=version+1 where id=:destinationBed",p);
         sql.update("update admissions set ward_id=:destinationWard,bed_id=:destinationBed,updated_by=:actor,updated_at=now() where id=:admission",p);
-        sql.update("update bed_reservations set status='CONFIRMED',confirmed_at=now() where bed_id=:destinationBed and patient_id=:patient and status='ACTIVE'",p);
+        sql.update("update bed_reservations set status='CONFIRMED',confirmed_at=now() where bed_id=:destinationBed and patient_id=:patient and admission_request_id=:admission and status='ACTIVE'",p);
         sql.update("update internal_transfer_requests set status='COMPLETED',completed_by=:actor,completed_at=now() where id=:id",p);
         support.movement(patient,admission,id,"INTERNAL_TRANSFER",hospital,hospital,support.uuid(t.get("source_ward_id")),destinationWard,sourceBedId,destinationBedId,actor,Objects.toString(t.get("transfer_reason"),""));
         support.audit(actor,"INTERNAL_TRANSFER_COMPLETED","internal_transfer_requests",id,Map.of("status","IN_TRANSIT"),Map.of("status","COMPLETED","destinationBedId",destinationBedId));
@@ -110,7 +116,20 @@ public class InternalTransferService {
     @Transactional
     public Map<String,Object> cancel(GovCarePrincipal actor, UUID id, TransferReasonRequest input) {
         Map<String,Object> t=locked(id);support.requireHospitalAccess(actor,support.uuid(t.get("hospital_id")));String status=Objects.toString(t.get("status"),"");if(Set.of("COMPLETED","CANCELLED").contains(status))throw ApiException.conflict("This transfer can no longer be cancelled.");
-        UUID destinationBed=support.uuid(t.get("destination_bed_id"));if(destinationBed!=null){sql.update("update bed_reservations set status='CANCELLED',cancelled_at=now(),cancellation_reason=:reason where bed_id=:bed and status='ACTIVE'",Map.of("reason",Objects.toString(input.reason(),"Cancelled"),"bed",destinationBed));sql.update("update beds set status='AVAILABLE',reserved_patient_id=null,reserved_until=null,version=version+1 where id=:bed and status='RESERVED'",Map.of("bed",destinationBed));}
+        UUID destinationBed=support.uuid(t.get("destination_bed_id"));
+        if(destinationBed!=null && Set.of("BED_RESERVED","READY_FOR_TRANSFER","IN_TRANSIT").contains(status)){
+            support.bed(destinationBed,true);
+            var params=Map.of("reason",Objects.toString(input.reason(),"Cancelled"),"bed",destinationBed,
+                    "patient",t.get("patient_id"),"admission",t.get("admission_id"));
+            int cancelled=sql.update("""
+                update bed_reservations set status='CANCELLED',cancelled_at=now(),cancellation_reason=:reason
+                where bed_id=:bed and admission_request_id=:admission and patient_id=:patient and status='ACTIVE'
+                """,params);
+            if(cancelled==1) sql.update("""
+                update beds set status='AVAILABLE',reserved_patient_id=null,reserved_until=null,version=version+1
+                where id=:bed and status='RESERVED' and reserved_patient_id=:patient
+                """,params);
+        }
         sql.update("update internal_transfer_requests set status='CANCELLED',cancelled_at=now(),cancellation_reason=:reason where id=:id",Map.of("reason",Objects.toString(input.reason(),"Cancelled"),"id",id));support.audit(actor,"INTERNAL_TRANSFER_CANCELLED","internal_transfer_requests",id,Map.of("status",status),Map.of("status","CANCELLED","reason",Objects.toString(input.reason(),"")));return detail(actor,id);
     }
 

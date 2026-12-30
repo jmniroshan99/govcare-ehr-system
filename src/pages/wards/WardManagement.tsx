@@ -21,7 +21,13 @@ export function WardManagement() {
   const [busy, setBusy] = useState(false);
 
   async function load() { try { setWards(await getWards()); } catch (error) { showToast(error instanceof Error ? error.message : "Unable to load wards.", "danger"); } }
-  useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    const refresh = () => { void load(); };
+    refresh();
+    window.addEventListener("focus", refresh);
+    const timer = window.setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+    return () => { window.removeEventListener("focus", refresh); window.clearInterval(timer); };
+  }, []);
 
   async function createWard(event: FormEvent) {
     event.preventDefault(); setBusy(true);

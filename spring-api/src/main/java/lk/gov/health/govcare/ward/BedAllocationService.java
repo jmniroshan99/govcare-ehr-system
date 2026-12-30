@@ -23,46 +23,96 @@ public class BedAllocationService {
     }
 
     public List<Map<String,Object>> suggestions(GovCarePrincipal actor, UUID admissionId, BedSuggestionRequest input) {
-        Map<String,Object> admission=admission(admissionId,false);
-        UUID hospital=support.uuid(admission.get("hospital_id")); support.requireHospitalAccess(actor,hospital);
+        var admission = eligible(actor,admissionId,false,false);
+        support.expireReservations(support.uuid(admission.get("hospital_id")));
+        return candidates(admission,input,null);
+    }
+
+    private Map<String,Object> eligible(GovCarePrincipal actor, UUID id, boolean lock, boolean transfer) {
+        var row=admission(id,lock);
+        UUID hospital=support.uuid(row.get("hospital_id"));
+        support.requireHospitalAccess(actor,hospital);
+        support.hospital(hospital);
+        if (!"active".equals(row.get("status")) || row.get("discharged_at")!=null)
+            throw ApiException.conflict("This admission is no longer active.");
+        if (!"active".equals(row.get("patient_status")) || !hospital.equals(row.get("patient_hospital")))
+            throw ApiException.conflict("This patient is inactive or belongs to another hospital.");
+        var assignment=sql.one("""
+                select admission_id,patient_id,bed_id,ward_id,hospital_id from patient_bed_assignments
+                where (admission_id=:id or patient_id=:patient) and active
+                """,Map.of("id",id,"patient",row.get("patient_id")));
+        if (!transfer && (row.get("bed_id")!=null || assignment.isPresent()))
+            throw ApiException.conflict("This admission already has a bed. Use Internal Transfers to move the patient.");
+        if (transfer && assignment.filter(x -> id.equals(x.get("admission_id"))
+                && row.get("patient_id").equals(x.get("patient_id")) && hospital.equals(x.get("hospital_id"))
+                && x.get("bed_id").equals(row.get("bed_id")) && x.get("ward_id").equals(row.get("ward_id"))).isEmpty())
+            throw ApiException.conflict("The active bed assignment has changed.");
+        return row;
+    }
+
+    private List<Map<String,Object>> candidates(Map<String,Object> admission, BedSuggestionRequest input, UUID bedId) {
+        UUID hospital=support.uuid(admission.get("hospital_id"));
+        var params=new HashMap<String,Object>();
+        params.put("hospital",hospital);
+        params.put("admission",admission.get("id"));
+        params.put("patient",admission.get("patient_id"));
+        params.put("bed",bedId);
         List<Map<String,Object>> candidates=sql.list("""
             select b.id::text id,b.bed_code "bedCode",b.bed_no "bedNumber",b.bed_type "bedType",b.status,
-              b.gender_restriction "genderRestriction",b.age_restriction "ageRestriction",b.isolation_support "isolationSupport",
+              b.gender_restriction "genderRestriction",b.age_restriction "ageRestriction",
+              (b.isolation_support or w.isolation_capable) "isolationSupport",
               b.oxygen_support "oxygenSupport",b.ventilator_support "ventilatorSupport",b.accessible_bed "accessibleBed",
               w.id::text "wardId",w.name "wardName",w.ward_type "wardType",w.department_id::text "departmentId",
-              r.id::text "roomId",r.room_number "roomNumber"
+              w.gender_restriction "wardGender",w.age_restriction "wardAge",r.gender_restriction "roomGender",
+              r.id::text "roomId",r.room_number "roomNumber",br.id::text "reservationId",br.expires_at "reservedUntil"
             from beds b join wards w on w.id=b.ward_id left join ward_rooms r on r.id=b.room_id
-            where b.hospital_id=:hospital and b.status='AVAILABLE' and upper(w.status::text)='ACTIVE'
+            left join bed_reservations br on br.bed_id=b.id and br.status='ACTIVE'
+            where b.hospital_id=:hospital and (cast(:bed as uuid) is null or b.id=:bed)
+            and (%s) and ((b.status='AVAILABLE' and br.id is null and b.reserved_patient_id is null and b.reserved_until is null)
+              or (b.status='RESERVED' and b.reserved_patient_id=:patient and br.patient_id=:patient
+                  and br.hospital_id=:hospital and br.admission_request_id=:admission
+                  and br.expires_at>clock_timestamp() and b.reserved_until>clock_timestamp()))
             order by w.name,r.room_number,b.bed_no
-            """,Map.of("hospital",hospital));
+            """.formatted(WardWorkflowSupport.OPEN_LOCATION),params);
+        if (input==null) input=new BedSuggestionRequest(null,null,null,false,false,false,false);
         String requiredWard=support.upper(input.requiredWardType(),null);
-        String gender=support.upper(input.genderRestriction(),Objects.toString(admission.get("patient_gender"),"ANY"));
-        String age=support.upper(input.ageRestriction(),ageRestriction(admission.get("date_of_birth")));
+        String gender=Objects.toString(admission.get("patient_gender"),"UNKNOWN");
+        String age=ageRestriction(admission.get("date_of_birth"));
         List<Map<String,Object>> ranked=new ArrayList<>();
         for(Map<String,Object> row:candidates){
             int score=100; List<String> reasons=new ArrayList<>(); List<String> warnings=new ArrayList<>();
             String wardType=Objects.toString(row.get("wardType"),"");
             if(requiredWard!=null){if(requiredWard.equals(wardType)){score+=40;reasons.add("Matches required ward type");}else{score-=20;warnings.add("Different ward type");}}
-            if(compatible(Objects.toString(row.get("genderRestriction"),"ANY"),gender)){score+=20;reasons.add("Gender-compatible ward");}else{score-=100;warnings.add("Gender restriction mismatch");}
-            if(compatible(Objects.toString(row.get("ageRestriction"),"ANY"),age)){score+=15;reasons.add("Age-compatible bed");}else{score-=100;warnings.add("Age restriction mismatch");}
-            score=facility(score,input.isolationRequired(),Boolean.TRUE.equals(row.get("isolationSupport")),"Isolation support",reasons,warnings);
+            if(compatible(Objects.toString(row.get("genderRestriction"),"ANY"),gender)
+                    && compatible(Objects.toString(row.get("wardGender"),"ANY"),gender)
+                    && compatible(Objects.toString(row.get("roomGender"),"ANY"),gender)){score+=20;reasons.add("Gender-compatible ward");}else{score-=100;warnings.add("Gender restriction mismatch");}
+            if(compatible(Objects.toString(row.get("ageRestriction"),"ANY"),age)
+                    && compatible(Objects.toString(row.get("wardAge"),"ANY"),age)){score+=15;reasons.add("Age-compatible bed");}else{score-=100;warnings.add("Age restriction mismatch");}
+            score=facility(score,input.isolationRequired() || Boolean.TRUE.equals(admission.get("isolation_required")),Boolean.TRUE.equals(row.get("isolationSupport")),"Isolation support",reasons,warnings);
             score=facility(score,input.oxygenRequired(),Boolean.TRUE.equals(row.get("oxygenSupport")),"Oxygen support",reasons,warnings);
             score=facility(score,input.ventilatorRequired(),Boolean.TRUE.equals(row.get("ventilatorSupport")),"Ventilator support",reasons,warnings);
             score=facility(score,input.accessibleRequired(),Boolean.TRUE.equals(row.get("accessibleBed")),"Accessible bed",reasons,warnings);
-            Map<String,Object> item=new LinkedHashMap<>(row);item.put("score",score);item.put("suitable",score>=70&&warnings.stream().noneMatch(x->x.contains("mismatch")||x.contains("required")));item.put("reasons",reasons);item.put("warnings",warnings);ranked.add(item);
+            Map<String,Object> item=new LinkedHashMap<>(row);item.put("score",score);item.put("suitable",score>=70&&warnings.isEmpty());item.put("reasons",reasons);item.put("warnings",warnings);ranked.add(item);
         }
-        ranked.sort(Comparator.comparingInt(x->-((Number)x.get("score")).intValue()));
+        ranked.sort(Comparator.<Map<String,Object>,Boolean>comparing(x->x.get("reservationId")==null)
+                .thenComparingInt(x->-((Number)x.get("score")).intValue()));
         return ranked;
     }
 
     @Transactional
     public Map<String,Object> reserve(GovCarePrincipal actor, UUID admissionId, ReserveBedRequest input) {
-        expireReservations();
-        Map<String,Object> admission=admission(admissionId,true); UUID patient=support.uuid(admission.get("patient_id")); UUID hospital=support.uuid(admission.get("hospital_id")); support.requireHospitalAccess(actor,hospital);
-        Map<String,Object> bed=support.bed(input.bedId(),true); validateBedHospital(bed,hospital);
-        String status=Objects.toString(bed.get("status"),"");
-        if(!"AVAILABLE".equals(status)) throw ApiException.conflict("The selected bed is no longer available.");
-        if(sql.one("select id from bed_reservations where bed_id=:bed and status='ACTIVE' and expires_at>now()",Map.of("bed",input.bedId())).isPresent()) throw ApiException.conflict("The selected bed is already reserved.");
+        return reserve(actor,admissionId,input,false);
+    }
+
+    Map<String,Object> reserve(GovCarePrincipal actor, UUID admissionId, ReserveBedRequest input, boolean transfer) {
+        var admission=eligible(actor,admissionId,true,transfer);
+        UUID patient=support.uuid(admission.get("patient_id"));
+        UUID hospital=support.uuid(admission.get("hospital_id"));
+        support.expireReservations(hospital);
+        checkedBed(admission,input.bedId(),input.requirements(),null,false);
+        if (sql.one("select id from bed_reservations where admission_request_id=:id and status='ACTIVE'",
+                Map.of("id",admissionId)).isPresent())
+            throw ApiException.conflict("This admission already has a reservation. Confirm it or wait for expiry.");
         int minutes=input.reservationMinutes()==null?30:input.reservationMinutes(); OffsetDateTime expires=OffsetDateTime.now(ZoneOffset.UTC).plusMinutes(minutes); UUID id=UUID.randomUUID();
         Map<String,Object> p=new HashMap<>();p.put("id",id);p.put("hospital",hospital);p.put("patient",patient);p.put("admission",admissionId);p.put("bed",input.bedId());p.put("priority",priority(input.priority()));p.put("actor",actor.id());p.put("expires",expires);p.put("override",support.clean(input.overrideReason()));
         sql.update("""
@@ -77,13 +127,14 @@ public class BedAllocationService {
 
     @Transactional
     public Map<String,Object> allocate(GovCarePrincipal actor, UUID admissionId, AllocateBedRequest input) {
-        expireReservations();
-        Map<String,Object> admission=admission(admissionId,true); UUID patient=support.uuid(admission.get("patient_id")); UUID hospital=support.uuid(admission.get("hospital_id")); support.requireHospitalAccess(actor,hospital);
-        Map<String,Object> bed=support.bed(input.bedId(),true); validateBedHospital(bed,hospital);
-        String status=Objects.toString(bed.get("status"),""); UUID reservedPatient=support.uuid(bed.get("reserved_patient_id"));
-        if(!"AVAILABLE".equals(status)&&!("RESERVED".equals(status)&&patient.equals(reservedPatient))) throw ApiException.conflict("The selected bed is not available for this patient.");
-        if(sql.one("select id from patient_bed_assignments where admission_id=:admission and active=true",Map.of("admission",admissionId)).isPresent()) throw ApiException.conflict("This admission already has an active bed assignment.");
-        if(sql.one("select id from patient_bed_assignments where bed_id=:bed and active=true",Map.of("bed",input.bedId())).isPresent()) throw ApiException.conflict("The bed was allocated by another request.");
+        var admission=eligible(actor,admissionId,true,false);
+        UUID patient=support.uuid(admission.get("patient_id"));
+        UUID hospital=support.uuid(admission.get("hospital_id"));
+        support.expireReservations(hospital);
+        var bed=checkedBed(admission,input.bedId(),input.requirements(),input.reservationId(),true);
+        if (sql.one("select id from bed_reservations where admission_request_id=:id and bed_id<>:bed and status='ACTIVE'",
+                Map.of("id",admissionId,"bed",input.bedId())).isPresent())
+            throw ApiException.conflict("Confirm the reservation for this admission or wait for it to expire.");
         UUID ward=support.uuid(bed.get("ward_id")); UUID room=support.uuid(bed.get("room_id")); UUID assignmentId=UUID.randomUUID();
         Map<String,Object> p=new HashMap<>();p.put("id",assignmentId);p.put("hospital",hospital);p.put("patient",patient);p.put("admission",admissionId);p.put("ward",ward);p.put("room",room);p.put("bed",input.bedId());p.put("actor",actor.id());
         sql.update("""
@@ -91,8 +142,8 @@ public class BedAllocationService {
             values(:id,:hospital,:patient,:admission,:ward,:room,:bed,:actor,true)
             """,p);
         sql.update("update beds set status='OCCUPIED',current_patient_id=:patient,current_admission_id=:admission,reserved_patient_id=null,reserved_until=null,updated_by=:actor,version=version+1 where id=:bed",p);
-        sql.update("update admissions set ward_id=:ward,bed_id=:bed,updated_by=:actor,status='active',updated_at=now() where id=:admission",p);
-        sql.update("update bed_reservations set status='CONFIRMED',confirmed_at=now() where bed_id=:bed and patient_id=:patient and status='ACTIVE'",p);
+        sql.update("update admissions set ward_id=:ward,bed_id=:bed,updated_by=:actor,updated_at=now() where id=:admission",p);
+        sql.update("update bed_reservations set status='CONFIRMED',confirmed_at=now() where bed_id=:bed and patient_id=:patient and admission_request_id=:admission and status='ACTIVE'",p);
         support.movement(patient,admissionId,null,"BED_ALLOCATED",hospital,hospital,null,ward,null,input.bedId(),actor,"Admission bed allocation confirmed.");
         support.audit(actor,"BED_ALLOCATED","patient_bed_assignments",assignmentId,null,p);
         support.notifyRole(hospital,"nurse","New ward admission","A patient has been allocated to a ward bed.","/wards/bed-board",actor);
@@ -117,6 +168,11 @@ public class BedAllocationService {
         Map<String,Object> admission=admission(admissionId,true); UUID hospital=support.uuid(admission.get("hospital_id")); support.requireHospitalAccess(actor,hospital);
         Map<String,Object> current=sql.required("select * from patient_bed_assignments where admission_id=:admission and active=true for update",Map.of("admission",admissionId),"No active bed assignment was found.");
         UUID bedId=support.uuid(current.get("bed_id")); Map<String,Object> bed=support.bed(bedId,true); UUID patient=support.uuid(current.get("patient_id"));
+        support.requireNoTransfer(admissionId);
+        support.requireSource(admissionId,patient,bedId,support.uuid(current.get("ward_id")));
+        if (!"active".equals(admission.get("status")) || admission.get("discharged_at")!=null
+                || !patient.equals(admission.get("patient_id")) || !bedId.equals(admission.get("bed_id")))
+            throw ApiException.conflict("The admission is closed or the assignment has changed.");
         Map<String,Object> p=new HashMap<>();p.put("admission",admissionId);p.put("bed",bedId);p.put("actor",actor.id());p.put("reason",support.clean(input.reason()));
         sql.update("update patient_bed_assignments set active=false,released_by=:actor,released_at=now(),release_reason=:reason where admission_id=:admission and active=true",p);
         sql.update("update beds set status='CLEANING',current_patient_id=null,current_admission_id=null,reserved_patient_id=null,reserved_until=null,updated_by=:actor,version=version+1 where id=:bed",p);
@@ -127,15 +183,33 @@ public class BedAllocationService {
         return Map.of("admissionId",admissionId.toString(),"bedId",bedId.toString(),"bedStatus","CLEANING","released",true);
     }
 
-    @Transactional
-    public int expireReservations() {
-        List<Map<String,Object>> expired=sql.list("select id,bed_id from bed_reservations where status='ACTIVE' and expires_at<=now() for update",Map.of());
-        for(Map<String,Object> row:expired){UUID id=support.uuid(row.get("id"));UUID bed=support.uuid(row.get("bed_id"));sql.update("update bed_reservations set status='EXPIRED',cancelled_at=now(),cancellation_reason='Reservation expired' where id=:id",Map.of("id",id));sql.update("update beds set status='AVAILABLE',reserved_patient_id=null,reserved_until=null,version=version+1 where id=:bed and status='RESERVED' and not exists(select 1 from bed_reservations r where r.bed_id=:bed and r.status='ACTIVE' and r.expires_at>now())",Map.of("bed",bed));}
-        return expired.size();
+    private Map<String,Object> checkedBed(Map<String,Object> admission, UUID bedId, BedSuggestionRequest requirements,
+                                          UUID reservationId, boolean allowReserved) {
+        var bed=support.bed(bedId,true);
+        validateBedHospital(bed,support.uuid(admission.get("hospital_id")));
+        sql.required("select id from wards where id=:id for share",Map.of("id",bed.get("ward_id")),"Ward not found.");
+        support.lockRoom(bed,admission.get("patient_gender"));
+        var candidate=candidates(admission,requirements,bedId).stream().findFirst()
+                .orElseThrow(()->ApiException.conflict("Bed unavailable or reservation expired. Refresh available beds."));
+        if ((!allowReserved && candidate.get("reservationId")!=null)
+                || (reservationId!=null && !reservationId.toString().equals(candidate.get("reservationId"))))
+            throw ApiException.conflict("The reservation changed or expired. Refresh available beds.");
+        if (!Boolean.TRUE.equals(candidate.get("suitable")))
+            throw ApiException.unprocessable("Incompatible bed. " + candidate.get("warnings"));
+        return bed;
+    }
+
+    void checkTransferReservation(GovCarePrincipal actor, Map<String,Object> transfer) {
+        var row=eligible(actor,support.uuid(transfer.get("admission_id")),true,true);
+        var requirements=new BedSuggestionRequest(null,null,null,Boolean.TRUE.equals(transfer.get("isolation_required")),false,false,false);
+        var bed=checkedBed(row,support.uuid(transfer.get("destination_bed_id")),requirements,null,true);
+        if (!"RESERVED".equals(bed.get("status")) || !transfer.get("destination_ward_id").equals(bed.get("ward_id"))
+                || !transfer.get("source_bed_id").equals(row.get("bed_id")))
+            throw ApiException.conflict("The transfer reservation or assignment changed.");
     }
 
     private Map<String,Object> admission(UUID id, boolean lock){return sql.required("""
-        select a.*,p.gender::text patient_gender,p.date_of_birth,p.full_name patient_name,p.patient_no
+        select a.*,p.status::text patient_status,p.hospital_id patient_hospital,p.gender::text patient_gender,p.date_of_birth,p.full_name patient_name,p.patient_no
         from admissions a join patients p on p.id=a.patient_id where a.id=:id
         """+(lock?" for update":""),Map.of("id",id),"Admission not found.");}
     private Map<String,Object> reservation(UUID id){return sql.required("select id::text id,patient_id::text \"patientId\",admission_request_id::text \"admissionId\",bed_id::text \"bedId\",priority,status,reserved_at \"reservedAt\",expires_at \"expiresAt\" from bed_reservations where id=:id",Map.of("id",id),"Reservation not found.");}

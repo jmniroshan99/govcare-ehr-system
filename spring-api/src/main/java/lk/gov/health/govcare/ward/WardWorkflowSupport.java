@@ -5,6 +5,7 @@ import lk.gov.health.govcare.common.ApiException;
 import lk.gov.health.govcare.common.SqlSupport;
 import lk.gov.health.govcare.security.GovCarePrincipal;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 
@@ -16,6 +17,65 @@ public class WardWorkflowSupport {
     public WardWorkflowSupport(SqlSupport sql, AuditService audit) {
         this.sql = sql;
         this.audit = audit;
+    }
+
+    // Use the same predicate for lists, counts and the final check under the bed lock.
+    public static final String OPEN_LOCATION = """
+            w.hospital_id=b.hospital_id and w.status='active' and w.operational_status='ACTIVE'
+            and (b.room_id is null or exists (select 1 from ward_rooms room
+                where room.id=b.room_id and room.ward_id=w.id and room.status='ACTIVE'))
+            and b.current_patient_id is null and b.current_admission_id is null
+            and not exists (select 1 from patient_bed_assignments x where x.bed_id=b.id and x.active)
+            """;
+    public static final String AVAILABLE = OPEN_LOCATION + """
+            and b.status='AVAILABLE' and b.reserved_patient_id is null and b.reserved_until is null
+            and not exists (select 1 from bed_reservations br where br.bed_id=b.id and br.status='ACTIVE')
+            """;
+
+    @Transactional
+    public void expireReservations(UUID hospital) {
+        // Lock beds before reservations, just as confirmation and cancellation do.
+        sql.update("""
+            with due as (
+                select b.id,r.id reservation_id from beds b join bed_reservations r on r.bed_id=b.id
+                where b.hospital_id=:hospital and r.hospital_id=:hospital and b.status='RESERVED'
+                  and b.reserved_patient_id=r.patient_id and r.status='ACTIVE' and r.expires_at<=clock_timestamp()
+                  and b.current_patient_id is null and b.current_admission_id is null
+                order by b.id for update of b skip locked
+            ), expired as (
+                update bed_reservations r set status='EXPIRED',cancelled_at=now(),cancellation_reason='Reservation expired'
+                from due where r.id=due.reservation_id and r.status='ACTIVE' returning r.bed_id
+            )
+            update beds b set status='AVAILABLE',reserved_patient_id=null,reserved_until=null,version=version+1
+            from expired where b.id=expired.bed_id and b.status='RESERVED'
+            """, Map.of("hospital",hospital));
+    }
+
+    public void requireSource(UUID admission, UUID patient, UUID bedId, UUID ward) {
+        Map<String,Object> bed = bed(bedId,true);
+        if (!admission.equals(bed.get("current_admission_id")) || !patient.equals(bed.get("current_patient_id"))
+                || !ward.equals(bed.get("ward_id")) || !Set.of("OCCUPIED","PENDING_DISCHARGE").contains(bed.get("status"))) {
+            throw ApiException.conflict("The bed and admission do not match. Review the current assignment first.");
+        }
+    }
+
+    public void requireNoTransfer(UUID admission) {
+        if (sql.one("""
+                select id from internal_transfer_requests where admission_id=:id
+                and status not in ('CANCELLED','REJECTED','COMPLETED')
+                """, Map.of("id",admission)).isPresent())
+            throw ApiException.conflict("Complete or cancel the current internal transfer first.");
+    }
+
+    public void lockRoom(Map<String,Object> bed, Object gender) {
+        if (bed.get("room_id")==null) return;
+        var room = sql.one("""
+            select gender_restriction from ward_rooms where id=:id and ward_id=:ward and status='ACTIVE' for share
+            """,Map.of("id",bed.get("room_id"),"ward",bed.get("ward_id")))
+                .orElseThrow(() -> ApiException.conflict("The room is closed or belongs to a different ward."));
+        String restriction=upper(Objects.toString(room.get("gender_restriction"),null),"ANY");
+        if (!"ANY".equals(restriction) && !restriction.equalsIgnoreCase(Objects.toString(gender,"")))
+            throw ApiException.unprocessable("Room gender restriction mismatch.");
     }
 
     public boolean isSuper(GovCarePrincipal actor) {

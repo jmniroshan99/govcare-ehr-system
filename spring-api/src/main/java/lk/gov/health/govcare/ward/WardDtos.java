@@ -93,10 +93,11 @@ public final class WardDtos {
             @NotNull UUID bedId,
             String priority,
             @Min(5) @Max(1440) Integer reservationMinutes,
-            String overrideReason
+            String overrideReason,
+            BedSuggestionRequest requirements
     ) {}
 
-    public record AllocateBedRequest(@NotNull UUID bedId, UUID reservationId) {}
+    public record AllocateBedRequest(@NotNull UUID bedId, UUID reservationId, BedSuggestionRequest requirements) {}
 
     public record ReleaseBedRequest(String reason, boolean discharge) {}
 
@@ -112,6 +113,6 @@ public final class WardDtos {
             boolean transportAssistanceRequired
     ) {}
 
-    public record TransferBedRequest(@NotNull UUID bedId, Integer reservationMinutes) {}
+    public record TransferBedRequest(@NotNull UUID bedId, @Min(5) @Max(1440) Integer reservationMinutes) {}
     public record TransferReasonRequest(String reason) {}
 }

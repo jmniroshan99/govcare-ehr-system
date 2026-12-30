@@ -17,7 +17,7 @@ import {
   UserCheck,
   XCircle,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { PatientPhoto } from "../components/patient/PatientPhoto";
 import { Badge } from "../components/ui/badge";
@@ -160,6 +160,7 @@ export function NewAdmission() {
   const [selectedWardId, setSelectedWardId] = useState("");
   const [selectedBedId, setSelectedBedId] = useState("");
   const [loading, setLoading] = useState(false);
+  const bedRequest = useRef(0);
   const [loadingBeds, setLoadingBeds] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [createdAdmission, setCreatedAdmission] = useState<ActiveAdmission | null>(null);
@@ -234,6 +235,8 @@ export function NewAdmission() {
       return;
     }
     setLoading(true);
+    setPatient(null);
+    setPatients([]);
     setIdentity(null);
     setActiveAdmission(null);
     try {
@@ -252,6 +255,8 @@ export function NewAdmission() {
     setPatient(item);
     setIdentity(null);
     setActiveAdmission(null);
+    bedRequest.current++;
+    setLoadingBeds(false);
     setSelectedWardId("");
     setSelectedBedId("");
     setStep(1);
@@ -305,6 +310,8 @@ export function NewAdmission() {
 
   function changeWardDepartment(nextDepartmentId: string) {
     setWardDepartmentFilter(nextDepartmentId);
+    bedRequest.current++;
+    setLoadingBeds(false);
     setSelectedWardId("");
     setSelectedBedId("");
     setBeds([]);
@@ -316,6 +323,8 @@ export function NewAdmission() {
 
   function changeWardType(nextWardType: string) {
     setWardTypeFilter(nextWardType);
+    bedRequest.current++;
+    setLoadingBeds(false);
     setSelectedWardId("");
     setSelectedBedId("");
     setBeds([]);
@@ -324,6 +333,8 @@ export function NewAdmission() {
   function clearWardFilters() {
     setWardDepartmentFilter("");
     setWardTypeFilter("");
+    bedRequest.current++;
+    setLoadingBeds(false);
     setSelectedWardId("");
     setSelectedBedId("");
     setBeds([]);
@@ -335,38 +346,47 @@ export function NewAdmission() {
       showToast(compatibility.blocking.join(". "), "warning");
       return;
     }
+    setBeds([]);
     setSelectedWardId(ward.id);
     setSelectedBedId("");
+    const request = ++bedRequest.current;
     setLoadingBeds(true);
     try {
       const items = await getAvailableWardBeds(ward.id, { isolationRequired: form.isolationRequired });
+      if (request !== bedRequest.current) return;
       setBeds(items);
       if (!items.length) showToast("No compatible available beds remain in this ward.", "warning");
       else setStep(4);
     } catch (error) {
+      if (request !== bedRequest.current) return;
       showToast(error instanceof Error ? error.message : "Unable to load available beds.", "danger");
     } finally {
-      setLoadingBeds(false);
+      if (request === bedRequest.current) setLoadingBeds(false);
     }
   }
 
   async function refreshBeds() {
     if (!selectedWardId) return;
+    const request = ++bedRequest.current;
     setLoadingBeds(true);
     try {
       const items = await getAvailableWardBeds(selectedWardId, { isolationRequired: form.isolationRequired });
+      if (request !== bedRequest.current) return;
       setBeds(items);
       if (!items.some((item) => item.id === selectedBedId)) setSelectedBedId("");
       showToast("Available beds refreshed.", "info");
     } catch (error) {
+      if (request !== bedRequest.current) return;
+      setBeds([]);
+      setSelectedBedId("");
       showToast(error instanceof Error ? error.message : "Unable to refresh available beds.", "danger");
     } finally {
-      setLoadingBeds(false);
+      if (request === bedRequest.current) setLoadingBeds(false);
     }
   }
 
   async function submitAdmission() {
-    if (!patient || !identity || !selectedWard || !selectedBed) return;
+    if (submitting || loadingBeds || !patient || !identity || !selectedWard || !selectedBed || selectedBed.wardId !== selectedWard.id) return;
     setSubmitting(true);
     try {
       const result = await createAdmission({

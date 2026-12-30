@@ -33,7 +33,13 @@ export function WardDashboard() {
     }
   }
 
-  useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    const refresh = () => { void load(); };
+    refresh();
+    window.addEventListener("focus", refresh);
+    const timer = window.setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+    return () => { window.removeEventListener("focus", refresh); window.clearInterval(timer); };
+  }, []);
 
   const summary = data?.summary;
   return (

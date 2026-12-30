@@ -1,5 +1,7 @@
 import { Activity, Ambulance, BedDouble, BellRing, ClipboardCheck, ClipboardList, DoorOpen, FileCheck2, Filter, HeartPulse, Hospital, Layers3, MoveRight, Pill, Search, ShieldAlert, Stethoscope, TestTube2, UserRoundCheck, XCircle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { getAdmissions, type ActiveAdmission } from "../services/admissionService";
+import { Input } from "../components/ui/input";
 import { Link } from "react-router-dom";
 import { PageTransition, Reveal, SectionReveal, Stagger } from "../components/motion/PageTransition";
 import { GenderBadge } from "../components/patient/GenderBadge";
@@ -139,6 +141,67 @@ function bedClass(bed: BedRecord, selectedBedId: string) {
 }
 
 export function AdmissionsManagement() {
+  const [items, setItems] = useState<ActiveAdmission[]>([]);
+  const [search, setSearch] = useState("");
+  const [revision, setRevision] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [preview, setPreview] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const refresh = () => setRevision(v => v + 1);
+    const timer = window.setTimeout(() => {
+      setLoading(true);
+      setError("");
+      getAdmissions({ status: "active", search: search.trim() })
+        .then(result => { if (active) setItems(result.items); })
+        .catch(cause => { if (active) setError(cause instanceof Error ? cause.message : "Could not load admissions."); })
+        .finally(() => { if (active) setLoading(false); });
+    }, 250);
+    window.addEventListener("focus", refresh);
+    return () => { active = false; window.clearTimeout(timer); window.removeEventListener("focus", refresh); };
+  }, [search, revision]);
+
+  return <PageTransition><div className="space-y-5">
+    <header className="page-hero flex flex-wrap items-center justify-between gap-4">
+      <div><p className="text-sm font-semibold text-accent">Inpatient admissions</p>
+        <h1 className="text-2xl font-bold">Admission management center</h1></div>
+      <div className="flex flex-wrap items-center gap-4 font-semibold text-accent">
+        <Link to="/wards/bed-board">Bed board</Link>
+        <Link to="/admissions/bed-allocation">Bed allocation</Link>
+        <Link to="/admissions/new" className="rounded-md bg-primary px-4 py-3 text-primary-foreground">New admission</Link>
+      </div>
+    </header>
+    <Card><CardHeader><CardTitle>Active admissions</CardTitle></CardHeader>
+      <CardContent className="space-y-4">
+        <div className="flex gap-3"><Input placeholder="Search patient name, patient number or admission number"
+          value={search} onChange={e => { setSearch(e.target.value); setLoading(true); }} />
+          <Button variant="outline" disabled={loading} onClick={() => setRevision(v => v + 1)}>Refresh</Button></div>
+        {loading ? <p role="status">Loading admissions...</p> : error ? <p role="alert">{error}</p> : !items.length ?
+          <p>No active admissions found.</p> : <>
+          {items.length === 250 && <p>Showing the latest 250 matches. Search to narrow the list.</p>}
+          <Table><thead><tr><Th>Admission</Th><Th>Patient</Th><Th>Ward</Th><Th>Bed</Th><Th>Action</Th></tr></thead>
+            <tbody>{items.map(item => <tr key={item.id}>
+              <Td>{item.admissionNumber}</Td>
+              <Td><Link className="font-semibold text-accent" to={"/patients/" + item.patientId}>{item.patientName}</Link><br />{item.patientNumber}</Td>
+              <Td>{item.wardName ?? "Unassigned"}</Td><Td>{item.bedCode ?? "Pending"}</Td>
+              <Td><Link className="font-semibold text-accent underline" to={item.bedId ? "/transfers/internal" : "/admissions/bed-allocation"}
+                state={{ admission: { value: item.id, label: item.patientName, description: item.admissionNumber + " / " + item.patientNumber, meta: { bed_id: item.bedId } } }}>
+                {item.bedId ? "Transfer" : "Allocate bed"}</Link></Td>
+            </tr>)}</tbody>
+          </Table>
+        </>}
+      </CardContent></Card>
+    <Button variant="outline" onClick={() => setPreview(!preview)}>{preview ? "Close" : "Show"} local admission requests and demo beds</Button>
+    {preview && <section className="space-y-3 border-t pt-4">
+      <p className="help-strip p-3 font-semibold">Local preview only. Actions below do not change hospital bed assignments.</p>
+      <LocalAdmissionsPreview />
+    </section>}
+  </div></PageTransition>;
+}
+
+function LocalAdmissionsPreview() {
   const { showToast } = useToast();
   const [admissions, setAdmissions] = useState<AdmissionRequest[]>(() => mergeAdmissionRequests(getAdmissionCounterRequests()));
   const [beds, setBeds] = useState(createBeds);
@@ -248,7 +311,7 @@ export function AdmissionsManagement() {
               });
               showToast("Ward staff notification sent.", "success");
             }}><BellRing className="h-4 w-4" />Notify ward staff</Button>
-            <Button onClick={approveAdmission}><ClipboardCheck className="h-4 w-4" />Approve and admit</Button>
+            <Button onClick={approveAdmission}><ClipboardCheck className="h-4 w-4" />Preview approval</Button>
           </div>
         </div>
 

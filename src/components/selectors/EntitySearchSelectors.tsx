@@ -5,7 +5,7 @@ import { AsyncSearchableSelect } from "../forms/AsyncSearchableSelect";
 export type EntitySelectorProps = { value?: string; selectedOption?: SelectOption | null; onChange: (value: string, option?: SelectOption) => void; disabled?: boolean; required?: boolean };
 
 export function PatientSearchSelector(props: EntitySelectorProps) { return <AsyncSearchableSelect {...props} loadOptions={searchPatients} placeholder="Search patient ID, NIC, passport, phone or name" />; }
-export function AdmissionSearchSelector(props: EntitySelectorProps) { return <AsyncSearchableSelect {...props} loadOptions={searchAdmissions} placeholder="Search active admission, patient, ward or bed" />; }
+export function AdmissionSearchSelector(props: EntitySelectorProps) { return <AsyncSearchableSelect {...props} clearOnEdit loadOptions={searchAdmissions} placeholder="Search active admission, patient, ward or bed" />; }
 export function MedicineSearchSelector(props: EntitySelectorProps) { return <AsyncSearchableSelect {...props} loadOptions={searchMedicines} placeholder="Search generic, brand, strength or dosage form" />; }
 export function DiagnosisSearchSelector(props: EntitySelectorProps) { return <AsyncSearchableSelect {...props} loadOptions={searchDiagnoses} placeholder="Search ICD-10 code or diagnosis" />; }
 export function LaboratoryTestSelector(props: EntitySelectorProps) { return <AsyncSearchableSelect {...props} loadOptions={searchLaboratoryTests} placeholder="Search laboratory test name or code" />; }

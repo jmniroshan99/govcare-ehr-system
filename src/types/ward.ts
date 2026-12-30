@@ -57,6 +57,7 @@ export interface WardDashboardResponse {
 }
 
 export interface WardBed {
+  allocatable?: boolean;
   id: string;
   hospitalId: string;
   wardId: string;
@@ -92,6 +93,7 @@ export interface WardBed {
 }
 
 export interface BedSuggestion extends WardBed {
+  reservationId?: string;
   score: number;
   suitable: boolean;
   reasons: string[];

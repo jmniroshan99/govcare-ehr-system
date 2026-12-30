@@ -1,6 +1,7 @@
 package lk.gov.health.govcare.reference;
 
 import lk.gov.health.govcare.common.ApiException;
+import lk.gov.health.govcare.ward.WardWorkflowSupport;
 import lk.gov.health.govcare.common.SqlSupport;
 import lk.gov.health.govcare.common.SriLankaLocationPolicy;
 import lk.gov.health.govcare.security.GovCarePrincipal;
@@ -84,15 +85,15 @@ public class ReferenceDataService {
           select w.id::text,coalesce(w.ward_code,w.ward_no,w.name) as code,w.name,
             concat_ws(' · ',w.ward_type,w.category,w.floor,replace(w.operational_status,'_',' ')) as description,
             case when w.status='active' and w.operational_status='ACTIVE'
-                   and count(b.id) filter (where upper(coalesce(b.status,''))='AVAILABLE') > 0
+                   and count(b.id) filter (where %1$s) > 0
                  then 'active' else 'inactive' end as status,
-            count(b.id) filter (where upper(coalesce(b.status,''))='AVAILABLE')::int as available_beds
+            count(b.id) filter (where %1$s)::int as available_beds
           from wards w
           left join beds b on b.ward_id=w.id
           where w.department_id=:departmentId and w.hospital_id=:hospitalId and w.status<>'deleted'
           group by w.id,w.ward_code,w.ward_no,w.name,w.ward_type,w.category,w.floor,w.status,w.operational_status
           order by w.name
-          """, map("departmentId", departmentId, "hospitalId", departmentHospitalId));
+          """.formatted(WardWorkflowSupport.AVAILABLE), map("departmentId", departmentId, "hospitalId", departmentHospitalId));
     }
 
     @Transactional(readOnly = true)
@@ -117,14 +118,14 @@ public class ReferenceDataService {
         if (term.length() < 2) return List.of();
         UUID scopedHospital = hospital(actor, null);
         return sql.list("""
-          select a.id::text,a.admission_no as code,p.full_name as name,
+          select a.id::text,a.admission_no as code,p.full_name as name,a.bed_id::text as bed_id,
             concat_ws(' · ',a.admission_no,p.patient_no,w.name,coalesce(b.bed_code,b.bed_no),to_char(a.admitted_at,'YYYY-MM-DD HH24:MI')) as description,
             a.status::text
           from admissions a
           join patients p on p.id=a.patient_id
           left join wards w on w.id=a.ward_id
           left join beds b on b.id=a.bed_id
-          where a.hospital_id=:hospitalId and a.status='active' and a.discharged_at is null
+          where a.hospital_id=:hospitalId and p.hospital_id=a.hospital_id and p.status='active' and a.status='active' and a.discharged_at is null
             and (a.admission_no ilike :q or p.full_name ilike :q or p.patient_no ilike :q or coalesce(p.nic,'') ilike :q or coalesce(w.name,'') ilike :q or coalesce(b.bed_code,b.bed_no,'') ilike :q)
           order by a.admitted_at desc limit :limit
           """, map("hospitalId", scopedHospital, "q", like(term), "limit", clamp(limit,1,50)));

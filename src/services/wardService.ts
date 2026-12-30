@@ -33,17 +33,17 @@ export async function getBedSuggestions(admissionId: string, requirements: Recor
   })).items;
 }
 
-export function reserveAdmissionBed(admissionId: string, bedId: string, priority = "ROUTINE", reservationMinutes = 30) {
+export function reserveAdmissionBed(admissionId: string, bedId: string, priority = "ROUTINE", reservationMinutes = 30, requirements?: Record<string, unknown>) {
   return apiRequest<Record<string, unknown>>(`/api/admissions/${admissionId}/reserve-bed`, {
     method: "POST",
-    body: JSON.stringify({ bedId, priority, reservationMinutes }),
+    body: JSON.stringify({ bedId, priority, reservationMinutes, requirements }),
   });
 }
 
-export function allocateAdmissionBed(admissionId: string, bedId: string) {
+export function allocateAdmissionBed(admissionId: string, bedId: string, reservationId?: string, requirements?: Record<string, unknown>) {
   return apiRequest<Record<string, unknown>>(`/api/admissions/${admissionId}/allocate-bed`, {
     method: "POST",
-    body: JSON.stringify({ bedId }),
+    body: JSON.stringify({ bedId, reservationId, requirements }),
   });
 }
 
