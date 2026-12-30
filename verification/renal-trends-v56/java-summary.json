@@ -1,0 +1,8 @@
+{
+  "tests": 299,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 5,
+  "passed": 294,
+  "scope": "Full Maven suite with subsequent focused timeline and chemistry checks; existing skipped tests remain skipped."
+}

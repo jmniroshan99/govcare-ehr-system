@@ -1,0 +1,56 @@
+Renal safety: INSUFFICIENT DATA. eGFR fell by more than 20% between recent results no more than 30 days apart.
+GovCare review policy blocks long-term projection until abrupt deterioration is reviewed; this does not establish a
+diagnosis. At least two dated eGFR measurements spanning 90 days are required by the longitudinal sufficiency policy.
+- DUPLICATE IMPORT: Repeated Hemoglobin import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Systolic blood pressure import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Urine ACR import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Creatinine import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated eGFR import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated HbA1c import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Hemoglobin import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Potassium import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Body mass index import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Diastolic blood pressure import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Hemoglobin import does not create another longitudinal point.
+- INSUFFICIENT LONGITUDINAL HISTORY: At least two dated eGFR measurements spanning 90 days are required for
+projection.
+- MEDICATION RECONCILIATION REQUIRED: No recent active prescription record was found. Medication use and
+nephrotoxic exposure are unknown; reconcile with the patient.
+Medication context: No recent active prescription record was found. Medication use and nephrotoxic exposure are
+unknown; reconcile with the patient.
+ 
+ 
+- Review recent acute renal-function change | AWAITING REVIEW | Review current renal function, acute illness and
+volume status before interpreting CKD trajectories.
+- Review change in kidney function | AWAITING REVIEW | Evaluate the change with the patient's clinical context; do not
+infer a future probability from this trend.
+- Confirm chronicity before CKD labeling | AWAITING REVIEW | Review prior results and other evidence of chronicity with
+the clinician.
+ 
+Method: TREND PROJECTION · Model: trend-linear-2.0 · Validation:
+STATISTICAL_PROJECTION_NOT_CLINICALLY_VALIDATED · Local validation: NOT_APPLICABLE
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+ 
+ 
+EXPLAINABILITY & DATA-QUALITY LIMITATIONS
+CLINICIAN-CONTROLLED RECOMMENDATIONS
+CLINICAL DATA USED FOR ASSESSMENT
+Parameter Result Unit Source Coding
+Urine albumin/creatinine ratio
+(ACR)
+42 mg/g EHR
+01_comprehensive_
+numeric_report.pdf
+-
+Age 46 - CALCULATED -
+BMI 27.4 kg/m² EHR
+01_comprehensive_
+numeric_report.pdf
+-
+Blood urea nitrogen (BUN) 26 mg/dL EHR
+01_comprehensive_
+numeric_report.pdf
+-
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 19
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

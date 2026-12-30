@@ -1,0 +1,26 @@
+CKD clinical intelligence summary - continued
+Cardiovascular Surveillance
+Cardiovascular surveillance recommended
+Cardiovascular event risk not estimated - risk-factor
+review available.
+Recorded-input coverage: 4 of 5 listed inputs recorded
+Evidence quality: dates units sources recorded
+Missing or unverified requirements: Clinical diabetes status
+Prediction readiness: model unavailable
+Cardiovascular event risk not estimated-risk-factor review
+available.
+Measured change: unavailable. Two comparable finite values are
+required.
+Rule: CARDIOVASCULAR_SURVEILLANCE | GOVCARE-
+CLINICAL-RULES-2.0
+Review priority: evidence review
+Why this result?
+The saved rule, equation or model produced each finding.
+Full explanations, evidence identifiers, units, collection
+times and versions follow. An unavailable prediction never
+suppresses a relevant recorded abnormality.
+Coverage is not evidence quality or event risk. Measured
+URR and observed percentage change are not disease
+probabilities. No automatic treatment order is generated.
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 4
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

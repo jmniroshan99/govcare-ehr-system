@@ -1,0 +1,192 @@
+{
+  "status": "passed",
+  "scope": "Final production source against actual Spring, native PostgreSQL and persistent full stack, after one explicit assessment and one reviewed revision",
+  "before": {
+    "reports": 6,
+    "documents": 6,
+    "observations": 31,
+    "fhirObservations": 0,
+    "documentReferences": 6,
+    "provenance": 10,
+    "predictions": 4
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "reports": [
+        {
+          "file": "01_full_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 7,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        },
+        {
+          "file": "02_partial_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 3,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        },
+        {
+          "file": "03_unit_conversion_and_unrecognized_report.pdf",
+          "status": "PARTIAL",
+          "detected": 3,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        },
+        {
+          "file": "04_image_only_scanned_ckd_report.pdf",
+          "status": "OCR_REQUIRED",
+          "detected": 0,
+          "duplicate": true,
+          "identityStatus": "UNVERIFIED"
+        },
+        {
+          "file": "05_no_ckd_values_report.pdf",
+          "status": "PARTIAL",
+          "detected": 1,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        }
+      ],
+      "unchangedCounts": {
+        "reports": 6,
+        "documents": 6,
+        "observations": 31,
+        "fhirObservations": 0,
+        "documentReferences": 6,
+        "provenance": 10,
+        "predictions": 4
+      }
+    },
+    {
+      "attempt": 2,
+      "reports": [
+        {
+          "file": "01_full_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 7,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        },
+        {
+          "file": "02_partial_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 3,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        },
+        {
+          "file": "03_unit_conversion_and_unrecognized_report.pdf",
+          "status": "PARTIAL",
+          "detected": 3,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        },
+        {
+          "file": "04_image_only_scanned_ckd_report.pdf",
+          "status": "OCR_REQUIRED",
+          "detected": 0,
+          "duplicate": true,
+          "identityStatus": "UNVERIFIED"
+        },
+        {
+          "file": "05_no_ckd_values_report.pdf",
+          "status": "PARTIAL",
+          "detected": 1,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        }
+      ],
+      "unchangedCounts": {
+        "reports": 6,
+        "documents": 6,
+        "observations": 31,
+        "fhirObservations": 0,
+        "documentReferences": 6,
+        "provenance": 10,
+        "predictions": 4
+      }
+    },
+    {
+      "attempt": 3,
+      "reports": [
+        {
+          "file": "01_full_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 7,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        },
+        {
+          "file": "02_partial_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 3,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        },
+        {
+          "file": "03_unit_conversion_and_unrecognized_report.pdf",
+          "status": "PARTIAL",
+          "detected": 3,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        },
+        {
+          "file": "04_image_only_scanned_ckd_report.pdf",
+          "status": "OCR_REQUIRED",
+          "detected": 0,
+          "duplicate": true,
+          "identityStatus": "UNVERIFIED"
+        },
+        {
+          "file": "05_no_ckd_values_report.pdf",
+          "status": "PARTIAL",
+          "detected": 1,
+          "duplicate": true,
+          "identityStatus": "MATCHED"
+        }
+      ],
+      "unchangedCounts": {
+        "reports": 6,
+        "documents": 6,
+        "observations": 31,
+        "fhirObservations": 0,
+        "documentReferences": 6,
+        "provenance": 10,
+        "predictions": 4
+      }
+    }
+  ],
+  "after": {
+    "reports": 6,
+    "documents": 6,
+    "observations": 31,
+    "fhirObservations": 0,
+    "documentReferences": 6,
+    "provenance": 10,
+    "predictions": 4
+  },
+  "protectedPreview": {
+    "status": 200,
+    "bytesMatchOriginal": true,
+    "noStore": true,
+    "configuredCorsPreserved": true
+  },
+  "reprocessingAuditEvents": 348,
+  "health": [
+    {
+      "url": "http://127.0.0.1:5300/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4002/health",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8001/health/",
+      "status": 200
+    }
+  ]
+}

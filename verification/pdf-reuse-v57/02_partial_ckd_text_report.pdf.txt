@@ -1,0 +1,14 @@
+
+SYNTHETIC TEST REPORT - NOT FOR CLINICAL USE
+GovCare AI-CDSS PDF Import Test
+Report ID: TEST-CKD-002
+Patient: TEST PATIENT
+Patient ID: TEST-PAT-001
+Report Date: 28/09/2026
+Laboratory: GovCare Synthetic Test Laboratory
+Test Result Unit Reference Range
+Serum Creatinine 1.10 mg/dL 0.60 - 1.30
+eGFR 72 mL/min/1.73 m2 >= 60
+HbA1c 6.4 % 4.0 - 5.6
+Expected test: creatinine, eGFR and HbA1c should auto-fill. ACR, BP and BMI should remain blank and editable.
+This document contains synthetic values solely for software testing. It must not be used for diagnosis, treatment, or patient care.

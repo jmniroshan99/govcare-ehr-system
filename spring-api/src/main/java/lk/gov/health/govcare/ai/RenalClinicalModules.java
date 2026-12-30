@@ -102,6 +102,8 @@ public final class RenalClinicalModules {
             ArrayNode sources=((ObjectNode)result.get(key)).putArray("sources");
             for(var row:rows)sources.addObject().put("id",row.id().toString()).put("observedAt",row.observedAt().toString()).put("sourceNote",row.sourceNote());
         }
+        for(String key:ORDER)((ObjectNode)result.get(key)).putNull("directionalPercent");
+        composite.putNull("scorePercent");
         RenalDataReadiness.attach(result,rows,registry,now);
         return result;
     }
@@ -151,15 +153,22 @@ public final class RenalClinicalModules {
             out.path("explanation").path("limitations").forEach(x->limitations.add(x.asText()));
             boolean current=false;
             try {current=!rows.isEmpty()&&Instant.parse(out.path("forecast_origin_date").asText()).equals(rows.get(rows.size()-1).observedAt());}catch(Exception ignored){}
+            boolean sourceDateMatches=current;
+            boolean fingerprintMatches=false;
+            try {fingerprintMatches=out.hasNonNull("input_fingerprint")&&out.path("input_fingerprint").asText().equals(
+                    RenalPredictionEvidence.fingerprint(modelKey,RenalPredictionEvidence.atOrigin(rows,Instant.parse(out.path("forecast_origin_date").asText()))));}catch(Exception ignored){}
+            String validity=!out.hasNonNull("input_fingerprint")?"LEGACY_SOURCE_IDENTITY_UNVERIFIED":!fingerprintMatches?"SOURCE_CHANGED":!current?"SUPERSEDED_BY_NEW_OBSERVATIONS":"CURRENT_VERIFIED_INPUTS";
+            b.put("predictionValidity",validity);
+            current=current&&fingerprintMatches;
             if(!current)limitations.add("Stored prediction input is superseded by newer observations or its source date cannot be verified. Run again before interpreting it as current.");
             if(dialysis&&ready&&current&&"AVAILABLE".equals(p.status())) {
                 b.put("status","AVAILABLE"); b.set("horizon",out.path("horizon_definition"));b.set("forecastDate",out.path("forecast_date"));
                 if(modelKey.equals("hyperkalemia")&&out.path("probability").isNumber()) {b.set("researchRiskScore",out.get("probability"));b.put("scoreKind","RESEARCH_RISK_SCORE");}
                 if(!modelKey.equals("hyperkalemia")&&out.path("prediction").isNumber())b.set("forecast",out.get("prediction"));
                 b.set("interval",out.path("interval"));
-            } else if(dialysis&&ready&&current&&!"AVAILABLE".equals(p.status())) b.put("status",p.status().equals("NOT_AVAILABLE")?"ERROR":"INSUFFICIENT_DATA");
+            } else if(dialysis&&ready&&sourceDateMatches&&!"AVAILABLE".equals(p.status())) b.put("status",p.status().equals("NOT_AVAILABLE")?"ERROR":"INSUFFICIENT_DATA");
             b.put("lastRun",p.createdAt().toString());
-        }else {b.putNull("predictionId");b.put("predictionStatus","NOT_RUN");b.putNull("lastRun");}
+        }else {b.put("predictionValidity","NOT_RUN");b.putNull("predictionId");b.put("predictionStatus","NOT_RUN");b.putNull("lastRun");}
         b.set("limitations",MAPPER.valueToTree(limitations.stream().distinct().toList()));
         return b;
     }
@@ -186,12 +195,13 @@ public final class RenalClinicalModules {
                     values.put(entry.getKey(),SriLankanRenalIntelligenceService.convert(entry.getKey(),entry.getValue(),o.units().get(entry.getKey())));units.put(entry.getKey(),UNITS.get(entry.getKey()));
                 }catch(Exception invalid){issues.add("INVALID_VALUE_OR_UNIT_"+entry.getKey().toUpperCase());}
             }
-            if(values.containsKey("urea_pre")&&values.containsKey("urea_post")) {
-                double pre=values.get("urea_pre"),post=values.get("urea_post");
-                if(o.maintenanceHemodialysisVerified()&&Objects.equals(o.units().get("urea_pre"),o.units().get("urea_post"))&&pre>0&&post>=0&&post<=pre) {values.put("urr",100*(pre-post)/pre);units.put("urr","%");}
-                else issues.add("PAIRED_UREA_INVALID_FOR_URR");
+            if(values.containsKey("urea_pre")||values.containsKey("urea_post")) {
+                var pair=MAPPER.createObjectNode();pair.set("measurements",MAPPER.valueToTree(values));pair.set("units",MAPPER.valueToTree(units));pair.set("sampling_context",MAPPER.valueToTree(o.samplingContext()));pair.put("source_note",o.sourceNote());
+                var calculated=UreaReductionRatio.evaluate(o.samplingContext()==null?null:Objects.toString(o.samplingContext().get("patientId"),null),pair);
+                if(calculated.path("value").isNumber()){values.put("urr",calculated.path("value").asDouble());units.put("urr","%");}
+                else issues.add("PAIRED_UREA_SOURCE_OR_TIMING_UNVERIFIED");
             }
-            flags.addAll(issues);result.add(new SriLankanRenalIntelligenceService.ObservationView(o.id(),o.observedAt(),o.maintenanceHemodialysisVerified(),values,units,o.sourceNote(),issues));
+            flags.addAll(issues);result.add(new SriLankanRenalIntelligenceService.ObservationView(o.id(),o.observedAt(),o.maintenanceHemodialysisVerified(),values,units,o.sourceNote(),issues,o.samplingContext()));
         }
         if(!result.isEmpty()&&ChronoUnit.DAYS.between(result.get(result.size()-1).observedAt(),now)>62)flags.add("STALE_LATEST_OBSERVATION_OVER_62_DAYS");
         return result;

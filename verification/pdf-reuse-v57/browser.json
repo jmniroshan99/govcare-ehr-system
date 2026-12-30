@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "scope": "Actual application login, route, frontend, Spring and PostgreSQL; no request mocks",
+  "checks": [
+    "Real browser five-file read repeated three times; no form changes or clinical persistence",
+    "Competing sources need explicit selection and approval; original value survives repeated manual edits and re-read",
+    "Desktop and mobile page fit; review table scrolls within its container",
+    "Clear selection keeps form/database; searchable saved EHR report can be re-read and opened",
+    "Incomplete and Unknown fields block model calls; completing reviewed 17 inputs produces one real assessment with original-value provenance"
+  ],
+  "responses": [
+    {
+      "route": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/reports",
+      "status": 200
+    },
+    {
+      "route": "/api/ai-cdss/pdf/extract-multiple",
+      "status": 200
+    },
+    {
+      "route": "/api/ai-cdss/pdf/extract-multiple",
+      "status": 200
+    },
+    {
+      "route": "/api/ai-cdss/pdf/extract-multiple",
+      "status": 200
+    },
+    {
+      "route": "/api/ai-cdss/pdf/extract-multiple",
+      "status": 200
+    },
+    {
+      "route": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/documents/9e43ce22-d1b0-40ff-b949-ade8913af609/extract",
+      "status": 200
+    },
+    {
+      "route": "/api/ai-cdss/pdf/patients/660071a2-ec84-4848-ac37-6f4ce0ef551e/documents/9e43ce22-d1b0-40ff-b949-ade8913af609/preview",
+      "status": 200
+    }
+  ],
+  "runtimeErrors": [],
+  "clinicalRecordsBeforeRead": {
+    "reports": 5,
+    "documents": 5,
+    "observations": 0,
+    "fhirObservations": 0,
+    "documentReferences": 5,
+    "provenance": 5,
+    "predictions": 0
+  },
+  "clinicalRecordsAfterExplicitAssessment": {
+    "reports": 5,
+    "documents": 5,
+    "observations": 10,
+    "fhirObservations": 0,
+    "documentReferences": 5,
+    "provenance": 5,
+    "predictions": 1
+  }
+}

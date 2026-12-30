@@ -115,7 +115,7 @@ function ClinicalWorkspace({ patient }: { patient: AuthorizedPatient }) {
     const timeout=window.setTimeout(()=>controller.abort(),30000);
     try { await recordVerifiedMeasurement(id,input,requestId,controller.signal); } finally { window.clearTimeout(timeout); }
     if(patientId.current!==id||controller.signal.aborted)return;
-    setMeasurementOpen(false);setMetric(input.metric);setForecast(null);setTab("Trends");
+    setMeasurementOpen(false);if(Object.hasOwn(metricLabels,input.metric))setMetric(input.metric as Metric);setForecast(null);setTab("Trends");
     setNotice("Verified result saved with its measurement date, source and FHIR provenance.");setRefresh(n=>n+1);
   };
 

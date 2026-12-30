@@ -1,0 +1,76 @@
+Measurement / value Collection time (UTC) Source and identifier
+Synthetic stress Hb 56
+11.06 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW056
+Synthetic stress Hb 57
+11.07 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW057
+Synthetic stress Hb 58
+11.08 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW058
+Synthetic stress Hb 59
+11.09 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW059
+Synthetic stress Hb 60
+11.1 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW060
+Synthetic stress Hb 61
+11.11 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW061
+Synthetic stress Hb 62
+11.12 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW062
+Synthetic stress Hb 63
+11.13 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW063
+Synthetic stress Hb 64
+11.14 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW064
+Synthetic stress Hb 65
+11.15 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW065
+Synthetic stress Hb 66
+11.16 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW066
+Synthetic stress Hb 67
+11.17 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW067
+Synthetic stress Hb 68
+11.18 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW068
+Synthetic stress Hb 69
+11.19 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW069
+Synthetic stress Hb 70
+11.2 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW070
+Synthetic stress Hb 71
+11.21 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW071
+Synthetic stress Hb 72
+11.22 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW072
+Synthetic stress Hb 73
+11.23 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW073
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 7
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

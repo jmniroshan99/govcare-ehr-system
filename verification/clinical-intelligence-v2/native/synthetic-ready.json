@@ -1,0 +1,1124 @@
+{
+  "patientId": "ead4ee12-eded-40ce-aa10-54c599e39cb0",
+  "hospitalId": "2f173180-fa6e-4db6-ac08-313526dc95fb",
+  "generatedAt": "2026-10-20T11:52:48.024012700Z",
+  "patient": {
+    "id": "ead4ee12-eded-40ce-aa10-54c599e39cb0",
+    "patient_no": "SYNTH-ead4ee12",
+    "full_name": "SYNTHETIC SOFTWARE QA - NOT A CLINICAL SUBJECT",
+    "date_of_birth": "1961-02-01",
+    "gender": "male",
+    "hospital_id": "2f173180-fa6e-4db6-ac08-313526dc95fb"
+  },
+  "evidence": {
+    "inputs": {
+      "age": {
+        "label": "Age",
+        "unit": "years",
+        "source": "Patient date of birth",
+        "value": 65,
+        "state": "AVAILABLE"
+      },
+      "sex": {
+        "label": "Equation sex variable",
+        "source": "Recorded demographic field; clinician confirmation required",
+        "recordedValue": "male",
+        "state": "REQUIRES_CONFIRMATION",
+        "value": "MALE"
+      },
+      "egfr": {
+        "key": "egfr",
+        "label": "eGFR",
+        "unit": "mL/min/1.73m\u00b2",
+        "source": "CLINICIAN_ENTERED",
+        "sourceId": "4cecc5cd-34b0-4a18-bbc7-d3e3df91ce07",
+        "assessmentId": null,
+        "recordedAt": "2026-10-20T11:52:45.668847Z",
+        "observedAt": "2026-10-19T11:52:45.299472Z",
+        "value": 25.0,
+        "available": true,
+        "qualityFlags": [],
+        "originalUnit": "mL/min/1.73m2",
+        "originalValue": 25,
+        "state": "AVAILABLE"
+      },
+      "acr": {
+        "key": "acr",
+        "label": "Urine ACR",
+        "unit": "mg/g",
+        "source": "CLINICIAN_ENTERED",
+        "sourceId": "42644496-d5a6-4aab-a38a-95700ee1185b",
+        "assessmentId": null,
+        "recordedAt": "2026-10-20T11:52:47.074822Z",
+        "observedAt": "2026-10-19T11:52:45.299472Z",
+        "value": 300.0,
+        "available": true,
+        "qualityFlags": [],
+        "originalUnit": "mg/g",
+        "originalValue": 300.0,
+        "state": "AVAILABLE"
+      }
+    },
+    "history": {
+      "creatinine": [
+        {
+          "key": "creatinine",
+          "label": "Serum Creatinine",
+          "unit": "mg/dL",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 2.5,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mg/dL",
+          "originalValue": 2.5,
+          "state": "AVAILABLE",
+          "observationId": "04405e31-ec59-4271-a93f-5f4d27260052"
+        }
+      ],
+      "egfr": [
+        {
+          "key": "egfr",
+          "label": "eGFR",
+          "unit": "mL/min/1.73m\u00b2",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 25.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mL/min/1.73m\u00b2",
+          "originalValue": 25.0,
+          "state": "AVAILABLE",
+          "observationId": "1edcf0cf-4e64-4926-baf7-053ee3147c03"
+        },
+        {
+          "key": "egfr",
+          "label": "eGFR",
+          "unit": "mL/min/1.73m\u00b2",
+          "source": "CLINICIAN_ENTERED",
+          "sourceId": "4cecc5cd-34b0-4a18-bbc7-d3e3df91ce07",
+          "assessmentId": null,
+          "recordedAt": "2026-10-20T11:52:45.668847Z",
+          "observedAt": "2026-10-19T11:52:45.299472Z",
+          "value": 25.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mL/min/1.73m2",
+          "originalValue": 25,
+          "state": "AVAILABLE"
+        }
+      ],
+      "acr": [
+        {
+          "key": "acr",
+          "label": "Urine ACR",
+          "unit": "mg/g",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 300.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mg/g",
+          "originalValue": 300.0,
+          "state": "AVAILABLE",
+          "observationId": "ca81b7aa-a44e-453a-a933-4246c0537b37"
+        },
+        {
+          "key": "acr",
+          "label": "Urine ACR",
+          "unit": "mg/g",
+          "source": "CLINICIAN_ENTERED",
+          "sourceId": "42644496-d5a6-4aab-a38a-95700ee1185b",
+          "assessmentId": null,
+          "recordedAt": "2026-10-20T11:52:47.074822Z",
+          "observedAt": "2026-10-19T11:52:45.299472Z",
+          "value": 300.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mg/g",
+          "originalValue": 300.0,
+          "state": "AVAILABLE"
+        }
+      ],
+      "potassium": [
+        {
+          "key": "potassium",
+          "label": "Serum Potassium",
+          "unit": "mmol/L",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 5.1,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mmol/L",
+          "originalValue": 5.1,
+          "state": "AVAILABLE",
+          "observationId": "7077ed3f-3b52-4de9-9b2f-836662c38c50"
+        }
+      ],
+      "hemoglobin": [
+        {
+          "key": "hemoglobin",
+          "label": "Hemoglobin",
+          "unit": "g/dL",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 10.8,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "g/dL",
+          "originalValue": 10.8,
+          "state": "AVAILABLE",
+          "observationId": "48dc4748-64d3-41c8-b408-f175f5018d20"
+        }
+      ],
+      "hba1c": [
+        {
+          "key": "hba1c",
+          "label": "HbA1c",
+          "unit": "%",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 6.4,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "%",
+          "originalValue": 6.4,
+          "state": "AVAILABLE",
+          "observationId": "00ca81b0-ea62-40f1-af0f-52912008543a"
+        }
+      ],
+      "proteinuria": [
+        {
+          "key": "proteinuria",
+          "label": "Protein in urine",
+          "unit": "mg/dL",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 120.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mg/dL",
+          "originalValue": 120.0,
+          "state": "AVAILABLE",
+          "observationId": "fee96093-241c-4a59-83f3-a12280a64f90"
+        }
+      ],
+      "age": [
+        {
+          "key": "age",
+          "label": "Age",
+          "unit": "years",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 65.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "",
+          "originalValue": 65.0,
+          "state": "AVAILABLE",
+          "observationId": "1f84df58-d3a7-4ad8-aed7-65c31343819b"
+        }
+      ],
+      "bmi": [
+        {
+          "key": "bmi",
+          "label": "BMI",
+          "unit": "kg/m\u00b2",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 26.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "kg/m\u00b2",
+          "originalValue": 26.0,
+          "state": "AVAILABLE",
+          "observationId": "dcfad642-15f4-4406-8157-a4952a8663cb"
+        }
+      ],
+      "systolic": [
+        {
+          "key": "systolic",
+          "label": "Systolic Blood Pressure",
+          "unit": "mmHg",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 138.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mmHg",
+          "originalValue": 138.0,
+          "state": "AVAILABLE",
+          "observationId": "32030722-ff64-4661-ab40-2c962bf96e32"
+        }
+      ],
+      "diastolic": [
+        {
+          "key": "diastolic",
+          "label": "Diastolic Blood Pressure",
+          "unit": "mmHg",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 86.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mmHg",
+          "originalValue": 86.0,
+          "state": "AVAILABLE",
+          "observationId": "cacdc867-453d-4397-b539-a5db3e5449e8"
+        }
+      ],
+      "glucose": [
+        {
+          "key": "glucose",
+          "label": "Fasting Blood Sugar",
+          "unit": "mg/dL",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 112.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mg/dL",
+          "originalValue": 112.0,
+          "state": "AVAILABLE",
+          "observationId": "e767890a-5c70-4e76-8c56-c82c25188ddd"
+        }
+      ],
+      "bun": [
+        {
+          "key": "bun",
+          "label": "BUN",
+          "unit": "mg/dL",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 42.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mg/dL",
+          "originalValue": 42.0,
+          "state": "AVAILABLE",
+          "observationId": "4fc3ce87-18a5-4e78-9b46-50e77f9c3438"
+        }
+      ],
+      "edema": [
+        {
+          "key": "edema",
+          "label": "Edema",
+          "unit": "boolean",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 1.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "",
+          "originalValue": 1.0,
+          "state": "AVAILABLE",
+          "observationId": "d849bb58-3284-4496-ad6a-8d42ae7da49f"
+        }
+      ],
+      "family_history": [
+        {
+          "key": "family_history",
+          "label": "Family history of kidney disease",
+          "unit": "boolean",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 0.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "",
+          "originalValue": 0.0,
+          "state": "AVAILABLE",
+          "observationId": "25ad6b9d-2d82-425d-a911-07ddb8498281"
+        }
+      ],
+      "previous_aki": [
+        {
+          "key": "previous_aki",
+          "label": "Previous AKI",
+          "unit": "boolean",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 0.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "",
+          "originalValue": 0.0,
+          "state": "AVAILABLE",
+          "observationId": "b12b9641-fd4a-487a-9124-46768a2a9198"
+        }
+      ],
+      "nsaids_use": [
+        {
+          "key": "nsaids_use",
+          "label": "NSAIDs use",
+          "unit": "assessment scale",
+          "source": "CKD_ASSESSMENT",
+          "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+          "recordedAt": "2026-10-20T11:52:45.398296Z",
+          "observedAt": "2026-10-18T11:52:45.299472Z",
+          "value": 0.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "",
+          "originalValue": 0.0,
+          "state": "AVAILABLE",
+          "observationId": "4c7b9b6e-8f28-48d6-8a0a-a39563aec71a"
+        }
+      ],
+      "ferritin": [],
+      "tsat": [],
+      "reticulocytes": [],
+      "pcv": [],
+      "rbc": []
+    },
+    "excludedData": [],
+    "dialysisStatus": "NOT_VERIFIED",
+    "dialysisVerifiedAt": null,
+    "maintenanceDialysis": false,
+    "historyTruncated": false,
+    "recentAdmission": false,
+    "acuteReviewSignal": false,
+    "creatinineSourceInvalid": false,
+    "stage": "G4",
+    "sourceSnapshotId": "1c11b573-38a7-4a15-b5d2-ccc130541745",
+    "fingerprint": "ca4f843dbbb7ea768a5a7bda127665083bb3028ca47c5a90d31e81f2ddb8922a",
+    "monitoring": [
+      {
+        "key": "anemia",
+        "title": "Hemoglobin assessment",
+        "status": "Clinical review",
+        "longTermStatus": "NOT_INSTALLED",
+        "horizon": "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon": "Current monitoring; eligible HD research targets the next 14\u201362-day observation (+30-day display anchor).",
+        "currentValue": 10.8,
+        "unit": "g/dL"
+      },
+      {
+        "key": "hyperkalemia",
+        "title": "Potassium assessment",
+        "status": "Not classified as low/high",
+        "longTermStatus": "NOT_INSTALLED",
+        "horizon": "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon": "Current monitoring; eligible HD research targets the next 14\u201362-day observation (+30-day display anchor).",
+        "currentValue": 5.1,
+        "unit": "mmol/L"
+      },
+      {
+        "key": "dialysisAdequacy",
+        "title": "Dialysis adequacy / measured URR",
+        "status": "Monitoring evidence",
+        "longTermStatus": "NOT_INSTALLED",
+        "horizon": "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon": "Current monitoring; eligible HD research targets the next 14\u201362-day observation (+30-day display anchor).",
+        "currentValue": null,
+        "unit": ""
+      },
+      {
+        "key": "renalDeterioration",
+        "title": "AKI Risk / Creatinine Trend",
+        "status": "Monitoring evidence",
+        "longTermStatus": "NOT_INSTALLED",
+        "horizon": "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon": "Current surveillance; no validated future-event model installed.",
+        "currentValue": null,
+        "unit": ""
+      },
+      {
+        "key": "cardiovascularMonitoring",
+        "title": "CKD Cardiovascular Monitoring",
+        "status": "Not estimated",
+        "longTermStatus": "NOT_INSTALLED",
+        "horizon": "Five-year prediction unavailable; current monitoring remains available.",
+        "supportedHorizon": "Current surveillance; no validated future-event model installed.",
+        "currentValue": null,
+        "unit": ""
+      }
+    ]
+  },
+  "readiness": {
+    "schemaVersion": 1,
+    "ruleVersion": "GOVCARE-CKD-OUTLOOK-1.1",
+    "assessedAt": "2026-10-20T11:52:48.028094900Z",
+    "model": {
+      "key": "kfre_four_variable_nna",
+      "version": "KFRE4-NNA-2016-GOVCARE-1.0",
+      "name": "Four-variable KFRE",
+      "method": "PUBLISHED_RISK_EQUATION",
+      "outcome": "Kidney failure requiring dialysis or transplantation within the stated horizon",
+      "population": "Adults with confirmed CKD G3\u2013G5 who have not received kidney replacement therapy",
+      "calibration": "Published non-North American calibration (2016); not calibrated to this hospital",
+      "externalValidation": "Published multinational validation; implementation accuracy checked independently",
+      "localValidation": "NOT_COMPLETED",
+      "deploymentStatus": "RESEARCH_PREVIEW",
+      "riskUnit": "PROBABILITY_0_1",
+      "reference": "https://doi.org/10.1371/journal.pmed.1002955.s008",
+      "calculatorReference": "https://kidneyfailurerisk.com/",
+      "horizonsYears": [
+        2,
+        5
+      ],
+      "confidenceInterval": null,
+      "uncertainty": "No individual prediction interval is supplied. Local calibration and competing mortality may affect interpretation; these are not survival probabilities.",
+      "inputPolicy": "GovCare policy: age 18\u2013120; eGFR >0 and <60; positive quantified urine ACR \u2264100000 mg/g. Dated eGFR/ACR within 90 days and no more than 30 days apart. Verify CKD, equation sex variable, absence of all KRT, and stable context.",
+      "thresholdReference": "KDIGO 2024 practice points 2.2.1\u20132.2.3; thresholds guide clinical review alongside other criteria."
+    },
+    "evidence": {
+      "inputs": {
+        "age": {
+          "label": "Age",
+          "unit": "years",
+          "source": "Patient date of birth",
+          "value": 65,
+          "state": "AVAILABLE"
+        },
+        "sex": {
+          "label": "Equation sex variable",
+          "source": "Recorded demographic field; clinician confirmation required",
+          "recordedValue": "male",
+          "state": "REQUIRES_CONFIRMATION",
+          "value": "MALE"
+        },
+        "egfr": {
+          "key": "egfr",
+          "label": "eGFR",
+          "unit": "mL/min/1.73m\u00b2",
+          "source": "CLINICIAN_ENTERED",
+          "sourceId": "4cecc5cd-34b0-4a18-bbc7-d3e3df91ce07",
+          "assessmentId": null,
+          "recordedAt": "2026-10-20T11:52:45.668847Z",
+          "observedAt": "2026-10-19T11:52:45.299472Z",
+          "value": 25.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mL/min/1.73m2",
+          "originalValue": 25,
+          "state": "AVAILABLE"
+        },
+        "acr": {
+          "key": "acr",
+          "label": "Urine ACR",
+          "unit": "mg/g",
+          "source": "CLINICIAN_ENTERED",
+          "sourceId": "42644496-d5a6-4aab-a38a-95700ee1185b",
+          "assessmentId": null,
+          "recordedAt": "2026-10-20T11:52:47.074822Z",
+          "observedAt": "2026-10-19T11:52:45.299472Z",
+          "value": 300.0,
+          "available": true,
+          "qualityFlags": [],
+          "originalUnit": "mg/g",
+          "originalValue": 300.0,
+          "state": "AVAILABLE"
+        }
+      },
+      "history": {
+        "creatinine": [
+          {
+            "key": "creatinine",
+            "label": "Serum Creatinine",
+            "unit": "mg/dL",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 2.5,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "mg/dL",
+            "originalValue": 2.5,
+            "state": "AVAILABLE",
+            "observationId": "04405e31-ec59-4271-a93f-5f4d27260052"
+          }
+        ],
+        "egfr": [
+          {
+            "key": "egfr",
+            "label": "eGFR",
+            "unit": "mL/min/1.73m\u00b2",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 25.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "mL/min/1.73m\u00b2",
+            "originalValue": 25.0,
+            "state": "AVAILABLE",
+            "observationId": "1edcf0cf-4e64-4926-baf7-053ee3147c03"
+          },
+          {
+            "key": "egfr",
+            "label": "eGFR",
+            "unit": "mL/min/1.73m\u00b2",
+            "source": "CLINICIAN_ENTERED",
+            "sourceId": "4cecc5cd-34b0-4a18-bbc7-d3e3df91ce07",
+            "assessmentId": null,
+            "recordedAt": "2026-10-20T11:52:45.668847Z",
+            "observedAt": "2026-10-19T11:52:45.299472Z",
+            "value": 25.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "mL/min/1.73m2",
+            "originalValue": 25,
+            "state": "AVAILABLE"
+          }
+        ],
+        "acr": [
+          {
+            "key": "acr",
+            "label": "Urine ACR",
+            "unit": "mg/g",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 300.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "mg/g",
+            "originalValue": 300.0,
+            "state": "AVAILABLE",
+            "observationId": "ca81b7aa-a44e-453a-a933-4246c0537b37"
+          },
+          {
+            "key": "acr",
+            "label": "Urine ACR",
+            "unit": "mg/g",
+            "source": "CLINICIAN_ENTERED",
+            "sourceId": "42644496-d5a6-4aab-a38a-95700ee1185b",
+            "assessmentId": null,
+            "recordedAt": "2026-10-20T11:52:47.074822Z",
+            "observedAt": "2026-10-19T11:52:45.299472Z",
+            "value": 300.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "mg/g",
+            "originalValue": 300.0,
+            "state": "AVAILABLE"
+          }
+        ],
+        "potassium": [
+          {
+            "key": "potassium",
+            "label": "Serum Potassium",
+            "unit": "mmol/L",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 5.1,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "mmol/L",
+            "originalValue": 5.1,
+            "state": "AVAILABLE",
+            "observationId": "7077ed3f-3b52-4de9-9b2f-836662c38c50"
+          }
+        ],
+        "hemoglobin": [
+          {
+            "key": "hemoglobin",
+            "label": "Hemoglobin",
+            "unit": "g/dL",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 10.8,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "g/dL",
+            "originalValue": 10.8,
+            "state": "AVAILABLE",
+            "observationId": "48dc4748-64d3-41c8-b408-f175f5018d20"
+          }
+        ],
+        "hba1c": [
+          {
+            "key": "hba1c",
+            "label": "HbA1c",
+            "unit": "%",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 6.4,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "%",
+            "originalValue": 6.4,
+            "state": "AVAILABLE",
+            "observationId": "00ca81b0-ea62-40f1-af0f-52912008543a"
+          }
+        ],
+        "proteinuria": [
+          {
+            "key": "proteinuria",
+            "label": "Protein in urine",
+            "unit": "mg/dL",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 120.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "mg/dL",
+            "originalValue": 120.0,
+            "state": "AVAILABLE",
+            "observationId": "fee96093-241c-4a59-83f3-a12280a64f90"
+          }
+        ],
+        "age": [
+          {
+            "key": "age",
+            "label": "Age",
+            "unit": "years",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 65.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "",
+            "originalValue": 65.0,
+            "state": "AVAILABLE",
+            "observationId": "1f84df58-d3a7-4ad8-aed7-65c31343819b"
+          }
+        ],
+        "bmi": [
+          {
+            "key": "bmi",
+            "label": "BMI",
+            "unit": "kg/m\u00b2",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 26.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "kg/m\u00b2",
+            "originalValue": 26.0,
+            "state": "AVAILABLE",
+            "observationId": "dcfad642-15f4-4406-8157-a4952a8663cb"
+          }
+        ],
+        "systolic": [
+          {
+            "key": "systolic",
+            "label": "Systolic Blood Pressure",
+            "unit": "mmHg",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 138.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "mmHg",
+            "originalValue": 138.0,
+            "state": "AVAILABLE",
+            "observationId": "32030722-ff64-4661-ab40-2c962bf96e32"
+          }
+        ],
+        "diastolic": [
+          {
+            "key": "diastolic",
+            "label": "Diastolic Blood Pressure",
+            "unit": "mmHg",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 86.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "mmHg",
+            "originalValue": 86.0,
+            "state": "AVAILABLE",
+            "observationId": "cacdc867-453d-4397-b539-a5db3e5449e8"
+          }
+        ],
+        "glucose": [
+          {
+            "key": "glucose",
+            "label": "Fasting Blood Sugar",
+            "unit": "mg/dL",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 112.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "mg/dL",
+            "originalValue": 112.0,
+            "state": "AVAILABLE",
+            "observationId": "e767890a-5c70-4e76-8c56-c82c25188ddd"
+          }
+        ],
+        "bun": [
+          {
+            "key": "bun",
+            "label": "BUN",
+            "unit": "mg/dL",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 42.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "mg/dL",
+            "originalValue": 42.0,
+            "state": "AVAILABLE",
+            "observationId": "4fc3ce87-18a5-4e78-9b46-50e77f9c3438"
+          }
+        ],
+        "edema": [
+          {
+            "key": "edema",
+            "label": "Edema",
+            "unit": "boolean",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 1.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "",
+            "originalValue": 1.0,
+            "state": "AVAILABLE",
+            "observationId": "d849bb58-3284-4496-ad6a-8d42ae7da49f"
+          }
+        ],
+        "family_history": [
+          {
+            "key": "family_history",
+            "label": "Family history of kidney disease",
+            "unit": "boolean",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 0.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "",
+            "originalValue": 0.0,
+            "state": "AVAILABLE",
+            "observationId": "25ad6b9d-2d82-425d-a911-07ddb8498281"
+          }
+        ],
+        "previous_aki": [
+          {
+            "key": "previous_aki",
+            "label": "Previous AKI",
+            "unit": "boolean",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 0.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "",
+            "originalValue": 0.0,
+            "state": "AVAILABLE",
+            "observationId": "b12b9641-fd4a-487a-9124-46768a2a9198"
+          }
+        ],
+        "nsaids_use": [
+          {
+            "key": "nsaids_use",
+            "label": "NSAIDs use",
+            "unit": "assessment scale",
+            "source": "CKD_ASSESSMENT",
+            "sourceId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "assessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db",
+            "recordedAt": "2026-10-20T11:52:45.398296Z",
+            "observedAt": "2026-10-18T11:52:45.299472Z",
+            "value": 0.0,
+            "available": true,
+            "qualityFlags": [],
+            "originalUnit": "",
+            "originalValue": 0.0,
+            "state": "AVAILABLE",
+            "observationId": "4c7b9b6e-8f28-48d6-8a0a-a39563aec71a"
+          }
+        ],
+        "ferritin": [],
+        "tsat": [],
+        "reticulocytes": [],
+        "pcv": [],
+        "rbc": []
+      },
+      "excludedData": [],
+      "dialysisStatus": "NOT_VERIFIED",
+      "dialysisVerifiedAt": null,
+      "maintenanceDialysis": false,
+      "historyTruncated": false,
+      "recentAdmission": false,
+      "acuteReviewSignal": false,
+      "creatinineSourceInvalid": false,
+      "stage": "G4",
+      "sourceSnapshotId": "1c11b573-38a7-4a15-b5d2-ccc130541745",
+      "fingerprint": "ca4f843dbbb7ea768a5a7bda127665083bb3028ca47c5a90d31e81f2ddb8922a",
+      "monitoring": [
+        {
+          "key": "anemia",
+          "title": "Hemoglobin assessment",
+          "status": "Clinical review",
+          "longTermStatus": "NOT_INSTALLED",
+          "horizon": "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon": "Current monitoring; eligible HD research targets the next 14\u201362-day observation (+30-day display anchor).",
+          "currentValue": 10.8,
+          "unit": "g/dL"
+        },
+        {
+          "key": "hyperkalemia",
+          "title": "Potassium assessment",
+          "status": "Not classified as low/high",
+          "longTermStatus": "NOT_INSTALLED",
+          "horizon": "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon": "Current monitoring; eligible HD research targets the next 14\u201362-day observation (+30-day display anchor).",
+          "currentValue": 5.1,
+          "unit": "mmol/L"
+        },
+        {
+          "key": "dialysisAdequacy",
+          "title": "Dialysis adequacy / measured URR",
+          "status": "Monitoring evidence",
+          "longTermStatus": "NOT_INSTALLED",
+          "horizon": "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon": "Current monitoring; eligible HD research targets the next 14\u201362-day observation (+30-day display anchor).",
+          "currentValue": null,
+          "unit": ""
+        },
+        {
+          "key": "renalDeterioration",
+          "title": "AKI Risk / Creatinine Trend",
+          "status": "Monitoring evidence",
+          "longTermStatus": "NOT_INSTALLED",
+          "horizon": "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon": "Current surveillance; no validated future-event model installed.",
+          "currentValue": null,
+          "unit": ""
+        },
+        {
+          "key": "cardiovascularMonitoring",
+          "title": "CKD Cardiovascular Monitoring",
+          "status": "Not estimated",
+          "longTermStatus": "NOT_INSTALLED",
+          "horizon": "Five-year prediction unavailable; current monitoring remains available.",
+          "supportedHorizon": "Current surveillance; no validated future-event model installed.",
+          "currentValue": null,
+          "unit": ""
+        }
+      ]
+    },
+    "learnedModel": {
+      "schema_version": "CDSS-SURVIVAL-1",
+      "status": "INSUFFICIENT_LONG_TERM_OUTCOME_DATA",
+      "missing_fields": [
+        "age",
+        "censoring_reason",
+        "ckd_confirmed",
+        "clinically_stable",
+        "death_date",
+        "egfr",
+        "event_source_id",
+        "followup_end_date",
+        "index_date",
+        "kidney_failure_ascertainment_complete",
+        "kidney_failure_date",
+        "kidney_failure_event",
+        "kidney_failure_type",
+        "maintenance_dialysis_at_index",
+        "mortality_ascertainment_complete",
+        "predictors_observed_at",
+        "prior_krt",
+        "sex",
+        "urine_acr_mg_g"
+      ],
+      "reasons": [
+        "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.",
+        "Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.",
+        "Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation."
+      ],
+      "dataset_sha256": "683e3ce49330922c91581e3f49896c611af0bc2da52abf1f9faea9567aff3da9",
+      "clinical_validation": "NOT_COMPLETED",
+      "candidates": {
+        "cox_elastic_net": {
+          "status": "BLOCKED_MISSING_ENDPOINT",
+          "registered": true,
+          "trained": false,
+          "evaluated": false,
+          "served": false,
+          "reason": "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+          "module": "training/algorithms/survival/cox_elastic_net.py"
+        },
+        "weibull_aft": {
+          "status": "BLOCKED_MISSING_ENDPOINT",
+          "registered": true,
+          "trained": false,
+          "evaluated": false,
+          "served": false,
+          "reason": "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+          "module": "training/algorithms/survival/weibull_aft.py"
+        },
+        "random_survival_forest": {
+          "status": "BLOCKED_MISSING_ENDPOINT",
+          "registered": true,
+          "trained": false,
+          "evaluated": false,
+          "served": false,
+          "reason": "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+          "module": "training/algorithms/survival/random_survival_forest.py"
+        },
+        "extra_survival_trees": {
+          "status": "BLOCKED_MISSING_ENDPOINT",
+          "registered": true,
+          "trained": false,
+          "evaluated": false,
+          "served": false,
+          "reason": "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+          "module": "training/algorithms/survival/extra_survival_trees.py"
+        },
+        "gradient_boosting_survival": {
+          "status": "BLOCKED_MISSING_ENDPOINT",
+          "registered": true,
+          "trained": false,
+          "evaluated": false,
+          "served": false,
+          "reason": "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+          "module": "training/algorithms/survival/gradient_boosting_survival.py"
+        },
+        "xgboost_aft": {
+          "status": "BLOCKED_MISSING_ENDPOINT",
+          "registered": true,
+          "trained": false,
+          "evaluated": false,
+          "served": false,
+          "reason": "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+          "module": "training/algorithms/survival/xgboost_aft.py"
+        },
+        "logistic_hazard": {
+          "status": "BLOCKED_MISSING_ENDPOINT",
+          "registered": true,
+          "trained": false,
+          "evaluated": false,
+          "served": false,
+          "reason": "No genuine adjudicated first-KRT and competing-death/follow-up contract in this file.; Laboratory observation span is not verified outcome ascertainment. Serum albumin is not urine ACR.; Historical source cohort is maintenance dialysis, ineligible for first-future-KRT initiation.",
+          "module": "training/algorithms/survival/logistic_hazard.py"
+        }
+      },
+      "probability": null,
+      "modelVersion": null,
+      "curve": null,
+      "method": "NOT_INSTALLED",
+      "horizonYears": 5,
+      "endpoint": "First maintenance kidney replacement therapy",
+      "validationStatus": "NOT_COMPLETED",
+      "unit": "probability"
+    },
+    "twoYearRisk": null,
+    "fiveYearRisk": null,
+    "riskCategory": null,
+    "missingInputs": [],
+    "reasons": [
+      "Confirm chronic CKD, the equation sex variable, absence of any previous/current kidney replacement therapy, and stable clinical context."
+    ],
+    "completeness": {
+      "available": 4,
+      "required": 4,
+      "percent": 100,
+      "meaning": "Presence of four equation inputs; separate from eligibility and validation"
+    },
+    "canCalculateAfterConfirmation": true,
+    "status": "CLINICAL_CONTEXT_REQUIRED",
+    "eligibility": "CLINICIAN_CONFIRMATION_REQUIRED",
+    "interpretation": "A five-year probability is not available from the current eligible evidence and clinical confirmation.",
+    "limitations": [
+      "Local clinical validation is not completed; this integration is a research preview.",
+      "No five-year eGFR, anemia, potassium, cardiovascular, dialysis adequacy or survival model is installed.",
+      "Two- and five-year risks are separate event estimates, not annual rates or dates of dialysis.",
+      "Current treatment, competing mortality and population calibration require clinician interpretation."
+    ],
+    "resultType": "INSUFFICIENT_EVIDENCE"
+  },
+  "canWrite": true,
+  "assessment": null,
+  "previousAssessments": [],
+  "reportAssessmentId": "b70c9b7b-613d-40f6-a0b8-0152cedee7db"
+}

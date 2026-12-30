@@ -1,0 +1,50 @@
+Clinician review context: AWAITING_REVIEW. Stored forecast reviews and model limitations remain in the clinical
+evidence section. 
+Source record Excluded measurements Reason
+FHIR OBSERVATION
+37db4a03-22f9-497a-8280-239
+d706117e7
+20 Oct 2026, 03:00:00 UTC
+potassium DUPLICATE SOURCE RESULT
+FHIR OBSERVATION
+b2872ee2-821a-44bf-8870-8a1
+32fdbedeb
+20 Oct 2026, 03:00:00 UTC
+BUN DUPLICATE SOURCE RESULT
+FHIR OBSERVATION
+a9aaed16-d791-4ed6-8618-71
+ae6ad72c05
+22 Oct 2026, 19:16:03.525
+UTC
+Hemoglobin DUPLICATE SOURCE RESULT
+FHIR OBSERVATION
+10fe0c12-e9ca-4cd2-83f8-9c1b
+992e7006
+03 Oct 2026, 07:16:03.49 UTC
+Hemoglobin DUPLICATE SOURCE RESULT
+FHIR OBSERVATION
+synthetic-19521c13-7489-458
+8-8708-6776ca5f92e7
+22 Oct 2026, 07:16:02.949
+UTC
+potassium SOURCE NOT VERIFIED
+FHIR OBSERVATION
+synthetic-6dcdf244-cd19-4218
+-8033-4514740e9101
+22 Oct 2026, 07:16:02.949
+UTC
+creatinine SOURCE NOT VERIFIED
+FHIR OBSERVATION
+synthetic-d1ae4596-6a35-4c1d
+-b6e0-8bd789cc29f2
+23 Sep 2026, 07:16:02.949
+UTC
+creatinine SOURCE NOT VERIFIED
+FHIR OBSERVATION
+synthetic-527851b4-aab8-4ad
+2-bed3-0fdaa6e3a2d7
+22 Oct 2026, 07:16:02.72 UTC
+Hemoglobin SOURCE NOT VERIFIED
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 17
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

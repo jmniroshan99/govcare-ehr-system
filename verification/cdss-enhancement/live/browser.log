@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: Timeout 30000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:2088/cdss-live-qa.html", waiting until "domcontentloaded"[22m
+
+    at C:\Users\JM PC\Desktop\GovCare_EHR_Modern_Clinical_Intelligence\scripts\verify-cdss-live-browser.mjs:24:13 {
+  log: [
+    '  - navigating to "http://127.0.0.1:2088/cdss-live-qa.html", waiting until "domcontentloaded"'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.19.0

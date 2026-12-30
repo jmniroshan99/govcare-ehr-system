@@ -119,6 +119,10 @@ public class CkdAssessmentReportService {
 
     @Transactional
     public Map<String, Object> generate(GovCarePrincipal actor, UUID assessmentId) throws IOException {
+        return generate(actor,assessmentId,null,null);
+    }
+    @Transactional
+    public Map<String,Object> generate(GovCarePrincipal actor,UUID assessmentId,UUID clinicalSnapshotId,UUID outlookSnapshotId)throws IOException{
         actor = predictions.assessmentScope(actor, assessmentId, true);
         Map<String, Object> m = sql.required("""
             select p.id::text,p.patient_id::text patient_id,p.probability,p.risk_category,p.confidence,
@@ -154,12 +158,14 @@ public class CkdAssessmentReportService {
              where assessment_id=:a order by sequence_no
             """, Map.of("a", assessmentId));
 
-        PredictiveIntelligenceService.Overview predictive = intelligence == null ? null : intelligence.overview(actor, patient);
-        Map<Integer,CkdProgressionForecastService.Forecast> forecasts = intelligence == null ? Map.of() : intelligence.reportForecasts(actor, patient);
+        PredictiveIntelligenceService.Overview predictive = intelligence == null ? null : intelligence.reportOverview(actor, patient);
+        Instant assessmentTime=savedTime(m.get("created_at"));
+        Map<Integer,CkdProgressionForecastService.Forecast> forecasts = intelligence == null || assessmentTime==null
+                ? Map.of() : intelligence.reportForecasts(actor, patient,assessmentTime);
         SriLankanRenalIntelligenceService.Overview renalOverview = renalIntelligence == null ? null : renalIntelligence.reportOverview(actor, patient);
         List<SriLankanRenalIntelligenceService.PredictionView> renalPredictions = renalOverview == null ? List.of() : renalOverview.predictions();
-        JsonNode moduleSnapshot = renalModules == null ? null : renalModules.assessmentReportSnapshot(actor, patient, assessmentId);
-        JsonNode outlookSnapshot = outlook == null ? null : outlook.storedForReport(actor, patient);
+        JsonNode moduleSnapshot = renalModules == null ? null : clinicalSnapshotId==null?renalModules.assessmentReportSnapshot(actor, patient, assessmentId):renalModules.selectedReportSnapshot(actor,patient,assessmentId,clinicalSnapshotId);
+        JsonNode outlookSnapshot = outlook == null ? null : outlookSnapshotId==null?outlook.storedForReport(actor, patient):outlook.selectedForReport(actor,patient,outlookSnapshotId);
         byte[] bytes = pdf(m, inputs, factors, recommendations, assessmentId, predictive, forecasts, renalPredictions, renalOverview, moduleSnapshot,
                 outlook == null ? null : outlookSnapshot == null ? com.fasterxml.jackson.databind.node.NullNode.getInstance() : outlookSnapshot);
         String filename = "govcare-ckd-" + m.get("patient_no") + "-" + assessmentId + ".pdf";
@@ -276,121 +282,22 @@ public class CkdAssessmentReportService {
             Map<Integer,CkdProgressionForecastService.Forecast> forecasts,
             List<SriLankanRenalIntelligenceService.PredictionView> renalPredictions,
             SriLankanRenalIntelligenceService.Overview renalOverview, JsonNode moduleSnapshot, JsonNode outlookSnapshot) {
-        try {
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            Document d = new Document(PageSize.A4, 38, 38, 56, 48);
-            PdfWriter writer = PdfWriter.getInstance(d, out);
-            writer.setPageEvent(new FooterEvent(Objects.toString(m.get("patient_no"), "N/A"), assessmentId.toString()));
-            d.open();
-
-            title(d, "GOVCARE EHR", 19, TEAL);
-            title(d, "CKD AI CLINICAL DECISION SUPPORT REPORT", 14, Color.DARK_GRAY);
-            d.add(new Paragraph("Clinical decision support only - clinician review required", font(9, Font.ITALIC, RED)));
-            spacer(d, 8);
-
-            section(d, "PATIENT & REPORT DETAILS");
-            PdfPTable patient = table(2, new float[]{1.25f, 2.75f});
-            row(patient, "Patient", m.get("full_name")); row(patient, "Patient number", m.get("patient_no"));
-            row(patient, "DOB", m.get("date_of_birth")); row(patient, "Sex", m.get("gender"));
-            row(patient, "Assessment ID", assessmentId); row(patient, "Assessment time", m.get("created_at"));
-            row(patient, "Hospital", m.get("hospital_name")); row(patient, "Department", m.get("department_name"));
-            row(patient, "Clinician / operator", m.get("clinician_name")); row(patient, "Model", m.get("model_version"));
-            d.add(patient); spacer(d, 10);
-
-            section(d, "CKD RISK SUMMARY");
-            PdfPTable risk = table(3, new float[]{1,1,1});
-            summaryCell(risk, "Predicted CKD risk", pct(m.get("probability")), riskColor(m.get("risk_category")));
-            summaryCell(risk, "Risk category", pretty(m.get("risk_category")), riskColor(m.get("risk_category")));
-            summaryCell(risk, "AI confidence", pct(m.get("confidence")), TEAL);
-            d.add(risk); spacer(d, 10);
-
-
-            section(d, "CKD CLASSIFICATION & CLINICAL CODING");
-            PdfPTable coding = table(2, new float[]{1.35f, 2.65f});
-            row(coding, "Suggested CKD classification", valueOr(m.get("suggested_ckd_stage"), "Unable to classify"));
-            row(coding, "G category", valueOr(m.get("suggested_ckd_g_category"), "Not assigned"));
-            row(coding, "Suggested ICD code", valueOr(m.get("suggested_icd_code"), "Not assigned"));
-            row(coding, "Clinical description", valueOr(m.get("suggested_icd_display"), "Not assigned"));
-            row(coding, "Terminology system", valueOr(m.get("suggested_icd_system"), "Not assigned"));
-            row(coding, "Basis", valueOr(m.get("coding_basis"), "Reviewed eGFR unavailable"));
-            row(coding, "Coding status", valueOr(m.get("coding_status"), "AI-assisted suggestion"));
-            row(coding, "Confirmation", "Clinician confirmation required");
-            d.add(coding); spacer(d, 6);
-            d.add(new Paragraph("A single eGFR result does not independently establish chronic kidney disease or chronicity. N18.6 (ESRD) is not inferred from eGFR alone.", font(8, Font.ITALIC, Color.DARK_GRAY)));
-            spacer(d, 10);
-
-            addStageIndicator(d, Objects.toString(m.get("suggested_ckd_g_category"), ""));
-            spacer(d, 10);
-            section(d, "RENAL & ASSOCIATED FINDINGS");
-            PdfPTable findings = table(4, new float[]{1.5f,1f,1f,1.4f});
-            headerRow(findings, "Parameter", "Result", "Unit", "Source");
-            for (String feature : List.of("GFR","SerumCreatinine","ACR","ProteinInUrine","SystolicBP","DiastolicBP","HbA1c","BMI","SerumElectrolytesPotassium","HemoglobinLevels")) {
-                Map<String,Object> in = findInput(inputs, feature); if (in != null) inputRow(findings, in);
-            }
-            d.add(findings);
-
-            d.newPage();
-            addSixRenalModules(d, writer, moduleSnapshot, renalOverview);
-            if (predictive != null) {
-                d.newPage();
-                addPredictiveIntelligence(d, writer, predictive, forecasts);
-            }
-            if (!renalPredictions.isEmpty()) {
-                d.newPage();
-                addRenalIntelligence(d, renalPredictions);
-            }
-            spacer(d, 12);
-            section(d, "CLINICAL DATA USED FOR ASSESSMENT");
-            PdfPTable all = table(5, new float[]{1.55f,.8f,.75f,1.05f,1.15f});
-            headerRow(all, "Parameter", "Result", "Unit", "Source", "Coding");
-            for (Map<String,Object> in : inputs) inputRowWithCode(all, in);
-            d.add(all); spacer(d, 12);
-
-            section(d, "KEY FACTORS IN THIS MODEL OUTPUT");
-            d.add(new Paragraph("Contribution direction describes this model's prediction, not whether a clinical value is healthy, safe or protective.", font(8, Font.ITALIC, Color.DARK_GRAY)));
-            spacer(d, 5);
-            PdfPTable ft = table(5, new float[]{1.5f,.8f,.75f,1.15f,.9f});
-            headerRow(ft, "Factor", "Value", "Unit", "Direction", "Contribution");
-            for (Map<String,Object> f : factors) factorRow(ft, f);
-            d.add(ft); spacer(d, 12);
-
-            section(d, "RECOMMENDED CLINICAL REVIEW");
-            if (recommendations.isEmpty()) d.add(new Paragraph("No recommendation was returned by the prediction service.", font(9, Font.NORMAL, Color.DARK_GRAY)));
-            for (Map<String,Object> r : recommendations) {
-                d.add(new Paragraph(Objects.toString(r.get("sequence_no"), "") + ".  " + Objects.toString(r.get("recommendation_text"), ""), font(9, Font.NORMAL, Color.DARK_GRAY)));
-                spacer(d, 3);
-            }
-
-            spacer(d, 10); section(d, "CLINICIAN REVIEW");
-            PdfPTable review = table(2, new float[]{1.35f,2.65f});
-            row(review, "Suggested classification", valueOr(m.get("suggested_ckd_stage"), "Not assigned"));
-            row(review, "Suggested code", valueOr(m.get("suggested_icd_code"), "Not assigned"));
-            row(review, "Coding decision", "[ ] Confirm     [ ] Modify     [ ] Reject");
-            row(review, "Final clinician-selected code", "________________________________________");
-            row(review, "Clinical notes", "________________________________________\n________________________________________");
-            row(review, "Reviewed by / date", "________________________________________");
-            d.add(review); spacer(d, 8);
-            d.add(new Paragraph("This output does not diagnose disease or replace professional medical judgement. AI-assisted coding must be reviewed before a confirmed FHIR Condition is created.", font(8, Font.ITALIC, RED)));
-            if (outlookSnapshot != null) CkdOutlookReport.add(d, writer, outlookSnapshot);
-            d.close();
-            return out.toByteArray();
-        } catch (Exception e) {
-            throw new IllegalStateException("Unable to generate structured CKD PDF", e);
-        }
+        return CkdConcisePdfReport.render(m,inputs,factors,recommendations,assessmentId,predictive,forecasts,renalPredictions,renalOverview,moduleSnapshot,outlookSnapshot);
     }
 
     private static void addSixRenalModules(Document d, PdfWriter writer, JsonNode snapshot,
             SriLankanRenalIntelligenceService.Overview overview) throws Exception {
+        if(snapshot!=null&&snapshot.path("schemaVersion").asInt()>=4){ClinicalIntelligencePdfSummary.add(d,writer,snapshot);RenalTrendPdf.add(d,writer,snapshot);return;}
         addClinicalRiskDashboard(d,writer,snapshot);
         boolean mapped=snapshot!=null&&snapshot.path("clinicalFeatureData").isObject();
         d.newPage();
-        section(d, "CKD-RELATED CLINICAL RISKS & PREDICTIVE INTELLIGENCE");
+        section(d,writer, "CKD-RELATED CLINICAL RISKS & PREDICTIVE INTELLIGENCE");
         d.add(new Paragraph("Sri Lankan Longitudinal Renal & Hemodialysis Data", font(9, Font.NORMAL, TEAL)));
         d.add(new Paragraph(snapshot == null ? "No six-module snapshot has been stored. Open the authorized renal workspace to capture current evidence. No inference was performed for this export."
                 : (snapshot.path("snapshotId").isTextual()?"Saved snapshot: " + snapshot.path("snapshotId").asText():"Mapped saved CKD assessment: "+snapshot.path("reportAssessmentId").asText()) + " | Evaluated " + snapshot.path("generatedAt").asText() + ". Export reads saved clinical evidence; no inference is performed.", font(7, Font.ITALIC, Color.DARK_GRAY)));
         if(snapshot == null && overview != null) snapshot=RenalClinicalModules.assemble(overview,List.of(),Instant.now());
         List<String> labels=List.of("Renal Clinical Trajectory","Kidney Failure / G5D","Hyperkalemia Monitoring","Anemia / Hb Deterioration","Dialysis Adequacy / URR","Renal Clinical Deterioration");
-        PdfPTable cards=table(3,new float[]{1,1,1});cards.setSplitLate(false);cards.setSpacingBefore(9);
+        PdfPTable cards=table(2,new float[]{1,1});cards.setSplitLate(false);cards.setSpacingBefore(9);
         for(int i=0;i<RenalClinicalModules.ORDER.size();i++) {
             String key=RenalClinicalModules.ORDER.get(i);JsonNode module=snapshot==null?null:snapshot.path(key);
             if(module!=null&&module.path("clinicalAssessment").isObject()){cards.addCell(clinicalFeaturePdfCard(writer,module));continue;}
@@ -419,7 +326,7 @@ public class CkdAssessmentReportService {
                     if(module.path("readiness").path("technicalReference").isTextual())card.addElement(new Paragraph("Request reference: "+module.path("readiness").path("technicalReference").asText(),font(6,Font.NORMAL,Color.DARK_GRAY)));
                 }
                 if(module.path("currentValue").isNumber())card.addElement(new Paragraph("Latest measured: "+pdfNodeNumber(module.path("currentValue"))+" "+module.path("unit").asText()+" | "+module.path("currentAt").asText("Date not recorded")+(module.path("previousValue").isNumber()?" | Previous: "+pdfNodeNumber(module.path("previousValue")):""),font(7,Font.NORMAL,Color.DARK_GRAY)));
-                if(module.path("researchRiskScore").isNumber())card.addElement(new Paragraph("Research Risk Score: "+pct(module.path("researchRiskScore").asDouble())+" (not clinically calibrated)",font(8,Font.BOLD,ORANGE)));
+                if(module.path("researchRiskScore").isNumber())card.addElement(new Paragraph("Research score: "+ResearchScorePresentation.formatPercent(module.path("researchRiskScore"))+" (uncalibrated score percentage; not an event probability)",font(8,Font.BOLD,ORANGE)));
                 if(module.path("forecast").isNumber())card.addElement(new Paragraph("Next-period research forecast: "+pdfNodeNumber(module.path("forecast"))+" "+module.path("unit").asText(),font(8,Font.BOLD,TEAL)));
                 if(module.path("directionalPercent").isNumber()&&module.path("evaluatedComponents").asInt()>0)card.addElement(new Paragraph("Directional composite: "+module.path("directionalPercent").asInt()+"% | "+module.path("worseningComponents").asInt()+"/"+module.path("evaluatedComponents").asInt()+" domains. NOT A DISEASE PROBABILITY.",font(7,Font.BOLD,ORANGE)));
                 if(key.equals("dialysisAdequacy"))card.addElement(new Paragraph("Current measured URR: "+pdfNodeNumber(module.path("currentValue"))+"% | Next-period forecast: "+(module.path("forecast").isNumber()?pdfNodeNumber(module.path("forecast"))+"%":"Not ready / not run"),font(7,Font.NORMAL,TEAL)));
@@ -437,9 +344,9 @@ public class CkdAssessmentReportService {
         d.add(new Paragraph("Clinical Decision Support / Research Use. Outputs require clinician interpretation. Research-model outputs are not independently validated diagnoses.",font(8,Font.BOLD,TEAL)));
         if(snapshot!=null&&snapshot.path("clinicalFeatureData").isObject())d.add(new Paragraph("Prediction generated from available clinical measurements. Longitudinal forecasting requires repeated dated observations. Clinical data readiness is input completeness, not diagnostic certainty or disease probability.",font(8,Font.NORMAL,Color.DARK_GRAY)));
         if(snapshot!=null) {
-            if(!mapped)d.newPage();section(d,"SIX-MODULE EVIDENCE & CLINICIAN REVIEW");
+            if(!mapped)d.newPage();section(d,writer,"SIX-MODULE EVIDENCE & CLINICIAN REVIEW");
             for(String key:RenalClinicalModules.ORDER) {
-                JsonNode module=snapshot.path(key);section(d,module.path("label").asText());
+                JsonNode module=snapshot.path(key);section(d,writer,module.path("label").asText());
                 d.add(new Paragraph(renalPdfResult(module),font(8,Font.BOLD,TEAL)));
                 JsonNode readiness=module.path("readiness");
                 JsonNode clinical=module.path("clinicalAssessment");if(clinical.isObject()){
@@ -467,62 +374,95 @@ public class CkdAssessmentReportService {
     /** Uses the exact saved assessment snapshot. Export never runs a prediction. */
     private static void addClinicalRiskDashboard(Document d,PdfWriter writer,JsonNode snapshot)throws Exception{
         Color navy=new Color(11,37,69);
-        section(d,"CKD Related Clinical Intelligence Summary");
+        section(d,writer,"CKD Related Clinical Intelligence Summary");
         d.add(new Paragraph("Source evidence, monitoring status and next clinical actions",font(9,Font.NORMAL,navy)));
-        d.add(new Paragraph(snapshot==null?"No related-risk snapshot available. No values or risk results have been inferred.":"Assessment-linked snapshot: "+snapshot.path("snapshotId").asText("Not recorded")+" | Evaluated: "+snapshot.path("generatedAt").asText("Not recorded"),font(7,Font.NORMAL,Color.GRAY)));
+        d.add(dashboardLine(snapshot==null?"No related-risk snapshot available. No values or risk results have been inferred.":"Assessment-linked snapshot: "+snapshot.path("snapshotId").asText("Not recorded"),8,Font.NORMAL,Color.DARK_GRAY));
+        if(snapshot!=null)d.add(dashboardLine("Evaluated: "+dashboardEvaluationDate(snapshot.path("generatedAt")),8,Font.NORMAL,Color.DARK_GRAY));
         spacer(d,8);
         var keys=List.of("anemia","hyperkalemia","dialysisAdequacy","renalDeterioration","cardiovascular");
         var labels=List.of("Anemia Monitoring","Hyperkalemia Risk Monitoring","Dialysis Effectiveness Monitoring","Renal Function Progression","CKD Cardiovascular Monitoring");
         var colors=List.of(new Color(229,57,53),new Color(126,87,194),new Color(2,136,209),new Color(0,105,92),new Color(216,27,96));
-        PdfPTable cards=table(2,new float[]{1,1});cards.setSplitRows(true);
+        PdfPTable cards=table(2,new float[]{1,1});cards.setSplitRows(true);cards.setSplitLate(true);
+        PdfPCell continued=new PdfPCell(new Phrase("CKD Related Clinical Intelligence Summary - continued",font(9,Font.BOLD,TEAL)));
+        continued.setColspan(2);continued.setBorder(Rectangle.NO_BORDER);continued.setPaddingBottom(8);cards.addCell(continued);
+        cards.setHeaderRows(1);cards.setSkipFirstHeader(true);
         for(int i=0;i<keys.size();i++){
             String key=keys.get(i);boolean cv=key.equals("cardiovascular");JsonNode m=snapshot==null?null:snapshot.path(cv?"cardiovascularMonitoring":key);
             JsonNode c=m==null?null:cv?m:m.path("clinicalAssessment"),r=c==null?null:c.path("dataReadiness");Color disease=colors.get(i);
-            PdfPCell card=new PdfPCell();card.setPadding(9);card.setBorderColor(new Color(222,231,238));card.setBackgroundColor(new Color(249,251,253));
-            card.addElement(new Paragraph(labels.get(i),font(10,Font.BOLD,disease)));
-            String status=cv?"Surveillance recommended":clinicalDashboardStatus(m);
-            card.addElement(new Paragraph("Risk status: "+status+(cv?" | Risk not estimated":""),font(8,Font.BOLD,navy)));
-            if(c!=null&&c.path("currentValue").isNumber())card.addElement(new Paragraph((key.equals("anemia")?"Current Hb: ":key.equals("hyperkalemia")?"Current potassium: ":"Measured URR: ")+pdfNodeNumber(c.path("currentValue"))+" "+c.path("unit").asText()+" | "+clinicalDashboardDate(c.path("currentAt")),font(9,Font.BOLD,navy)));
-            else if(key.equals("dialysisAdequacy"))card.addElement(new Paragraph("URR: Not calculated",font(9,Font.BOLD,navy)));
-            else if(c!=null&&c.path("creatinineChangePercent").isNumber())card.addElement(new Paragraph("Measured creatinine change: "+pdfNodeNumber(c.path("creatinineChangePercent"))+"% (not probability)",font(9,Font.BOLD,navy)));
+            PdfPCell card=new PdfPCell();card.setPadding(11);card.setBorderColor(new Color(222,231,238));card.setBackgroundColor(new Color(249,251,253));
+            card.addElement(dashboardLine(labels.get(i),11,Font.BOLD,disease));
+            String status=cv?(c!=null&&c.isObject()?"Surveillance recommended":"Data required"):clinicalDashboardStatus(m);
+            card.addElement(dashboardLine("Monitoring status: "+status,8,Font.BOLD,navy));
+            if(cv)card.addElement(dashboardLine("Risk not estimated",9,Font.BOLD,navy));
+            if(c!=null&&c.path("currentValue").isNumber()){
+                card.addElement(dashboardLine((key.equals("anemia")?"Current Hb: ":key.equals("hyperkalemia")?"Current potassium: ":"Measured URR: ")+pdfNodeNumber(c.path("currentValue"))+" "+c.path("unit").asText(),9,Font.BOLD,navy));
+                card.addElement(dashboardLine("Measurement date: "+clinicalDashboardDate(c.path("currentAt")),8,Font.NORMAL,Color.DARK_GRAY));
+            }
+            else if(key.equals("dialysisAdequacy"))card.addElement(dashboardLine("URR: Not calculated",9,Font.BOLD,navy));
+            else if(c!=null&&c.path("creatinineChangePercent").isNumber())card.addElement(dashboardLine("Measured creatinine change: "+pdfNodeNumber(c.path("creatinineChangePercent"))+"% (not probability)",9,Font.BOLD,navy));
             if(r!=null&&r.path("requiredCount").asInt()>0){
-                card.addElement(new Paragraph("Monitoring inputs: "+r.path("percent").asInt()+"% available | Available evidence: "+r.path("availableCount").asInt()+"/"+r.path("requiredCount").asInt()+" monitoring inputs",font(7,Font.BOLD,disease)));
-                PdfPTable progress=table(1,new float[]{1});PdfPCell bar=new PdfPCell(new Phrase(" ",font(1,Font.NORMAL,disease)));bar.setFixedHeight(4);bar.setBackgroundColor(r.path("percent").asInt()>0?disease:LIGHT_GRAY);bar.setBorder(Rectangle.NO_BORDER);progress.addCell(bar);progress.setWidthPercentage(Math.max(1,r.path("percent").asInt()));progress.setHorizontalAlignment(Element.ALIGN_LEFT);card.addElement(progress);
-            }else card.addElement(new Paragraph("Available evidence: coverage not established",font(7,Font.NORMAL,Color.GRAY)));
-            if(c!=null){
+                card.addElement(dashboardLine("Monitoring inputs: "+r.path("percent").asInt()+"% available ("+r.path("availableCount").asInt()+"/"+r.path("requiredCount").asInt()+")",8,Font.BOLD,disease));
+                card.addElement(dashboardProgress(r.path("percent").asInt(),disease));
+            }else card.addElement(dashboardLine("Available evidence: coverage not established",8,Font.NORMAL,Color.DARK_GRAY));
+            if(c!=null&&c.isObject()){
                 List<String> indicators=new ArrayList<>(),missing=new ArrayList<>();
                 for(JsonNode f:c.path("featuresUsed"))indicators.add(f.path("label").asText()+" "+pdfNodeNumber(f.path("value"))+" "+f.path("unit").asText());
                 for(JsonNode requirement:c.path("requirements"))if(!requirement.path("satisfied").asBoolean())missing.add(requirement.path("label").asText());
-                card.addElement(new Paragraph("Clinical indicators: "+(indicators.isEmpty()?"Source measurements required":String.join("; ",indicators)),font(7,Font.NORMAL,Color.DARK_GRAY)));
-                card.addElement(new Paragraph("Missing information: "+(missing.isEmpty()?"Listed monitoring inputs recorded":String.join("; ",missing)),font(7,Font.NORMAL,ORANGE)));
-                if(key.equals("anemia"))card.addElement(new Paragraph("Extended workup: PCV, RBC count, ferritin and iron profile are not linked to this snapshot; review CBC / iron-study sources.",font(7,Font.NORMAL,Color.GRAY)));
+                if(!c.path("currentValue").isNumber())card.addElement(dashboardLine("Clinical indicators: "+(indicators.isEmpty()?"Source measurements required":String.join("; ",indicators)),8,Font.NORMAL,Color.DARK_GRAY));
+                String coverage=missing.isEmpty()?(r.path("requiredCount").asInt()>0&&r.path("availableCount").asInt()>=r.path("requiredCount").asInt()?"Listed monitoring inputs recorded.":"Required input coverage is not established."):"Missing information: "+String.join("; ",missing);
+                card.addElement(dashboardLine(coverage,8,Font.NORMAL,missing.isEmpty()?Color.DARK_GRAY:new Color(150,73,14)));
+                if(key.equals("anemia"))card.addElement(dashboardLine("Extended workup: CBC / iron-study sources (PCV, RBC count, ferritin, iron profile) are not linked.",8,Font.NORMAL,Color.DARK_GRAY));
                 JsonNode trend=c.path("trend");if(trend.path("ready").asBoolean()){
-                    card.addElement(new Paragraph("Dated trend: "+pdfNodeNumber(trend.path("previousValue"))+" to "+pdfNodeNumber(trend.path("currentValue"))+" "+trend.path("unit").asText(),font(7,Font.BOLD,disease)));
+                    card.addElement(dashboardLine("Dated trend: "+pdfNodeNumber(trend.path("previousValue"))+" to "+pdfNodeNumber(trend.path("currentValue"))+" "+trend.path("unit").asText(),8,Font.BOLD,disease));
                     Image chart=moduleSparkline(writer,trend.path("points"),disease);if(chart!=null){chart.scaleToFit(195,22);card.addElement(chart);}
                 }
-                card.addElement(new Paragraph("AI explanation / clinical rule: "+(c.path("explanations").isEmpty()?"Insufficient source evidence for interpretation.":clinicalSummaryText(clinicalPdfText(c.path("explanations").get(0).asText()),185)),font(7,Font.NORMAL,Color.DARK_GRAY)));
-                if(key.equals("dialysisAdequacy"))card.addElement(new Paragraph("URR = ((Pre-HD urea - Post-HD urea) / Pre-HD urea) x 100",font(7,Font.NORMAL,disease)));
+                card.addElement(dashboardLine("AI explanation / clinical rule: "+(c.path("explanations").isEmpty()?"Insufficient source evidence for interpretation.":clinicalSummaryText(clinicalPdfText(c.path("explanations").get(0).asText()),185)),8,Font.NORMAL,Color.DARK_GRAY));
+                if(key.equals("dialysisAdequacy"))card.addElement(dashboardLine("URR = ((Pre-HD urea - Post-HD urea) / Pre-HD urea) x 100",8,Font.NORMAL,disease));
                 if(cv){
                     JsonNode context=c.path("diabetesContext");String diabetes=switch(context.path("status").asText()){case "CONFIRMED_DIABETES"->"Diabetes documented in the verified record";case "NO_KNOWN_DIABETES"->"No known diabetes in the reviewed record";default->"Unconfirmed";};
-                    card.addElement(new Paragraph("Diabetes context: "+diabetes+" | "+clinicalDashboardDate(context.path("verifiedAt")),font(7,Font.NORMAL,navy)));
-                    if(context.path("sourceNote").isTextual())card.addElement(new Paragraph("Context source: "+clinicalSummaryText(clinicalPdfText(context.path("sourceNote").asText()),180),font(7,Font.NORMAL,Color.DARK_GRAY)));
-                    card.addElement(new Paragraph("Prediction readiness: cardiovascular model unavailable; factor completeness is not a risk probability.",font(7,Font.NORMAL,Color.GRAY)));
+                    card.addElement(dashboardLine("Diabetes context: "+diabetes+(context.path("verifiedAt").isTextual()?" | "+clinicalDashboardDate(context.path("verifiedAt")):""),8,Font.NORMAL,navy));
+                    if(context.path("sourceNote").isTextual())card.addElement(dashboardLine("Context source: "+clinicalSummaryText(clinicalPdfText(context.path("sourceNote").asText()),180),8,Font.NORMAL,Color.DARK_GRAY));
+                    card.addElement(dashboardLine("Prediction readiness: cardiovascular model unavailable; factor completeness is not a risk probability.",8,Font.NORMAL,Color.DARK_GRAY));
                 }
-                else if(m!=null&&m.has("modelKey"))card.addElement(new Paragraph("Research prediction: "+m.path("researchReadiness").path("resultTitle").asText("Eligibility not established"),font(7,Font.NORMAL,Color.GRAY)));
-                card.addElement(new Paragraph("Clinical action: "+(cv?c.path("nextAction").path("label").asText("Review cardiovascular factors"):m.path("readiness").path("nextAction").path("label").asText("Review source evidence")),font(7,Font.BOLD,navy)));
-            }else card.addElement(new Paragraph("Missing information: dated clinical source evidence required. Open the patient workspace to review inputs.",font(7,Font.NORMAL,Color.GRAY)));
+                else if(m!=null&&m.has("modelKey"))card.addElement(dashboardLine("Research prediction: "+m.path("researchReadiness").path("resultTitle").asText("Eligibility not established"),8,Font.NORMAL,Color.DARK_GRAY));
+                card.addElement(dashboardLine("Clinical action: "+(cv?c.path("nextAction").path("label").asText("Review cardiovascular factors"):m.path("readiness").path("nextAction").path("label").asText("Review source evidence")),8,Font.BOLD,navy));
+            }else card.addElement(dashboardLine("Missing information: dated clinical source evidence required. Open the patient workspace to review inputs.",8,Font.NORMAL,Color.DARK_GRAY));
             JsonNode review=m==null?null:m.path("clinicianReview");
-            card.addElement(new Paragraph("Clinician notes: "+(review!=null&&review.isObject()?review.path("clinical_note").asText(review.path("reason").asText("No notes stored")):cv?"Review / record findings in the existing patient clinical record.":"No notes stored for this module snapshot."),font(7,Font.ITALIC,Color.DARK_GRAY)));
+            card.addElement(dashboardLine("Clinician notes: "+(review!=null&&review.isObject()?review.path("clinical_note").asText(review.path("reason").asText("No notes stored")):cv?"Review / record findings in the existing patient clinical record.":"No notes stored for this module snapshot."),8,Font.ITALIC,Color.DARK_GRAY));
             cards.addCell(card);
         }
         PdfPCell explanation=new PdfPCell();explanation.setPadding(11);explanation.setBackgroundColor(new Color(235,244,248));explanation.setBorderColor(new Color(222,231,238));
-        explanation.addElement(new Paragraph("Why this result?",font(11,Font.BOLD,navy)));
-        explanation.addElement(new Paragraph("Interpret recorded creatinine, eGFR, potassium and hemoglobin with their actual source dates. Arrows and trends require repeated dated observations. Missing values do not imply low risk.",font(8,Font.NORMAL,navy)));
-        explanation.addElement(new Paragraph("Clinical monitoring uses transparent existing measurement rules. Research forecasts remain separately gated. Detailed source evidence, model information, limitations and stored clinician reviews follow.",font(8,Font.NORMAL,navy)));
+        explanation.addElement(dashboardLine("Why this result?",11,Font.BOLD,navy));
+        explanation.addElement(dashboardLine("Interpret recorded creatinine, eGFR, potassium and hemoglobin with their actual source dates. Arrows and trends require repeated dated observations. Missing values do not imply low risk.",9,Font.NORMAL,navy));
+        explanation.addElement(dashboardLine("Clinical monitoring uses transparent existing measurement rules. Research forecasts remain separately gated. Detailed source evidence, model information, limitations and stored clinician reviews follow.",9,Font.NORMAL,navy));
         cards.addCell(explanation);d.add(cards);spacer(d,8);
         d.add(new Paragraph("Data completeness is not diagnostic certainty, forecast eligibility or disease probability. No inference is run during export.",font(8,Font.ITALIC,navy)));
     }
-    private static String clinicalDashboardDate(JsonNode node){String value=node.asText(null);return value!=null&&value.length()>=10?value.substring(0,10):"Undated snapshot; verify date";}
+    private static Paragraph dashboardLine(String text,int size,int style,Color color){
+        Paragraph line=new Paragraph(clinicalPdfText(text),font(size,style,color));
+        line.setLeading(size*1.3f);line.setSpacingAfter(2);return line;
+    }
+    static PdfPTable dashboardProgress(int percent,Color color){
+        float fraction=Math.max(0,Math.min(100,percent))/100f;
+        PdfPTable progress=table(1,new float[]{1});progress.setSpacingBefore(3);progress.setSpacingAfter(5);
+        PdfPCell bar=new PdfPCell();bar.setFixedHeight(5);bar.setPadding(0);bar.setBorder(Rectangle.NO_BORDER);
+        bar.setCellEvent((cell,position,canvases)->{
+            PdfContentByte canvas=canvases[PdfPTable.BACKGROUNDCANVAS];canvas.saveState();
+            canvas.setColorFill(new Color(224,231,237));canvas.rectangle(position.getLeft(),position.getBottom(),position.getWidth(),position.getHeight());canvas.fill();
+            if(fraction>0){canvas.setColorFill(color);canvas.rectangle(position.getLeft(),position.getBottom(),position.getWidth()*fraction,position.getHeight());canvas.fill();}
+            canvas.restoreState();
+        });
+        progress.addCell(bar);return progress;
+    }
+    private static String clinicalDashboardDate(JsonNode node){
+        String value=node.asText(null);if(value==null)return "Undated snapshot; verify date";
+        try{return OffsetDateTime.parse(value).toLocalDate().toString();}catch(java.time.format.DateTimeParseException ignored){}
+        try{return java.time.LocalDate.parse(value).toString();}catch(java.time.format.DateTimeParseException ignored){return "Undated snapshot; verify date";}
+    }
+    private static String dashboardEvaluationDate(JsonNode node){
+        try{return OffsetDateTime.parse(node.asText()).withOffsetSameInstant(java.time.ZoneOffset.UTC).format(java.time.format.DateTimeFormatter.ofPattern("dd MMM uuuu, HH:mm 'UTC'",Locale.ENGLISH));}
+        catch(java.time.format.DateTimeParseException ignored){return "Not recorded / unverified";}
+    }
     private static String clinicalSummaryText(String value,int limit){if(value.length()<=limit)return value;int end=value.lastIndexOf(" ",limit);return value.substring(0,end>0?end:limit)+"... Full explanation in evidence section.";}
     private static String clinicalDashboardStatus(JsonNode module){
         if(module==null||module.isMissingNode())return "Data required";
@@ -641,9 +581,9 @@ public class CkdAssessmentReportService {
     private static String valueWithUnit(Double value, String unit) { return value == null ? "Unavailable" : formatPdfNumber(value) + " " + unit; }
     private static String formatPdfNumber(double value) { return String.format(Locale.ROOT, "%.2f", value).replaceAll("\\.?0+$", ""); }
 
-    private static void addRenalIntelligence(Document d,
+    private static void addRenalIntelligence(Document d, PdfWriter writer,
             List<SriLankanRenalIntelligenceService.PredictionView> predictions) throws Exception {
-        section(d, "SRI LANKAN RENAL PREDICTIVE INTELLIGENCE");
+        section(d,writer, "SRI LANKAN RENAL PREDICTIVE INTELLIGENCE");
         d.add(new Paragraph("Stored research outputs from clinician-verified maintenance hemodialysis history. Hb/URR are continuous forecasts; hyperkalemia is an internally evaluated research risk score. Clinician review is required and no treatment target is inferred.",
                 font(9, Font.ITALIC, Color.DARK_GRAY)));
         d.add(new Paragraph("Forecasts retain their original input dates. New measured results require a new snapshot; exporting this report does not recalculate the model.",
@@ -653,7 +593,7 @@ public class CkdAssessmentReportService {
         spacer(d, 10);
         for (var prediction : predictions) {
             var out = prediction.outputs();
-            section(d, out.path("model").asText(prediction.modelKey()) + " - " + pretty(prediction.status()));
+            section(d,writer, out.path("model").asText(prediction.modelKey()) + " - " + pretty(prediction.status()));
             PdfPTable details = table(2, new float[]{1.3f, 2.7f});
             row(details, "Snapshot / generated at", prediction.id() + " / " + prediction.createdAt());
             row(details, "Model version / method", out.path("model_version").asText("Unavailable") + " / " + out.path("method").asText("Unavailable"));
@@ -661,7 +601,7 @@ public class CkdAssessmentReportService {
             boolean classifier = "hyperkalemia".equals(prediction.modelKey());
             row(details, "Predicted result", out.path("prediction").isNumber()
                     ? out.path("prediction").asText() + " " + out.path("unit").asText() + " (PREDICTED)"
-                    : out.path("probability").isNumber() ? pct(out.path("probability").doubleValue()) + " research risk score (NOT CLINICALLY CALIBRATED)"
+                    : out.path("probability").isNumber() ? ResearchScorePresentation.formatPercent(out.path("probability")) + " research score (uncalibrated score percentage; NOT AN EVENT PROBABILITY)"
                     : "Unavailable - no research output calculated");
             var interval = out.path("interval");
             row(details, "Uncertainty / calibration", interval.isObject() ? interval.path("low").asText() + " to " + interval.path("high").asText()
@@ -702,8 +642,8 @@ public class CkdAssessmentReportService {
     private static void addPredictiveIntelligence(Document d, PdfWriter writer,
                                                    PredictiveIntelligenceService.Overview data,
                                                    Map<Integer,CkdProgressionForecastService.Forecast> forecasts) throws Exception {
-        section(d, "PREDICTIVE CLINICAL INTELLIGENCE - LONGITUDINAL REVIEW");
-        d.add(new Paragraph("Live authorized EHR history at report generation time. Projected values are statistical extrapolations and are never stored or presented as laboratory observations.",
+        section(d,writer, "PREDICTIVE CLINICAL INTELLIGENCE - LONGITUDINAL REVIEW");
+        d.add(new Paragraph("Authorized measured EHR history at report generation time. Only previously saved forecasts recorded by the assessment time are displayed. No forecast is calculated during export; saved projections are never laboratory observations.",
                 font(8, Font.ITALIC, Color.DARK_GRAY)));
         spacer(d, 6);
         var analysis = data.analysis();
@@ -719,7 +659,7 @@ public class CkdAssessmentReportService {
                 : analysis.quality().completenessPercent() + "% · " + pretty(analysis.quality().qualityLevel()), TEAL);
         d.add(status); spacer(d, 9);
 
-        section(d, "HISTORICAL eGFR & PROJECTED TRAJECTORY");
+        section(d,writer, "HISTORICAL eGFR & PROJECTED TRAJECTORY");
         if (egfr == null || egfr.observations().isEmpty()) {
             d.add(new Paragraph("No usable dated eGFR history is available.", font(9, Font.NORMAL, Color.DARK_GRAY)));
         } else {
@@ -733,8 +673,8 @@ public class CkdAssessmentReportService {
             d.add(history);
         }
         spacer(d, 9);
-        PdfPTable forecast = table(7, new float[]{.55f,.8f,.8f,1f,.75f,.8f,1.25f});
-        headerRow(forecast, "Horizon", "Current", "Projected", "Projected range", "Trend", "Reliability", "Status / interval method");
+        PdfPTable forecast = table(7, new float[]{.9f,.8f,.8f,1.2f,1f,1f,1.6f});
+        headerRow(forecast, "Horizon", "Origin eGFR", "Saved projection", "Projected range", "Trend", "Reliability", "Status / interval method");
         for (int horizon : List.of(3,6,12)) {
             var value = forecasts.get(horizon);
             cell(forecast, horizon + " months", true);
@@ -744,11 +684,11 @@ public class CkdAssessmentReportService {
                     ? "Not estimated" : value.projectedEgfrLow() + " - " + value.projectedEgfrHigh(), false);
             cell(forecast, value == null ? "Unavailable" : pretty(value.trendDirection()), false);
             cell(forecast, value == null ? "Unavailable" : pretty(value.reliability()), false);
-            cell(forecast, value == null ? "NOT INSTALLED" : pretty(value.status()) + "\n" + pretty(value.intervalMethod()), false);
+            cell(forecast, value == null ? "No saved forecast" : pretty(value.status()) + "\n" + pretty(value.intervalMethod()), false);
         }
         d.add(forecast); spacer(d, 9);
 
-        section(d, "EXPLAINABILITY & DATA-QUALITY LIMITATIONS");
+        section(d,writer, "EXPLAINABILITY & DATA-QUALITY LIMITATIONS");
         d.add(new Paragraph("Renal safety: " + pretty(analysis.safety().status()) + ". "
                 + (analysis.safety().reasons().isEmpty() ? "No current safety reason was generated; this is not clinical clearance."
                 : String.join(" ", analysis.safety().reasons())), font(8, Font.NORMAL, Color.DARK_GRAY)));
@@ -757,7 +697,7 @@ public class CkdAssessmentReportService {
         d.add(new Paragraph("Medication context: " + data.medicationContext(), font(8, Font.NORMAL, Color.DARK_GRAY)));
         spacer(d, 8);
 
-        section(d, "CLINICIAN-CONTROLLED RECOMMENDATIONS");
+        section(d,writer, "CLINICIAN-CONTROLLED RECOMMENDATIONS");
         if (data.recommendations().isEmpty()) d.add(new Paragraph("No current rule-based recommendation is available. This is not evidence that no care need exists.", font(8, Font.NORMAL, Color.DARK_GRAY)));
         for (var item : data.recommendations()) d.add(new Paragraph("- " + item.finding().title() + " | " + pretty(item.reviewState())
                 + " | " + (item.modifiedRecommendation() == null ? item.finding().suggestedAction() : item.modifiedRecommendation()),
@@ -778,11 +718,18 @@ public class CkdAssessmentReportService {
         PdfTemplate chart = content.createTemplate(width, height);
         List<ClinicalIntelligenceEngine.Observation> measured = egfr.observations();
         Instant start = measured.getFirst().observedAt();
-        Instant end = forecasts.values().stream().filter(f -> f.forecastDate() != null).map(CkdProgressionForecastService.Forecast::forecastDate)
-                .max(Instant::compareTo).orElse(measured.getLast().observedAt());
+        Instant end = measured.getLast().observedAt();
+        for(var forecast:forecasts.values()){
+            if(forecast.forecastDate()!=null&&forecast.forecastDate().isAfter(end))end=forecast.forecastDate();
+            if(forecast.forecastOriginDate()!=null&&forecast.forecastOriginDate().isBefore(start))start=forecast.forecastOriginDate();
+        }
         if (!end.isAfter(start)) end = start.plus(Duration.ofDays(1));
         double maxValue = measured.stream().mapToDouble(ClinicalIntelligenceEngine.Observation::value).max().orElse(90);
-        for (var f : forecasts.values()) if (f.projectedEgfrHigh() != null) maxValue = Math.max(maxValue, f.projectedEgfrHigh());
+        for (var f : forecasts.values()) {
+            if(f.projectedEgfrHigh()!=null)maxValue=Math.max(maxValue,f.projectedEgfrHigh());
+            if(f.projectedEgfr()!=null)maxValue=Math.max(maxValue,f.projectedEgfr());
+            if(f.currentEgfr()!=null)maxValue=Math.max(maxValue,f.currentEgfr());
+        }
         double yMax = Math.max(100, Math.ceil((maxValue + 5) / 10) * 10);
         BaseFont base = BaseFont.createFont(BaseFont.HELVETICA, BaseFont.WINANSI, BaseFont.NOT_EMBEDDED);
         chart.setColorFill(Color.WHITE); chart.rectangle(0,0,width,height); chart.fill();
@@ -807,8 +754,11 @@ public class CkdAssessmentReportService {
                 .sorted(java.util.Comparator.comparingInt(CkdProgressionForecastService.Forecast::horizonMonths)).toList();
         if (!available.isEmpty()) {
             chart.setColorStroke(TEAL); chart.setLineWidth(1.7f); chart.setLineDash(5,3,0);
-            var latest=measured.getLast(); chart.moveTo(chartX(latest.observedAt(),start,end,left,width-right),chartY(latest.value(),yMax,bottom,height-top));
-            for (var point : available) chart.lineTo(chartX(point.forecastDate(),start,end,left,width-right), chartY(point.projectedEgfr(),yMax,bottom,height-top));
+            for (var point : available) {
+                if(point.forecastOriginDate()==null||point.currentEgfr()==null)continue;
+                chart.moveTo(chartX(point.forecastOriginDate(),start,end,left,width-right),chartY(point.currentEgfr(),yMax,bottom,height-top));
+                chart.lineTo(chartX(point.forecastDate(),start,end,left,width-right),chartY(point.projectedEgfr(),yMax,bottom,height-top));
+            }
             chart.stroke(); chart.setLineDash(0);
             for (var point : available) {
                 float x=chartX(point.forecastDate(),start,end,left,width-right);
@@ -833,8 +783,8 @@ public class CkdAssessmentReportService {
     private static ClinicalIntelligenceEngine.Trend trend(ClinicalIntelligenceEngine.Analysis analysis,String key){return analysis.trends().stream().filter(t->key.equals(t.metric())).findFirst().orElse(null);}
     private static String observationValue(ClinicalIntelligenceEngine.Trend trend){return trend==null||trend.latest()==null?"Unavailable":trend.latest().value()+" "+trend.unit();}
 
-    private static void addDiseaseProbabilities(Document d, Map<String, Object> assessment) throws DocumentException {
-        section(d, "RELATED DISEASE PROBABILITIES");
+    private static void addDiseaseProbabilities(Document d, PdfWriter writer, Map<String, Object> assessment) throws DocumentException {
+        section(d,writer, "RELATED DISEASE PROBABILITIES");
         double probability = ((Number) assessment.get("probability")).doubleValue();
         var snapshot = DiseaseProbabilitySnapshot.fromStored(assessment.get("disease_probability_snapshot"),
                 probability, Objects.toString(assessment.get("model_version"), ""));
@@ -906,27 +856,37 @@ public class CkdAssessmentReportService {
         };
     }
     private static void title(Document d, String text, int size, Color color) throws DocumentException { Paragraph p=new Paragraph(text,font(size,Font.BOLD,color));p.setAlignment(Element.ALIGN_CENTER);d.add(p); }
-    private static void section(Document d, String text) throws DocumentException { Paragraph p=new Paragraph(text,font(11,Font.BOLD,TEAL));p.setSpacingBefore(2);p.setSpacingAfter(5);d.add(p); }
+    private static void section(Document d, PdfWriter writer, String text) throws DocumentException { CkdPdfLayout.heading(d,writer,text); }
     private static void spacer(Document d, float size) throws DocumentException { Paragraph p=new Paragraph(" ");p.setLeading(size);d.add(p); }
-    private static PdfPTable table(int cols,float[] widths){PdfPTable t=new PdfPTable(cols);t.setWidthPercentage(100);try{t.setWidths(widths);}catch(DocumentException ignored){}t.setSplitRows(true);return t;}
-    private static void headerRow(PdfPTable t,String... labels){for(String s:labels){PdfPCell c=new PdfPCell(new Phrase(s,font(8,Font.BOLD,Color.WHITE)));c.setBackgroundColor(TEAL);c.setPadding(5);c.setBorderColor(TEAL);t.addCell(c);}}
-    private static void row(PdfPTable t,String k,Object v){PdfPCell a=new PdfPCell(new Phrase(k,font(8,Font.BOLD,Color.DARK_GRAY)));a.setBackgroundColor(LIGHT_GRAY);a.setPadding(5);a.setBorderColor(new Color(215,220,223));t.addCell(a);cell(t,valueOr(v,"Not recorded"),false);}
-    private static void cell(PdfPTable t,Object v,boolean bold){PdfPCell c=new PdfPCell(new Phrase(valueOr(v,"-"),font(8,bold?Font.BOLD:Font.NORMAL,Color.DARK_GRAY)));c.setPadding(5);c.setBorderColor(new Color(215,220,223));t.addCell(c);}
-    private static void summaryCell(PdfPTable t,String label,String value,Color color){PdfPCell c=new PdfPCell();c.setPadding(9);c.setBackgroundColor(new Color(248,250,250));c.setBorderColor(color);Paragraph a=new Paragraph(label,font(7,Font.BOLD,Color.GRAY));Paragraph b=new Paragraph(value,font(15,Font.BOLD,color));c.addElement(a);c.addElement(b);t.addCell(c);}
-    private static Font font(int size,int style,Color color){return new Font(Font.HELVETICA,size,style,color);}
+    private static PdfPTable table(int cols,float[] widths){return CkdPdfLayout.table(widths);}
+    private static void headerRow(PdfPTable t,String... labels){for(String s:labels)t.addCell(CkdPdfLayout.cell(s,true));t.setHeaderRows(1);}
+    private static void row(PdfPTable t,String k,Object v){PdfPCell a=CkdPdfLayout.cell(k,false);a.setPadding(5);a.setPhrase(CkdPdfLayout.phrase(k,9,Font.BOLD,Color.DARK_GRAY));a.setBackgroundColor(LIGHT_GRAY);t.addCell(a);cell(t,valueOr(v,"Not recorded"),false);}
+    private static void cell(PdfPTable t,Object v,boolean bold){PdfPCell c=CkdPdfLayout.cell(valueOr(v,"-"),false);c.setPadding(5);if(bold)c.setPhrase(CkdPdfLayout.phrase(valueOr(v,"-"),9,Font.BOLD,Color.DARK_GRAY));t.addCell(c);}
+    private static void summaryCell(PdfPTable t,String label,String value,Color color){PdfPCell c=new PdfPCell();c.setPadding(8);c.setBackgroundColor(new Color(248,250,250));c.setBorderColor(color);c.addElement(CkdPdfLayout.paragraph(label,8.5f,Font.BOLD,Color.GRAY));int note=value.indexOf(" (");c.addElement(CkdPdfLayout.paragraph(note<0?value:value.substring(0,note),15,Font.BOLD,color));if(note>=0)c.addElement(CkdPdfLayout.paragraph(value.substring(note+1),8.5f,Font.NORMAL,color));t.addCell(c);}
+    private static Font font(int size,int style,Color color){return CkdPdfLayout.font(Math.max(8.5f,size),style,color);}
+    private static String modelScore(Object value){return value instanceof Number n?String.format(Locale.ROOT,"%.4f (0-1; calibration unverified)",n.doubleValue()):"Not available";}
     private static String pct(Object v){if(v instanceof Number n)return String.format(Locale.ROOT,"%.1f%%",n.doubleValue()*100);return "N/A";}
     private static String pretty(Object v){return Objects.toString(v,"N/A").replace('_',' ');}
     private static String valueOr(Object v,String fallback){String s=Objects.toString(v,"").trim();return s.isEmpty()?fallback:s;}
+    private static Instant savedTime(Object value){
+        if(value instanceof Instant instant)return instant;
+        if(value instanceof OffsetDateTime date)return date.toInstant();
+        if(value instanceof java.sql.Timestamp date)return date.toInstant();
+        try{return Instant.parse(Objects.toString(value,""));}catch(java.time.DateTimeException ignored){return null;}
+    }
+    private static String displayTime(Object value){Instant instant=savedTime(value);return CkdPdfLayout.timestamp(instant==null?Objects.toString(value,""):instant.toString());}
     private static Color riskColor(Object risk){return switch(Objects.toString(risk,"HIGH")){case "LOW"->GREEN;case "MODERATE"->AMBER;case "URGENT_REVIEW"->RED;default->ORANGE;};}
 
     private static class FooterEvent extends PdfPageEventHelper {
         private final String patient; private final String report;
         FooterEvent(String patient,String report){this.patient=patient;this.report=report;}
         @Override public void onEndPage(PdfWriter writer, Document document){
-            Font f=font(7,Font.NORMAL,Color.GRAY);
-            ColumnText.showTextAligned(writer.getDirectContent(),Element.ALIGN_LEFT,new Phrase("GovCare EHR · CKD Clinical Decision Support · Patient: "+patient,f),document.left(),29,0);
-            ColumnText.showTextAligned(writer.getDirectContent(),Element.ALIGN_RIGHT,new Phrase("Assessment: "+report+" · Page "+writer.getPageNumber(),f),document.right(),25,0);
-            ColumnText.showTextAligned(writer.getDirectContent(),Element.ALIGN_LEFT,new Phrase("Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.",f),document.left(),18,0);
+            Font f=CkdPdfLayout.font(7.5f,Font.NORMAL,Color.GRAY);
+            String patientRef=patient.length()>32?patient.substring(0,29)+"...":patient;
+            ColumnText.showTextAligned(writer.getDirectContent(),Element.ALIGN_LEFT,new Phrase("GovCare EHR | Patient: "+patientRef,f),document.left(),43,0);
+            ColumnText.showTextAligned(writer.getDirectContent(),Element.ALIGN_RIGHT,new Phrase("Page "+writer.getPageNumber(),f),document.right(),43,0);
+            ColumnText.showTextAligned(writer.getDirectContent(),Element.ALIGN_LEFT,new Phrase("Assessment ref: "+report.substring(0,Math.min(8,report.length()))+" | Full identifiers appear in report details.",f),document.left(),31,0);
+            ColumnText.showTextAligned(writer.getDirectContent(),Element.ALIGN_LEFT,new Phrase("Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.",f),document.left(),19,0);
         }
     }
     public record StoredReport(Resource resource,String filename){}

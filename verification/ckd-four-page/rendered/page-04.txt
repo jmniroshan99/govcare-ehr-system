@@ -1,0 +1,36 @@
+CLINICIAN REVIEW AND FOLLOW-UP
+GovCare EHR | SYNTH-ENHANCE-2c5edc6b | 28 Oct 2026 10:09 UTC
+Saved clinician decisions. Notes and revised interpretations below are excerpts; full saved records are
+attached.
+Clinical area Saved decision / review excerpt
+Hemoglobin Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Potassium Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Dialysis adequacy Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Renal function Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Acute creatinine Decision: awaiting review
+review Reason: None recorded
+Notes: None recorded.
+Kidney / dialysis Decision: awaiting review
+status Reason: None recorded
+Notes: None recorded.
+Cardiovascular Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Five-year outlook Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Follow-up actions (saved)
+1. Prompt clinician review is recommended.
+2. Correlate with current renal function, urine findings, and clinical examination.
+Brief references
+KDIGO - anemia in CKD | www.sps.nhs.uk | www.ukkidney.org - FINAL VERSION UKKA CLINICAL PRACTICE
+GUIDELINE MANAGEMENT OF HYP...
+GovCare EHR | Clinical summary | Page 4 of 4

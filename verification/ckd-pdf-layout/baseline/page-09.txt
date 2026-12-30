@@ -1,0 +1,34 @@
+Renal Intelligence - Clinical Trends & Research Forecasts 
+Source snapshot: 6372ad3b-23b7-446f-b5a0-a8ba06d0162c | Verified dated observations: 8
+ 
+Actual collection dates and source units. Solid lines / circles are measured; dashed estimates are research forecasts. No inference runs during
+export.
+ 
+hemoglobin - SERUM | latest verified: 10.5 g/dL | 2026-10-22
+10.0
+11.1
+12.2
+13.3
+2026-10-03 2026-10-22
+Collection dates: 2026-10-03, 2026-10-20, 2026-10-22 | Y-axis: g/dL
+Source: CLINICIAN_ENTERED / a9aaed16-d791-4ed6-8618-71ae6ad72c05
+creatinine - SERUM | latest verified: 1.4 mg/dL | 2026-10-20
+0.9
+1.2
+1.6
+1.9
+2026-10-19 2026-10-21
+Collection dates: 2026-10-20 | Y-axis: mg/dL
+Single measured point. No measured trend established.
+Source: CKD_ASSESSMENT / a618f2f2-a428-4a46-bffd-c40170d7e714
+egfr - SERUM | latest verified: 54 mL/min/1.73m2 | 2026-10-20
+53.5
+53.8
+54.2
+54.5
+2026-10-19 2026-10-21
+Collection dates: 2026-10-20 | Y-axis: mL/min/1.73m2
+Single measured point. No measured trend established.
+Source: CKD_ASSESSMENT / a618f2f2-a428-4a46-bffd-c40170d7e714
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 9
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

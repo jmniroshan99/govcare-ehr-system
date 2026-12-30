@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: lk.gov.health.govcare.config.ControllerMappingStartupTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.181 s -- in lk.gov.health.govcare.config.ControllerMappingStartupTest

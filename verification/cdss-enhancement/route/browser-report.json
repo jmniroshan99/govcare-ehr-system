@@ -1,0 +1,219 @@
+{
+  "status": "passed",
+  "site": "http://127.0.0.1:5300",
+  "route": "/ai-cdss/ckd",
+  "scope": "Actual React application/router/shell with intercepted synthetic API responses; no live database writes or clinical validation.",
+  "checks": [
+    "Direct outlook/patient link renders the actual router, application shell and research-model evidence",
+    "Refresh restores the selected outlook and authorized patient",
+    "Assessment action, workspace tabs and browser Back/Forward share URL state",
+    "Patient switching updates the deep link, removes the prior estimate and survives refresh",
+    "Desktop and mobile route render without horizontal overflow",
+    "Denied patient link clears previous clinical panels before authorization and never requests its outlook",
+    "Clearing patient removes the identifier and clinical panels while preserving the outlook tab"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workflow-drafts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workflow-drafts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/patients/00000000-0000-4000-8000-000000000001/documents"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workflow-drafts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/patients/00000000-0000-4000-8000-000000000001/documents"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workflow-drafts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/patients/00000000-0000-4000-8000-000000000001/documents"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000009"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workflow-drafts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/patients/00000000-0000-4000-8000-000000000009/documents"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000009/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workflow-drafts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/patients/00000000-0000-4000-8000-000000000009/documents"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000009/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000009"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000009"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workflow-drafts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/patients/00000000-0000-4000-8000-000000000009/documents"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workflow-drafts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/patients/00000000-0000-4000-8000-000000000009/documents"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000009/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000009/outlook"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000099"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workflow-drafts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/patients/00000000-0000-4000-8000-000000000001/documents"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workflow-drafts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/patients/00000000-0000-4000-8000-000000000001/documents"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai-cdss/ckd/patients/00000000-0000-4000-8000-000000000001/outlook"
+    }
+  ],
+  "runtimeErrors": [],
+  "browser": "155.0.8059.80"
+}

@@ -1,0 +1,54 @@
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: unavailable. Two comparable finite values are required. 
+ 
+Input coverage and supporting investigations 
+Coverage: 4 of 5 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Missing or unverified requirements: Verified dialysis status 
+eGFR: recorded; requirement satisfied. 42.00 mL/min/1.73m²; source date recorded 
+Serum Creatinine: recorded; requirement satisfied. 1.50 mg/dL; source date recorded 
+Protein in urine: recorded; requirement satisfied. 20.00 mg/dL; source date recorded 
+Urine ACR: recorded; requirement satisfied. 85.00 mg/g; source date recorded 
+Verified dialysis status: missing; requires review. Dialysis verification required 
+ 
+Research output - separate from measured findings 
+Prediction readiness: model unavailable. No appropriate event prediction model is installed for this output. 
+Future output: No supported event model | Horizon: Not applicable 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: awaiting review | version 0 
+Clinical notes: None recorded. 
+ 
+Method and provenance 
+Rule/method: KIDNEY_STATUS_REVIEW | GOVCARE-CLINICAL-RULES-2.0 | Clinical evidence / monitoring rule 
+Measurement / value Collection time (UTC) Source and identifier
+7bcdfe6fa3
+sourceVerified: false
+Serum Creatinine
+1.5 mg/dL
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 00597d9a-4382-4871-80ef-00
+fe20fcd212
+sourceVerified: false
+Protein in urine
+20 mg/dL
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 75425084-23bf-4f5a-9a66-37
+3a369cdfd6
+sourceVerified: false
+Urine ACR
+85 mg/g
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 4fac2b35-4898-4753-bd38-47
+8004819d18
+sourceVerified: false
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 11
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

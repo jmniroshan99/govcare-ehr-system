@@ -1,0 +1,10 @@
+Clinical notes: None recorded. 
+ 
+Method and provenance 
+Rule/method: CARDIOVASCULAR_SURVEILLANCE | GOVCARE-CLINICAL-RULES-2.0 | Recorded cardiovascular factor
+surveillance 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 19
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

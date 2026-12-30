@@ -1,0 +1,42 @@
+Input coverage and supporting investigations 
+Coverage: 0 of 7 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Missing or unverified requirements: Pre-dialysis urea; Post-dialysis urea; Same patient and dialysis session; Pre-dialysis
+collection time; Post-dialysis collection time; Compatible urea units; Verified source record 
+Pre-dialysis urea: missing; requires review. A positive pre-dialysis urea measurement is required 
+Post-dialysis urea: missing; requires review. Post-dialysis urea must be nonnegative and no greater than pre-dialysis
+urea; reconcile the source 
+Same patient and dialysis session: missing; requires review. Patient/session identifiers are missing or disagree 
+Pre-dialysis collection time: missing; requires review. Actual ordered pre-/post-dialysis collection times are required 
+Post-dialysis collection time: missing; requires review. Post-dialysis collection must follow pre-dialysis collection and not
+be in the future 
+Compatible urea units: missing; requires review. Use urea mmol/L or urea mg/dL; unrelated BUN cannot substitute 
+Verified source record: missing; requires review. Verify the source record and sampling context 
+ 
+Research output - separate from measured findings 
+Prediction readiness: missing required information. Verified same-session urea collection timing, source,
+patient and units are required before a URR forecast can run. 
+Future output: Next-observed URR | Horizon: Immediate next observation within 14-62 days; +30 days is a display
+anchor 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: awaiting review | version 0 
+Clinical notes: None recorded. 
+ 
+Method and provenance 
+Rule/method: MEASURED_URR | GOVCARE-CLINICAL-RULES-2.0 | Verified same-session urea reduction ratio 
+Model: LK-RENAL-URR-1.0 | Version: 1.0.0 | Method: Longitudinal Research Model | Clinical validation: NOT_COMPLETED 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://www.kidney.org/kidney-topics/hemodialysis 
+ 
+Recorded result: 1.5 mg/dL | Observed creatinine change calculated 
+An observed dated change is available. No validated five-year laboratory forecast, AKI diagnosis or dialysis
+start date is inferred. 
+Explanation: Creatinine 1.5 to 1.5 mg/dL between 2026-10-22T07:16:02.949Z and 2026-10-
+23T01:16:03.706Z; elapsed 0.750008761574074 days; absolute change 0.0; percentage change 0.0%. This
+is not a probability or forecast. 
+Renal Function and Progression
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 7
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

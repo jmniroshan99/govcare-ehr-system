@@ -1,0 +1,17 @@
+
+SYNTHETIC TEST REPORT - NOT FOR CLINICAL USE
+GovCare AI-CDSS PDF Import Test
+Report ID: TEST-CKD-003
+Patient: TEST PATIENT
+Patient ID: TEST-PAT-001
+Report Date: 28/09/2026
+Laboratory: GovCare Synthetic Test Laboratory
+Test Result Unit Reference Range
+Creatinine, Serum 124 umol/L 53 - 106
+Estimated GFR 48 mL/min/1.73 m2 >= 60
+Urine ACR 55 mg/g < 30
+C-Reactive Protein 8.2 mg/L < 5
+ALT 31 U/L 7 - 56
+Expected test: recognize creatinine/eGFR/ACR; show creatinine normalization for review if supported; preserve
+CRP and ALT as unrecognized/unsupported rather than inventing CKD mappings.
+This document contains synthetic values solely for software testing. It must not be used for diagnosis, treatment, or patient care.

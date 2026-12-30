@@ -1,0 +1,59 @@
+Model: Unavailable | null | Method: Clinical Rule | Clinical validation: NOT_COMPLETED 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+ 
+Cardiovascular event risk not estimated; risk-factor review available. 
+Explanation: The dashboard presents actual blood pressure, potassium, creatinine and age when available,
+with their source dates. 
+Explanation: Missing diabetes status remains unknown. A low recorded potassium or creatinine does not
+establish low cardiovascular risk. 
+ 
+Recorded evidence 
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained.
+Cardiovascular Surveillance
+Measurement / value Collection time (UTC) Source and identifier
+Systolic Blood Pressure
+138 mmHg
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 767ecf72-d752-4e6b-a2ba-00
+5867e67b0c
+sourceVerified: false
+Diastolic Blood Pressure
+86 mmHg
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 14374cab-c9d3-45a4-8e86-4
+4ea86cefa9e
+sourceVerified: false
+Serum Potassium
+2 mmol/L
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 74155217-431f-433f-80fe-77
+dc1e8906e6
+sourceVerified: false
+Serum Creatinine
+1.5 mg/dL
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 00597d9a-4382-4871-80ef-00
+fe20fcd212
+sourceVerified: false
+Age
+46 years
+Not recorded / unverified ckd assessment
+a618f2f2-a428-4a46-bffd-c40170d7e714
+entrySource: CALCULATED
+qualityFlags [1]: MISSING_CLINICAL_DATE
+observationId: 4bf69cbf-b5b7-4b63-b33a-d1
+27e4a9937e
+sourceVerified: false
+Original: 46.0
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 12
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

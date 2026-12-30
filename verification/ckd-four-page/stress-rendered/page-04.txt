@@ -1,0 +1,37 @@
+CLINICIAN REVIEW AND FOLLOW-UP
+GovCare EHR | LONG_RAW_IDENTIFIER_BEGIN_abcdef012... | 28 Oct 2026 10:09 UTC
+Saved clinician decisions. Notes and revised interpretations below are excerpts; full saved records are
+attached.
+Clinical area Saved decision / review excerpt
+Hemoglobin Decision: modify
+Revised interpretation: Continue documented clinical follow-up
+Reason: Use verified source dates for follow-up | Notes: LONG_NOTE_BEGIN Syn...
+Potassium Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Dialysis adequacy Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Renal function Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Acute creatinine Decision: awaiting review
+review Reason: None recorded
+Notes: None recorded.
+Kidney / dialysis Decision: awaiting review
+status Reason: None recorded
+Notes: None recorded.
+Cardiovascular Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Five-year outlook Decision: awaiting review
+Revised interpretation: Use scheduled review milestones
+Reason: Synthetic saved outlook plan | Notes: LONG_NOTE_BEGIN Synthetic sa...
+Follow-up actions (saved)
+1. SYNTHETIC_FOLLOW_UP_0 Retain the complete saved recommendation in the source. Retain the compl...
+2. SYNTHETIC_FOLLOW_UP_1 Retain the complete saved recommendation in the source. Retain the compl...
+3. SYNTHETIC_FOLLOW_UP_2 Retain the complete saved recommendation in the source. Retain the compl...
+Brief references
+KDIGO - anemia in CKD | www.sps.nhs.uk | www.ukkidney.org - FINAL VERSION UKKA CLINICAL PRACTICE
+GUIDELINE MANAGEMENT OF HYP...
+GovCare EHR | Clinical summary | Page 4 of 4

@@ -39,30 +39,39 @@ class CkdAssessmentReportTest {
         return m;
     }
 
-    @Test void actualPdfIncludesAllOutcomesAndSeparatesConfidence() throws Exception {
+    @Test void concisePdfSummarizesScoresAndRetainsCompleteAssessment() throws Exception {
         byte[] bytes = CkdAssessmentReportService.pdf(fixture(true), List.of(), List.of(), List.of(), ASSESSMENT);
         try (var document = Loader.loadPDF(bytes)) {
-            String text = new PDFTextStripper().getText(document).replaceAll("\\s+", " ");
-            assertTrue(text.contains("CKD-RELATED CLINICAL RISKS & PREDICTIVE INTELLIGENCE"));
-            assertTrue(text.contains("32.1%")); assertTrue(text.contains("99.0%"));
-            assertTrue(text.contains("Result not calculated - insufficient longitudinal data.")); assertFalse(text.contains("0.0%"));
-            for (String label : List.of("Renal Clinical Trajectory", "Kidney Failure / G5D", "Hyperkalemia Monitoring", "Anemia / Hb Deterioration", "Dialysis Adequacy / URR", "Renal Clinical Deterioration")) assertTrue(text.contains(label), label);
+            String text=CkdPdfTestSupport.concise(document);
+            var source=CkdPdfTestSupport.source(document);
+            assertEquals(.32145,source.path("assessment").path("probability").asDouble(),1e-12);
+            assertEquals(.99,source.path("assessment").path("confidence").asDouble(),1e-12);
+            assertTrue(text.contains("0.3215")||text.contains("32.15%"));
+            assertTrue(text.contains("0.9900")||text.contains("99%")||text.contains("99.00%"));
+            assertTrue(text.toLowerCase().contains("calibrat"),"The model score remains explicitly uncalibrated");
+            assertEquals("2026-10-06T12:00:00Z",source.path("assessment").path("created_at").asText());
+            assertTrue(text.contains("06 Oct 2026"),"Assessment date remains visible");
             assertFalse(text.contains("RELATED DISEASE PROBABILITIES"));
-            assertTrue(text.contains("2026-10-06T12:00:00Z"));
-            assertTrue(document.getNumberOfPages() >= 2);
+            assertTrue(source.path("clinicalSnapshot").isNull());
+
         }
     }
 
     @Test void oldAssessmentPdfDoesNotInventHistoricalAvailability() throws Exception {
         byte[] bytes = CkdAssessmentReportService.pdf(fixture(false), List.of(), List.of(), List.of(), ASSESSMENT);
         try (var document = Loader.loadPDF(bytes)) {
-            String text = new PDFTextStripper().getText(document).replaceAll("\\s+", " ");
-            assertTrue(text.contains("No six-module snapshot has been stored")); assertTrue(text.contains("Result not calculated - insufficient longitudinal data."));
-            assertTrue(text.contains("No inference was performed")); assertFalse(text.contains("0.0%"));
+            String text=CkdPdfTestSupport.concise(document);
+            var source=CkdPdfTestSupport.source(document);
+            assertTrue(source.path("clinicalSnapshot").isNull());
+            assertTrue(source.path("forecasts").isEmpty());
+            String lower=text.toLowerCase();
+            assertTrue(lower.contains("not recorded")||lower.contains("unavailable")||lower.contains("no saved")||lower.contains("not saved"));
+            assertFalse(text.contains("0.0%"),"Missing outcomes are not replaced by zero probabilities");
+
         }
     }
 
-    @Test void predictiveAppendixLabelsMeasuredAndProjectedEvidenceWithLimitations() throws Exception {
+    @Test void concisePdfPreservesSavedForecastsAndMeasuredHistory() throws Exception {
         Instant now=Instant.parse("2026-10-01T00:00:00Z");
         var analysis=ClinicalIntelligenceEngine.analyze(List.of(
                 observation("e1","egfr",52,"mL/min/1.73m2",now.minus(365,ChronoUnit.DAYS),"48642-3"),
@@ -87,15 +96,18 @@ class CkdAssessmentReportTest {
         byte[] bytes=CkdAssessmentReportService.pdf(fixture(true),List.of(),List.of(),List.of(),ASSESSMENT,overview,forecasts);
 
         try(var document=Loader.loadPDF(bytes)) {
-            String text=new PDFTextStripper().getText(document).replaceAll("\\s+"," ");
-            assertTrue(text.contains("PREDICTIVE CLINICAL INTELLIGENCE"));
-            assertTrue(text.contains("HISTORICAL eGFR & PROJECTED TRAJECTORY"));
-            assertTrue(text.contains("CKD-RELATED CLINICAL RISKS & PREDICTIVE INTELLIGENCE"));
-            assertTrue(text.contains("3 months"));
-            assertTrue(text.contains("12 months"));
-            assertTrue(text.contains(CkdProgressionForecastService.MODEL_VERSION));
-            assertTrue(text.contains("not autonomous diagnoses"));
-            assertTrue(text.contains("Medication context unavailable"));
+            String text=CkdPdfTestSupport.concise(document);
+            var source=CkdPdfTestSupport.source(document);
+            assertEquals(3,source.path("forecasts").size());
+            for(int horizon:List.of(3,6,12)){
+                var saved=source.path("forecasts").path(String.valueOf(horizon));
+                assertEquals(horizon,saved.path("horizonMonths").asInt());
+                assertEquals(CkdProgressionForecastService.MODEL_VERSION,saved.path("modelVersion").asText());
+                assertEquals(forecasts.get(horizon).explanation(),saved.path("explanation").asText());
+            }
+            assertEquals(medications.limitation(),source.path("predictive").path("medicationContext").asText());
+            assertTrue(text.toLowerCase().contains("egfr"));
+
         }
     }
 

@@ -1,0 +1,55 @@
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: 0 g/dL | relative change 0% 
+Observed dated pair: 10.5 to 10.5 g/dL | 22 Oct 2026, 19:16:03.525 UTC to 23 Oct 2026, 01:16:03.706 UTC 
+Elapsed: 0.25 days 
+Value change only; not event probability, treatment effect or recovery. 
+ 
+Input coverage and supporting investigations 
+Coverage: 1 of 1 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Hemoglobin: recorded; requirement satisfied. 10.50 g/dL; source date recorded 
+Supporting investigations not linked: ferritin, tsat, reticulocytes, pcv, rbc. Source review required. 
+ 
+Research output - separate from measured findings 
+Prediction readiness: missing required information. Extreme measured potassium requires source
+reconciliation and prompt clinician review; research inference is blocked. 
+Future output: Next-observed hemoglobin | Horizon: Immediate next observation within 14-62 days; +30 days is a
+display anchor 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: modify | version 3 
+Review reason: Long synthetic review reason 
+Clinical notes: LONG_NOTE_BEGIN Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+review context retained verbatim across page boundaries. Synthetic clinical review context retained
+verbatim across page boundaries. Synthetic clinical review context retained verbatim across page
+boundaries. Synthetic clinical review context retained verbatim across page boundaries. Synthetic clinical
+Measurement / value Collection time (UTC) Source and identifier
+Synthetic stress Hb 74
+11.24 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+PDFSTRESSROW074
+Long source identifier
+10.5 g/dL
+23 Oct 2026, 01:16:03.706 UTC synthetic pdf test
+LONG_IDENTIFIER_BEGINabcdef0123456789
+abcdef0123456789abcdef0123456789abcde
+f0123456789abcdef0123456789abcdef0123
+456789abcdef0123456789abcdef01234567
+89abcdef0123456789abcdef0123456789abc
+def0123456789abcdef0123456789abcdef01
+23456789abcdef0123456789abcdef012345
+6789abcdef0123456789abcdef0123456789
+abcdef0123456789abcdef0123456789abcde
+f0123456789abcdef0123456789abcdef0123
+456789abcdef0123456789abcdef01234567
+89abcdef0123456789abcdef0123456789abc
+def0123456789abcdef0123456789LONG_ID
+ENTIFIER_END
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 8
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

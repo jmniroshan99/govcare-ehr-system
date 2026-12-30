@@ -1,0 +1,11 @@
+ 
+A single eGFR result does not independently establish chronic kidney disease or chronicity. N18.6 (ESRD) is not inferred
+from eGFR alone.
+ 
+  
+RENAL & ASSOCIATED FINDINGS 
+Confirmation Clinician confirmation required
+○ G1 ○ G2 ○ G3a ○ G3b ○ G4 ○ G5
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 2
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

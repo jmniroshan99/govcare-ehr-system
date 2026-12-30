@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "scope": "Real Chromium UI, Spring APIs, PostgreSQL; isolated synthetic QA patients; no response mocks",
+  "checks": [
+    "Actual browser uploads retain three sources including mismatched synthetic identity and scanned PDF; no observations created automatically",
+    "Review corrects extracted Hb; missing dates block Save; selected collection date and explicit confirmation enable Save; tablet/mobile layouts have no page overflow",
+    "Explicit browser confirmation saves five real observations and applies verified Hb to CKD form; incomplete model inputs keep Run disabled",
+    "Accepted scan supports blank manual measurement entry without invented units, dates, observations or predictions",
+    "Unmarked strict identity control cannot associate or verify a mismatched PDF"
+  ],
+  "runtimeErrors": [],
+  "clinicalCountsBefore": {
+    "reports": 18,
+    "documents": 19,
+    "observations": 70,
+    "fhirObservations": 29,
+    "documentReferences": 19,
+    "provenance": 53,
+    "predictions": 6
+  },
+  "clinicalCountsAfter": {
+    "reports": 18,
+    "documents": 19,
+    "observations": 75,
+    "fhirObservations": 34,
+    "documentReferences": 19,
+    "provenance": 58,
+    "predictions": 6
+  }
+}

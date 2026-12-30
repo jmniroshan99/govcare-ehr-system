@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "checks": [
+    "General document upload accepts actual PDF with generic MIME and unusual filename; clinical ingest reuses the existing authorized patient attachment",
+    "Upload creates no observations or predictions",
+    "Maximum-length review note retains full provenance without overflowing existing clinical note limits"
+  ]
+}

@@ -1,0 +1,33 @@
+0.9
+1.2
+1.6
+1.9
+2026-10-19 2026-10-21
+53.5
+53.8
+54.2
+54.5
+2026-10-19 2026-10-21
+4.1
+4.4
+4.8
+5.1
+2026-10-19 2026-10-21
+creatinine - SERUM | latest verified: 1.4 mg/dL 
+Collection dates: 2026-10-20 UTC | 1 recorded observations | Y-axis: mg/dL 
+Single measured point. No measured trend established. 
+eGFR - SERUM | latest verified: 54 mL/min/1.73m² 
+Collection dates: 2026-10-20 UTC | 1 recorded observations | Y-axis: mL/min/1.73m² 
+Single measured point. No measured trend established. 
+potassium - SERUM | latest verified: 4.6 mmol/L 
+Collection dates: 2026-10-20 UTC | 1 recorded observations | Y-axis: mmol/L 
+Single measured point. No measured trend established.
+Recorded value Collection time (UTC) Evidence source
+1.4 mg/dL 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+Recorded value Collection time (UTC) Evidence source
+54 mL/min/1.73m² 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 13
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

@@ -1,0 +1,39 @@
+4.1
+4.4
+4.8
+5.1
+2026-10-19 2026-10-21
+25.5
+25.8
+26.2
+26.5
+2026-10-19 2026-10-21
+potassium - SERUM | latest verified: 4.6 mmol/L 
+Collection dates: 2026-10-20 UTC | 1 recorded observations | Y-axis: mmol/L 
+Single measured point. No measured trend established. 
+urr: graph unavailable - no verified dated measurements. Add two comparable collection dates with supported units; one
+valid result can be shown as a point. 
+BUN - SERUM | latest verified: 26 mg/dL 
+Collection dates: 2026-10-20 UTC | 1 recorded observations | Y-axis: mg/dL 
+Single measured point. No measured trend established. 
+ 
+Recorded value Collection time (UTC) Evidence source
+4.6 mmol/L 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+Recorded value Collection time (UTC) Evidence source
+26 mg/dL 20 Oct 2026, 03:00:00 UTC CKD ASSESSMENT
+a618f2f2-a428-4a46-bffd-c40170d7e714
+Clinical Data Sources - excluded values
+Source record Excluded measurements Reason
+CKD ASSESSMENT
+5a1b2376-2076-4059-b51f-bd
+8565d3d677
+23 Oct 2026, 01:16:03.706
+UTC
+creatinine, eGFR, acr, potassium,
+Hemoglobin, BUN
+SOURCE NOT VERIFIED
+CLINICIAN ENTERED potassium DUPLICATE SOURCE RESULT
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 15
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

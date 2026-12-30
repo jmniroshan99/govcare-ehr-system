@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "scope": "Exact three production clinical/laboratory/FHIR SQL statements executed read-only against native PostgreSQL. Counts only; no patient identifiers or clinical values exported.",
+  "nativeQueries": [
+    {
+      "query": 1,
+      "returnedRows": 47
+    },
+    {
+      "query": 2,
+      "returnedRows": 0
+    },
+    {
+      "query": 3,
+      "returnedRows": 11
+    }
+  ]
+}

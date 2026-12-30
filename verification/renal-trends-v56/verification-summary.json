@@ -1,0 +1,50 @@
+{
+  "implementation": "implemented",
+  "typescript": "passed",
+  "production_vite_build": "passed",
+  "spring": {
+    "tests": 299,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 5,
+    "passed": 294,
+    "scope": "Full Maven suite with subsequent focused timeline and chemistry checks; existing skipped tests remain skipped."
+  },
+  "node_contract_tests": {
+    "passed": 61,
+    "failed": 0
+  },
+  "ml_python312": {
+    "passed": 20,
+    "failed": 0
+  },
+  "ml_python314": "failed: native pandas access violation; Python 3.12 supported environment passes",
+  "native_postgres_source_queries": "passed",
+  "responsive_browser": {
+    "status": "passed",
+    "scope": "Production SriLankanRenalPanel and entry dialog; Java assembler fixtures at HTTP boundary. Operational synthetic test records are never used as patient results. Native authentication is checked separately.",
+    "widths": [
+      1366,
+      768,
+      375
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "runtimeErrors": [],
+    "checks": [
+      "1366px light: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+      "1366px dark: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+      "768px light: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+      "768px dark: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+      "375px light: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+      "375px dark: dated chart, selector, all ranges, source table, entry dialog, refresh, no page overflow",
+      "One point, compact zero state, exclusion reasons, patient switching and recoverable API failure"
+    ]
+  },
+  "pdf": "generated from verified assembler records, text asserted, both pages rendered and visually inspected",
+  "authenticated_native_api": "blocked: saved doctor credentials return HTTP 401",
+  "database_migrations_added": 0,
+  "ml_artifacts_changed": false
+}

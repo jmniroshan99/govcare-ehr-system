@@ -1,0 +1,28 @@
+{
+    "status":  "passed",
+    "pdfSha256":  "20a85ccc754dec218487406b0c279e8b2608cb923eaa434602de7fb00692c710",
+    "pages":  [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+              ],
+    "method":  "Original-resolution visual review of report pages; exact rendered-image equivalence verified for the final delivery",
+    "blockingFindings":  [
+
+                         ],
+    "checks":  [
+                   "No clipped content",
+                   "No body/footer overlap",
+                   "Headings and table captions accompanied by content",
+                   "Clinical observations and provenance remain distinct",
+                   "Repeated table headers",
+                   "Readable saved review and UTC timestamps"
+               ]
+}

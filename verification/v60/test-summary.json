@@ -1,0 +1,21 @@
+{
+  "release": "V60",
+  "backend": {
+    "tests": 341,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 5,
+    "passed": 336
+  },
+  "django_tests": 20,
+  "training_pipeline_tests": 10,
+  "node_tests": 23,
+  "browser_check_groups": 7,
+  "frontend_build": "passed",
+  "backend_package": "passed",
+  "database_migrations_unchanged": 49,
+  "native_postgresql_jdbc_tests": "5 skipped: govcare.ckd.persistence.jdbc not configured",
+  "windows_live_startup": "not exercised",
+  "clinical_validation": "NOT_COMPLETED",
+  "serving_probability_promotion": false
+}

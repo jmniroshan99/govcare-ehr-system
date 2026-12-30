@@ -1,0 +1,51 @@
+Value change only; not event probability, treatment effect or recovery. 
+ 
+Input coverage and supporting investigations 
+Coverage: 1 of 1 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Hemoglobin: recorded; requirement satisfied. 10.50 g/dL; source date recorded 
+Supporting investigations not linked: ferritin, tsat, reticulocytes, pcv, rbc. Source review required. 
+ 
+Research output - separate from measured findings 
+Prediction readiness: missing required information. Extreme measured potassium requires source
+reconciliation and prompt clinician review; research inference is blocked. 
+Future output: Next-observed hemoglobin | Horizon: Immediate next observation within 14-62 days; +30 days is a
+display anchor 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: awaiting review | version 0 
+Clinical notes: None recorded. 
+ 
+Method and provenance 
+Rule/method: ADULT_HEMOGLOBIN | GOVCARE-CLINICAL-RULES-2.0 | KDIGO 2026 adult hemoglobin reference
+comparison 
+Model: LK-RENAL-HB-1.0 | Version: 1.0.0 | Method: Persistence Baseline | Clinical validation: NOT_COMPLETED 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2026-Anemia-in-CKD-Guideline.pdf 
+ 
+Recorded potassium: 2 mmol/L | Severe low potassium 
+Severe low potassium: recorded potassium 2.0 mmol/L. Interpret the recorded collection time and sample
+context. Promptly verify the source/date and arrange clinical review under the institution's protocol;
+prediction unavailability does not remove this finding. 
+Explanation: Severe low potassium: recorded potassium 2.0 mmol/L. Interpret the recorded collection time
+and sample context. Promptly verify the source/date and arrange clinical review under the institution's
+protocol; prediction unavailability does not remove this finding. 
+Explanation: Use unrounded values: severe low <2.5; moderate low [2.5,3.0); mild low [3.0,3.5); no adopted
+low/high band [3.5,5.5); mild high [5.5,6.0); moderate high [6.0,6.5); severe high >=6.5 mmol/L. No
+treatment order or future probability. 
+ 
+Recorded evidence 
+Potassium Assessment
+Measurement / value Collection time (UTC) Source and identifier
+Serum Potassium
+2 mmol/L
+23 Oct 2026, 01:16:03.706 UTC ckd assessment
+5a1b2376-2076-4059-b51f-bd8565d3d677
+entrySource: MANUAL
+observationId: 74155217-431f-433f-80fe-77
+dc1e8906e6
+sourceVerified: false
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 5
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

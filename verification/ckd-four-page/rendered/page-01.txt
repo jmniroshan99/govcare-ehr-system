@@ -1,0 +1,22 @@
+CKD CLINICAL SUMMARY
+GovCare EHR | SYNTH-ENHANCE-2c5edc6b | 28 Oct 2026 10:09 UTC
+Patient SYNTHETIC SOFTWARE QA CKD ENHANCEMENT
+DOB / sex 1980-01-01 | male
+Assessment / facility 28 Oct 2026 10:09 UTC | SYNTHETIC SOFTWARE QA - PDF reuse; not a
+clinical facility
+CKD classification and key findings
+Classification: Stage 3a G category: G3a Suggested ICD: N18.31
+Recorded screening category: urgent review Screening score: 0.9999 | Selected-class score:
+0.9997 (uncalibrated)
+Clinical area Saved measured finding / review priority
+Hemoglobin 10.5 g/dL | Below adult hemoglobin reference threshold
+Potassium 2 mmol/L | Severe low potassium | Prompt source verification and review
+Dialysis adequacy URR not calculated
+Renal function 1.5 mg/dL | Observed creatinine change calculated
+Acute creatinine review Creatinine change calculated
+Kidney / dialysis status Kidney failure risk indicator calculated
+Cardiovascular Cardiovascular surveillance recommended
+Clinical findings require clinician review. A single eGFR does not establish chronicity or ESRD.
+Concise summary. Complete evidence, identifiers and unabridged notes are retained in the EHR and saved-c
+linical-snapshot.json attachment.
+GovCare EHR | Clinical summary | Page 1 of 4

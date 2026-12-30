@@ -1,0 +1,267 @@
+{
+  "status": "passed",
+  "method": "Exact SHA-256 equality of every rendered page PNG between reviewed final source and delivery source; PDF metadata differences excluded",
+  "totalRenderedPages": 47,
+  "allPageImagesIdentical": true,
+  "priorVisualSignoffsApply": true,
+  "groups": [
+    {
+      "case": "report",
+      "pageCount": 21,
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "4a469a5211548c96ee5d57ea6ceee20f7dbe5ca854d115e6fc228f598a672905",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 2,
+          "sha256": "1baf2b31c045437fed1c9cfe7d738a563377b70ccef07824a896dba7a37ff307",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 3,
+          "sha256": "6eab7118d1b3a5bf85e54a3ee3590eca3be524e5afd82e1c3549bd51aa58ead3",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 4,
+          "sha256": "df09ff7bd5ad7b2f777d1ebe88960c9908e3da764c86a4ec1624f2dc4c8abcf4",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 5,
+          "sha256": "a93ac9bc25f9dbd9aaf7a1d67f00a777e2eefc1fe91bdad1aeaefd2198f2bc07",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 6,
+          "sha256": "34d79dfa584198bb168739d2292bbf16ad0897a7a3dc6645c80e4381b765c916",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 7,
+          "sha256": "834ac591c1875b0fef673a0388a68aac85d014d30f655d1f6ae891f14ee47ad9",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 8,
+          "sha256": "ea952e2c584a090194ee34158e1e63acdfeed282b4550d6eeae6b0c0e3607ed7",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 9,
+          "sha256": "9a524a14051079fe5e621f4112302539a7692adf891ff9499d15bde9a6145d96",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 10,
+          "sha256": "22b3102f708b9125b26e68d39eb3e5979d6b5d3312ad9936d21f81d8e599ab83",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 11,
+          "sha256": "2592d66bb7e21fffbf271918626596e97099a05d0359915413d0d3a071398518",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 12,
+          "sha256": "5e8c4614ad0b2d549626eca618725c61c833066b282ca6d53b02dc9fa22f3dd0",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 13,
+          "sha256": "41703c8f21c59aeeb3789ba97a27c46cd80f8e9b53716cece1b8c5d42ffc5816",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 14,
+          "sha256": "92e581ec37d4c22d1365e92f3497defe7168be91e756e382941033397d06fcad",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 15,
+          "sha256": "4d2ab7237df0d34fcfe3e4352b578e499e78f5d7c94a4c7fa15dc8093df49390",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 16,
+          "sha256": "85f9291fa1ecf8a126d0717ca120daadfdb691c9e55daca1152223128ded904d",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 17,
+          "sha256": "c29986cd12caadc8b7767eda5f23c85305371bdedfa2481c000387f9e3d54a44",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 18,
+          "sha256": "0b475d2120087529b21ad0a512f6824ed1b8dc7b8cd16c92809d8263cf9fa221",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 19,
+          "sha256": "d46836e6f7733a48b643ac3dce0ca415c5e70430f4adc8402c235184b8b4f4bc",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 20,
+          "sha256": "bdf468e190badbf3e3e6b79cbfbb5356076c8ea81e5cff1eb043aed5b87d6c1d",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 21,
+          "sha256": "d86bbf9273b51a463041dec2cd405ab4556ba5b3bd8fccaa3b047f221dfb8317",
+          "identicalToPreviousVisualReview": true
+        }
+      ]
+    },
+    {
+      "case": "short",
+      "pageCount": 3,
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "006da793133facbf831b3964d18268ccd686f343edb7dbc8aa1e60d6e58beddf",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 2,
+          "sha256": "41a2c38e1afe9e16957ee640fbe8731677214bb04c616484aac8b9399dbf7b4c",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 3,
+          "sha256": "32d85611102a3fd6817a9a6a5054b00d33d95631143bef7960c61efd9fdec457",
+          "identicalToPreviousVisualReview": true
+        }
+      ]
+    },
+    {
+      "case": "long",
+      "pageCount": 23,
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "006da793133facbf831b3964d18268ccd686f343edb7dbc8aa1e60d6e58beddf",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 2,
+          "sha256": "c007cbc806daaeb7f9780947b7de062f627566f1a88ca615a9c2120de6b46f40",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 3,
+          "sha256": "4c9f4b1cf353f3fccedaede6085df1d412dbde180cd60234609a55b3fa46b644",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 4,
+          "sha256": "9c73ca9c0412929169990e9689ae2bbc2b0fef2cc4aba2b7ab3f5513c9076791",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 5,
+          "sha256": "85007b2b3b3d97b2dea24d1f784661fe98ee2f1cc6c08f9c0b5b4380dbd2a3f1",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 6,
+          "sha256": "ec29150ebdca008b615437215005aab0b15c413a1dae29708b98e09fc04ba4f8",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 7,
+          "sha256": "1eb5748d411084381525a771f24da39bb054847b518717a1781f406f5542bb8e",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 8,
+          "sha256": "183d10dfa6cc241b736d468ea1ddeddeab243ba64992dd53ca8af354082e2707",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 9,
+          "sha256": "bbb668f4aa98199b7cee93753d0c50e9ebaf3795ffe2f3c19034c4e72a891ea6",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 10,
+          "sha256": "11afa52ec83afc7e6ce2ed572bc1b26bdd47de716b2f5bb9eec12f0b7bf0ca29",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 11,
+          "sha256": "3a3b7ab11c19c903b2a81efdfaed59fc3ca070931fa9643b0713bd401b089cb4",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 12,
+          "sha256": "9c929151ef40a5887d9a0f0edd4c0a46b09527d4d277e45b7a781242b049d3d6",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 13,
+          "sha256": "0ff78bd649fd4cbacf6387065cbc2cfea0696b2d21b6609f324eb40110bd7216",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 14,
+          "sha256": "ab7ffa4d94a924b2c70878d5c8accce9379153c17e8f73560917c02c64819509",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 15,
+          "sha256": "7667aaf6d6c402d1fc3e5c96c60ca3f77519334f845703be89a4421be87a34ce",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 16,
+          "sha256": "63aa9229bb1bb42d68a0758060e395a68c1c1b3d3cb0abca90d741125560dbb1",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 17,
+          "sha256": "cf1e940caa5ce68ce40a1c22d5cabbf6dd4375cfdc08b37b2708348a94ac4686",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 18,
+          "sha256": "26948ed1669969a01d1741ddde806f672bf014f4673c9bf13148b78999d3d860",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 19,
+          "sha256": "31acda61a174684f81d30c7d23fce550709a7006a19a344597c8e6b136ca0bec",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 20,
+          "sha256": "8d4ecbb1743c90b3126e90e2ad6c4d87b6475ade3e6e1fdeb688a3a08c62ecf9",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 21,
+          "sha256": "dca5a75043f5de54a1e2875c212974db9121080286e7854fdcfa34b5ce4598f1",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 22,
+          "sha256": "a64ca93c09eb7c665987b711de7ebb32297a5e336f850cac271009760dfba672",
+          "identicalToPreviousVisualReview": true
+        },
+        {
+          "page": 23,
+          "sha256": "6b0c038d7fffed7492fb91d86ed44934fcbd67a8b092a300c38aa20579883342",
+          "identicalToPreviousVisualReview": true
+        }
+      ]
+    }
+  ],
+  "deliveryPdf": {
+    "path": "output/pdf/ckd-export-fixed/govcare-ckd-corrected-synthetic.pdf",
+    "bytes": 132439,
+    "sha256": "20a85ccc754dec218487406b0c279e8b2608cb923eaa434602de7fb00692c710"
+  }
+}

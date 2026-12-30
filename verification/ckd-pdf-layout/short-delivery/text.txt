@@ -1,0 +1,164 @@
+
+--- PAGE 1 ---
+GOVCARE EHR
+CKD AI CLINICAL DECISION SUPPORT REPORT
+Clinical decision support only - clinician review required
+  
+PATIENT & REPORT DETAILS 
+  
+CKD RISK SUMMARY 
+  
+CKD CLASSIFICATION & CLINICAL CODING 
+ 
+A single eGFR result does not independently establish chronic kidney disease or chronicity. N18.6 (ESRD) is not inferred
+from eGFR alone.
+ 
+  
+RENAL & ASSOCIATED FINDINGS
+Patient SYNTHETIC SOFTWARE FIXTURE -
+NOT A REAL PATIENT
+Patient number SYNTHETIC-PDF-LAYOUT-QA
+DOB 1987-01-01 Sex male
+Assessment ID a618f2f2-a428-4a46-bffd-c40170d
+7e714
+Assessment
+time (UTC)
+28 Oct 2026, 10:09:14.448692
+UTC
+Hospital Not recorded Department Not recorded
+Clinician /
+operator
+Not recorded Model Synthetic software verification
+only
+CKD screening model score
+0.3200
+(0-1; calibration unverified)
+Risk category
+LOW
+Selected-class model score
+0.6800
+(0-1; calibration unverified)
+Suggested CKD classification Unable to classify
+G category Not assigned
+Suggested ICD code Not assigned
+Clinical description Not assigned
+Terminology system Not assigned
+Basis Reviewed eGFR unavailable
+Coding status AI-assisted suggestion
+Confirmation Clinician confirmation required
+○ G1 ○ G2 ○ G3a ○ G3b ○ G4 ○ G5
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 1
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 2 ---
+No renal measurements were saved with this assessment.  
+CKD Related Clinical Intelligence Summary 
+Source evidence, monitoring status and next clinical actions
+No related-risk snapshot available. No values or risk results have been inferred. 
+ 
+ 
+Data completeness is not diagnostic certainty, forecast eligibility or disease probability. No inference is run during
+export.
+Anemia Monitoring
+Monitoring status: Data required
+Available evidence: coverage not established
+Missing information: dated clinical source evidence
+required. Open the patient workspace to review inputs.
+Clinician notes: No notes stored for this module
+snapshot.
+Hyperkalemia Risk Monitoring
+Monitoring status: Data required
+Available evidence: coverage not established
+Missing information: dated clinical source evidence
+required. Open the patient workspace to review inputs.
+Clinician notes: No notes stored for this module
+snapshot.
+Dialysis Effectiveness Monitoring
+Monitoring status: Data required
+URR: Not calculated
+Available evidence: coverage not established
+Missing information: dated clinical source evidence
+required. Open the patient workspace to review inputs.
+Clinician notes: No notes stored for this module
+snapshot.
+Renal Function Progression
+Monitoring status: Data required
+Available evidence: coverage not established
+Missing information: dated clinical source evidence
+required. Open the patient workspace to review inputs.
+Clinician notes: No notes stored for this module
+snapshot.
+CKD Cardiovascular Monitoring
+Monitoring status: Data required
+Risk not estimated
+Available evidence: coverage not established
+Missing information: dated clinical source evidence
+required. Open the patient workspace to review inputs.
+Clinician notes: Review / record findings in the existing
+patient clinical record.
+Why this result?
+Interpret recorded creatinine, eGFR, potassium and
+hemoglobin with their actual source dates. Arrows
+and trends require repeated dated observations.
+Missing values do not imply low risk.
+Clinical monitoring uses transparent existing
+measurement rules. Research forecasts remain
+separately gated. Detailed source evidence, model
+information, limitations and stored clinician reviews
+follow.
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 2
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+
+--- PAGE 3 ---
+CKD-RELATED CLINICAL RISKS & PREDICTIVE INTELLIGENCE 
+Sri Lankan Longitudinal Renal & Hemodialysis Data
+No six-module snapshot has been stored. Open the authorized renal workspace to capture current evidence. No
+inference was performed for this export.
+ 
+Clinical Decision Support / Research Use. Outputs require clinician interpretation. Research-model outputs
+are not independently validated diagnoses.
+  
+CLINICAL DATA USED FOR ASSESSMENT 
+No assessment inputs were saved with this assessment. 
+  
+KEY FACTORS IN THIS MODEL OUTPUT 
+Contribution direction describes this model's prediction, not whether a clinical value is healthy, safe or protective. 
+No model contribution factors were saved with this assessment. 
+  
+RECOMMENDED CLINICAL REVIEW 
+No recommendation was returned by the prediction service.
+  
+CLINICIAN REVIEW 
+ 
+This output does not diagnose disease or replace professional medical judgement. AI-assisted coding must be reviewed
+before a confirmed FHIR Condition is created.
+Renal Clinical Trajectory
+Result not calculated - insufficient longitudinal
+data.
+Kidney Failure / G5D
+Result not calculated - insufficient longitudinal
+data.
+Hyperkalemia Monitoring
+Result not calculated - insufficient longitudinal
+data.
+Anemia / Hb Deterioration
+Result not calculated - insufficient longitudinal
+data.
+Dialysis Adequacy / URR
+Result not calculated - insufficient longitudinal
+data.
+Renal Clinical Deterioration
+Result not calculated - insufficient longitudinal
+data.
+Suggested classification Not assigned
+Suggested code Not assigned
+Coding decision [ ] Confirm     [ ] Modify     [ ] Reject
+Final clinician-selected code ________________________________________
+Clinical notes ________________________________________
+________________________________________
+Reviewed by / date ________________________________________
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 3
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

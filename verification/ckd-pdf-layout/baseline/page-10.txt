@@ -1,0 +1,53 @@
+urr: graph unavailable - no verified dated measurements. Add two comparable collection dates with supported units; one valid result can be shown
+as a point.
+ 
+Clinical Data Sources - excluded values
+ 
+creatinine | CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 | SOURCE_NOT_VERIFIED
+ 
+egfr | CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 | SOURCE_NOT_VERIFIED
+ 
+acr | CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 | SOURCE_NOT_VERIFIED
+ 
+potassium | CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 | SOURCE_NOT_VERIFIED
+ 
+hemoglobin | CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 | SOURCE_NOT_VERIFIED
+ 
+bun | CKD_ASSESSMENT / 5a1b2376-2076-4059-b51f-bd8565d3d677 | SOURCE_NOT_VERIFIED
+ 
+potassium | CLINICIAN_ENTERED / 37db4a03-22f9-497a-8280-239d706117e7 | DUPLICATE_SOURCE_RESULT
+ 
+egfr | CLINICIAN_ENTERED / 3d438e61-430f-49fa-bd4c-32eb367a78f3 | DUPLICATE_SOURCE_RESULT
+ 
+acr | CLINICIAN_ENTERED / 8205b03d-f4f2-4d57-9762-d027de327995 | DUPLICATE_SOURCE_RESULT
+ 
+creatinine | CLINICIAN_ENTERED / 91b4bcd2-87e6-4c9a-8784-018a2889c349 | DUPLICATE_SOURCE_RESULT
+ 
+bun | CLINICIAN_ENTERED / b2872ee2-821a-44bf-8870-8a132fdbedeb | DUPLICATE_SOURCE_RESULT
+ 
+hemoglobin | CLINICIAN_ENTERED / dd5bb716-15d6-4b9f-a315-0a122fe6513d | DUPLICATE_SOURCE_RESULT
+ 
+creatinine | MANUAL / 00597d9a-4382-4871-80ef-00fe20fcd212 | SOURCE_NOT_VERIFIED
+ 
+hemoglobin | MANUAL / 3114710c-7b4e-46ec-8afc-267c4b5b7b5f | SOURCE_NOT_VERIFIED
+ 
+potassium - SERUM | latest verified: 4.6 mmol/L | 2026-10-20
+4.1
+4.4
+4.8
+5.1
+2026-10-19 2026-10-21
+Collection dates: 2026-10-20 | Y-axis: mmol/L
+Single measured point. No measured trend established.
+Source: CKD_ASSESSMENT / a618f2f2-a428-4a46-bffd-c40170d7e714
+bun - SERUM | latest verified: 26 mg/dL | 2026-10-20
+25.5
+25.8
+26.2
+26.5
+2026-10-19 2026-10-21
+Collection dates: 2026-10-20 | Y-axis: mg/dL
+Single measured point. No measured trend established.
+Source: CKD_ASSESSMENT / a618f2f2-a428-4a46-bffd-c40170d7e714
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 10
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

@@ -1,0 +1,86 @@
+{
+  "softwareStatus": "VERIFIED",
+  "clinicalValidation": "NOT_COMPLETED",
+  "datasetPermission": "UNVERIFIED",
+  "java": {
+    "discovered": 289,
+    "passed": 284,
+    "skipped": 5,
+    "failures": 0
+  },
+  "django": {
+    "passed": 20
+  },
+  "trainingProtocol": {
+    "passed": 12
+  },
+  "frontendContracts": {
+    "passed": 56
+  },
+  "productionBuild": "PASSED",
+  "browser": {
+    "status": "passed",
+    "checks": [
+      "1440px: severe undated potassium retained; exact coverage; unavailable trend; unpaired BP; no horizontal overflow",
+      "390px: severe undated potassium retained; exact coverage; unavailable trend; unpaired BP; no horizontal overflow",
+      "Report selects displayed immutable snapshot; clinician review preserves snapshot, module, version, request UUID and notes",
+      "Actual baseline explanation and inference failure preserve recorded measurements and abnormal finding",
+      "Dialysis entry sends explicit same-session identifier and ordered actual collection times"
+    ],
+    "errors": [],
+    "scope": "Actual React panel/forms with Java-generated synthetic saved contracts and captured API mutations; clinical validation incomplete"
+  },
+  "nativeIntegration": {
+    "database": "govcare_cdss_qa_0d3bfbb729",
+    "scope": "Synthetic software QA only; native PostgreSQL; existing database untouched",
+    "migrations": 47,
+    "checks": [
+      "Unauthenticated, nurse and cross-hospital requests denied",
+      "KFRE calculation, idempotency, PostgreSQL persistence/reload, review and milestone",
+      "Spring to dedicated-JWT Django inference and persisted Hb/URR/hyperkalemia responses; HD excluded from first-KRT outlook",
+      "V48 same-session metadata, measured URR, saved v4 contracts and idempotent append-only review",
+      "Native API screenshot regression: undated potassium 2.0 retained as severe low; inference withheld; selected saved snapshot exported as PDF",
+      "Native persisted FHIR: continuous forecasts in ClinicalImpression; research score extension only; no unsupported event probability"
+    ],
+    "status": "passed",
+    "five_year_risk": 0.30627437347101205,
+    "clinical_validation": "NOT_COMPLETED"
+  },
+  "runtime": {
+    "checkedAt": "2026-10-20T12:10:59.590481+00:00",
+    "scope": "Reloaded the verified existing workspace stack only; no environment values retained",
+    "previous": {
+      "launcher": 1748,
+      "api": 18420,
+      "frontend": 21028
+    },
+    "launcher": 20096,
+    "health": {
+      "frontend": 200,
+      "api": 200,
+      "ml": 200
+    },
+    "rulesVersion": "GOVCARE-CLINICAL-RULES-2.0",
+    "compiledRulesPresent": true,
+    "status": "passed",
+    "mlPython": "C:\\Users\\JM PC\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "verifiedPython312Selected": true,
+    "migrationV48Applied": true
+  },
+  "benchmark": {
+    "runId": "cdss-20261020-clinical-review",
+    "families": 8,
+    "evaluatedCandidates": 24,
+    "newIndependentTestSet": false,
+    "promotedCandidates": 0,
+    "learnedFiveYearStatus": "INSUFFICIENT_LONG_TERM_OUTCOME_DATA"
+  },
+  "pdf": {
+    "path": "output/pdf/govcare-clinical-intelligence-synthetic.pdf",
+    "pages": 7,
+    "allPagesRenderedAndVisuallyReviewed": true,
+    "bodyTextBounds": "PASSED",
+    "sha256": "9fe435c95a568911b9c31305476469d5601a44a040576281d31456ec6fd4d80b"
+  },
+  "sourceDataSha256": "683e3ce49330922c91581e3f49896c611af0bc2da52abf1f9faea9567aff3da9"
+}

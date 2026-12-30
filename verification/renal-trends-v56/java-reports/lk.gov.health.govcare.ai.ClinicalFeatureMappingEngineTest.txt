@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: lk.gov.health.govcare.ai.ClinicalFeatureMappingEngineTest
+-------------------------------------------------------------------------------
+Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in lk.gov.health.govcare.ai.ClinicalFeatureMappingEngineTest

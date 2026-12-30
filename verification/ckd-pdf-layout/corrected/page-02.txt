@@ -1,0 +1,37 @@
+RENAL & ASSOCIATED FINDINGS 
+Parameter Result Unit Source
+eGFR 54 mL/min/1.73m² EHR
+01_comprehensive_numeric_r
+eport.pdf
+Serum creatinine 1.4 mg/dL EHR
+01_comprehensive_numeric_r
+eport.pdf
+Urine albumin/creatinine ratio
+(ACR)
+42 mg/g EHR
+01_comprehensive_numeric_r
+eport.pdf
+Urine protein 30 mg/dL EHR
+01_comprehensive_numeric_r
+eport.pdf
+Systolic blood pressure 146 mmHg EHR
+01_comprehensive_numeric_r
+eport.pdf
+Diastolic blood pressure 92 mmHg EHR
+01_comprehensive_numeric_r
+eport.pdf
+HbA1c 7.2 % EHR
+01_comprehensive_numeric_r
+eport.pdf
+BMI 27.4 kg/m² EHR
+01_comprehensive_numeric_r
+eport.pdf
+Serum potassium 4.6 mmol/L EHR
+01_comprehensive_numeric_r
+eport.pdf
+Hemoglobin 12.8 g/dL EHR
+01_comprehensive_numeric_r
+eport.pdf
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 2
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

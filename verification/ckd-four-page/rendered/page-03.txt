@@ -1,0 +1,30 @@
+SAVED PREDICTIONS
+GovCare EHR | SYNTH-ENHANCE-2c5edc6b | 28 Oct 2026 10:09 UTC
+Previously saved forecasts and availability. Measured findings are presented separately on pages 1-2.
+Clinical area Saved output / availability Essential limitation
+Hemoglobin missing required information Extreme measured potassium requires
+source reconciliation and prompt clinician
+review; research inference is blocked.
+Potassium missing required information Extreme measured potassium requires
+source reconciliation and prompt clinician
+review; research inference is blocked.
+Dialysis adequacy missing required information Verified same-session urea collection timing,
+source, patient and units are required before
+a URR forecast can run.
+Renal function model unavailable No appropriate event prediction model is
+installed for this output.
+Acute creatinine model unavailable No appropriate event prediction model is
+review installed for this output.
+Kidney / dialysis model unavailable No appropriate event prediction model is
+status installed for this output.
+Cardiovascular model unavailable Cardiovascular event risk not estimated-risk-
+factor review available.
+Stored eGFR trajectory forecasts
+Horizon Origin eGFR Saved projection Availability
+3 months Not saved Not saved No saved forecast
+6 months Not saved Not saved No saved forecast
+12 months Not saved Not saved No saved forecast
+Saved outlook: two-year risk not estimated | five-year risk not estimated.
+Research forecasts and uncalibrated scores are not diagnoses or patient event probabilities. Full model
+versions, uncertainty and provenance are attached.
+GovCare EHR | Clinical summary | Page 3 of 4

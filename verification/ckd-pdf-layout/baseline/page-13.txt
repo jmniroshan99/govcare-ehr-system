@@ -1,0 +1,70 @@
+- INSUFFICIENT LONGITUDINAL HISTORY: At least two dated eGFR measurements spanning 90 days are required for projection.
+- MEDICATION RECONCILIATION REQUIRED: No recent active prescription record was found. Medication use and nephrotoxic exposure are
+unknown; reconcile with the patient.
+Medication context: No recent active prescription record was found. Medication use and nephrotoxic exposure are unknown; reconcile with the
+patient.
+  
+CLINICIAN-CONTROLLED RECOMMENDATIONS 
+- Review recent acute renal-function change | AWAITING REVIEW | Review current renal function, acute illness and volume status before
+interpreting CKD trajectories.
+- Review change in kidney function | AWAITING REVIEW | Evaluate the change with the patient's clinical context; do not infer a future probability
+from this trend.
+- Confirm chronicity before CKD labeling | AWAITING REVIEW | Review prior results and other evidence of chronicity with the clinician.
+ 
+Method: TREND PROJECTION · Model: trend-linear-2.0 · Validation: STATISTICAL_PROJECTION_NOT_CLINICALLY_VALIDATED · Local
+validation: NOT_APPLICABLE
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+  
+CLINICAL DATA USED FOR ASSESSMENT 
+Parameter Result Unit Source Coding
+Urine albumin/creatinine ratio (ACR) 42 mg/g EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Age 46 - CALCULATED -
+BMI 27.4 kg/m² EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Blood urea nitrogen (BUN) 26 mg/dL EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Diastolic blood pressure 92 mmHg EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Edema 1 - MANUAL -
+Family history of kidney disease 1 - MANUAL -
+Fasting blood sugar 126 mg/dL EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+eGFR 54 mL/min/1.73m² EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+HbA1c 7.2 % EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Hemoglobin 12.8 g/dL EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+NSAID use 1 - MANUAL -
+Previous acute kidney injury 1 - MANUAL -
+Urine protein 30 mg/dL EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Serum creatinine 1.4 mg/dL EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Serum potassium 4.6 mmol/L EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 13
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

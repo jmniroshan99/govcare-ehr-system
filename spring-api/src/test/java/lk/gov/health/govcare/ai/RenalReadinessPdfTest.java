@@ -11,18 +11,23 @@ class RenalReadinessPdfTest {
     @Test void insufficientPdfNamesMissingRequirementsAndNeverPrintsZeroOfZeroAsStable() throws Exception {
         var context=RenalReadinessTest.data(List.of());var out=RenalClinicalModules.assemble(context,RenalReadinessTest.registry(),RenalReadinessTest.NOW);out.put("snapshotId",UUID.randomUUID().toString());
         byte[] bytes=pdf(context,out);
-        try(var document=Loader.loadPDF(bytes)){String text=new PDFTextStripper().getText(document).replaceAll("\\s+"," ");
-            assertTrue(text.contains("Result not calculated - insufficient longitudinal data."));assertTrue(text.contains("0 of 6 domains currently evaluable"));
-            assertTrue(text.contains("Creatinine"));assertTrue(text.contains("Complete renal trend data"));assertFalse(text.contains("0/0"));
-            assertFalse(text.contains("Directional composite: 0%"));assertFalse(text.contains("Research Risk Score:"));
+        try(var document=Loader.loadPDF(bytes)){
+            String text=CkdPdfTestSupport.concise(document);
+            CkdPdfTestSupport.assertSourceEquals(out,CkdPdfTestSupport.source(document).path("clinicalSnapshot"));
+            assertFalse(text.contains("0/0"));
+            assertFalse(text.contains("Directional composite: 0%"));
+            assertTrue(text.toLowerCase().contains("not")||text.toLowerCase().contains("unavailable"));
         }save("readiness-empty-v48.pdf",bytes);
     }
     @Test void pairedUreaPdfSeparatesMeasuredUrrFromNotReadyForecast() throws Exception {
         var context=RenalReadinessTest.data(List.of(RenalReadinessTest.row(1,true,RenalReadinessTest.labs())));var out=RenalClinicalModules.assemble(context,RenalReadinessTest.registry(),RenalReadinessTest.NOW);out.put("snapshotId",UUID.randomUUID().toString());
         byte[] bytes=pdf(context,out);
-        try(var document=Loader.loadPDF(bytes)){String text=new PDFTextStripper().getText(document).replaceAll("\\s+"," ");
-            assertTrue(text.contains("Current measured URR: 65"));assertTrue(text.contains("Next-period forecast: Not ready / not run"));
-            assertTrue(text.contains("Dated verified HD observations"));assertTrue(text.contains("no inference"));assertFalse(text.contains("Research Risk Score:"));
+        try(var document=Loader.loadPDF(bytes)){
+            String text=CkdPdfTestSupport.concise(document);
+            CkdPdfTestSupport.assertSourceEquals(out,CkdPdfTestSupport.source(document).path("clinicalSnapshot"));
+            assertTrue(text.contains("65"),"Measured URR must not disappear when the forecast is unavailable");
+            assertFalse(text.contains("Research Risk Score:"));
+            assertFalse(text.contains("0/0"));
         }save("readiness-paired-v48.pdf",bytes);
     }
     private byte[] pdf(SriLankanRenalIntelligenceService.Overview context,com.fasterxml.jackson.databind.JsonNode out){

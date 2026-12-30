@@ -1,0 +1,18 @@
+
+SYNTHETIC TEST REPORT - NOT FOR CLINICAL USE
+GovCare AI-CDSS PDF Import Test
+Report ID: TEST-CKD-001
+Patient: TEST PATIENT
+Patient ID: TEST-PAT-001
+Report Date: 28/09/2026
+Laboratory: GovCare Synthetic Test Laboratory
+Test Result Unit Reference Range
+Serum Creatinine 1.40 mg/dL 0.60 - 1.30
+eGFR 54 mL/min/1.73 m2 >= 60
+Urine Albumin/Creatinine Ratio (ACR) 42 mg/g < 30
+HbA1c 7.2 % 4.0 - 5.6
+Systolic Blood Pressure 146 mmHg 90 - 120
+Diastolic Blood Pressure 92 mmHg 60 - 80
+BMI 27.4 kg/m2 18.5 - 24.9
+Expected test: the importer should detect and auto-fill all supported CKD fields.
+This document contains synthetic values solely for software testing. It must not be used for diagnosis, treatment, or patient care.

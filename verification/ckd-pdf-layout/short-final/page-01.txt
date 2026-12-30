@@ -1,0 +1,50 @@
+GOVCARE EHR
+CKD AI CLINICAL DECISION SUPPORT REPORT
+Clinical decision support only - clinician review required
+  
+PATIENT & REPORT DETAILS 
+  
+CKD RISK SUMMARY 
+  
+CKD CLASSIFICATION & CLINICAL CODING 
+ 
+A single eGFR result does not independently establish chronic kidney disease or chronicity. N18.6 (ESRD) is not inferred
+from eGFR alone.
+ 
+  
+RENAL & ASSOCIATED FINDINGS 
+Patient SYNTHETIC SOFTWARE FIXTURE -
+NOT A REAL PATIENT
+Patient number SYNTHETIC-PDF-LAYOUT-QA
+DOB 1987-01-01 Sex male
+Assessment ID a618f2f2-a428-4a46-bffd-c40170d
+7e714
+Assessment
+time (UTC)
+28 Oct 2026, 10:09:14.448692
+UTC
+Hospital Not recorded Department Not recorded
+Clinician /
+operator
+Not recorded Model Synthetic software verification
+only
+CKD screening model score
+0.3200
+(0-1; calibration unverified)
+Risk category
+LOW
+Selected-class model score
+0.6800
+(0-1; calibration unverified)
+Suggested CKD classification Unable to classify
+G category Not assigned
+Suggested ICD code Not assigned
+Clinical description Not assigned
+Terminology system Not assigned
+Basis Reviewed eGFR unavailable
+Coding status AI-assisted suggestion
+Confirmation Clinician confirmation required
+○ G1 ○ G2 ○ G3a ○ G3b ○ G4 ○ G5
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 1
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

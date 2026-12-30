@@ -1,0 +1,8 @@
+FIVE-YEAR CKD OUTLOOK
+Future risk, current evidence, and clinical planning
+RESEARCH PREVIEW | Local clinical validation: NOT COMPLETED
+No long-term outlook assessment has been stored. Open the authorized 5-Year CKD Outlook
+workspace to review eligibility and calculate an assessment. No new inference or risk calculation was
+performed for this export.
+GovCare EHR · CKD Clinical Decision Support · Patient: SYNTH-ENHANCE-2c5edc6b Assessment: a618f2f2-a428-4a46-bffd-c40170d7e714 · Page 15
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

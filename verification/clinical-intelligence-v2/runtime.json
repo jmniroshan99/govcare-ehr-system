@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-10-20T12:10:59.590481+00:00",
+  "scope": "Reloaded the verified existing workspace stack only; no environment values retained",
+  "previous": {
+    "launcher": 1748,
+    "api": 18420,
+    "frontend": 21028
+  },
+  "launcher": 20096,
+  "health": {
+    "frontend": 200,
+    "api": 200,
+    "ml": 200
+  },
+  "rulesVersion": "GOVCARE-CLINICAL-RULES-2.0",
+  "compiledRulesPresent": true,
+  "status": "passed",
+  "mlPython": "C:\\Users\\JM PC\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "verifiedPython312Selected": true,
+  "migrationV48Applied": true
+}

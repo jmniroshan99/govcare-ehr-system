@@ -1,0 +1,31 @@
+✔ unknown and absent monitoring evidence cannot become 100% complete or low risk (1.009834ms)
+✔ one reassuring Hb snapshot is monitoring, not a demonstrated stable trajectory (0.183097ms)
+✔ historical evidence and urgent review signals remain explicit (0.15038ms)
+✔ all measured trend charts require a dated pair and use chronological observations (0.213411ms)
+✔ readiness denominator follows the declared monitoring inputs rather than a risk score (0.211569ms)
+✔ CKD assessment save retains the real feature/source/date payload at its existing endpoint (80.736528ms)
+✔ Historical generic creatinine is sent through the existing verified-measurement API without HD relabeling (12.045443ms)
+✔ The schema-three feature mapping uses the existing six-module API path (13.928453ms)
+✔ re-reading the same content deduplicates candidates without mutating the source or form (1.241191ms)
+✔ different content with the same filename preserves competing candidates and does not select a winner (0.890699ms)
+✔ OCR failure, identity mismatch, invalid values and missing features never become candidates (0.286919ms)
+✔ saved source references and original values survive normalization without inventing a collection date (1.950184ms)
+✔ competing values from one PDF remain separate candidates requiring source selection (0.396258ms)
+✔ mismatched reports cannot contribute candidates through either response representation (0.189537ms)
+✔ only explicit server-designated test documents retain mismatched measurements for review (0.228063ms)
+✔ clinical overview uses the existing intelligence endpoint and forwards cancellation (80.383158ms)
+✔ six-module overview retains the predictive-intelligence endpoint (19.750762ms)
+✔ six-module clinician review posts the unchanged review payload to its dedicated route (16.955755ms)
+✔ clinical dialysis verification uses its patient-scoped endpoint without fabricated lab values (14.778309ms)
+✔ active assessment replaces the legacy disease probability panel with the authorized renal workspace (0.902797ms)
+✔ live six modules are sourced from the patient-scoped Spring contract (0.353966ms)
+✔ missing data and directional percentages are labelled without manufactured probabilities (0.227863ms)
+✔ research illustration is retained and six cards have desktop tablet mobile layouts (0.303212ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 438.585836

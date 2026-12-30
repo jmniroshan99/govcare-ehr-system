@@ -1,0 +1,62 @@
+15
+30
+45
+60
+90
+Authorized measured EHR history at report generation time. Only previously saved forecasts recorded by the assessment
+time are displayed. No forecast is calculated during export; saved projections are never laboratory observations. 
+ 
+ 
+Blue solid line/points: measured eGFR. Teal dashed line: projected eGFR. Teal vertical bars: approximate prediction
+interval when estimable. Horizontal guides: eGFR category boundaries.
+ 
+ 
+PREDICTIVE CLINICAL INTELLIGENCE - LONGITUDINAL REVIEW
+Recorded G / A
+category
+G3b / A2
+Latest eGFR
+42.0
+mL/min/1.73
+m2
+Latest creatinine
+1.5 mg/dL
+Data completeness
+100% · HIGH
+HISTORICAL eGFR & PROJECTED TRAJECTORY
+Measured date eGFR Source Evidence identifier
+2026-10-20T03:00:00Z 54.0
+mL/min/1.73m2
+CLINICIAN ENTERED 561a0ffa-bb7d-4d64-bd5e-d76f1912
+730f
+2026-10-23T01:16:03.706Z 42.0
+mL/min/1.73m2
+MANUAL 6126bfda-6a55-4eeb-9e0f-3d7bcdfe
+6fa3
+Horizon Origin
+eGFR
+Saved
+projecti
+on
+Projected
+range
+Trend Reliability Status / interval
+method
+3 months Unavailab
+le
+Unavailab
+le
+Not estimated Unavailable Unavailable No saved forecast
+6 months Unavailab
+le
+Unavailab
+le
+Not estimated Unavailable Unavailable No saved forecast
+12 months Unavailab
+le
+Unavailab
+le
+Not estimated Unavailable Unavailable No saved forecast
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 18
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

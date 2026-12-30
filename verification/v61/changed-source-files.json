@@ -1,0 +1,74 @@
+[
+  {
+    "path": "README.md",
+    "change": "modified"
+  },
+  {
+    "path": "package.json",
+    "change": "modified"
+  },
+  {
+    "path": "scripts/verify-clinical-results-v60.mjs",
+    "change": "modified"
+  },
+  {
+    "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/CkdAssessmentReportService.java",
+    "change": "modified"
+  },
+  {
+    "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/ClinicalIntelligencePdfSummary.java",
+    "change": "modified"
+  },
+  {
+    "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/ClinicalResultCalculations.java",
+    "change": "modified"
+  },
+  {
+    "path": "spring-api/src/test/java/lk/gov/health/govcare/ai/ClinicalResultCalculationsTest.java",
+    "change": "modified"
+  },
+  {
+    "path": "spring-api/src/test/java/lk/gov/health/govcare/ai/RenalSixModuleReportTest.java",
+    "change": "modified"
+  },
+  {
+    "path": "src/components/ai/ClinicalResultDetails.tsx",
+    "change": "modified"
+  },
+  {
+    "path": "src/components/ai/RenalClinicalModules.tsx",
+    "change": "modified"
+  },
+  {
+    "path": "src/components/ai/SriLankanRenalPanel.tsx",
+    "change": "modified"
+  },
+  {
+    "path": "src/services/renalIntelligenceService.ts",
+    "change": "modified"
+  },
+  {
+    "path": "V61_POTASSIUM_PERCENTAGE_UPDATE.md",
+    "change": "added"
+  },
+  {
+    "path": "scripts/package-clinical-results-v61.py",
+    "change": "added"
+  },
+  {
+    "path": "scripts/research-score-presentation.test.cjs",
+    "change": "added"
+  },
+  {
+    "path": "src/lib/researchScorePresentation.ts",
+    "change": "added"
+  },
+  {
+    "path": "spring-api/src/main/java/lk/gov/health/govcare/ai/ResearchScorePresentation.java",
+    "change": "added"
+  },
+  {
+    "path": "spring-api/src/test/java/lk/gov/health/govcare/ai/ResearchScorePresentationTest.java",
+    "change": "added"
+  }
+]

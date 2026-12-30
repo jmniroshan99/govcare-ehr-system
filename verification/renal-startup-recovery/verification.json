@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "services": [
+    {
+      "name": "frontend",
+      "url": "http://127.0.0.1:5300/",
+      "status": 200
+    },
+    {
+      "name": "spring",
+      "url": "http://127.0.0.1:4002/health",
+      "status": 200
+    },
+    {
+      "name": "renalML",
+      "url": "http://127.0.0.1:8001/health/",
+      "status": 200
+    }
+  ],
+  "pageTitle": "GovCare EHR System",
+  "passwordFieldVisible": true,
+  "runtimeErrors": [],
+  "scope": "Actual browser login screen and live service health; no account sign-in attempted.",
+  "launcherTests": {
+    "command": "node --test scripts/api-port.test.cjs scripts/renal-ml-env.test.cjs scripts/run-renal-stack.test.cjs scripts/run-full-stack.test.cjs scripts/renal-local-config.test.cjs",
+    "passed": 19,
+    "failed": 0
+  },
+  "fixes": [
+    "Windows batch launcher prefers .venv-cdss312, retains explicit interpreter override and legacy fallback.",
+    "Spring API port probe checks wildcard IPv6/default, IPv4 wildcard and explicit loopback to reject occupied ports on Windows."
+  ]
+}

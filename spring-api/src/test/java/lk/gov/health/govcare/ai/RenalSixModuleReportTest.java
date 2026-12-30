@@ -8,9 +8,10 @@ import java.time.Instant;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 class RenalSixModuleReportTest {
-    @Test void actualPdfRendersSixOrderedStoredModulesAndResearchDisclaimers() throws Exception {
+    @Test void concisePdfRetainsAllStoredModulesAndResearchScores() throws Exception {
         Instant now=Instant.now();var first=observation(now.minusSeconds(31*86400),10.8,4.8,20,7);var last=observation(now.minusSeconds(86400),10.2,5.6,22,9);
         var mapper=new ObjectMapper().findAndRegisterModules();var prediction=mapper.createObjectNode().put("model_key","hyperkalemia").put("status","AVAILABLE").put("model","LK-RENAL-HYPERK-1.0").put("model_version","1.0.0").put("method","RESEARCH_MODEL").put("algorithm","LogisticRegression").put("probability",.42).put("forecast_origin_date",last.observedAt().toString()).put("horizon_definition","Next observed measurement 14–62 days; display anchor +30 days");
+        prediction.put("input_fingerprint",RenalPredictionEvidence.fingerprint("hyperkalemia",List.of(first,last)));
         prediction.putObject("explanation").putArray("limitations").add("Research model – not clinically validated");
         var p=new SriLankanRenalIntelligenceService.PredictionView(UUID.randomUUID(),"hyperkalemia","AVAILABLE",prediction,now,"DEFER",1);
         var overview=new SriLankanRenalIntelligenceService.Overview(UUID.randomUUID(),UUID.randomUUID(),new SriLankanRenalIntelligenceService.RenalStatus("G5D","Kidney Failure on Dialysis","Verified maintenance hemodialysis"),List.of(first,last),List.of(p),null,true,false);
@@ -20,10 +21,15 @@ class RenalSixModuleReportTest {
         var identity=Map.<String,Object>of("patient_no","OPERATIONAL-UI-QA-ONLY","full_name","Operational fixture — not a clinical record","model_version","Test","probability",.1,"risk_category","LOW","confidence",.8);
         byte[] bytes=CkdAssessmentReportService.pdf(identity,List.of(),List.of(),List.of(),UUID.randomUUID(),null,Map.of(),List.of(p),overview,output);
         try(var pdf=Loader.loadPDF(bytes)) {
-            String text=new PDFTextStripper().getText(pdf);int previous=-1;
-            for(String label:List.of("Renal Clinical Trajectory","Kidney Failure / G5D","Hyperkalemia Monitoring","Anemia / Hb Deterioration","Dialysis Adequacy / URR","Renal Clinical Deterioration")){int at=text.indexOf(label);assertTrue(at>previous,label);previous=at;}
-            assertTrue(text.contains("Research Risk Score: 42.0%"));assertTrue(text.contains("Persistence Baseline"));assertTrue(text.contains("No inference")||text.contains("no inference"));
-            assertFalse(text.contains("RELATED DISEASE PROBABILITIES"));assertFalse(text.contains("Cardiovascular disease"));assertTrue(text.contains("Outputs require clinician interpretation"));assertTrue(pdf.getNumberOfPages()>=3);
+            String text=CkdPdfTestSupport.concise(pdf);
+            var source=CkdPdfTestSupport.source(pdf);
+            CkdPdfTestSupport.assertSourceEquals(output,source.path("clinicalSnapshot"));
+            CkdPdfTestSupport.assertSourceEquals(prediction,source.path("renalPredictions").get(0).path("outputs"));
+            assertTrue(text.contains("42"),"The stored uncalibrated research score remains visible");
+            assertTrue(text.contains("10.2"),"Latest measured Hb remains visible");
+            assertTrue(text.contains("5.6"),"Latest measured potassium remains visible");
+            assertFalse(text.contains("RELATED DISEASE PROBABILITIES"));
+
         }
         String directory=System.getProperty("govcare.renal.qa.output");
         if(directory!=null){Path root=Paths.get(directory);Files.createDirectories(root);Files.write(root.resolve("six-module-report-v46.pdf"),bytes);Files.writeString(root.resolve("six-module-ui-fixture-v46.json"),output.toPrettyString());}

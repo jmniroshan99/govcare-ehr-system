@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "scope": "Actual authenticated synthetic export; final source version",
+  "method": "Agent visual inspection of full-resolution rendered PNG pages11through21 plus PDFBox geometry checks",
+  "pdfPath": "output/pdf/ckd-export-fixed/govcare-ckd-corrected-synthetic.pdf",
+  "pdfSha256": "37f474b312fc5de5d908a4e1179506bac27ad55bfdc9428ce08a4a5395592a81",
+  "totalPages": 21,
+  "reviewedPages": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "blockingLayoutFindings": [],
+  "checks": {
+    "ordinaryTableRowsRemainWhole": true,
+    "repeatedTableHeaders": true,
+    "bodyClearOfFooter": true,
+    "noClippedText": true,
+    "noBlankPages": true,
+    "wrappedProvenance": true,
+    "clinicalReviewAndDisclaimerTogether": true,
+    "unavailableOutlookSharesFinalPage": true
+  },
+  "allPageSafetyInsetViolations": 0
+}

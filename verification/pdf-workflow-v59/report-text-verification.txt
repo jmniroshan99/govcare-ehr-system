@@ -1,0 +1,866 @@
+GOVCARE EHR
+CKD AI CLINICAL DECISION SUPPORT REPORT
+Clinical decision support only - clinician review required
+  
+PATIENT & REPORT DETAILS 
+  
+CKD RISK SUMMARY 
+  
+CKD CLASSIFICATION & CLINICAL CODING 
+ 
+A single eGFR result does not independently establish chronic kidney disease or chronicity. N18.6 (ESRD) is not inferred from eGFR alone.
+ 
+  
+RENAL & ASSOCIATED FINDINGS 
+Patient TEST PATIENT
+Patient number TEST-PAT-001
+DOB 1970-01-01
+Sex male
+Assessment ID 129197d8-770e-44d9-9624-514fdde62a2b
+Assessment time 2026-10-21 14:00:03.807027
+Hospital SYNTHETIC SOFTWARE QA — PDF reuse; not a clinical facility
+Department Software QA
+Clinician / operator SYNTHETIC SOFTWARE QA
+Model GOVCARE-CKD-LOGISTIC-1.0
+CKD screening model score
+0.9996 (0-1;
+calibration
+unverified)
+Risk category
+URGENT REVIEW
+Selected-class model score
+0.9992 (0-1;
+calibration
+unverified)
+Suggested CKD classification Stage 3a
+G category G3a
+Suggested ICD code N18.31
+Clinical description Chronic kidney disease, stage 3a
+Terminology system http://hl7.org/fhir/sid/icd-10-cm
+Basis Reviewed eGFR 54 mL/min/1.73m²; chronicity and diagnosis require clinician confirmation
+Coding status AI_ASSISTED_SUGGESTION
+Confirmation Clinician confirmation required
+○ G1 ○ G2 ● G3a ○ G3b ○ G4 ○ G5
+Parameter Result Unit Source
+eGFR 54 mL/min/1.73m² EHR
+01_comprehensive_numeric_report.pd
+f
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 1
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+Serum creatinine 1.4 mg/dL EHR
+01_comprehensive_numeric_report.pd
+f
+Urine albumin/creatinine ratio (ACR) 42 mg/g EHR
+01_comprehensive_numeric_report.pd
+f
+Urine protein 30 mg/dL EHR
+01_comprehensive_numeric_report.pd
+f
+Systolic blood pressure 146 mmHg EHR
+01_comprehensive_numeric_report.pd
+f
+Diastolic blood pressure 92 mmHg EHR
+01_comprehensive_numeric_report.pd
+f
+HbA1c 7.2 % EHR
+01_comprehensive_numeric_report.pd
+f
+BMI 27.4 kg/m² EHR
+01_comprehensive_numeric_report.pd
+f
+Serum potassium 4.6 mmol/L EHR
+01_comprehensive_numeric_report.pd
+f
+Hemoglobin 12.8 g/dL EHR
+01_comprehensive_numeric_report.pd
+f
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 2
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+CKD Related Clinical Intelligence Summary 
+Assessment-linked snapshot: 607f9fff-a593-4761-b823-e14ba81c972c 
+Evaluated: 2026-10-21T08:30:03.807027Z | Rules: GOVCARE-CLINICAL-RULES-2.0 
+Recorded measurements, severity, observed trends, research predictions and input coverage are separate outputs. 
+Hemoglobin Assessment
+Recorded hemoglobin; population context required
+Recorded hemoglobin: 13.8 g/dL
+Collection: Measurement date unverified; current relevance
+unknown
+Recorded-input coverage: 1 of 1 listed inputs recorded
+Evidence quality: source review required
+Hemoglobin: measurement date unverified
+Hemoglobin: excluded conflicting/invalid source; reconcile original
+evidence
+Hemoglobin: excluded conflicting/invalid source; reconcile original
+evidence
+Hemoglobin: excluded conflicting/invalid source; reconcile original
+evidence
+Hemoglobin: excluded conflicting/invalid source; reconcile original
+evidence
+Hemoglobin: excluded conflicting/invalid source; reconcile original
+evidence
+Hemoglobin: excluded conflicting/invalid source; reconcile original
+evidence
+Prediction readiness: missing required information
+Missing 4 required conditions: Dated verified HD observations,
+Supported observation interval, Current Hemoglobin, Current
+supported predictors. Exact counts and dates are listed below.
+Rule: ADULT_HEMOGLOBIN | GOVCARE-CLINICAL-RULES-2.0
+Review priority: source verification
+Potassium Assessment
+Not within adopted low/high potassium bands
+Recorded potassium: 4.5 mmol/L
+Collection: Measurement date unverified; current relevance
+unknown
+Recorded-input coverage: 1 of 1 listed inputs recorded
+Evidence quality: source review required
+Serum Potassium: measurement date unverified
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Prediction readiness: missing required information
+Missing 4 required conditions: Dated verified HD observations,
+Supported observation interval, Current Pre-HD Potassium,
+Current supported predictors. Exact counts and dates are listed
+below.
+Rule: POTASSIUM_SEVERITY | GOVCARE-CLINICAL-RULES-
+2.0
+Review priority: routine evidence review
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 3
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+CKD clinical intelligence summary - continued
+Dialysis Adequacy
+Measured URR available
+Measured URR: 65 %
+Collection: 2026-10-20T07:00:00Z
+Recorded-input coverage: 7 of 7 listed inputs recorded
+Evidence quality: dates units sources recorded
+Prediction readiness: missing required information
+Missing 3 required conditions: Dated verified HD observations,
+Supported observation interval, Current supported predictors.
+Exact counts and dates are listed below.
+Rule: MEASURED_URR | GOVCARE-CLINICAL-RULES-2.0
+Review priority: evidence review
+Renal Function and Progression
+Trend not established
+Trend not established
+Recorded-input coverage: 1 of 4 listed inputs recorded
+Evidence quality: source review required
+Serum Creatinine: measurement date unverified
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Missing or unverified requirements: Previous comparable
+creatinine; Creatinine collection time; Previous collection time
+Prediction readiness: model unavailable
+No appropriate event prediction model is installed for this output.
+Rule: CREATININE_CHANGE | GOVCARE-CLINICAL-RULES-2.0
+Review priority: evidence review
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 4
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+CKD clinical intelligence summary - continued
+Cardiovascular Surveillance
+Cardiovascular surveillance recommended
+Cardiovascular event risk not estimated - risk-factor
+review available.
+Recorded-input coverage: 4 of 5 listed inputs recorded
+Evidence quality: source review required
+Systolic Blood Pressure: measurement date unverified
+Diastolic Blood Pressure: measurement date unverified
+Serum Potassium: measurement date unverified
+Serum Creatinine: measurement date unverified
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Creatinine: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Serum Potassium: excluded conflicting/invalid source; reconcile
+original evidence
+Blood pressure components are not a verified paired reading;
+separate provenance retained
+Missing or unverified requirements: Clinical diabetes status
+Prediction readiness: model unavailable
+Cardiovascular event risk not estimated-risk-factor review
+Why this result?
+The saved rule, equation or model produced each finding.
+Full explanations, evidence identifiers, units, collection
+times and versions follow. An unavailable prediction never
+suppresses a relevant recorded abnormality.
+Coverage is not evidence quality or event risk. Measured
+URR and observed percentage change are not disease
+probabilities. No automatic treatment order is generated.
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 5
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+CKD clinical intelligence summary - continued
+available.
+Rule: CARDIOVASCULAR_SURVEILLANCE | GOVCARE-
+CLINICAL-RULES-2.0
+Review priority: evidence review
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 6
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+SAVED CLINICAL EVIDENCE AND REVIEW  
+Hemoglobin Assessment 
+Recorded Hb, observed change, a future Hb forecast and a future anemia-event probability are different outputs. No anemia-event
+model is installed. 
+Rule/method: ADULT_HEMOGLOBIN | GOVCARE-CLINICAL-RULES-2.0 | KDIGO 2026 adult hemoglobin reference comparison 
+Coverage: 1 of 1 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+Hemoglobin: recorded | requirement satisfied | 13.80 g/dL; undated snapshot only 
+Explanation: Verify adult age and the sex-specific pathway before applying the adult thresholds. Pediatric or pregnancy-specific applicability is not
+assumed. 
+Explanation: Ferritin and TSAT support iron evaluation; hemoglobin alone does not identify iron deficiency. Missing supporting investigations are
+not counted as recorded Hb inputs. 
+Hemoglobin: 13.8 g/dL | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c 
+Packed cell volume: 32 % | Collected: 2026-10-20T04:00:00Z | Source: CLINICIAN_ENTERED / 7e9303be-0d63-4e00-b129-a8e4a40f67bc 
+Red blood cell count: 3.9 10^12/L | Collected: 2026-10-20T04:00:00Z | Source: CLINICIAN_ENTERED / 25c2e154-753a-4fdc-a1a2-99c7c6ab0096 
+Hemoglobin: 10.8 g/dL | Collected: 2026-10-20T04:00:00Z | Source: CLINICIAN_ENTERED / 66325717-b958-43bd-b477-d3f4143c0479 
+Hemoglobin: 12.8 g/dL | Collected: 2026-10-20T10:00:00Z | Source: CKD_ASSESSMENT / 129197d8-770e-44d9-9624-514fdde62a2b 
+Evidence limitation: Hemoglobin: measurement date unverified 
+Evidence limitation: Hemoglobin: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Hemoglobin: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Hemoglobin: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Hemoglobin: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Hemoglobin: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Hemoglobin: excluded conflicting/invalid source; reconcile original evidence 
+Supporting investigation ferritin: not linked; source review required 
+Supporting investigation tsat: not linked; source review required 
+Supporting investigation reticulocytes: not linked; source review required 
+Supporting investigation pcv: 32 % 
+Supporting investigation rbc: 3.9 10^12/L 
+Observed dated pair: 10.8 to 12.8 g/dL | 2026-10-20T04:00:00Z to 2026-10-20T10:00:00Z | elapsed 0.25 days | absolute change 2 | percentage
+change 18.5185%. Dated history compared; undated assessment excluded 
+Future output: Next-observed hemoglobin | Horizon: Immediate next observation within 14-62 days; +30 days is a display anchor | Missing 4
+required conditions: Dated verified HD observations, Supported observation interval, Current Hemoglobin, Current supported predictors. Exact
+counts and dates are listed below. 
+Model: LK-RENAL-HB-1.0 | 1.0.0 | Method: Persistence Baseline | Clinical validation: NOT_COMPLETED 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2026-Anemia-in-CKD-Guideline.pdf 
+Source assessment snapshot: 607f9fff-a593-4761-b823-e14ba81c972c 
+ 
+Potassium Assessment 
+Not within adopted low/high potassium bands: recorded potassium 4.5 mmol/L. Measurement date unverified; current relevance is
+not established. 
+Rule/method: POTASSIUM_SEVERITY | GOVCARE-CLINICAL-RULES-2.0 | Recorded low/high potassium severity 
+Coverage: 1 of 1 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+Serum Potassium: recorded | requirement satisfied | 4.50 mmol/L; undated snapshot only 
+Explanation: Not within adopted low/high potassium bands: recorded potassium 4.5 mmol/L. Measurement date unverified; current relevance is not
+established. 
+Explanation: Use unrounded values: severe low <2.5; moderate low [2.5,3.0); mild low [3.0,3.5); no adopted low/high band [3.5,5.5); mild high
+[5.5,6.0); moderate high [6.0,6.5); severe high >=6.5 mmol/L. No treatment order or future probability. 
+Serum Potassium: 4.5 mmol/L | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c 
+Evidence limitation: Serum Potassium: measurement date unverified 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 7
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Future output: Next-observed pre-dialysis potassium >=5.5 mmol/L | Horizon: Immediate next observation within 14-62 days; +30 days is a display
+anchor | Missing 4 required conditions: Dated verified HD observations, Supported observation interval, Current Pre-HD Potassium, Current
+supported predictors. Exact counts and dates are listed below. 
+Model: LK-RENAL-HYPERK-1.0 | 1.0.0 | Method: Longitudinal Research Model | Clinical validation: NOT_COMPLETED 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://www.sps.nhs.uk/articles/hypokalaemia/ 
+Reference: https://www.ukkidney.org/sites/default/files/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-
+%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20191223.pdf 
+Source assessment snapshot: 607f9fff-a593-4761-b823-e14ba81c972c 
+ 
+Dialysis Adequacy 
+Measured same-session dialysis metric; this percentage is not a kidney-failure or dialysis-failure probability. 
+Rule/method: MEASURED_URR | GOVCARE-CLINICAL-RULES-2.0 | Verified same-session urea reduction ratio 
+Coverage: 7 of 7 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+Pre-dialysis urea: recorded | requirement satisfied | A positive pre-dialysis urea measurement is required 
+Post-dialysis urea: recorded | requirement satisfied | Post-dialysis urea must be nonnegative and no greater than pre-dialysis urea; reconcile the
+source 
+Same patient and dialysis session: recorded | requirement satisfied | Patient/session identifiers are missing or disagree 
+Pre-dialysis collection time: recorded | requirement satisfied | Actual ordered pre-/post-dialysis collection times are required 
+Post-dialysis collection time: recorded | requirement satisfied | Post-dialysis collection must follow pre-dialysis collection and not be in the future 
+Compatible urea units: recorded | requirement satisfied | Use urea mmol/L or urea mg/dL; unrelated BUN cannot substitute 
+Verified source record: recorded | requirement satisfied | Verify the source record and sampling context 
+Explanation: URR = 100 * (20.0 - 7.0) / 20.0 = 65.0%; same session QA-PDF-HD-20261020. Common URR reference >=65% for this recorded
+regimen; individual prescription may differ. 
+Pre-dialysis urea: 20 mmol/L | Collected: 2026-10-20T03:00:00Z | Source: VERIFIED_HD_SESSION / 3fcada1b-5010-42f5-a886-af3af63b3f0e 
+Post-dialysis urea: 7 mmol/L | Collected: 2026-10-20T07:00:00Z | Source: VERIFIED_HD_SESSION / 3fcada1b-5010-42f5-a886-af3af63b3f0e 
+Future output: Next-observed URR | Horizon: Immediate next observation within 14-62 days; +30 days is a display anchor | Missing 3 required
+conditions: Dated verified HD observations, Supported observation interval, Current supported predictors. Exact counts and dates are listed below. 
+Model: LK-RENAL-URR-1.0 | 1.0.0 | Method: Longitudinal Research Model | Clinical validation: NOT_COMPLETED 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://www.kidney.org/kidney-topics/hemodialysis 
+Source assessment snapshot: 607f9fff-a593-4761-b823-e14ba81c972c 
+ 
+Renal Function and Progression 
+Trend not established: at least two comparable measurements with distinct verified collection times are required. 
+Rule/method: CREATININE_CHANGE | GOVCARE-CLINICAL-RULES-2.0 | Comparable dated creatinine change 
+Coverage: 1 of 4 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+Serum Creatinine: recorded | requirement satisfied | 2.20 mg/dL; undated snapshot only 
+Previous comparable creatinine: missing | requires review | A comparable previous creatinine is required 
+Creatinine collection time: missing | requires review | Actual current collection time 
+Previous collection time: missing | requires review | A different actual previous collection time is required 
+Serum Creatinine: 2.2 mg/dL | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c 
+Evidence limitation: Serum Creatinine: measurement date unverified 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 8
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Future output: No supported event model | Horizon: Not applicable | No appropriate event prediction model is installed for this output. 
+Model: Unavailable |  | Method: Longitudinal Trend | Clinical validation: NOT_COMPLETED 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+Source assessment snapshot: 607f9fff-a593-4761-b823-e14ba81c972c 
+ 
+Acute Creatinine Review 
+Baseline creatinine required for AKI trend calculation 
+Rule/method: ACUTE_CREATININE_REVIEW | GOVCARE-CLINICAL-RULES-2.0 | Dated creatinine change / acute review rule 
+Coverage: 1 of 4 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+Serum Creatinine: recorded | requirement satisfied | 2.20 mg/dL; undated snapshot only 
+Previous creatinine: missing | requires review | Baseline creatinine required for AKI trend calculation 
+Current creatinine measurement date: missing | requires review | Current and previous results need distinct actual dates 
+Previous creatinine measurement date: missing | requires review | A recorded baseline date is required 
+Serum Creatinine: 2.2 mg/dL | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c 
+Evidence limitation: Serum Creatinine: measurement date unverified 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Future output: No supported event model | Horizon: Not applicable | No appropriate event prediction model is installed for this output. 
+Model: Unavailable |  | Method: Transparent Composite | Clinical validation: NOT_COMPLETED 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf 
+Source assessment snapshot: 607f9fff-a593-4761-b823-e14ba81c972c 
+ 
+Recorded Kidney / Dialysis Status 
+Kidney failure risk indicator; clinical review required. This does not confirm a diagnosis or establish G5D. 
+Rule/method: KIDNEY_STATUS_REVIEW | GOVCARE-CLINICAL-RULES-2.0 | Clinical evidence / monitoring rule 
+Coverage: 5 of 5 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+eGFR: recorded | requirement satisfied | 54.00 mL/min/1.73m²; undated snapshot only 
+Serum Creatinine: recorded | requirement satisfied | 2.20 mg/dL; undated snapshot only 
+Protein in urine: recorded | requirement satisfied | 10.00 mg/dL; undated snapshot only 
+Urine ACR: recorded | requirement satisfied | 42.00 mg/g; undated snapshot only 
+Verified dialysis status: recorded | requirement satisfied | Clinician-verified dialysis context 
+Explanation: eGFR 54.00 mL/min/1.73 m² does not meet the <15 high-signal threshold. 
+Explanation: Explicit clinician verification of chronic maintenance hemodialysis is recorded. 
+eGFR: 54 mL/min/1.73m² | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c 
+Serum Creatinine: 2.2 mg/dL | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 9
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+Protein in urine: 10 mg/dL | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c 
+Urine ACR: 42 mg/g | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c 
+Evidence limitation: eGFR: measurement date unverified 
+Evidence limitation: Serum Creatinine: measurement date unverified 
+Evidence limitation: Protein in urine: measurement date unverified 
+Evidence limitation: Urine ACR: measurement date unverified 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Future output: No supported event model | Horizon: Not applicable | No appropriate event prediction model is installed for this output. 
+Model: Unavailable |  | Method: Clinical Rule | Clinical validation: NOT_COMPLETED 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+Source assessment snapshot: 607f9fff-a593-4761-b823-e14ba81c972c 
+ 
+Cardiovascular Surveillance 
+Cardiovascular event risk not estimated; risk-factor review available. 
+Rule/method: CARDIOVASCULAR_SURVEILLANCE | GOVCARE-CLINICAL-RULES-2.0 | Recorded cardiovascular factor surveillance 
+Coverage: 4 of 5 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event risk. 
+Blood pressure: recorded | requirement satisfied | Systolic 146.00 / diastolic 92.00 mmHg; separate or unverified dates; not a paired BP reading 
+Serum Potassium: recorded | requirement satisfied | 4.50 mmol/L; undated snapshot only 
+Serum Creatinine: recorded | requirement satisfied | 2.20 mg/dL; undated snapshot only 
+Age: recorded | requirement satisfied | 56.00 years; undated snapshot only 
+Clinical diabetes status: missing | requires review | Confirm clinical diabetes context; HbA1c / glucose alone do not establish a diagnosis. 
+Explanation: The dashboard presents actual blood pressure, potassium, creatinine and age when available, with their source dates. 
+Explanation: Missing diabetes status remains unknown. A low recorded potassium or creatinine does not establish low cardiovascular risk. 
+Systolic Blood Pressure: 146 mmHg | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-
+100f2a52506c 
+Diastolic Blood Pressure: 92 mmHg | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-
+100f2a52506c 
+Serum Potassium: 4.5 mmol/L | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c 
+Serum Creatinine: 2.2 mg/dL | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c 
+Age: 56 years | Collected: Measurement date unverified | Source: CKD_ASSESSMENT / 129197d8-770e-44d9-9624-514fdde62a2b 
+Evidence limitation: Systolic Blood Pressure: measurement date unverified 
+Evidence limitation: Diastolic Blood Pressure: measurement date unverified 
+Evidence limitation: Serum Potassium: measurement date unverified 
+Evidence limitation: Serum Creatinine: measurement date unverified 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 10
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+Evidence limitation: Serum Creatinine: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Serum Potassium: excluded conflicting/invalid source; reconcile original evidence 
+Evidence limitation: Blood pressure components are not a verified paired reading; separate provenance retained 
+Paired blood pressure: not verified; separate component provenance retained. Separate provenance or unverified collection times; not a paired BP
+reading 
+Future output: No supported event model | Horizon: Not applicable | Cardiovascular event risk not estimated-risk-factor review available. 
+Model: Unavailable |  | Method:  | Clinical validation: NOT_COMPLETED 
+Clinician review: AWAITING_REVIEW | version 0 | Notes:  
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf 
+Source assessment snapshot: 607f9fff-a593-4761-b823-e14ba81c972c 
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 11
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+Renal Intelligence - Clinical Trends & Research Forecasts 
+Source snapshot: 607f9fff-a593-4761-b823-e14ba81c972c | Verified dated observations: 13 
+Actual collection dates and source units. Solid lines / circles are measured; dashed estimates are research forecasts. No inference runs during
+export. 
+hemoglobin - SERUM | latest verified: 12.8 g/dL | 2026-10-20
+10.3
+11.3
+12.3
+13.3
+2026-10-20 2026-10-20
+Collection dates: 2026-10-20, 2026-10-20, 2026-10-20 | Y-axis: g/dL
+Source: CKD_ASSESSMENT / 129197d8-770e-44d9-9624-514fdde62a2b
+creatinine - SERUM | latest verified: 1.4 mg/dL | 2026-10-20
+0.9
+1.9
+2.9
+3.9
+2026-10-20 2026-10-20
+Collection dates: 2026-10-20, 2026-10-20 | Y-axis: mg/dL
+Source: CKD_ASSESSMENT / 129197d8-770e-44d9-9624-514fdde62a2b
+egfr - SERUM | latest verified: 54 mL/min/1.73m2 | 2026-10-20
+53.5
+53.8
+54.2
+54.5
+2026-10-19 2026-10-21
+Collection dates: 2026-10-20 | Y-axis: mL/min/1.73m2
+Single measured point. No measured trend established.
+Source: CKD_ASSESSMENT / 129197d8-770e-44d9-9624-514fdde62a2b
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 12
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+potassium - SERUM | latest verified: 4.6 mmol/L | 2026-10-20
+4.1
+4.6
+5.2
+5.7
+2026-10-20 2026-10-20
+Collection dates: 2026-10-20, 2026-10-20 | Y-axis: mmol/L
+Source: CKD_ASSESSMENT / 129197d8-770e-44d9-9624-514fdde62a2b
+urea_pre - PRE_HD | latest verified: 20 mmol/L | 2026-10-20
+19.5
+19.8
+20.2
+20.5
+2026-10-19 2026-10-21
+Collection dates: 2026-10-20 | Y-axis: mmol/L
+Single measured point. No measured trend established.
+Source: VERIFIED_RENAL_SOURCE / 3fcada1b-5010-42f5-a886-af3af63b3f0e
+urea_post - POST_HD | latest verified: 7 mmol/L | 2026-10-20
+6.5
+6.8
+7.2
+7.5
+2026-10-19 2026-10-21
+Collection dates: 2026-10-20 | Y-axis: mmol/L
+Single measured point. No measured trend established.
+Source: VERIFIED_RENAL_SOURCE / 3fcada1b-5010-42f5-a886-af3af63b3f0e
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 13
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+Clinical Data Sources - excluded values 
+creatinine | CKD_ASSESSMENT / 06b0219f-9c58-4041-9896-da4d6c41979f | SOURCE_NOT_VERIFIED
+ 
+egfr | CKD_ASSESSMENT / 06b0219f-9c58-4041-9896-da4d6c41979f | SOURCE_NOT_VERIFIED
+ 
+acr | CKD_ASSESSMENT / 06b0219f-9c58-4041-9896-da4d6c41979f | SOURCE_NOT_VERIFIED
+ 
+potassium | CKD_ASSESSMENT / 06b0219f-9c58-4041-9896-da4d6c41979f | SOURCE_NOT_VERIFIED
+ 
+hemoglobin | CKD_ASSESSMENT / 06b0219f-9c58-4041-9896-da4d6c41979f | SOURCE_NOT_VERIFIED
+ 
+bun | CKD_ASSESSMENT / 06b0219f-9c58-4041-9896-da4d6c41979f | SOURCE_NOT_VERIFIED
+ 
+creatinine | CKD_ASSESSMENT / d4cfc43e-2e8e-4dda-9ff4-6f85cd19efc0 | SOURCE_NOT_VERIFIED
+ 
+egfr | CKD_ASSESSMENT / d4cfc43e-2e8e-4dda-9ff4-6f85cd19efc0 | SOURCE_NOT_VERIFIED
+ 
+acr | CKD_ASSESSMENT / d4cfc43e-2e8e-4dda-9ff4-6f85cd19efc0 | SOURCE_NOT_VERIFIED
+ 
+potassium | CKD_ASSESSMENT / d4cfc43e-2e8e-4dda-9ff4-6f85cd19efc0 | SOURCE_NOT_VERIFIED
+ 
+hemoglobin | CKD_ASSESSMENT / d4cfc43e-2e8e-4dda-9ff4-6f85cd19efc0 | SOURCE_NOT_VERIFIED
+ 
+bun | CKD_ASSESSMENT / d4cfc43e-2e8e-4dda-9ff4-6f85cd19efc0 | SOURCE_NOT_VERIFIED
+ 
+creatinine | CKD_ASSESSMENT / b4b5cf71-ecdb-4964-9a44-c48af5ef8a87 | SOURCE_NOT_VERIFIED
+ 
+egfr | CKD_ASSESSMENT / b4b5cf71-ecdb-4964-9a44-c48af5ef8a87 | SOURCE_NOT_VERIFIED
+ 
+acr | CKD_ASSESSMENT / b4b5cf71-ecdb-4964-9a44-c48af5ef8a87 | SOURCE_NOT_VERIFIED
+ 
+potassium | CKD_ASSESSMENT / b4b5cf71-ecdb-4964-9a44-c48af5ef8a87 | SOURCE_NOT_VERIFIED
+ 
+urr - SERUM | latest verified: 65 % | 2026-10-20
+64.5
+64.8
+65.2
+65.5
+2026-10-19 2026-10-21
+Collection dates: 2026-10-20 | Y-axis: %
+Single measured point. No measured trend established.
+Source: VERIFIED_RENAL_SOURCE / 3fcada1b-5010-42f5-a886-af3af63b3f0e
+bun - SERUM | latest verified: 26 mg/dL | 2026-10-20
+25.5
+25.8
+26.2
+26.5
+2026-10-19 2026-10-21
+Collection dates: 2026-10-20 | Y-axis: mg/dL
+Single measured point. No measured trend established.
+Source: CKD_ASSESSMENT / 129197d8-770e-44d9-9624-514fdde62a2b
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 14
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+hemoglobin | CKD_ASSESSMENT / b4b5cf71-ecdb-4964-9a44-c48af5ef8a87 | SOURCE_NOT_VERIFIED
+ 
+bun | CKD_ASSESSMENT / b4b5cf71-ecdb-4964-9a44-c48af5ef8a87 | SOURCE_NOT_VERIFIED
+ 
+creatinine | CKD_ASSESSMENT / ae3efb8a-bf75-4745-bda8-e0029438d5e8 | SOURCE_NOT_VERIFIED
+ 
+egfr | CKD_ASSESSMENT / ae3efb8a-bf75-4745-bda8-e0029438d5e8 | SOURCE_NOT_VERIFIED
+ 
+acr | CKD_ASSESSMENT / ae3efb8a-bf75-4745-bda8-e0029438d5e8 | SOURCE_NOT_VERIFIED
+ 
+potassium | CKD_ASSESSMENT / ae3efb8a-bf75-4745-bda8-e0029438d5e8 | SOURCE_NOT_VERIFIED
+ 
+hemoglobin | CKD_ASSESSMENT / ae3efb8a-bf75-4745-bda8-e0029438d5e8 | SOURCE_NOT_VERIFIED
+ 
+bun | CKD_ASSESSMENT / ae3efb8a-bf75-4745-bda8-e0029438d5e8 | SOURCE_NOT_VERIFIED
+ 
+creatinine | CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c | SOURCE_NOT_VERIFIED
+ 
+egfr | CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c | SOURCE_NOT_VERIFIED
+ 
+acr | CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c | SOURCE_NOT_VERIFIED
+ 
+potassium | CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c | SOURCE_NOT_VERIFIED
+ 
+hemoglobin | CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c | SOURCE_NOT_VERIFIED
+ 
+bun | CKD_ASSESSMENT / 31e215c5-c40b-465c-9ff7-100f2a52506c | SOURCE_NOT_VERIFIED
+ 
+creatinine | CLINICIAN_ENTERED / 095bf6de-03b7-4404-bc49-00e6de39998b | DUPLICATE_SOURCE_RESULT
+ 
+hemoglobin | CLINICIAN_ENTERED / 38b5711e-4cb7-4ea3-8ade-c8ab338b09fd | DUPLICATE_SOURCE_RESULT
+ 
+potassium | CLINICIAN_ENTERED / d60f8abb-4a35-4e9c-8359-7e5ab37b357c | DUPLICATE_SOURCE_RESULT
+ 
+acr | CLINICIAN_ENTERED / d64b9756-55d5-466e-8304-9412dcc6c15a | DUPLICATE_SOURCE_RESULT
+ 
+bun | CLINICIAN_ENTERED / d75ef655-e0af-4150-90c8-b903294e1330 | DUPLICATE_SOURCE_RESULT
+ 
+egfr | CLINICIAN_ENTERED / dc3991e2-8d04-4c7d-b0a5-5601e24d5e5d | DUPLICATE_SOURCE_RESULT
+ 
+creatinine | MANUAL_OVERRIDE / b530fbcd-d5ed-4c48-afa6-6dfc4aeda305 | SOURCE_NOT_VERIFIED
+ 
+potassium | MANUAL_OVERRIDE / c81ff104-43b6-4a0e-9622-090c9965f84b | SOURCE_NOT_VERIFIED
+ 
+potassium | MANUAL_OVERRIDE / 229c592e-3a2c-4f95-b65c-6f2d51d9e216 | SOURCE_NOT_VERIFIED
+ 
+creatinine | MANUAL_OVERRIDE / d3213f58-971e-49c9-909d-e00574e6b389 | SOURCE_NOT_VERIFIED
+ 
+creatinine | MANUAL_OVERRIDE / 0cc8e8c9-3878-4745-b89d-eeff79f628e1 | SOURCE_NOT_VERIFIED
+ 
+potassium | MANUAL_OVERRIDE / f565fed1-0294-4410-ba8a-8c3244a245a6 | SOURCE_NOT_VERIFIED
+ 
+potassium | MANUAL_OVERRIDE / 6ad557f0-e010-4b59-9e7c-82a115c62a1a | SOURCE_NOT_VERIFIED
+ 
+creatinine | MANUAL_OVERRIDE / fedbddc2-e266-436d-ad47-68b8ec2532e1 | SOURCE_NOT_VERIFIED
+ 
+potassium | MANUAL / 00bff9c3-51b2-4e90-9b6d-d056f138344d | SOURCE_NOT_VERIFIED
+ 
+creatinine | MANUAL_OVERRIDE / 314d2620-0a45-4d63-84a9-70c04b249651 | SOURCE_NOT_VERIFIED
+ 
+bun | MANUAL / 539b713a-ec78-4f06-bdba-68e4150fbafc | SOURCE_NOT_VERIFIED
+ 
+bun | FHIR_OBSERVATION / d75ef655-e0af-4150-90c8-b903294e1330 | DUPLICATE_SOURCE_RESULT
+ 
+egfr | FHIR_OBSERVATION / dc3991e2-8d04-4c7d-b0a5-5601e24d5e5d | DUPLICATE_SOURCE_RESULT
+ 
+hemoglobin | FHIR_OBSERVATION / 38b5711e-4cb7-4ea3-8ade-c8ab338b09fd | DUPLICATE_SOURCE_RESULT
+ 
+creatinine | FHIR_OBSERVATION / 095bf6de-03b7-4404-bc49-00e6de39998b | DUPLICATE_SOURCE_RESULT
+ 
+potassium | FHIR_OBSERVATION / d60f8abb-4a35-4e9c-8359-7e5ab37b357c | DUPLICATE_SOURCE_RESULT
+ 
+hemoglobin | FHIR_OBSERVATION / 66325717-b958-43bd-b477-d3f4143c0479 | DUPLICATE_SOURCE_RESULT
+ 
+hemoglobin | FHIR_OBSERVATION / 1719ba5d-3dcb-4145-9938-761e0c14ce94 | DUPLICATE_SOURCE_RESULT
+ 
+potassium | FHIR_OBSERVATION / 2c1316b7-b200-402d-9a89-0e03c486ba4f | DUPLICATE_SOURCE_RESULT
+ 
+creatinine | FHIR_OBSERVATION / 8e6981a6-82b2-4120-b49f-42691cbdbea7 | DUPLICATE_SOURCE_RESULT
+ 
+Clinician review context: Review source snapshot. Stored forecast reviews and model limitations remain in the clinical evidence section. 
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 15
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+15
+30
+45
+60
+90
+PREDICTIVE CLINICAL INTELLIGENCE - LONGITUDINAL REVIEW 
+Live authorized EHR history at report generation time. Projected values are statistical extrapolations and are never stored or presented as
+laboratory observations. 
+  
+HISTORICAL eGFR & PROJECTED TRAJECTORY 
+Blue solid line/points: measured eGFR. Teal dashed line: projected eGFR. Teal vertical bars: approximate prediction interval when estimable. Horizontal guides: eGFR
+category boundaries.
+ 
+  
+EXPLAINABILITY & DATA-QUALITY LIMITATIONS 
+Renal safety: INSUFFICIENT DATA. Renal observations have unresolved date, unit, provenance, plausibility or conflicting-result issues. Reconcile
+the source records before forecasting. At least two dated eGFR measurements spanning 90 days are required by the longitudinal sufficiency
+policy.
+- MISSING CLINICAL DATE: A usable measurement date is required; upload time is never substituted.
+- MISSING CLINICAL DATE: A usable measurement date is required; upload time is never substituted.
+- DUPLICATE IMPORT: Repeated Urine ACR import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Body mass index import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Diastolic blood pressure import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated eGFR import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated HbA1c import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Hemoglobin import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Creatinine import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Potassium import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Systolic blood pressure import does not create another longitudinal point.
+- DUPLICATE IMPORT: Repeated Hemoglobin import does not create another longitudinal point.
+Recorded G / A category
+G3a / A2
+Latest eGFR
+54.0
+mL/min/1.73m2
+Latest creatinine
+1.4 mg/dL
+Data completeness
+71% · LIMITED
+Measured date eGFR Source Evidence identifier
+2026-10-20T10:00:00Z 54.0 mL/min/1.73m2 CLINICIAN ENTERED 690a5d94-7b01-4643-a789-79bbf2812615
+Horizon Current Projected Projected range Trend Reliability Status / interval method
+3 months 54.0 Unavailable Not estimated UNAVAILABLE LOW INSUFFICIENT DATA
+NOT ESTIMATED
+6 months 54.0 Unavailable Not estimated UNAVAILABLE LOW INSUFFICIENT DATA
+NOT ESTIMATED
+12
+months
+54.0 Unavailable Not estimated UNAVAILABLE LOW INSUFFICIENT DATA
+NOT ESTIMATED
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 16
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+- CONFLICTING RESULT: Conflicting Creatinine results at the same measurement time require reconciliation.
+- CONFLICTING RESULT: Conflicting Creatinine results at the same measurement time require reconciliation.
+- CONFLICTING RESULT: Conflicting Creatinine results at the same measurement time require reconciliation.
+Medication context: No recent active prescription record was found. Medication use and nephrotoxic exposure are unknown; reconcile with the
+patient.
+  
+CLINICIAN-CONTROLLED RECOMMENDATIONS 
+- Confirm chronicity before CKD labeling | AWAITING REVIEW | Review prior results and other evidence of chronicity with the clinician.
+ 
+Method: TREND PROJECTION · Model: trend-linear-2.0 · Validation: STATISTICAL_PROJECTION_NOT_CLINICALLY_VALIDATED · Local
+validation: NOT_APPLICABLE
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+  
+CLINICAL DATA USED FOR ASSESSMENT 
+  
+Parameter Result Unit Source Coding
+Urine albumin/creatinine ratio (ACR) 42 mg/g EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Age 56 - CALCULATED -
+BMI 27.4 kg/m² EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Blood urea nitrogen (BUN) 26 mg/dL EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Diastolic blood pressure 92 mmHg EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Edema 0 - MANUAL -
+Family history of kidney disease 0 - MANUAL -
+Fasting blood sugar 126 mg/dL EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+eGFR 54 mL/min/1.73m² EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+HbA1c 7.2 % EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Hemoglobin 12.8 g/dL EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+NSAID use 0 - MANUAL -
+Previous acute kidney injury 0 - MANUAL -
+Urine protein 30 mg/dL EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Serum creatinine 1.4 mg/dL EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Serum potassium 4.6 mmol/L EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+Systolic blood pressure 146 mmHg EHR
+01_comprehensive_nume
+ric_report.pdf
+-
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 17
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+KEY FACTORS IN THIS MODEL OUTPUT 
+Contribution direction describes this model's prediction, not whether a clinical value is healthy, safe or protective. 
+  
+RECOMMENDED CLINICAL REVIEW 
+1.  Prompt clinician review is recommended. 
+2.  Correlate with current renal function, urine findings, and clinical examination. 
+  
+CLINICIAN REVIEW 
+ 
+This output does not diagnose disease or replace professional medical judgement. AI-assisted coding must be reviewed before a confirmed FHIR
+Condition is created.
+Factor Value Unit Direction Contribution
+Urine protein 30 mg/dL Increases prediction 7.6588
+Serum creatinine 1.4 mg/dL Reduces prediction -0.8219
+eGFR 54 mL/min/1.73m² Increases prediction 0.2926
+Systolic blood pressure 146 mmHg Increases prediction 0.1761
+Urine albumin/creatinine ratio (ACR) 42 mg/g Increases prediction 0.1474
+Edema 0 - Reduces prediction -0.1439
+Suggested classification Stage 3a
+Suggested code N18.31
+Coding decision [ ] Confirm     [ ] Modify     [ ] Reject
+Final clinician-selected code ________________________________________
+Clinical notes ________________________________________
+________________________________________
+Reviewed by / date ________________________________________
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 18
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.
+FIVE-YEAR CKD OUTLOOK
+Future risk, current evidence, and clinical planning
+RESEARCH PREVIEW | Local clinical validation: NOT COMPLETED
+No long-term outlook assessment has been stored. Open the authorized 5-Year CKD Outlook
+workspace to review eligibility and calculate an assessment. No new inference or risk calculation was
+performed for this export.
+GovCare EHR · CKD Clinical Decision Support · Patient: TEST-PAT-001 Assessment: 129197d8-770e-44d9-9624-514fdde62a2b · Page 19
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

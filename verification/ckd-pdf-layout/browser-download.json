@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "scope": "Real Chromium UI sign-in followed by the production generateCkdReport and downloadGeneratedCkdReport frontend functions; patient workspace button navigation is outside this check",
+  "frontend": "http://127.0.0.1:5300",
+  "patientId": "2c5edc6b-7fc8-4962-b694-6a686593a7ae",
+  "assessmentId": "a618f2f2-a428-4a46-bffd-c40170d7e714",
+  "clinicalSnapshotId": "6372ad3b-23b7-446f-b5a0-a8ba06d0162c",
+  "reportId": "ad8498ff-c5ff-4c3a-9099-ff7af258c16f",
+  "suggestedFilename": "govcare-ckd-SYNTH-ENHANCE-2c5edc6b-a618f2f2-a428-4a46-bffd-c40170d7e714.pdf",
+  "downloadPath": "C:\\Users\\JM PC\\Desktop\\GovCare_EHR_Clinical_Results_V61\\verification\\ckd-pdf-layout\\browser-download.pdf",
+  "pdfBytes": 132439,
+  "sha256": "576d5e75572d1f8fd2be9270fced017d4e53e1e10911e8151d0bbcb5c54ddaed",
+  "browserRuntimeErrors": [],
+  "checks": {
+    "uiSignIn": true,
+    "frontendServiceGeneration": true,
+    "actualBrowserDownload": true,
+    "pdfSignature": true,
+    "downloadFilenameMatches": true,
+    "noInferenceRequest": true,
+    "savedClinicalStateUnchanged": true
+  },
+  "before": {
+    "ckdAssessments": 2,
+    "predictions": 0,
+    "observations": 36,
+    "snapshots": 4,
+    "savedSnapshotDigest": "6fd9024de34eb5e2920fa7b45e094435"
+  },
+  "after": {
+    "ckdAssessments": 2,
+    "predictions": 0,
+    "observations": 36,
+    "snapshots": 4,
+    "savedSnapshotDigest": "6fd9024de34eb5e2920fa7b45e094435"
+  }
+}

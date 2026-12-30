@@ -1,0 +1,167 @@
+{
+  "status": "passed",
+  "scope": "Actual Spring HTTP endpoints and native local PostgreSQL; isolated synthetic QA facility; no mocked requests",
+  "migration": "49",
+  "firstSaveConcurrency": 3,
+  "stableReferenceReused": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "reports": [
+        {
+          "file": "01_full_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 7,
+          "duplicate": true
+        },
+        {
+          "file": "02_partial_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 3,
+          "duplicate": true
+        },
+        {
+          "file": "03_unit_conversion_and_unrecognized_report.pdf",
+          "status": "PARTIAL",
+          "detected": 2,
+          "duplicate": true
+        },
+        {
+          "file": "04_image_only_scanned_ckd_report.pdf",
+          "status": "OCR_REQUIRED",
+          "detected": 0,
+          "duplicate": true
+        },
+        {
+          "file": "05_no_ckd_values_report.pdf",
+          "status": "PARTIAL",
+          "detected": 1,
+          "duplicate": true
+        }
+      ],
+      "counts": {
+        "reports": 5,
+        "documents": 5,
+        "observations": 0,
+        "fhirObservations": 0,
+        "documentReferences": 5,
+        "provenance": 5,
+        "predictions": 0
+      }
+    },
+    {
+      "attempt": 2,
+      "reports": [
+        {
+          "file": "01_full_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 7,
+          "duplicate": true
+        },
+        {
+          "file": "02_partial_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 3,
+          "duplicate": true
+        },
+        {
+          "file": "03_unit_conversion_and_unrecognized_report.pdf",
+          "status": "PARTIAL",
+          "detected": 2,
+          "duplicate": true
+        },
+        {
+          "file": "04_image_only_scanned_ckd_report.pdf",
+          "status": "OCR_REQUIRED",
+          "detected": 0,
+          "duplicate": true
+        },
+        {
+          "file": "05_no_ckd_values_report.pdf",
+          "status": "PARTIAL",
+          "detected": 1,
+          "duplicate": true
+        }
+      ],
+      "counts": {
+        "reports": 5,
+        "documents": 5,
+        "observations": 0,
+        "fhirObservations": 0,
+        "documentReferences": 5,
+        "provenance": 5,
+        "predictions": 0
+      }
+    },
+    {
+      "attempt": 3,
+      "reports": [
+        {
+          "file": "01_full_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 7,
+          "duplicate": true
+        },
+        {
+          "file": "02_partial_ckd_text_report.pdf",
+          "status": "COMPLETED",
+          "detected": 3,
+          "duplicate": true
+        },
+        {
+          "file": "03_unit_conversion_and_unrecognized_report.pdf",
+          "status": "PARTIAL",
+          "detected": 2,
+          "duplicate": true
+        },
+        {
+          "file": "04_image_only_scanned_ckd_report.pdf",
+          "status": "OCR_REQUIRED",
+          "detected": 0,
+          "duplicate": true
+        },
+        {
+          "file": "05_no_ckd_values_report.pdf",
+          "status": "PARTIAL",
+          "detected": 1,
+          "duplicate": true
+        }
+      ],
+      "counts": {
+        "reports": 5,
+        "documents": 5,
+        "observations": 0,
+        "fhirObservations": 0,
+        "documentReferences": 5,
+        "provenance": 5,
+        "predictions": 0
+      }
+    }
+  ],
+  "sameFilenameDifferentContent": "passed",
+  "malformedBatchContinues": "passed",
+  "savedReportsReopened": 5,
+  "patientMismatchSaveStatus": 422,
+  "unassignedDoctorStatus": 403,
+  "anonymousStatus": 401,
+  "unreviewedPredictionStatus": 422,
+  "missingPredictionStatus": 422,
+  "afterSave": {
+    "reports": 5,
+    "documents": 5,
+    "observations": 0,
+    "fhirObservations": 0,
+    "documentReferences": 5,
+    "provenance": 5,
+    "predictions": 0
+  },
+  "final": {
+    "reports": 5,
+    "documents": 5,
+    "observations": 0,
+    "fhirObservations": 0,
+    "documentReferences": 5,
+    "provenance": 5,
+    "predictions": 0
+  }
+}

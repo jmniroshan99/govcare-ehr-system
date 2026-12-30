@@ -1,0 +1,108 @@
+
+--- PAGE 1 ---
+CKD CLINICAL SUMMARY
+GovCare EHR | SYNTHETIC-FOUR-PAGE-QA | 28 Oct 2026 10:09 UTC
+Patient SYNTHETIC SOFTWARE FIXTURE - NOT A REAL PATIENT
+DOB / sex 1981-01-01 | male
+Assessment / facility 28 Oct 2026 10:09 UTC | Not recorded
+CKD classification and key findings
+Classification: Stage 3a G category: G3a Suggested ICD: Not recorded
+Recorded screening category: moderate Screening score: 0.2710 | Selected-class score:
+0.8100 (uncalibrated)
+Clinical area Saved measured finding / review priority
+Hemoglobin Not assessed / no saved clinical snapshot
+Potassium Not assessed / no saved clinical snapshot
+Dialysis adequacy Not assessed / no saved clinical snapshot
+Renal function Not assessed / no saved clinical snapshot
+Acute creatinine review Not assessed / no saved clinical snapshot
+Kidney / dialysis status Not assessed / no saved clinical snapshot
+Cardiovascular Not assessed / no saved clinical snapshot
+Clinical findings require clinician review. A single eGFR does not establish chronicity or ESRD.
+Concise summary. Complete evidence, identifiers and unabridged notes are retained in the EHR and saved-c
+linical-snapshot.json attachment.
+GovCare EHR | Clinical summary | Page 1 of 4
+
+--- PAGE 2 ---
+MEASUREMENTS AND TRENDS
+GovCare EHR | SYNTHETIC-FOUR-PAGE-QA | 28 Oct 2026 10:09 UTC
+Latest recorded measurements; collection times are UTC. Source verification remains explicit.
+Measurement Latest value Collected (UTC) Prior value Source quality
+Hemoglobin Not recorded Date unverified Not established Not recorded
+Potassium Not recorded Date unverified Not established Not recorded
+Creatinine Not recorded Date unverified Not established Not recorded
+eGFR Not recorded Date unverified Not established Not recorded
+Urine ACR Not recorded Date unverified Not established Not recorded
+Urea Not recorded Date unverified Not established Not recorded
+BUN Not recorded Date unverified Not established Not recorded
+Measured URR Not recorded Date unverified Not established Not recorded
+Albumin Not recorded Date unverified Not established Not recorded
+Systolic BP Not recorded Date unverified Not established Not recorded
+Diastolic BP Not recorded Date unverified Not established Not recorded
+HbA1c Not recorded Date unverified Not established Not recorded
+BMI Not recorded Date unverified Not established Not recorded
+Glucose Not recorded Date unverified Not established Not recorded
+One prior comparable dated result per metric is shown. Complete measurements, dates, units and source
+records remain attached.
+Compact measured trend
+Trend not established: no comparable verified dated series. No forecast or collection date has been inferred.
+GovCare EHR | Clinical summary | Page 2 of 4
+
+--- PAGE 3 ---
+SAVED PREDICTIONS
+GovCare EHR | SYNTHETIC-FOUR-PAGE-QA | 28 Oct 2026 10:09 UTC
+Previously saved forecasts and availability. Measured findings are presented separately on pages 1-2.
+Clinical area Saved output / availability Essential limitation
+Hemoglobin not run No compatible saved prediction is linked.
+Potassium not run No compatible saved prediction is linked.
+Dialysis adequacy not run No compatible saved prediction is linked.
+Renal function not run No compatible saved prediction is linked.
+Acute creatinine not run No compatible saved prediction is linked.
+review
+Kidney / dialysis not run No compatible saved prediction is linked.
+status
+Cardiovascular not run No compatible saved prediction is linked.
+Stored eGFR trajectory forecasts
+Horizon Origin eGFR Saved projection Availability
+3 months Not saved Not saved No saved forecast
+6 months Not saved Not saved No saved forecast
+12 months Not saved Not saved No saved forecast
+Saved outlook: two-year risk not estimated | five-year risk not estimated.
+Research forecasts and uncalibrated scores are not diagnoses or patient event probabilities. Full model
+versions, uncertainty and provenance are attached.
+GovCare EHR | Clinical summary | Page 3 of 4
+
+--- PAGE 4 ---
+CLINICIAN REVIEW AND FOLLOW-UP
+GovCare EHR | SYNTHETIC-FOUR-PAGE-QA | 28 Oct 2026 10:09 UTC
+Saved clinician decisions. Notes and revised interpretations below are excerpts; full saved records are
+attached.
+Clinical area Saved decision / review excerpt
+Hemoglobin Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Potassium Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Dialysis adequacy Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Renal function Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Acute creatinine Decision: awaiting review
+review Reason: None recorded
+Notes: None recorded.
+Kidney / dialysis Decision: awaiting review
+status Reason: None recorded
+Notes: None recorded.
+Cardiovascular Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Five-year outlook Decision: awaiting review
+Reason: None recorded
+Notes: None recorded.
+Follow-up actions (saved)
+No saved follow-up actions recorded.
+Brief references
+No references recorded.
+GovCare EHR | Clinical summary | Page 4 of 4

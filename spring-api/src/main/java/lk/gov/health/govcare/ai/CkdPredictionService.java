@@ -10,12 +10,52 @@ import lk.gov.health.govcare.common.*;import lk.gov.health.govcare.security.*;im
  public CkdPredictionService(SqlSupport s,JsonSupport j,CkdStageClassificationService stageService,ClinicalPatientAccess access){this(s,j,stageService,access,new ClinicalPredictionFeatureService(s,access,new com.fasterxml.jackson.databind.ObjectMapper().findAndRegisterModules()));}
  @org.springframework.beans.factory.annotation.Autowired
  public CkdPredictionService(SqlSupport s,JsonSupport j,CkdStageClassificationService stageService,ClinicalPatientAccess access,ClinicalPredictionFeatureService clinicalFeatures){sql=s;json=j;stages=stageService;this.access=access;this.clinicalFeatures=clinicalFeatures;}
+ /** Uses the prediction's existing feature definitions and source-access rules without persisting anything. */
+ @Transactional(readOnly=true) public Map<String,Object> validate(GovCarePrincipal actor,PredictionRequest q){
+  if(q==null||q.patientId()==null||q.features()==null)throw ApiException.badRequest("Patient and clinical features are required.");
+  UUID patient=sql.uuid(q.patientId(),"patientId");var scoped=access.clinicalScope(actor,patient,true);
+  validateSourceReferences(scoped,patient,q);
+  var result=new LinkedHashMap<String,Object>(readiness(q));var review=new LinkedHashSet<String>((List<String>)result.get("requiresReview"));review.addAll(unconfirmedPdfSources(scoped,patient,q));
+  var unavailable=new HashSet<String>((List<String>)result.get("missing"));unavailable.addAll(((Map<String,String>)result.get("invalid")).keySet());unavailable.addAll(review);result.put("requiresReview",List.copyOf(review));result.put("readyCount",17-unavailable.size());result.put("ready",unavailable.isEmpty());return result;
+ }
+ static Map<String,Object> readiness(PredictionRequest q){
+  var missing=new ArrayList<String>();var invalid=new LinkedHashMap<String,String>();var review=new ArrayList<String>();
+  for(var key:List.of("Age","BMI","SystolicBP","DiastolicBP","FastingBloodSugar","HbA1c","SerumCreatinine","BUNLevels","GFR","ProteinInUrine","ACR","SerumElectrolytesPotassium","HemoglobinLevels","Edema","FamilyHistoryKidneyDisease","PreviousAcuteKidneyInjury","NSAIDsUse")){
+   var raw=q.features().get(key);if(raw==null){missing.add(key);continue;}
+   double value=raw.doubleValue();var definition=ClinicalFeatureNormalizer.definition(key);
+   if(!Double.isFinite(value)||definition!=null&&(value<definition.minimum()||value>definition.maximum()||definition.strictlyPositive()&&value<=0||definition.unit().equals("boolean")&&value!=0&&value!=1))invalid.put(key,"Check the measurement and unit.");
+   var meta=q.sources()==null?null:q.sources().get(key);
+   if(meta!=null&&Set.of("PDF","EHR","MANUAL_OVERRIDE").contains(Objects.toString(meta.get("source"),"MANUAL"))&&!Boolean.TRUE.equals(meta.get("importReviewed")))review.add(key);
+  }
+  var unavailable=new HashSet<>(missing);unavailable.addAll(invalid.keySet());unavailable.addAll(review);
+  return Map.of("patientId",q.patientId(),"requiredCount",17,"readyCount",17-unavailable.size(),"missing",missing,"invalid",invalid,"requiresReview",review,"ready",unavailable.isEmpty(),"modelVersion",MODEL);
+ }
+ private void validateSourceReferences(GovCarePrincipal actor,UUID patient,PredictionRequest q){
+  if(q.sources()!=null)for(var meta:q.sources().values())if(meta!=null&&meta.get("reportId")!=null){
+   UUID report=sql.uuid(meta.get("reportId").toString(),"reportId");sql.required("select id from clinical_reports where id=:r and hospital_id=:h and patient_id=:p",Map.of("r",report,"h",actor.hospitalId(),"p",patient),"The clinical report is not available for this patient.");
+  }
+ }
+ private List<String> unconfirmedPdfSources(GovCarePrincipal actor,UUID patient,PredictionRequest q){
+  var missing=new ArrayList<String>();if(q.sources()==null)return missing;
+  for(var entry:q.sources().entrySet()){
+   var meta=entry.getValue();if(meta==null||meta.get("reportId")==null||!q.features().containsKey(entry.getKey()))continue;
+   UUID report=sql.uuid(meta.get("reportId").toString(),"reportId");
+   var state=sql.one("select coalesce((r.extraction_metadata->>'fileAccepted')::boolean,false) as verification_required,exists(select 1 from clinical_observations o join predictive_observation_entries e on e.observation_id=o.id and e.hospital_id=:h and e.patient_id=:p where o.report_id=r.id and o.hospital_id=:h and o.patient_id=:p and o.feature_key=:feature and o.normalized_value=:value and o.status='FINAL' and o.source_metadata->>'clinicianConfirmed'='true') as confirmed from clinical_reports r where r.id=:report and r.hospital_id=:h and r.patient_id=:p",Map.of("h",actor.hospitalId(),"p",patient,"report",report,"feature",entry.getKey(),"value",q.features().get(entry.getKey())));
+   if(state.isPresent()&&Boolean.TRUE.equals(state.get().get("verification_required"))&&!Boolean.TRUE.equals(state.get().get("confirmed")))missing.add(entry.getKey());
+  }return missing;
+ }
  @Transactional public Map<String,Object> predict(GovCarePrincipal a,PredictionRequest q){
   if(q==null||q.patientId()==null||q.features()==null||q.requestId()==null||q.requestId().isBlank())throw ApiException.badRequest("Patient, clinical features, and request ID are required.");
   UUID patient=sql.uuid(q.patientId(),"patientId");a=access.clinicalScope(a,patient,true);Map<String,Object> patientRow=sql.required("select id,patient_no,full_name,date_of_birth from patients where id=:patient and hospital_id=:hospital and status<>'deleted'",Map.of("patient",patient,"hospital",a.hospitalId()),"Patient not found.");
   if(sql.one("select id from ai_ckd_predictions where hospital_id=:hospital and request_id=:request",Map.of("hospital",a.hospitalId(),"request",q.requestId())).isPresent()) throw ApiException.conflict("This assessment request was already processed.");
+  if(!unconfirmedPdfSources(a,patient,q).isEmpty())throw ApiException.unprocessable("Confirm and save the selected PDF observations before running this assessment.");
+  if(q.sources()!=null)for(var entry:q.sources().entrySet()){
+   var meta=entry.getValue();if(meta==null)continue;String source=Objects.toString(meta.get("source"),"MANUAL");
+   if(Set.of("PDF","EHR","MANUAL_OVERRIDE").contains(source)&&!Boolean.TRUE.equals(meta.get("importReviewed")))throw ApiException.unprocessable("Review and approve the imported source for "+entry.getKey()+" before assessment.");
+   if(meta.get("reportId")!=null){UUID report=sql.uuid(meta.get("reportId").toString(),"reportId");sql.required("select id from clinical_reports where id=:r and hospital_id=:h and patient_id=:p",Map.of("r",report,"h",a.hospitalId(),"p",patient),"The clinical report is not available for this patient.");}
+  }
   List<Map<String,Object>> factors=new ArrayList<>(); double z=.777850; int missing=0; Map<String,Object> clean=new LinkedHashMap<>();
-  for(int i=0;i<names.length;i++){BigDecimal raw=q.features().get(names[i]);if(raw==null){missing++;continue;}double v=raw.doubleValue();if(!Double.isFinite(v))throw ApiException.badRequest("Invalid clinical value for "+names[i]+".");clean.put(names[i],v);double contribution=coef[i]*((v-mean[i])/sd[i]);z+=contribution;if(Math.abs(contribution)>=.12)factors.add(Map.of("feature",names[i],"value",v,"direction",contribution>0?"INCREASES_RISK":"REDUCES_RISK","contribution",BigDecimal.valueOf(contribution).setScale(4,RoundingMode.HALF_UP),"explanation",names[i]+" contributed to the model prediction."));}
+  for(int i=0;i<names.length;i++){BigDecimal raw=q.features().get(names[i]);if(raw==null){missing++;continue;}double v=raw.doubleValue();if(!Double.isFinite(v))throw ApiException.badRequest("Invalid clinical value for "+names[i]+".");var definition=ClinicalFeatureNormalizer.definition(names[i]);if(definition!=null&&(v<definition.minimum()||v>definition.maximum()||definition.strictlyPositive()&&v<=0||definition.unit().equals("boolean")&&v!=0&&v!=1))throw ApiException.unprocessable("Invalid clinical value for "+names[i]+". Check the measurement and unit.");clean.put(names[i],v);double contribution=coef[i]*((v-mean[i])/sd[i]);z+=contribution;if(Math.abs(contribution)>=.12)factors.add(Map.of("feature",names[i],"value",v,"direction",contribution>0?"INCREASES_RISK":"REDUCES_RISK","contribution",BigDecimal.valueOf(contribution).setScale(4,RoundingMode.HALF_UP),"explanation",names[i]+" contributed to the model prediction."));}
   if(missing>0)throw ApiException.unprocessable("Missing clinical values: "+missing+" required model features are not available.");
   double probability=1d/(1d+Math.exp(-z));String category=probability>=.8?"URGENT_REVIEW":probability>=.6?"HIGH":probability>=.4?"MODERATE":"LOW";double confidence=Math.abs(probability-.5)*2; CkdStageClassificationService.StageAssessment stage=stages.classify(clean.get("GFR") instanceof Number n?n.doubleValue():null);
   List<String> rec=category.equals("URGENT_REVIEW")||category.equals("HIGH")?List.of("Prompt clinician review is recommended.","Correlate with current renal function, urine findings, and clinical examination."):List.of("Continue routine clinical review and monitor renal risk factors.");

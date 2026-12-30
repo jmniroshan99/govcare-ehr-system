@@ -1,0 +1,47 @@
+Identical evidence rows are shown once. Distinct collection times, source records and provenance are retained. 
+Measured change: 0 mmol/L | relative change 0% 
+Observed dated pair: 2 to 2 mmol/L | 22 Oct 2026, 07:16:02.949 UTC to 23 Oct 2026, 01:16:03.706 UTC 
+Elapsed: 0.75 days 
+Value change only; not event probability, treatment effect or recovery. 
+ 
+Input coverage and supporting investigations 
+Coverage: 1 of 1 listed inputs recorded. Recorded-input coverage only; not evidence quality, model readiness or event
+risk. 
+Serum Potassium: recorded; requirement satisfied. 2.00 mmol/L; source date recorded 
+ 
+Research output - separate from measured findings 
+Prediction readiness: missing required information. Extreme measured potassium requires source
+reconciliation and prompt clinician review; research inference is blocked. 
+Future output: Next-observed pre-dialysis potassium >=5.5 mmol/L | Horizon: Immediate next observation within 14-62
+days; +30 days is a display anchor 
+No saved prediction is linked to this output. Missing prediction metadata does not imply a missing measurement. 
+ 
+Clinician review 
+Clinician review: awaiting review | version 0 
+Clinical notes: None recorded. 
+ 
+Method and provenance 
+Rule/method: POTASSIUM_SEVERITY | GOVCARE-CLINICAL-RULES-2.0 | Recorded low/high potassium severity 
+Model: LK-RENAL-HYPERK-1.0 | Version: 1.0.0 | Method: Longitudinal Research Model | Clinical validation:
+NOT_COMPLETED 
+[Confirm with the nephrologist] local applicability and review protocol 
+Reference: https://www.sps.nhs.uk/articles/hypokalaemia/ 
+Reference: https://www.ukkidney.org/sites/default/files/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20
+GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20191223.pdf 
+ 
+Missing or invalid same-session evidence; review the named requirements. No unrelated urea/BUN value is
+substituted. 
+Measured change: unavailable. Two comparable finite values are required. 
+Recorded evidence
+Measurement / value Collection time (UTC) Source and identifier
+Serum Potassium
+2 mmol/L
+22 Oct 2026, 07:16:02.949 UTC fhir observation
+synthetic-19521c13-7489-4588-8708-6776c
+a5f92e7
+entrySource: FHIR_OBSERVATION
+sourceVerified: false
+Dialysis Adequacy
+GovCare EHR | Patient: SYNTH-ENHANCE-2c5edc6b Page 6
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

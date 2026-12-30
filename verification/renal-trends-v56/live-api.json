@@ -1,0 +1,7 @@
+{
+  "status": "blocked",
+  "sourceQueries": "passed",
+  "boundary": "Local doctor sign-in",
+  "httpStatus": 401,
+  "reason": "Saved local doctor credentials were rejected. No passwords or account permissions changed. Authenticated patient/API/PDF flow is not claimed as verified."
+}

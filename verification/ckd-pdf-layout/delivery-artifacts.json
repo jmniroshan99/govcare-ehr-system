@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "reviewArchive": "C:\\Users\\JM PC\\Desktop\\GovCare_EHR_Clinical_Results_V61\\output\\pdf\\GovCare-CKD-PDF-Review.zip",
+  "archiveBytes": 10132116,
+  "archiveSha256": "ff49decb7f86b2c815ab7ab9b0013914ca311741b88e6c25f5ac8a4de04a7921",
+  "archiveEntries": 60,
+  "pdfCount": 3,
+  "fullPagePngCount": 47,
+  "casePages": {
+    "report": 21,
+    "short": 3,
+    "long": 23
+  },
+  "allArchivedPageHashesVerified": true,
+  "allPageImagesIdenticalToVisualReview": true,
+  "credentialsOrTokensIncluded": false,
+  "actualPdf": {
+    "path": "output/pdf/ckd-export-fixed/govcare-ckd-corrected-synthetic.pdf",
+    "bytes": 132439,
+    "sha256": "20a85ccc754dec218487406b0c279e8b2608cb923eaa434602de7fb00692c710"
+  }
+}

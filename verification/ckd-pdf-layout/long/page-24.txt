@@ -1,0 +1,50 @@
+Clinician review context: Review source snapshot. Stored forecast reviews and model limitations remain in the clinical
+evidence section. 
+  
+CLINICAL DATA USED FOR ASSESSMENT 
+  
+KEY FACTORS IN THIS MODEL OUTPUT 
+Contribution direction describes this model's prediction, not whether a clinical value is healthy, safe or protective. 
+  
+RECOMMENDED CLINICAL REVIEW 
+No recommendation was returned by the prediction service.
+  
+CLINICIAN REVIEW 
+Source record Excluded measurements Reason
+ae6ad72c05
+22 Oct 2026, 19:16:03.525
+UTC
+FHIR OBSERVATION
+10fe0c12-e9ca-4cd2-83f8-9c1b
+992e7006
+03 Oct 2026, 07:16:03.49 UTC
+Hemoglobin DUPLICATE SOURCE RESULT
+FHIR OBSERVATION
+synthetic-19521c13-7489-458
+8-8708-6776ca5f92e7
+22 Oct 2026, 07:16:02.949
+UTC
+potassium SOURCE NOT VERIFIED
+FHIR OBSERVATION
+synthetic-6dcdf244-cd19-4218
+-8033-4514740e9101
+22 Oct 2026, 07:16:02.949
+UTC
+creatinine SOURCE NOT VERIFIED
+FHIR OBSERVATION
+synthetic-d1ae4596-6a35-4c1d
+-b6e0-8bd789cc29f2
+23 Sep 2026, 07:16:02.949
+UTC
+creatinine SOURCE NOT VERIFIED
+FHIR OBSERVATION
+synthetic-527851b4-aab8-4ad
+2-bed3-0fdaa6e3a2d7
+22 Oct 2026, 07:16:02.72 UTC
+Hemoglobin SOURCE NOT VERIFIED
+Suggested classification Not assigned
+Suggested code Not assigned
+Coding decision [ ] Confirm     [ ] Modify     [ ] Reject
+GovCare EHR | Patient: SYNTHETIC-PDF-LAYOUT-QA Page 24
+Assessment ref: a618f2f2 | Full identifiers appear in report details.
+Clinical decision support only. Forecasts and risk estimates are not autonomous diagnoses.

@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: lk.gov.health.govcare.ai.CkdSubmissionPersistenceJdbcTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 5, Time elapsed: 0.001 s -- in lk.gov.health.govcare.ai.CkdSubmissionPersistenceJdbcTest
