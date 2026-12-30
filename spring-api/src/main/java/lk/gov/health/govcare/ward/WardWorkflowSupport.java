@@ -32,6 +32,13 @@ public class WardWorkflowSupport {
             and not exists (select 1 from bed_reservations br where br.bed_id=b.id and br.status='ACTIVE')
             """;
 
+    // Read-only reporting can run before the next transactional expiry sweep.
+    public static final String REPORT_AVAILABLE = "((" + AVAILABLE + ") or (" + OPEN_LOCATION + """
+            and b.status='RESERVED' and exists (select 1 from bed_reservations br where br.bed_id=b.id
+                and br.hospital_id=b.hospital_id and br.patient_id=b.reserved_patient_id
+                and br.status='ACTIVE' and br.expires_at<=now())))
+            """;
+
     @Transactional
     public void expireReservations(UUID hospital) {
         // Lock beds before reservations, just as confirmation and cancellation do.
@@ -65,6 +72,11 @@ public class WardWorkflowSupport {
                 and status not in ('CANCELLED','REJECTED','COMPLETED')
                 """, Map.of("id",admission)).isPresent())
             throw ApiException.conflict("Complete or cancel the current internal transfer first.");
+        if (sql.one("""
+                select id from inter_hospital_transfers where source_admission_id=:id
+                and status not in ('CANCELLED','REJECTED','COMPLETED','ADMISSION_CONFIRMED')
+                """,Map.of("id",admission)).isPresent())
+            throw ApiException.conflict("Complete or cancel the current inter-hospital transfer first.");
     }
 
     public void lockRoom(Map<String,Object> bed, Object gender) {

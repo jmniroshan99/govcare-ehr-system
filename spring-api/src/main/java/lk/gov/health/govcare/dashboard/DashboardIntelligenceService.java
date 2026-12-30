@@ -13,6 +13,8 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
+import static lk.gov.health.govcare.ward.WardWorkflowSupport.REPORT_AVAILABLE;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -246,11 +248,11 @@ public class DashboardIntelligenceService {
                 select
                   (select count(distinct patient_id)::int from opd_queue where hospital_id=:hospitalId and created_at>=:startAt and created_at<:endAt) opd_today,
                   (select count(*)::int from admissions where hospital_id=:hospitalId and status='active' and discharged_at is null) active_admissions,
-                  (select count(*)::int from beds where hospital_id=:hospitalId and upper(status)='AVAILABLE') available_beds,
+                  (select count(*)::int from beds b join wards w on w.id=b.ward_id where b.hospital_id=:hospitalId and {available}) available_beds,
                   (select count(*)::int from beds where hospital_id=:hospitalId and upper(status)='PENDING_DISCHARGE') pending_discharges,
                   (select case when count(*)=0 then null else round(100.0*count(*) filter(where upper(status) in ('OCCUPIED','PENDING_DISCHARGE'))/count(*),1) end from beds where hospital_id=:hospitalId and upper(status)<>'OUT_OF_SERVICE') bed_occupancy,
                   (select count(*)::int from (select m.id from medicines m left join pharmacy_stock s on s.medicine_id=m.id and s.hospital_id=m.hospital_id and s.status='active' and (s.expiry_date is null or s.expiry_date>=:today) where m.hospital_id=:hospitalId and m.status='active' and m.reorder_level>0 group by m.id,m.reorder_level having coalesce(sum(s.quantity),0)<m.reorder_level) low_stock
-                """, params);
+                """.replace("{available}", REPORT_AVAILABLE), params);
         addMetrics(p, row,
                 spec("opdToday", "Today's OPD", "opd_today", null, "info", "Unique patients registered today."),
                 spec("currentAdmissions", "Current admissions", "active_admissions", null, "success", "Active admissions without discharge."),
@@ -374,12 +376,12 @@ public class DashboardIntelligenceService {
         String departmentFilter = actor.departmentId() == null ? "" : " and w.department_id=:departmentId";
         Map<String, Object> row = safeOne("ward metrics", """
                 select count(*) filter(where upper(b.status)='OCCUPIED')::int occupied_beds,
-                       count(*) filter(where upper(b.status)='AVAILABLE')::int available_beds,
+                       count(*) filter(where {available})::int available_beds,
                        count(*) filter(where upper(b.status)='PENDING_DISCHARGE')::int pending_discharges,
                        count(*) filter(where upper(b.status) in ('CLEANING','MAINTENANCE','BLOCKED','OUT_OF_SERVICE'))::int unavailable_beds
                 from beds b join wards w on w.id=b.ward_id and w.hospital_id=b.hospital_id
                 where b.hospital_id=:hospitalId %s
-                """.formatted(departmentFilter), scoped);
+                """.replace("{available}", REPORT_AVAILABLE).formatted(departmentFilter), scoped);
         addMetrics(p, row,
                 spec("occupiedBeds", "Occupied beds", "occupied_beds", null, "info", "Beds occupied in the manager's department when assigned."),
                 spec("availableBeds", "Available beds", "available_beds", null, "success", "Beds available in scope."),
@@ -661,8 +663,8 @@ public class DashboardIntelligenceService {
                 select
                   (select count(*)::int from admissions where hospital_id=:hospitalId and admission_type='EMERGENCY' and admitted_at>=:startAt and admitted_at<:endAt) emergency_admissions,
                   (select count(*)::int from opd_queue where hospital_id=:hospitalId and priority in ('critical','stat') and queue_status not in ('completed','cancelled','skipped')) critical_queue,
-                  (select count(*)::int from beds b join wards w on w.id=b.ward_id where b.hospital_id=:hospitalId and upper(coalesce(w.ward_type,w.category,'')) in ('ICU','HDU') and upper(b.status)='AVAILABLE') critical_beds_available
-                """, params);
+                  (select count(*)::int from beds b join wards w on w.id=b.ward_id where b.hospital_id=:hospitalId and upper(coalesce(w.ward_type,w.category,'')) in ('ICU','HDU','INTENSIVE_CARE_UNIT','HIGH_DEPENDENCY_UNIT') and {available}) critical_beds_available
+                """.replace("{available}", REPORT_AVAILABLE), params);
         addMetrics(p, row,
                 spec("emergencyAdmissions", "Emergency admissions today", "emergency_admissions", null, "danger", "Admissions explicitly classified EMERGENCY."),
                 spec("criticalQueue", "Critical / STAT OPD queue", "critical_queue", null, "danger", "Open critical or STAT OPD tokens."),
@@ -901,12 +903,12 @@ public class DashboardIntelligenceService {
                 """
                 select w.name ward,
                   count(*) filter(where upper(b.status) in ('OCCUPIED','PENDING_DISCHARGE'))::int occupied,
-                  count(*) filter(where upper(b.status)='AVAILABLE')::int available,
+                  count(*) filter(where {available})::int available,
                   count(*) filter(where upper(b.status) in ('CLEANING','BLOCKED','MAINTENANCE','OUT_OF_SERVICE','INFECTION_CONTROL'))::int unavailable
                 from wards w left join beds b on b.ward_id=w.id and b.hospital_id=w.hospital_id
                 where w.hospital_id=:hospitalId and w.status='active' %s
                 group by w.id,w.name order by occupied desc,w.name
-                """.formatted(filter), scoped, "Department scoped when the account has a department assignment.", List.of());
+                """.replace("{available}", REPORT_AVAILABLE).formatted(filter), scoped, "Department scoped when the account has a department assignment.", List.of());
     }
 
     private Map<String, Object> medicineConsumption(Map<String, Object> params) {
@@ -964,7 +966,7 @@ public class DashboardIntelligenceService {
                 List.of(series("count", "Events", "#2dd4bf")), """
                 with days as (select generate_series(cast(:today as date)-6,cast(:today as date),'1 day')::date activity_day), activity as (
                   select 'OPD' row,(created_at at time zone 'Asia/Colombo')::date activity_day,count(*)::int count from opd_queue group by 1,2
-                  union all select 'ICU',(a.admitted_at at time zone 'Asia/Colombo')::date,count(*)::int from admissions a join wards w on w.id=a.ward_id where upper(coalesce(w.ward_type,w.category,'')) in ('ICU','HDU') group by 1,2
+                  union all select 'ICU',(a.admitted_at at time zone 'Asia/Colombo')::date,count(*)::int from admissions a join wards w on w.id=a.ward_id where upper(coalesce(w.ward_type,w.category,'')) in ('ICU','HDU','INTENSIVE_CARE_UNIT','HIGH_DEPENDENCY_UNIT') group by 1,2
                   union all select 'Laboratory',(created_at at time zone 'Asia/Colombo')::date,count(*)::int from lab_requests group by 1,2
                   union all select 'Pharmacy',(created_at at time zone 'Asia/Colombo')::date,count(*)::int from pharmacy_receipts group by 1,2)
                 select modules.row,to_char(days.activity_day,'Dy') "day",coalesce(activity.count,0)::int count
@@ -993,7 +995,7 @@ public class DashboardIntelligenceService {
     private void addHospitalAlerts(Payload p, Map<String, Object> params) {
         Map<String, Object> row = safeOne("hospital alerts", """
                 select
-                  (select case when count(*)=0 then null else round(100.0*count(*) filter(where upper(b.status) in ('OCCUPIED','PENDING_DISCHARGE'))/count(*),1) end from beds b join wards w on w.id=b.ward_id where b.hospital_id=:hospitalId and upper(coalesce(w.ward_type,w.category,'')) in ('ICU','HDU') and upper(b.status)<>'OUT_OF_SERVICE') icu_occupancy,
+                  (select case when count(*)=0 then null else round(100.0*count(*) filter(where upper(b.status) in ('OCCUPIED','PENDING_DISCHARGE'))/count(*),1) end from beds b join wards w on w.id=b.ward_id where b.hospital_id=:hospitalId and upper(coalesce(w.ward_type,w.category,'')) in ('ICU','HDU','INTENSIVE_CARE_UNIT','HIGH_DEPENDENCY_UNIT') and upper(b.status)<>'OUT_OF_SERVICE') icu_occupancy,
                   (select count(*)::int from lab_requests where hospital_id=:hospitalId and workflow_status in ('ordered','received','sample_collected','in_progress','result_entered') and status not in ('cancelled','deleted')) pending_labs,
                   (select count(*)::int from lab_results where hospital_id=:hospitalId and critical_flag=true and created_at>=cast(:today as date)-1) critical_labs
                 """, params);

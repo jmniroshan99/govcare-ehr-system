@@ -8,6 +8,8 @@ import lk.gov.health.govcare.security.GovCarePrincipal;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import static lk.gov.health.govcare.ward.WardWorkflowSupport.REPORT_AVAILABLE;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -42,25 +44,25 @@ public class FacilityAdministrationService {
                        count(distinct d.id)::int "departmentCount",
                        count(distinct w.id)::int "wardCount",
                        count(distinct b.id)::int "bedCount",
-                       count(distinct b.id) filter(where b.status='AVAILABLE')::int "availableBedCount"
+                       count(distinct b.id) filter(where {available})::int "availableBedCount"
                 from hospitals h
                 left join departments d on d.hospital_id=h.id and d.status<>'deleted'
                 left join wards w on w.hospital_id=h.id and w.status<>'deleted'
-                left join beds b on b.hospital_id=h.id
+                left join beds b on b.hospital_id=h.id and b.ward_id=w.id
                 where h.status<>'deleted'
                 group by h.id
                 order by case when h.status='active' then 0 else 1 end,h.name
-                """, Map.of());
+                """.replace("{available}", REPORT_AVAILABLE), Map.of());
         Map<String, Object> totals = sql.required("""
                 select count(distinct h.id) filter(where h.status='active')::int "activeHospitals",
                        count(distinct w.id) filter(where w.status='active')::int "activeWards",
                        count(distinct b.id)::int "totalBeds",
-                       count(distinct b.id) filter(where b.status='AVAILABLE')::int "availableBeds"
+                       count(distinct b.id) filter(where {available})::int "availableBeds"
                 from hospitals h
                 left join wards w on w.hospital_id=h.id
-                left join beds b on b.hospital_id=h.id
+                left join beds b on b.hospital_id=h.id and b.ward_id=w.id
                 where h.status<>'deleted'
-                """, Map.of(), "Unable to load facility totals.");
+                """.replace("{available}", REPORT_AVAILABLE), Map.of(), "Unable to load facility totals.");
         return Map.of("totals", totals, "hospitals", hospitals);
     }
 
@@ -119,9 +121,9 @@ public class FacilityAdministrationService {
                        (select count(*)::int from departments where hospital_id=h.id and status<>'deleted') "departmentCount",
                        (select count(*)::int from wards where hospital_id=h.id and status<>'deleted') "wardCount",
                        (select count(*)::int from beds where hospital_id=h.id) "bedCount",
-                       (select count(*)::int from beds where hospital_id=h.id and status='AVAILABLE') "availableBedCount"
+                       (select count(*)::int from beds b join wards w on w.id=b.ward_id where b.hospital_id=h.id and {available}) "availableBedCount"
                 from hospitals h where id=:id
-                """, Map.of("id", hospitalId), "Hospital not found after creation.");
+                """.replace("{available}", REPORT_AVAILABLE), Map.of("id", hospitalId), "Hospital not found after creation.");
     }
 
     private static void requireSuperAdmin(GovCarePrincipal actor) {

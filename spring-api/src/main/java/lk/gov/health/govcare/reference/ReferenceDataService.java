@@ -93,7 +93,7 @@ public class ReferenceDataService {
           where w.department_id=:departmentId and w.hospital_id=:hospitalId and w.status<>'deleted'
           group by w.id,w.ward_code,w.ward_no,w.name,w.ward_type,w.category,w.floor,w.status,w.operational_status
           order by w.name
-          """.formatted(WardWorkflowSupport.AVAILABLE), map("departmentId", departmentId, "hospitalId", departmentHospitalId));
+          """.formatted(WardWorkflowSupport.REPORT_AVAILABLE), map("departmentId", departmentId, "hospitalId", departmentHospitalId));
     }
 
     @Transactional(readOnly = true)
@@ -125,7 +125,7 @@ public class ReferenceDataService {
           join patients p on p.id=a.patient_id
           left join wards w on w.id=a.ward_id
           left join beds b on b.id=a.bed_id
-          where a.hospital_id=:hospitalId and p.hospital_id=a.hospital_id and p.status='active' and a.status='active' and a.discharged_at is null
+          where a.hospital_id=:hospitalId and p.status='active' and a.status='active' and a.discharged_at is null
             and (a.admission_no ilike :q or p.full_name ilike :q or p.patient_no ilike :q or coalesce(p.nic,'') ilike :q or coalesce(w.name,'') ilike :q or coalesce(b.bed_code,b.bed_no,'') ilike :q)
           order by a.admitted_at desc limit :limit
           """, map("hospitalId", scopedHospital, "q", like(term), "limit", clamp(limit,1,50)));

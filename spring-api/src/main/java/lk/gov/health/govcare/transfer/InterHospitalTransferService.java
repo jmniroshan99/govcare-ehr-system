@@ -4,6 +4,7 @@ import lk.gov.health.govcare.common.ApiException;
 import lk.gov.health.govcare.common.SqlSupport;
 import lk.gov.health.govcare.security.GovCarePrincipal;
 import lk.gov.health.govcare.ward.WardWorkflowSupport;
+import lk.gov.health.govcare.ward.BedAllocationService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,7 +20,10 @@ public class InterHospitalTransferService {
     private final SqlSupport sql;
     private final WardWorkflowSupport support;
 
-    public InterHospitalTransferService(SqlSupport sql, WardWorkflowSupport support) {
+    private final BedAllocationService allocation;
+
+    public InterHospitalTransferService(SqlSupport sql, WardWorkflowSupport support, BedAllocationService allocation) {
+        this.allocation=allocation;
         this.sql=sql;this.support=support;
     }
 
@@ -52,11 +56,12 @@ public class InterHospitalTransferService {
             select a.*,p.full_name patient_name,p.patient_no,p.date_of_birth,p.gender::text patient_gender,p.nic,p.phone,
               b.id source_bed_id,w.id source_ward_id,w.department_id source_department_id
             from admissions a join patients p on p.id=a.patient_id left join beds b on b.id=a.bed_id left join wards w on w.id=a.ward_id
-            where a.id=:id and a.status='active' for update
+            where a.id=:id and a.status='active' and a.discharged_at is null for update of a
             """,Map.of("id",input.sourceAdmissionId()),"Active source admission not found.");
         UUID sourceHospital=support.uuid(admission.get("hospital_id"));support.requireHospitalAccess(actor,sourceHospital);
         if(sourceHospital.equals(input.destinationHospitalId()))throw ApiException.badRequest("Source and destination hospitals must be different.");
         support.hospital(input.destinationHospitalId());
+        support.requireNoTransfer(input.sourceAdmissionId());
         UUID id=UUID.randomUUID();Map<String,Object> p=new HashMap<>();p.put("id",id);p.put("patient",admission.get("patient_id"));p.put("sourceHospital",sourceHospital);p.put("destinationHospital",input.destinationHospitalId());p.put("sourceAdmission",input.sourceAdmissionId());p.put("sourceDepartment",admission.get("source_department_id"));p.put("sourceWard",admission.get("source_ward_id"));p.put("sourceBed",admission.get("source_bed_id"));p.put("destinationDepartment",input.requestedDestinationDepartmentId());p.put("wardType",support.upper(input.requestedWardType(),null));p.put("specialty",support.clean(input.requestedSpecialty()));p.put("consultant",input.preferredConsultantId());p.put("reason",input.transferReason().trim());p.put("summary",input.clinicalSummary().trim());p.put("diagnosis",support.clean(input.currentDiagnosis()));p.put("condition",support.clean(input.currentCondition()));p.put("allergies",support.clean(input.allergies()));p.put("medication",support.clean(input.currentMedication()));p.put("infection",support.clean(input.infectionStatus()));p.put("isolation",input.isolationRequired());p.put("oxygen",input.oxygenRequired());p.put("ventilator",input.ventilatorRequired());p.put("mobility",support.clean(input.mobilityStatus()));p.put("risk",support.clean(input.riskLevel()));p.put("equipment",support.clean(input.requiredEquipment()));p.put("priority",priority(input.priority()));p.put("estimatedDeparture",input.estimatedDeparture());p.put("estimatedArrival",input.estimatedArrival());p.put("actor",actor.id());
         sql.update("""
             insert into inter_hospital_transfers(id,patient_id,source_hospital_id,destination_hospital_id,source_admission_id,
@@ -83,7 +88,7 @@ public class InterHospitalTransferService {
     @Transactional
     public Map<String,Object> reserveBed(GovCarePrincipal actor,UUID id,DestinationBedRequest input){
         Map<String,Object> t=locked(id);requireDestination(actor,t);String current=status(t);if(!"ACCEPTED".equals(current))throw state(current,"BED_RESERVED");
-        Map<String,Object> bed=support.bed(input.bedId(),true);UUID destination=support.uuid(t.get("destination_hospital_id"));if(!destination.equals(support.uuid(bed.get("hospital_id"))))throw ApiException.badRequest("The selected bed is not in the receiving hospital.");if(!"AVAILABLE".equals(Objects.toString(bed.get("status"),"")))throw ApiException.conflict("The selected destination bed is unavailable.");
+        Map<String,Object> bed=allocation.receivingBed(t,input.bedId(),false);UUID destination=support.uuid(t.get("destination_hospital_id"));if(!destination.equals(support.uuid(bed.get("hospital_id"))))throw ApiException.badRequest("The selected bed is not in the receiving hospital.");if(!"AVAILABLE".equals(Objects.toString(bed.get("status"),"")))throw ApiException.conflict("The selected destination bed is unavailable.");
         UUID patient=support.uuid(t.get("patient_id"));int minutes=input.reservationMinutes()==null?180:Math.max(30,Math.min(input.reservationMinutes(),2880));OffsetDateTime expiry=OffsetDateTime.now(ZoneOffset.UTC).plusMinutes(minutes);UUID reservation=UUID.randomUUID();Map<String,Object> p=new HashMap<>();p.put("reservation",reservation);p.put("hospital",destination);p.put("patient",patient);p.put("admission",t.get("source_admission_id"));p.put("bed",input.bedId());p.put("priority",Objects.toString(t.get("priority"),"ROUTINE"));p.put("actor",actor.id());p.put("expiry",expiry);p.put("id",id);p.put("ward",bed.get("ward_id"));
         sql.update("insert into bed_reservations(id,hospital_id,patient_id,admission_request_id,bed_id,priority,status,reserved_by,expires_at) values(:reservation,:hospital,:patient,:admission,:bed,:priority,'ACTIVE',:actor,:expiry)",p);
         sql.update("update beds set status='RESERVED',reserved_patient_id=:patient,reserved_until=:expiry,updated_by=:actor,version=version+1 where id=:bed",p);
@@ -100,6 +105,10 @@ public class InterHospitalTransferService {
 
     @Transactional
     public Map<String,Object> depart(GovCarePrincipal actor,UUID id){Map<String,Object> t=locked(id);requireSource(actor,t);String current=status(t);if(!Set.of("TRANSPORT_SCHEDULED","READY_FOR_DEPARTURE","BED_RESERVED").contains(current))throw state(current,"DEPARTED");UUID admission=support.uuid(t.get("source_admission_id"));UUID sourceBed=support.uuid(t.get("source_bed_id"));UUID patient=support.uuid(t.get("patient_id"));Map<String,Object> p=new HashMap<>();p.put("id",id);p.put("actor",actor.id());p.put("admission",admission);p.put("bed",sourceBed);
+        UUID receiving=support.uuid(t.get("destination_bed_id"));
+        if(receiving==null) throw ApiException.conflict("Reserve the receiving bed first.");
+        allocation.receivingBed(t,receiving,true);
+        if(sourceBed!=null) support.requireSource(admission,patient,sourceBed,support.uuid(t.get("source_ward_id")));
         sql.update("update patient_bed_assignments set active=false,released_by=:actor,released_at=now(),release_reason='inter_hospital_transfer' where admission_id=:admission and active=true",p);
         if(sourceBed!=null)sql.update("update beds set status='CLEANING',current_patient_id=null,current_admission_id=null,reserved_patient_id=null,reserved_until=null,updated_by=:actor,version=version+1 where id=:bed",p);
         sql.update("update admissions set status='completed',discharged_at=now(),bed_id=null,ward_id=null,updated_by=:actor,updated_at=now() where id=:admission",p);
@@ -109,10 +118,10 @@ public class InterHospitalTransferService {
     @Transactional public Map<String,Object> arrive(GovCarePrincipal actor,UUID id){Map<String,Object> t=locked(id);requireDestination(actor,t);String current=status(t);if(!Set.of("DEPARTED","IN_TRANSIT").contains(current))throw state(current,"ARRIVED");sql.update("update inter_hospital_transfers set status='ARRIVED',actual_arrival=now(),arrived_by=:actor where id=:id",Map.of("actor",actor.id(),"id",id));support.audit(actor,"INTER_HOSPITAL_TRANSFER_ARRIVED","inter_hospital_transfers",id,Map.of("status",current),Map.of("status","ARRIVED"));return detail(actor,id);}
 
     @Transactional
-    public Map<String,Object> confirmAdmission(GovCarePrincipal actor,UUID id){Map<String,Object> t=locked(id);requireDestination(actor,t);String current=status(t);if(!"ARRIVED".equals(current))throw state(current,"ADMISSION_CONFIRMED");UUID bedId=support.uuid(t.get("destination_bed_id"));if(bedId==null)throw ApiException.conflict("Receiving bed has not been reserved.");Map<String,Object> bed=support.bed(bedId,true);UUID patient=support.uuid(t.get("patient_id"));if(!"RESERVED".equals(Objects.toString(bed.get("status"),""))||!patient.equals(support.uuid(bed.get("reserved_patient_id"))))throw ApiException.conflict("Receiving bed reservation is no longer valid.");UUID destinationHospital=support.uuid(t.get("destination_hospital_id"));UUID ward=support.uuid(bed.get("ward_id"));UUID room=support.uuid(bed.get("room_id"));UUID admissionId=UUID.randomUUID();String admissionNo="ADM-"+OffsetDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyyMMdd"))+"-"+id.toString().substring(0,6).toUpperCase(Locale.ROOT);Map<String,Object> p=new HashMap<>();p.put("admission",admissionId);p.put("hospital",destinationHospital);p.put("patient",patient);p.put("ward",ward);p.put("bed",bedId);p.put("consultant",t.get("preferred_consultant_id"));p.put("number",admissionNo);p.put("reason",t.get("transfer_reason"));p.put("diagnosis",t.get("current_diagnosis"));p.put("priority",priority(Objects.toString(t.get("priority"),"ROUTINE")).toLowerCase(Locale.ROOT).replace("emergency","urgent").replace("icu_priority","critical").replace("isolation_priority","urgent"));p.put("actor",actor.id());p.put("room",room);p.put("id",id);
+    public Map<String,Object> confirmAdmission(GovCarePrincipal actor,UUID id){Map<String,Object> t=locked(id);requireDestination(actor,t);String current=status(t);if(!"ARRIVED".equals(current))throw state(current,"ADMISSION_CONFIRMED");UUID bedId=support.uuid(t.get("destination_bed_id"));if(bedId==null)throw ApiException.conflict("Receiving bed has not been reserved.");Map<String,Object> bed=allocation.receivingBed(t,bedId,true);UUID patient=support.uuid(t.get("patient_id"));if(!"RESERVED".equals(Objects.toString(bed.get("status"),""))||!patient.equals(support.uuid(bed.get("reserved_patient_id"))))throw ApiException.conflict("Receiving bed reservation is no longer valid.");UUID destinationHospital=support.uuid(t.get("destination_hospital_id"));UUID ward=support.uuid(bed.get("ward_id"));UUID room=support.uuid(bed.get("room_id"));UUID admissionId=UUID.randomUUID();String admissionNo="ADM-"+OffsetDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyyMMdd"))+"-"+id.toString().substring(0,6).toUpperCase(Locale.ROOT);Map<String,Object> p=new HashMap<>();p.put("admission",admissionId);p.put("hospital",destinationHospital);p.put("patient",patient);p.put("ward",ward);p.put("bed",bedId);p.put("consultant",t.get("preferred_consultant_id"));p.put("number",admissionNo);p.put("reason",t.get("transfer_reason"));p.put("diagnosis",t.get("current_diagnosis"));p.put("priority",priority(Objects.toString(t.get("priority"),"ROUTINE")).toLowerCase(Locale.ROOT).replace("emergency","urgent").replace("icu_priority","critical").replace("isolation_priority","urgent"));p.put("actor",actor.id());p.put("room",room);p.put("id",id);
         sql.update("""
-          insert into admissions(id,hospital_id,patient_id,ward_id,bed_id,consultant_id,admission_no,reason,provisional_diagnosis,priority,status,created_by,updated_by)
-          values(:admission,:hospital,:patient,:ward,:bed,:consultant,:number,:reason,:diagnosis,cast(:priority as priority_level),'active',:actor,:actor)
+          insert into admissions(id,hospital_id,patient_id,ward_id,bed_id,consultant_id,admission_no,reason,provisional_diagnosis,priority,isolation_required,status,created_by,updated_by)
+          values(:admission,:hospital,:patient,:ward,:bed,:consultant,:number,:reason,:diagnosis,cast(:priority as priority_level),(select isolation_required from inter_hospital_transfers where id=:id),'active',:actor,:actor)
           """,p);
         UUID assignment=UUID.randomUUID();p.put("assignment",assignment);sql.update("insert into patient_bed_assignments(id,hospital_id,patient_id,admission_id,ward_id,room_id,bed_id,assigned_by,active) values(:assignment,:hospital,:patient,:admission,:ward,:room,:bed,:actor,true)",p);
         sql.update("update beds set status='OCCUPIED',current_patient_id=:patient,current_admission_id=:admission,reserved_patient_id=null,reserved_until=null,updated_by=:actor,version=version+1 where id=:bed",p);
@@ -122,7 +131,20 @@ public class InterHospitalTransferService {
 
     @Transactional public Map<String,Object> complete(GovCarePrincipal actor,UUID id){Map<String,Object> t=locked(id);requireDestination(actor,t);String current=status(t);if(!"ADMISSION_CONFIRMED".equals(current))throw state(current,"COMPLETED");sql.update("update inter_hospital_transfers set status='COMPLETED',completed_by=:actor,completed_at=now() where id=:id",Map.of("actor",actor.id(),"id",id));support.audit(actor,"INTER_HOSPITAL_TRANSFER_COMPLETED","inter_hospital_transfers",id,Map.of("status",current),Map.of("status","COMPLETED"));return detail(actor,id);}
 
-    @Transactional public Map<String,Object> cancel(GovCarePrincipal actor,UUID id,CancelRequest input){Map<String,Object> t=locked(id);requireSource(actor,t);String current=status(t);if(Set.of("DEPARTED","IN_TRANSIT","ARRIVED","ADMISSION_CONFIRMED","COMPLETED","CANCELLED").contains(current))throw ApiException.conflict("This transfer can no longer be cancelled by the sending hospital.");UUID bed=support.uuid(t.get("destination_bed_id"));if(bed!=null){sql.update("update bed_reservations set status='CANCELLED',cancelled_at=now(),cancellation_reason=:reason where bed_id=:bed and status='ACTIVE'",Map.of("reason",input.reason(),"bed",bed));sql.update("update beds set status='AVAILABLE',reserved_patient_id=null,reserved_until=null,version=version+1 where id=:bed and status='RESERVED'",Map.of("bed",bed));}sql.update("update inter_hospital_transfers set status='CANCELLED',rejection_reason=:reason where id=:id",Map.of("reason",input.reason(),"id",id));support.audit(actor,"INTER_HOSPITAL_TRANSFER_CANCELLED","inter_hospital_transfers",id,Map.of("status",current),Map.of("status","CANCELLED","reason",input.reason()));return detail(actor,id);}
+    @Transactional public Map<String,Object> cancel(GovCarePrincipal actor,UUID id,CancelRequest input){Map<String,Object> t=locked(id);requireSource(actor,t);String current=status(t);if(Set.of("DEPARTED","IN_TRANSIT","ARRIVED","ADMISSION_CONFIRMED","COMPLETED","CANCELLED").contains(current))throw ApiException.conflict("This transfer can no longer be cancelled by the sending hospital.");UUID bed=support.uuid(t.get("destination_bed_id"));
+        if (bed!=null) {
+            support.bed(bed,true);
+            var params=Map.of("reason",input.reason(),"bed",bed,"patient",t.get("patient_id"),"source",t.get("source_admission_id"));
+            int changed=sql.update("""
+                update bed_reservations set status='CANCELLED',cancelled_at=now(),cancellation_reason=:reason
+                where bed_id=:bed and patient_id=:patient and admission_request_id=:source and status='ACTIVE'
+                """,params);
+            if(changed==1) sql.update("""
+                update beds set status='AVAILABLE',reserved_patient_id=null,reserved_until=null,version=version+1
+                where id=:bed and reserved_patient_id=:patient and status='RESERVED'
+                """,params);
+        }
+        sql.update("update inter_hospital_transfers set status='CANCELLED',rejection_reason=:reason where id=:id",Map.of("reason",input.reason(),"id",id));support.audit(actor,"INTER_HOSPITAL_TRANSFER_CANCELLED","inter_hospital_transfers",id,Map.of("status",current),Map.of("status","CANCELLED","reason",input.reason()));return detail(actor,id);}
 
     @Transactional public Map<String,Object> attachDocument(GovCarePrincipal actor,UUID transferId,AttachDocumentRequest input){attachDocumentInternal(actor,transferId,input.patientDocumentId(),input.purpose());return detail(actor,transferId);}
     @Transactional public void revokeDocument(GovCarePrincipal actor,UUID transferId,UUID documentId){Map<String,Object> t=locked(transferId);requireSource(actor,t);int changed=sql.update("update patient_transfer_documents set revoked_at=now() where transfer_id=:transfer and patient_document_id=:document and revoked_at is null",Map.of("transfer",transferId,"document",documentId));if(changed==0)throw ApiException.notFound("Transfer document link not found.");support.audit(actor,"TRANSFER_DOCUMENT_REVOKED","inter_hospital_transfers",transferId,null,Map.of("documentId",documentId));}
