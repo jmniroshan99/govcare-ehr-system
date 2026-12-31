@@ -267,6 +267,7 @@ export function AppRouter() {
           <Route path="/operation-theatre" element={<Protected><OperationTheatre /></Protected>} />
           <Route path="/future-care" element={<Protected><FutureCareWorkflow /></Protected>} />
           <Route path="/pharmacy" element={<Protected><PharmacyModule /></Protected>} />
+          <Route path="/pharmacy/inventory" element={<Protected><PharmacyModule /></Protected>} />
           <Route path="/e-prescription" element={<Protected><Navigate to="/doctor/workspace" replace /></Protected>} />
           <Route path="/laboratory" element={<Protected><LaboratoryManagement /></Protected>} />
           <Route path="/laboratory/blood-reports" element={<Protected><BloodReports /></Protected>} />

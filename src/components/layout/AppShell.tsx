@@ -131,6 +131,7 @@ const sidebarGroups: SidebarGroup[] = [
     icon: FlaskConical,
     entries: [
       { href: "/pharmacy", label: "Pharmacy", translationKey: "nav.pharmacy", icon: Pill },
+      { href: "/pharmacy/inventory", label: "Pharmacy inventory", translationKey: "nav.pharmacy", icon: Pill },
       { href: "/laboratory", label: "Laboratory", translationKey: "nav.laboratory", icon: FlaskConical },
       { href: "/laboratory/blood-reports", label: "Blood Reports", icon: FileCheck2 },
       { href: "/radiology", label: "Radiology", translationKey: "nav.radiology", icon: Radio },

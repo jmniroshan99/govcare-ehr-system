@@ -21,20 +21,26 @@ public final class AuditReport {
         return Objects.toString(value,"").replaceAll("[\\p{Cntrl}]"," ");
     }
     static ResponseEntity<byte[]> create(GovCarePrincipal user,Map<String,String> filters,List<Map<String,Object>> records) throws IOException {
-        return render(user,filters,records,null,null);
+        return render(user,filters,records,null,null,false);
     }
     public static ResponseEntity<byte[]> mortuary(GovCarePrincipal user,Map<String,String> filters,List<Map<String,Object>> records,UUID id,String site)throws IOException{
-        return render(user,filters,records,id,site);
+        return render(user,filters,records,id,site,false);
     }
-    private static ResponseEntity<byte[]> render(GovCarePrincipal user,Map<String,String> filters,List<Map<String,Object>> records,UUID id,String site)throws IOException{
+    public static ResponseEntity<byte[]> pharmacy(GovCarePrincipal user,Map<String,String> filters,List<Map<String,Object>> records,UUID id,String site)throws IOException{
+        return render(user,filters,records,id,site,true);
+    }
+    private static ResponseEntity<byte[]> render(GovCarePrincipal user,Map<String,String> filters,List<Map<String,Object>> records,UUID id,String site,boolean pharmacy)throws IOException{
         String format=filters.getOrDefault("format","");
         var header=new ArrayList<String>();
-        if(id!=null){
+        if(pharmacy){
+            header.add("GovCare EHR | "+site+" | Pharmacy | "+id);
+            header.add("Colombo dates. Stock is a current snapshot. Wait is measured to first review in minutes.");
+        }else if(id!=null){
             header.add("GovCare EHR | "+site+" | Mortuary analytics | "+id);
             header.add("Reported cohort / date of death in Colombo. Storage capacity is a current facility snapshot. Hours are averages.");
         }else header.add("GovCare | "+filters.getOrDefault("view","events")+" | "+records.size()+" records");
         header.add("Generated "+DISPLAY.format(ZonedDateTime.now(MonitorQuery.ZONE))+" by "+user.fullName()+" ("+user.id()+")");
-        header.add("Scope "+user.role()+" / "+(user.role().equals("super_admin")?"network":user.hospitalId()));
+        header.add("Scope "+user.role()+" / "+(!pharmacy&&user.role().equals("super_admin")?"network":user.hospitalId()));
         header.add("Filters "+new TreeMap<>(filters));
         List<List<String>> rows=new ArrayList<>();
         header.forEach(h->rows.add(List.of(h)));
@@ -88,7 +94,7 @@ public final class AuditReport {
             }
             default -> throw ApiException.badRequest("Select CSV, Excel or PDF.");
         }
-        return ResponseEntity.ok().header("Content-Disposition","attachment; filename=\"GovCare-"+(id==null?"audit":"mortuary-"+id)+"."+format+"\"")
+        return ResponseEntity.ok().header("Content-Disposition","attachment; filename=\"GovCare-"+(id==null?"audit":pharmacy?"pharmacy-"+id:"mortuary-"+id)+"."+format+"\"")
             .cacheControl(CacheControl.noStore()).contentType(MediaType.parseMediaType(mime)).body(out.toByteArray());
     }
 

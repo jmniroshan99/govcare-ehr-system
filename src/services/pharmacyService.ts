@@ -450,10 +450,10 @@ export async function refreshPharmacyQueueFromPostgres() {
   return mapped;
 }
 
-export async function updatePostgresPrescriptionStatus(prescriptionUuid: string, status: "verified" | "issued" | "partially_issued" | "rejected", notes?: string) {
+export async function updatePostgresPrescriptionStatus(prescriptionUuid: string, status: "verified" | "rejected", revision: string, notes?: string) {
   return apiRequest<{ prescription: { id: string; prescription_no: string; pharmacy_status: string; updated_at: string } }>(
     `/api/prescriptions/${encodeURIComponent(prescriptionUuid)}/pharmacy-status`,
-    { method: "PATCH", body: JSON.stringify({ status, notes }) },
+    { method: "PATCH", body: JSON.stringify({ status, notes, revision }) },
   );
 }
 

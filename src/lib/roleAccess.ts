@@ -52,6 +52,7 @@ export const routePolicies: RoutePolicy[] = [
   { pattern: /^\/ward\/documents$/, roles: [...admins, "doctor", "surgeon", "nurse"], permissions: ["DOCUMENT_VIEW"] },
   { pattern: /^\/operation-theatre$/, roles: [...clinicians, "nurse"], permissions: ["PATIENT_VIEW_CLINICAL"] },
   { pattern: /^\/future-care$/, roles: [...clinicians, "nurse", "records_officer"], permissions: ["PATIENT_VIEW_CLINICAL"] },
+  { pattern: /^\/pharmacy\/inventory$/, roles: ["inventory_officer"], permissions: ["INVENTORY_VIEW"] },
   { pattern: /^\/pharmacy\/documents$/, roles: [...admins, "pharmacist"], permissions: ["DOCUMENT_VIEW"] },
   { pattern: /^\/pharmacy$/, roles: [...clinicians, "pharmacist"], permissions: ["PRESCRIPTION_VIEW"] },
   { pattern: /^\/laboratory\/documents$/, roles: [...admins, "lab_technician", "lab_manager", "pathologist"], permissions: ["DOCUMENT_VIEW"] },

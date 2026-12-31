@@ -78,7 +78,18 @@ public class DocumentStorageService {
         String original = StringUtils.cleanPath(Objects.requireNonNullElse(originalFileName, "generated-report.pdf"));
         String mime = normalizedMime(mimeType, original);
         String extension = extensionFor(mime, original);
-        Path folder = patientFolder(hospitalId, patientId, documentType);
+        return writeGenerated(patientFolder(hospitalId, patientId, documentType),bytes,original,mime,extension);
+    }
+
+    public StoredFile storePharmacySummary(UUID hospitalId, UUID reportId, byte[] bytes) throws IOException {
+        if (bytes == null || bytes.length < 5 || !ClinicalPdfFileValidation.signature(bytes))
+            throw ApiException.badRequest("Generated PDF is invalid.");
+        if (bytes.length > maxBytes) throw ApiException.payloadTooLarge("Generated PDF exceeds storage limit.");
+        Path folder = root.resolve("hospitals").resolve(hospitalId.toString()).resolve("pharmacy-reports");
+        return writeGenerated(folder,bytes,"GovCare-pharmacy-"+reportId+".pdf","application/pdf",".pdf");
+    }
+
+    private StoredFile writeGenerated(Path folder, byte[] bytes, String original, String mime, String extension) throws IOException {
         Files.createDirectories(folder);
         Path target = folder.resolve(UUID.randomUUID() + extension).normalize();
         ensureInsideRoot(target);

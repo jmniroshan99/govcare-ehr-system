@@ -299,18 +299,18 @@ export async function getPharmacyPrescriptions(status?: string) {
   return { ...result, items: normalizeJsonArray<PrescriptionRecord>(result.items).map(normalizePrescriptionRecord) };
 }
 
-export async function verifyPharmacyPrescription(prescriptionUuid: string, status: "verified" | "rejected", notes?: string) {
+export async function verifyPharmacyPrescription(prescriptionUuid: string, status: "verified" | "rejected" | "clarification_requested" | "pending", revision: string, notes?: string) {
   const result = await apiRequest<{ prescription: PrescriptionRecord }>(`/api/pharmacy/prescriptions/${encodeURIComponent(prescriptionUuid)}/verify`, {
     method: "PATCH",
-    body: JSON.stringify({ status, notes }),
+    body: JSON.stringify({ status, notes, revision }),
   });
   return { ...result, prescription: normalizePrescriptionRecord(result.prescription) };
 }
 
-export async function dispensePharmacyPrescription(prescriptionUuid: string, items: Array<{ prescriptionItemUuid: string; medicineUuid?: string | null; quantity: number }>, notes?: string) {
+export async function dispensePharmacyPrescription(prescriptionUuid: string, items: Array<{ prescriptionItemUuid: string; medicineUuid?: string | null; quantity: number }>, revision: string, notes?: string) {
   const result = await apiRequest<{ prescription: PrescriptionRecord; receipt: { id: string; receiptNo: string } }>(`/api/pharmacy/prescriptions/${encodeURIComponent(prescriptionUuid)}/dispense`, {
     method: "PATCH",
-    body: JSON.stringify({ items, notes }),
+    body: JSON.stringify({ items, notes, revision }),
   });
   return { ...result, prescription: normalizePrescriptionRecord(result.prescription) };
 }

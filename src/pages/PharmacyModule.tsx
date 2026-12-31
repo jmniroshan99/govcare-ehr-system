@@ -1,313 +1,160 @@
-import { CheckCircle2, PackageCheck, RefreshCcw, ShieldCheck, XCircle } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { PdfActionButtons } from "../components/reports/PdfActionButtons";
-import { Badge, StatusBadge } from "../components/ui/badge";
-import { Button } from "../components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
-import { Input } from "../components/ui/input";
-import { Select } from "../components/ui/select";
-import { Table, Td, Th } from "../components/ui/table";
-import { useToast } from "../components/ui/toast-context";
-import {
-  dispensePharmacyPrescription,
-  getPharmacyPrescriptions,
-  verifyPharmacyPrescription,
-  type PrescriptionRecord,
-} from "../services/workflowService";
-import { formatStringList, normalizeJsonArray } from "../utils/dataNormalization";
+import {useCallback,useEffect,useRef,useState} from "react";
+import {useSearchParams} from "react-router-dom";
+import {Activity,ArrowLeftRight,ArrowUpRight,Boxes,ChartColumn,CheckCheck,ChevronDown,ClipboardCheck,ClipboardList,Clock3,FileCheck2,FileText,History,Layers,LayoutDashboard,Maximize2,Minimize2,MoreHorizontal,PackageCheck,PackageMinus,PackagePlus,Pill,Plus,RefreshCw,ScanLine,Search,ShieldCheck,TriangleAlert,Undo2,type LucideIcon} from "lucide-react";
+import {useAuthStore} from "../stores/authStore";
+import {apiRequest} from "../services/apiClient";
+import {useToast} from "../components/ui/toast-context";
+import {Chip,Empty,Modal,useText} from "../components/pharmacy/Common";
+import {day,errorText,match,pending,priority,root,scan,stockMatch,wait,type Go,type Workspace,type Fields} from "../components/pharmacy/model";
+import {Queue} from "../components/pharmacy/Queue";
+import {Inventory,Journal,StockDialog} from "../components/pharmacy/Inventory";
+import "./pharmacy.css";
 
-const REVIEWABLE_STATUSES = new Set(["pending", "pending_verification"]);
-
-function normalizedStatus(value: string | null | undefined) {
-  return String(value ?? "").trim().toLowerCase();
+const links:[string,string,LucideIcon][]=[
+ ["overview","Overview",LayoutDashboard],["queue","Prescription queue",ClipboardList],["verification","Verification",ShieldCheck],
+ ["dispensing","Dispensing",PackageCheck],["inventory","Inventory",Boxes],["movements","Stock movements",ArrowLeftRight],
+ ["returns","Returns",Undo2],["reports","Reports",ChartColumn]];
+const today=()=>day(new Date().toISOString());
+export function PharmacyModule(){
+ const user=useAuthStore(s=>s.profile);
+ return <Desk key={[user?.id,user?.hospitalId,user?.departmentId,user?.role,user?.permissions?.join()].join(":")} role={user?.role??""}/>;
 }
-
-function canReviewPrescription(item: PrescriptionRecord | null | undefined) {
-  return Boolean(item && REVIEWABLE_STATUSES.has(normalizedStatus(item.pharmacy_status)));
-}
-
-function reviewStateMessage(status: string) {
-  switch (normalizedStatus(status)) {
-    case "verified":
-      return "This prescription has been verified. It can now be dispensed.";
-    case "rejected":
-      return "This prescription has been rejected and is locked from dispensing.";
-    case "dispensed":
-      return "This prescription has already been fully dispensed.";
-    case "partially_dispensed":
-      return "This prescription has already been partially dispensed.";
-    default:
-      return "Verify or reject this prescription after reviewing the patient and medicine details.";
-  }
-}
-
-export function PharmacyModule() {
-  const { showToast } = useToast();
-  const [items, setItems] = useState<PrescriptionRecord[]>([]);
-  const [selected, setSelected] = useState<PrescriptionRecord | null>(null);
-  const [status, setStatus] = useState("");
-  const [search, setSearch] = useState("");
-  const [notes, setNotes] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [actionKey, setActionKey] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const result = await getPharmacyPrescriptions(status || undefined);
-      setItems(result.items);
-      setSelected((current) => result.items.find((item) => item.id === current?.id) ?? result.items[0] ?? null);
-    } catch (error) {
-      showToast(error instanceof Error ? error.message : "Unable to load pharmacy prescriptions.", "danger");
-    } finally {
-      setLoading(false);
-    }
-  }, [showToast, status]);
-
-  useEffect(() => {
-    void load();
-    const timer = window.setInterval(() => void load(), 12000);
-    return () => window.clearInterval(timer);
-  }, [load]);
-
-  const displayed = useMemo(() => {
-    const term = search.trim().toLowerCase();
-    return term
-      ? items.filter((item) => `${item.prescription_no} ${item.patient_name} ${item.patient_no} ${item.doctor_name}`.toLowerCase().includes(term))
-      : items;
-  }, [items, search]);
-
-  function openPrescription(item: PrescriptionRecord) {
-    setSelected(item);
-    setNotes(item.pharmacy_verification_notes ?? "");
-  }
-
-  async function perform(actionName: string, item: PrescriptionRecord, action: () => Promise<unknown>, message: string) {
-    const key = `${item.id}:${actionName}`;
-    setActionKey(key);
-    try {
-      await action();
-      showToast(message, "success");
-      setNotes("");
-      await load();
-    } catch (error) {
-      showToast(error instanceof Error ? error.message : "Pharmacy action failed.", "danger");
-    } finally {
-      setActionKey(null);
-    }
-  }
-
-  function verify(item: PrescriptionRecord) {
-    if (!canReviewPrescription(item)) {
-      showToast(`Only pending prescriptions can be verified. Current status: ${item.pharmacy_status}.`, "warning");
-      return;
-    }
-    const verificationNotes = selected?.id === item.id ? notes.trim() : "";
-    void perform(
-      "verify",
-      item,
-      () => verifyPharmacyPrescription(item.id, "verified", verificationNotes || undefined),
-      "Prescription verified by Pharmacy.",
-    );
-  }
-
-  function reject(item: PrescriptionRecord) {
-    if (!canReviewPrescription(item)) {
-      showToast(`Only pending prescriptions can be rejected. Current status: ${item.pharmacy_status}.`, "warning");
-      return;
-    }
-
-    const enteredNotes = selected?.id === item.id ? notes.trim() : "";
-    const rejectionReason = enteredNotes || window.prompt("Enter the pharmacy rejection reason:", "")?.trim();
-    if (!rejectionReason) {
-      showToast("A rejection reason is required.", "warning");
-      openPrescription(item);
-      return;
-    }
-
-    void perform(
-      "reject",
-      item,
-      () => verifyPharmacyPrescription(item.id, "rejected", rejectionReason),
-      "Prescription rejected by Pharmacy.",
-    );
-  }
-
-  const selectedReviewable = canReviewPrescription(selected);
-  const selectedStatus = normalizedStatus(selected?.pharmacy_status);
-  const reviewActorLabel = selectedStatus === "rejected" ? "Rejected by" : "Verified by";
-  const reviewerRecorded = Boolean(selected?.pharmacist_name);
-
-  return (
-    <div className="space-y-5">
-      <div className="gov-page-header flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground">Pharmacy Verification</h1>
-          <p className="text-sm text-muted-foreground">Doctor prescriptions, pharmacist verification, stock issue, and dispensing.</p>
-        </div>
-        <Button variant="outline" onClick={() => void load()} disabled={loading}>
-          <RefreshCcw className="h-4 w-4" />Refresh
-        </Button>
-      </div>
-
-      <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
-        <Card>
-          <CardHeader><CardTitle>Prescription queue</CardTitle></CardHeader>
-          <CardContent className="space-y-3">
-            <div className="grid gap-3 md:grid-cols-[1fr_220px]">
-              <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search prescription, patient, doctor..." />
-              <Select value={status} onChange={(event) => setStatus(event.target.value)}>
-                <option value="">All statuses</option>
-                {["pending", "pending_verification", "verified", "rejected", "dispensed", "partially_dispensed"].map((item) => (
-                  <option key={item} value={item}>{item.replaceAll("_", " ")}</option>
-                ))}
-              </Select>
-            </div>
-
-            <div className="overflow-x-auto">
-              <Table>
-                <thead><tr><Th>Prescription</Th><Th>Patient</Th><Th>Doctor</Th><Th>Status</Th><Th>Actions</Th></tr></thead>
-                <tbody>
-                  {displayed.map((item) => {
-                    const reviewable = canReviewPrescription(item);
-                    const verifying = actionKey === `${item.id}:verify`;
-                    const rejecting = actionKey === `${item.id}:reject`;
-                    return (
-                      <tr key={item.id}>
-                        <Td className="font-semibold">{item.prescription_no}<br /><span className="text-xs text-muted-foreground">{new Date(item.created_at).toLocaleString()}</span></Td>
-                        <Td><strong>{item.patient_name}</strong><br /><span className="text-xs text-muted-foreground">{item.patient_no} · {item.age_years ?? "N/A"} years</span></Td>
-                        <Td>{item.doctor_name}</Td>
-                        <Td><StatusBadge status={item.pharmacy_status} /></Td>
-                        <Td>
-                          <div className="flex min-w-max items-center gap-1.5">
-                            <Button variant="outline" className="min-h-8 px-2.5 py-1 text-xs" onClick={() => openPrescription(item)}>Preview</Button>
-                            {reviewable && (
-                              <>
-                                <Button className="min-h-8 px-2.5 py-1 text-xs" disabled={Boolean(actionKey)} onClick={() => verify(item)}>
-                                  <ShieldCheck className="h-3.5 w-3.5" />{verifying ? "Verifying..." : "Verify"}
-                                </Button>
-                                <Button variant="destructive" className="min-h-8 px-2.5 py-1 text-xs" disabled={Boolean(actionKey)} onClick={() => reject(item)}>
-                                  <XCircle className="h-3.5 w-3.5" />{rejecting ? "Rejecting..." : "Reject"}
-                                </Button>
-                              </>
-                            )}
-                            <PdfActionButtons kind="pharmacy" recordId={item.id} />
-                          </div>
-                        </Td>
-                      </tr>
-                    );
-                  })}
-                  {!loading && displayed.length === 0 && <tr><Td colSpan={5} className="text-center">No prescriptions found.</Td></tr>}
-                  {loading && <tr><Td colSpan={5} className="text-center">Loading pharmacy queue...</Td></tr>}
-                </tbody>
-              </Table>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between gap-3">
-            <CardTitle>Prescription Preview</CardTitle>
-            <PdfActionButtons kind="pharmacy" recordId={selected?.id} />
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {!selected ? <p className="text-sm text-muted-foreground">Select a prescription to verify.</p> : <>
-              <div className="grid gap-2 text-sm sm:grid-cols-2">
-                <div><strong>Prescription</strong><br />{selected.prescription_no}</div>
-                <div><strong>Status</strong><br /><StatusBadge status={selected.pharmacy_status} /></div>
-                <div><strong>Patient</strong><br />{selected.patient_name}</div>
-                <div><strong>Patient ID</strong><br />{selected.patient_no}</div>
-                <div><strong>Age / Gender</strong><br />{selected.age_years ?? "N/A"} / {selected.gender || "N/A"}</div>
-                <div><strong>Blood group</strong><br />{selected.blood_group || "N/A"}</div>
-                <div><strong>Allergies</strong><br />{formatStringList(selected.allergies)}</div>
-                <div><strong>Doctor</strong><br />{selected.doctor_name}</div>
-                <div><strong>Diagnosis</strong><br />{selected.diagnosis || "Not recorded"}</div>
-                <div><strong>Digital signature</strong><br />{selected.digital_signature || "Not signed"}</div>
-              </div>
-
-              <div className="overflow-x-auto">
-                <Table>
-                  <thead><tr><Th>Medicine</Th><Th>Dose</Th><Th>Frequency</Th><Th>Duration</Th><Th>Quantity</Th></tr></thead>
-                  <tbody>
-                    {normalizeJsonArray<PrescriptionRecord["lines"][number]>(selected.lines).map((line) => (
-                      <tr key={line.id}>
-                        <Td><strong>{line.medicineName}</strong><br /><span className="text-xs text-muted-foreground">{line.strength || ""} · {line.route || ""}</span></Td>
-                        <Td>{line.dosage}</Td><Td>{line.frequency}</Td><Td>{line.duration}</Td><Td>{line.quantity ?? 1}</Td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </Table>
-              </div>
-
-              <label className="block space-y-1 text-sm font-semibold text-foreground">
-                Pharmacist notes
-                <Input
-                  value={notes}
-                  onChange={(event) => setNotes(event.target.value)}
-                  placeholder={selectedReviewable ? "Add verification notes or a required rejection reason" : "Review notes"}
-                  disabled={!selectedReviewable}
-                />
-              </label>
-
-              <div className="rounded-lg border border-border bg-surface p-3">
-                <p className="mb-3 text-sm text-muted-foreground">{reviewStateMessage(selected.pharmacy_status)}</p>
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    disabled={!selectedReviewable || Boolean(actionKey)}
-                    onClick={() => verify(selected)}
-                    title={selectedReviewable ? "Verify prescription" : "Only pending prescriptions can be verified"}
-                  >
-                    <ShieldCheck className="h-4 w-4" />
-                    {actionKey === `${selected.id}:verify` ? "Verifying..." : "Verify"}
-                  </Button>
-                  <Button
-                    variant="destructive"
-                    disabled={!selectedReviewable || Boolean(actionKey)}
-                    onClick={() => reject(selected)}
-                    title={selectedReviewable ? "Reject prescription" : "Only pending prescriptions can be rejected"}
-                  >
-                    <XCircle className="h-4 w-4" />
-                    {actionKey === `${selected.id}:reject` ? "Rejecting..." : "Reject"}
-                  </Button>
-                  {selectedStatus === "verified" && (
-                    <Button
-                      disabled={Boolean(actionKey)}
-                      onClick={() => void perform(
-                        "dispense",
-                        selected,
-                        () => dispensePharmacyPrescription(
-                          selected.id,
-                          normalizeJsonArray<PrescriptionRecord["lines"][number]>(selected.lines).map((line) => ({
-                            prescriptionItemUuid: line.id,
-                            medicineUuid: line.medicineId ?? null,
-                            quantity: line.quantity ?? 1,
-                          })),
-                          notes,
-                        ),
-                        "Medicines dispensed and stock updated.",
-                      )}
-                    >
-                      <PackageCheck className="h-4 w-4" />
-                      {actionKey === `${selected.id}:dispense` ? "Dispensing..." : "Dispense all"}
-                    </Button>
-                  )}
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-border bg-muted p-3 text-sm">
-                <div className="flex flex-wrap gap-2">
-                  <Badge tone={reviewerRecorded ? (selectedStatus === "rejected" ? "danger" : "success") : "warning"}>
-                    {selectedStatus === "rejected" ? <XCircle className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
-                    {reviewActorLabel}: {selected.pharmacist_name || "Pending"}
-                  </Badge>
-                  <Badge tone={selected.dispensed_at ? "success" : "info"}>Dispensed: {selected.dispensed_at ? new Date(selected.dispensed_at).toLocaleString() : "Pending"}</Badge>
-                </div>
-                {selected.pharmacy_verification_notes && <p className="mt-2 text-xs text-muted-foreground">Review notes: {selected.pharmacy_verification_notes}</p>}
-              </div>
-            </>}
-          </CardContent>
-        </Card>
-      </div>
+function Desk({role}:{role:string}){
+ const [params,setParams]=useSearchParams();
+ const t=useText(),{showToast}=useToast();
+ const [data,setData]=useState<Workspace>();
+ const [error,setError]=useState(""),[busy,setBusy]=useState(false),[last,setLast]=useState<Date>();
+ const [full,setFull]=useState(false),[dialog,setDialog]=useState("");
+ const [range,setRange]=useState<Fields>({start:today(),end:today()});
+ const [selected,setSelected]=useState(""),[query,setQuery]=useState("");
+ const [drafts,setDrafts]=useState<Fields>({});
+ const [nonce,setNonce]=useState(0);
+ const container=useRef<HTMLDivElement>(null);
+ const access=data?.access;
+ const fallback=role==="inventory_officer"?"inventory":role.endsWith("admin")?"overview":"queue";
+ const requested=params.get("tab")||fallback;
+ const allowed=links.filter(([key])=>!access||key==="overview"||(key==="reports"?access.reports:
+   ["movements","inventory","returns"].includes(key)?access.inventory:key==="verification"?access.verify:
+   key==="dispensing"?access.dispense:access.queue));
+ const tab=allowed.some(([k])=>k===requested)?requested:fallback;
+ const filter=params.get("filter")||"";
+ const [contentKey,setContentKey]=useState("");
+ const nextKey=[tab,range.start,range.end].join("|");
+ const go:Go=(next,f="",id="")=>{
+   setParams({tab:next,...(f?{filter:f}:{})});setSelected(id);setQuery("");setDialog("");
+   container.current?.querySelectorAll("details.rx-menu[open]").forEach(el=>el.removeAttribute("open"));
+ };
+ const refresh=useCallback(()=>setNonce(n=>n+1),[]);
+ useEffect(()=>{
+   let disposed=false,loading=false;
+   const abort=new AbortController();
+   async function sync(){
+     if(loading)return;
+     loading=true;setBusy(true);
+     try{
+       const info=await apiRequest<Workspace>(root+"workspace?"+new URLSearchParams({tab,...range}),{signal:abort.signal});
+       if(!disposed){setContentKey(nextKey);setData(info);setError("");setLast(new Date())}
+     }catch(e){if(!disposed)setError(errorText(e))}
+     finally{loading=false;if(!disposed)setBusy(false)}
+   }
+   void sync();
+   const interval=window.setInterval(()=>{if(!document.hidden)void sync()},12000);
+   return()=>{disposed=true;abort.abort();clearInterval(interval)};
+ },[tab,range,nonce]);
+ useEffect(()=>{
+   const close=(e:KeyboardEvent)=>{if(e.key==="Escape"&&!document.querySelector("dialog[open]"))setFull(false)};
+   const hide=(e:Event)=>container.current?.querySelectorAll("details.rx-menu[open]").forEach(el=>{if(!el.contains(e.target as Node))el.removeAttribute("open")});
+   document.addEventListener("keydown",close);document.addEventListener("click",hide);
+   return()=>{document.removeEventListener("keydown",close);document.removeEventListener("click",hide)};
+ },[]);
+ const jump=(key:string)=>{
+   if(key==="scan"||key==="receive"){container.current?.querySelectorAll("details.rx-menu[open]").forEach(el=>el.removeAttribute("open"));setDialog(key);return;}
+   if(key==="find"){go("queue");requestAnimationFrame(()=>document.getElementById("rx-search")?.focus());return;}
+   if(key==="reports"){setRange({start:today(),end:today()});go("reports");return;}
+   if(key==="labels"){go("queue","receipts");return;}
+   go(key);
+ };
+ const actions:[string,string,LucideIcon,boolean|undefined][]=[
+ ["scan","Scan prescription",ScanLine,access?.queue],["find","Find patient",Search,access?.queue],["verification","Verify",ShieldCheck,access?.verify],
+ ["dispensing","Dispense",PackageCheck,access?.dispense],["inventory","Check stock",Boxes,access?.inventory],["receive","Receive stock",PackagePlus,access?.manage],
+ ["returns","Medicine returns",Undo2,access?.inventory],["labels","Print labels",FileText,access?.download&&access?.queue],["reports","Daily reports",ChartColumn,access?.reports]];
+ const buttons=actions.filter(a=>a[3]).map(([key,label,Icon])=><button key={key} onClick={()=>jump(key)}><Icon/>{t(label)}</button>);
+ const count=data?.items.filter(pending).length;
+ const ready=data&&!error;
+ return <div className={"rx-desk"+(full?" rx-full":"")} ref={container}>
+   <header className="rx-line rx-header"><div className="rx-brand"><Pill/></div>
+    <div><h1>{t("Pharmacy Management")}</h1><p>{t("Prescription verification, dispensing and inventory control")}</p></div>
+    <div className="rx-line push">
+    <div className="rx-live"><strong className={error?"danger":"good"}><Activity/>{t(error?"Data unavailable":last?"Connected":"Connecting")}</strong>
+    <small>{last?t("Updated")+" "+last.toLocaleTimeString("en-GB",{timeZone:"Asia/Colombo"}):"—"}</small></div>
+    <button onClick={refresh} disabled={busy} title={t("Refresh")} aria-label={t("Refresh")}><RefreshCw/></button>
+    <button title={t("Full screen")} aria-label={t("Full screen")} aria-pressed={full} onClick={()=>setFull(!full)}>{full?<Minimize2/>:<Maximize2/>}</button>
+    {ready&&<details className="rx-menu"><summary className="rx-primary"><Plus/>{t("Quick actions")}<ChevronDown/></summary><div>{buttons}</div></details>}
     </div>
-  );
+   </header>
+   {data&&<div className="rx-location"><span>{data.hospital}</span>{data.location&&<> / {data.location}</>}</div>}
+   <select className="rx-mobile-nav" aria-label={t("Pharmacy Management")} value={tab} onChange={e=>go(e.target.value)}>
+     {allowed.map(([k,label])=><option value={k} key={k}>{t(label)}{k==="queue"&&count?" · "+count:""}</option>)}</select>
+   <nav className="rx-line rx-tabs" aria-label={t("Pharmacy Management")}>{allowed.map(([key,label,Icon])=>
+    <button key={key} onClick={()=>go(key)} aria-current={tab===key?"page":undefined}><Icon/>{t(label)}
+    {key==="queue"&&ready&&!!count&&<b>{count}</b>}</button>)}
+    {ready&&<details className="rx-menu"><summary><MoreHorizontal/>{t("More")}</summary><div>
+      {access?.queue&&<button onClick={()=>go("queue","clarification_requested")}><FileCheck2/>{t("Clarifications")}</button>}
+      {access?.inventory&&<button onClick={()=>go("inventory","near")}><Clock3/>{t("Near expiry")}</button>}
+      {access?.queue&&<button onClick={()=>go("queue","receipts")}><History/>{t("Receipt history")}</button>}
+    </div></details>}</nav>
+   {error?<div className="rx-panel rx-error" role="alert"><TriangleAlert/><h2>{t("Data unavailable")}</h2><p>{error}</p>
+    <button onClick={()=>{go(fallback);refresh()}}>{t("Reset view")}</button> <button className="rx-primary" onClick={refresh}>{t("Retry")}</button></div>:
+    !data||(contentKey!==nextKey&&["reports","movements","returns"].includes(tab))?<div aria-busy="true" aria-label={t("Loading")} className="rx-skeleton"/>:<>
+    {(tab==="overview"||tab==="queue")&&<div className={"rx-summary"+(selected?" rx-hide-mobile":"")}><Summary data={data} go={go}/></div>}
+    {tab==="overview"&&<><section className="rx-line rx-shortcuts">{buttons}</section><Overview data={data} go={go}/></>}
+    {["queue","verification","dispensing"].includes(tab)&&<Queue key={tab+filter} {...{data,go,tab,filter,query,setQuery,selected,setSelected,drafts,setDrafts,refresh,nonce}}/>}
+    {tab==="inventory"&&<Inventory key={filter} data={data} filter={filter} go={go} refresh={refresh}/>}
+    {["reports","movements","returns"].includes(tab)&&<Journal key={tab} {...{data,tab,range,setRange,go,busy}}/>}
+    {dialog==="receive"&&<StockDialog data={data} op="receive" close={()=>setDialog("")} refresh={refresh}/>}
+    {dialog==="scan"&&<Modal title={t("Scan prescription")} close={()=>setDialog("")}><form onSubmit={e=>{
+      e.preventDefault();const code=scan(String(new FormData(e.currentTarget).get("code")));
+      const item=data.items.find(r=>r.prescription_no.toLowerCase()===code.toLowerCase());
+      if(!item){showToast(t("No matching prescription"),"warning");return}
+      go("queue","",item.id);setQuery(code);
+    }}><label>{t("Prescription number or scanner input")}<input autoFocus required name="code" autoComplete="off"/></label><button className="rx-primary">{t("Open prescription")}</button></form></Modal>}
+    </>}
+ </div>
+}
+
+function Summary({data,go}:{data:Workspace;go:Go}){
+ const t=useText();
+ const {access,items,stock,today}=data;
+ const cards:[string,string,LucideIcon,string][]=[
+ ["pending","Pending verification",Clock3,"warn"],["verified","Verified",ClipboardCheck,"info"],
+ ["ready","Ready to dispense",PackageCheck,"good"],["partially_dispensed","Partially dispensed",Layers,"warn"],
+ ["today","Dispensed today",CheckCheck,"good"],["low","Low stock",PackageMinus,"danger"]];
+ const alerts=[
+ ["urgent","Urgent prescriptions"],["allergies","Recorded allergies"],["short","Insufficient or unconfirmed stock"],
+ ["clarification_requested","Clarifications"],["delayed","Waiting 60+ minutes"],["partially_dispensed","Partially dispensed"],
+ ["out","Out of stock"],["expired","Expired batches"],["near","Expiry within 30 days"],["unknown","Missing expiry"]];
+ const count=(f:string,inv:boolean)=>inv?stock.filter(s=>stockMatch(s,f,today)).length:items.filter(r=>match(r,f,today)).length;
+ const active=alerts.map(([f,label])=>{
+   const inv=["out","expired","near","unknown"].includes(f);
+   const n=count(f,inv);
+   return n?<button key={f} onClick={()=>go(inv?"inventory":"queue",f)}>{t(label)} <b>{n}</b><ArrowUpRight/></button>:null;
+ }).filter(Boolean);
+ return <>{access.queue&&<div className="rx-kpis">{cards.filter(([f])=>f!=="low"||access.inventory).map(([f,label,Icon,tone])=>
+   <button key={f} onClick={()=>go(f==="low"?"inventory":"queue",f)}><span className={"rx-icon "+tone}><Icon/></span>
+   <span>{t(label)}<strong>{count(f,f==="low")}</strong></span></button>)}</div>}
+ {active.length>0&&<details className="rx-alerts"><summary><TriangleAlert/>{t("Requires attention")}<b>{active.length}</b>
+ <span className="push">{t("View alerts")}</span><ChevronDown/></summary><div className="rx-line">{active}</div></details>}</>
+}
+function Overview({data,go}:{data:Workspace;go:Go}){
+ const t=useText();
+ const next=data.items.filter(pending).sort((a,b)=>priority(b)-priority(a)||a.queued_at.localeCompare(b.queued_at)).slice(0,5);
+ return <div className="rx-overview">
+ {data.access.queue&&<section className="rx-panel"><div className="rx-line"><h2>{t("Awaiting review")}</h2><button className="push" onClick={()=>go("queue")}>{t("View queue")}<ArrowUpRight/></button></div>
+ {next.map(r=><button className="rx-entry" key={r.id} onClick={()=>go("queue","",r.id)}><span><strong>{r.patient_name}</strong><small>{r.prescription_no} · {r.doctor_name}</small></span><Chip value={r.priority}/><span>{wait(r.queued_at)}</span><ArrowUpRight/></button>)}
+ {!next.length&&<Empty text="No prescriptions are waiting for verification."/>}</section>}
+ {data.access.inventory&&<section className="rx-panel"><div className="rx-line"><h2>{t("Inventory overview")}</h2><button className="push" onClick={()=>go("inventory")}>{t("Inventory")}<ArrowUpRight/></button></div>
+ {["available","low","out","near","expired"].map(f=>{
+ const n=data.stock.filter(s=>stockMatch(s,f,data.today)).length;
+ return <button key={f} className="rx-entry" onClick={()=>go("inventory",f)}><Chip value={f}/><progress max={data.stock.length||1} value={n}/><strong>{n}</strong></button>
+ })}</section>}</div>;
 }

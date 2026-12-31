@@ -37,6 +37,7 @@ const links = [
   { href: "/operation-theatre", label: "Operation Theatre", translationKey: "nav.operationTheatre", icon: Scissors },
   { href: "/future-care", label: "Future Care", translationKey: "nav.futureCare", icon: CalendarClock },
   { href: "/pharmacy", label: "Pharmacy", translationKey: "nav.pharmacy", icon: Pill },
+  { href: "/pharmacy/inventory", label: "Pharmacy inventory", translationKey: "nav.pharmacy", icon: Pill },
   { href: "/pharmacy/documents", label: "Pharmacy Documents", translationKey: "nav.departmentDocuments", icon: FileCheck2 },
   { href: "/e-prescription", label: "E-Prescription", translationKey: "nav.ePrescription", icon: Pill },
   { href: "/laboratory", label: "Laboratory", translationKey: "nav.laboratory", icon: FlaskConical },
