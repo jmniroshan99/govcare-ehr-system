@@ -124,6 +124,52 @@ class CkdAssessmentReportTest {
                 "doctor", Set.of("PATIENT_VIEW_CLINICAL", "CONSULTATION_UPDATE"), true, false, 1);
     }
 
+    @Test void newVersionBindsTheSameReportToPdfDocumentSnapshotAndAudit()throws Exception{
+        SqlSupport sql=mock(SqlSupport.class);
+        var storage=mock(DocumentStorageService.class);
+        var access=mock(ClinicalPatientAccess.class);
+        var predictions=mock(CkdPredictionService.class);
+        var actor=actor();
+        var previous=UUID.randomUUID();
+        var request=UUID.randomUUID();
+        when(predictions.assessmentScope(actor,ASSESSMENT,true)).thenReturn(actor);
+        when(sql.required(contains("from ai_ckd_predictions"),anyMap(),anyString())).thenReturn(fixture(true));
+        when(sql.required(contains("max(version)"),anyMap(),anyString())).thenReturn(Map.of("next",2,"latest",previous));
+        var bytes=new java.util.concurrent.atomic.AtomicReference<byte[]>();
+        when(storage.storeBytes(eq(actor.hospitalId()),eq(PATIENT),eq("OTHER_CLINICAL_DOCUMENT"),any(),anyString(),eq("application/pdf")))
+            .thenAnswer(call->{
+                byte[] data=call.getArgument(3);bytes.set(data);
+                String filename=call.getArgument(4);
+                return new DocumentStorageService.StoredFile("key",filename,filename,"application/pdf",data.length,"hash");
+            });
+        when(sql.required(contains("insert into generated_reports"),anyMap(),anyString())).thenAnswer(call->{
+            Map<String,Object> fields=call.getArgument(1);
+            assertEquals(2,fields.get("version"));
+            assertEquals(request,fields.get("request"));
+            var frozen=new com.fasterxml.jackson.databind.ObjectMapper().readTree(fields.get("snapshot").toString());
+            assertEquals("CKD_TWO_PAGE_V1",frozen.path("format").asText());
+            assertEquals(fields.get("publicId").toString(),frozen.at("/assessment/report_uuid").asText());
+            assertEquals(previous.toString(),frozen.path("baseId").asText());
+            assertEquals(.32145,frozen.at("/assessment/probability").asDouble());
+            return Map.of("id",fields.get("id").toString(),"reportUuid",fields.get("publicId").toString(),"version",2);
+        });
+        var service=new CkdAssessmentReportService(sql,storage,access,predictions);
+        var saved=service.generate(actor,ASSESSMENT,null,null,request,previous);
+        String uuid=saved.get("reportUuid").toString();
+        try(var doc=Loader.loadPDF(bytes.get())){
+            String text=CkdPdfTestSupport.concise(doc);
+            assertTrue(text.contains(uuid)&&text.contains("Version 2"));
+            assertTrue(text.contains("DocumentReference/ckd-document-"+saved.get("id")));
+        }
+        verify(sql).update(contains("insert into patient_documents"),argThat(fields->
+            "CKD Assessment Reports / Two-Page Clinical Summary".equals(fields.get("title"))));
+        verify(sql).update(contains("insert into predictive_audit_events"),argThat(fields->
+            fields.get("metadata").toString().contains(uuid)));
+        verify(sql,never()).update(contains("update generated_reports"),anyMap());
+        assertThrows(ApiException.class,()->service.generate(actor,ASSESSMENT,null,null,UUID.randomUUID(),UUID.randomUUID()));
+        verify(storage,times(1)).storeBytes(any(),any(),any(),any(),any(),any());
+    }
+
     @Test void deniedAssessmentCannotReadDataOrGenerateAFile() {
         SqlSupport sql = mock(SqlSupport.class); DocumentStorageService storage = mock(DocumentStorageService.class);
         ClinicalPatientAccess access = mock(ClinicalPatientAccess.class); CkdPredictionService predictions = mock(CkdPredictionService.class);

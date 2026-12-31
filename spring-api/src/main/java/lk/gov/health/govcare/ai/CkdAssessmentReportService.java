@@ -276,33 +276,33 @@ public class CkdAssessmentReportService {
         documentReference.setSubject(new Reference("Patient/patient-" + patient));
         documentReference.setDescription("GovCare CKD Assessment Reports / Two-Page Clinical Summary");
         documentReference.addContent().setAttachment(new Attachment().setContentType("application/pdf").setTitle(filename));
-        documentReference.addExtension().setUrl("urn:govcare:forecast-method").setValue(new CodeType("TREND_PROJECTION"));
-        documentReference.addExtension().setUrl("urn:govcare:model-version").setValue(new StringType(CkdProgressionForecastService.MODEL_VERSION));
-        documentReference.addExtension().setUrl("urn:govcare:validation-status").setValue(new StringType(CkdProgressionForecastService.VALIDATION_STATUS));
-        documentReference.addExtension().setUrl("urn:govcare:local-validation-status").setValue(new StringType(CkdProgressionForecastService.LOCAL_VALIDATION_STATUS));
+        String modelVersion = Objects.toString(m.get("model_version"), "Unknown");
+        documentReference.addIdentifier().setSystem("urn:govcare:report").setValue(reportUuid.toString());
+        documentReference.setDate(java.util.Date.from(generatedAt));
+        documentReference.addExtension().setUrl("urn:govcare:report-format").setValue(new CodeType("CKD_TWO_PAGE_V1"));
+        documentReference.addExtension().setUrl("urn:govcare:model-version").setValue(new StringType(modelVersion));
         String fhirJson = FHIR.newJsonParser().encodeResourceToString(documentReference);
         sql.update("insert into fhir_resource(resource_type,resource_id,patient_id,hospital_id,json_data) values('DocumentReference',:id,:p,:h,cast(:j as jsonb)) on conflict(hospital_id,resource_type,resource_id) do update set json_data=excluded.json_data,updated_date=now()", Map.of("id", fhirId, "p", patient, "h", actor.hospitalId(), "j", fhirJson));
         String provenanceId = "ckd-document-provenance-" + saved.get("id");
         Provenance provenance = new Provenance();
         provenance.setId(provenanceId);
         provenance.addTarget(new Reference("DocumentReference/" + fhirId));
-        provenance.setRecorded(java.util.Date.from(Instant.now()));
+        provenance.setRecorded(java.util.Date.from(generatedAt));
         provenance.addAgent().setWho(new Reference().setIdentifier(
                 new Identifier().setSystem("urn:govcare:user").setValue(actor.id().toString())));
         provenance.addEntity().setRole(Provenance.ProvenanceEntityRole.SOURCE).setWhat(new Reference().setIdentifier(
-                new Identifier().setSystem("urn:govcare:predictive-method")
-                        .setValue("TREND_PROJECTION|" + CkdProgressionForecastService.MODEL_VERSION)));
+                new Identifier().setSystem("urn:govcare:ckd-assessment").setValue(assessmentId.toString())));
         for (var renal : renalPredictions) provenance.addEntity().setRole(Provenance.ProvenanceEntityRole.SOURCE)
                 .setWhat(new Reference("RiskAssessment/" + renal.id()));
-        if (moduleSnapshot != null) provenance.addEntity().setRole(Provenance.ProvenanceEntityRole.SOURCE)
+        if (moduleSnapshot != null && moduleSnapshot.hasNonNull("snapshotId")) provenance.addEntity().setRole(Provenance.ProvenanceEntityRole.SOURCE)
                 .setWhat(new Reference("ClinicalImpression/" + moduleSnapshot.path("snapshotId").asText()));
         String provenanceJson = FHIR.newJsonParser().encodeResourceToString(provenance);
         sql.update("insert into fhir_resource(resource_type,resource_id,patient_id,hospital_id,json_data) values('Provenance',:id,:p,:h,cast(:j as jsonb))", Map.of(
                 "id", provenanceId, "p", patient, "h", actor.hospitalId(), "j", provenanceJson));
         sql.update("insert into predictive_audit_events(hospital_id,patient_id,actor_id,event_type,resource_id,metadata) values(:h,:p,:actor,'PDF_GENERATED',:resource,cast(:metadata as jsonb))", Map.of(
                 "h", actor.hospitalId(), "p", patient, "actor", actor.id(), "resource", document,
-                "metadata", "{\"assessmentId\":\"" + assessmentId + "\",\"method\":\"TREND_PROJECTION\",\"modelVersion\":\""
-                        + CkdProgressionForecastService.MODEL_VERSION + "\"}"));
+                "metadata", json.write(Map.of("assessmentId",assessmentId,"method","SAVED_CKD_ASSESSMENT",
+                        "modelVersion",modelVersion,"format","CKD_TWO_PAGE_V1","reportUuid",reportUuid,"version",version))));
 
         AuditService.clinical(sql,actor,"PDF_GENERATED","generated_reports",reportId,patient,"{}");
         AuditService.clinical(sql,actor,"PDF_STORED","generated_reports",reportId,patient,"{}");
