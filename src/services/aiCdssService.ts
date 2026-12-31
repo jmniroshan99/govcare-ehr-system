@@ -30,11 +30,52 @@ export async function saveClinicalPdf(patientId:string,input:{file?:File;documen
  const form=new FormData();form.append("patientId",patientId);form.append("file",input.file);form.append("identityConfirmed",String(input.identityConfirmed));if(input.replacesReportId)form.append("replacesReportId",input.replacesReportId);if(input.revisionReason)form.append("revisionReason",input.revisionReason);
  const token=localStorage.getItem(CDSS_TOKEN);const response=await fetch(`${CDSS_API_BASE}/api/ai-cdss/pdf/save`,{method:"POST",signal,headers:token?{Authorization:`Bearer ${token}`}:{},body:form});if(!response.ok){const body=await response.json().catch(()=>({}));throw new Error(body.message||`Clinical source save failed (${response.status}).`);}return response.json();
 }
-export type GeneratedCkdReport={id:string;reportUuid:string;patientId:string;assessmentId:string;documentId:string;fileName:string;generatedAt:string};
-export const generateCkdReport=(assessmentId:string,signal?:AbortSignal,selection?:{clinicalSnapshotId?:string;outlookSnapshotId?:string})=>apiRequest<GeneratedCkdReport>(`/api/ai-cdss/ckd/assessments/${encodeURIComponent(assessmentId)}/report`,{method:"POST",signal,...(selection?{body:JSON.stringify(selection)}:{})});
-export async function fetchGeneratedCkdPdf(report:GeneratedCkdReport,signal?:AbortSignal){
+export type GeneratedCkdReport = {
+  id:string;reportUuid:string;patientId:string;assessmentId:string;documentId:string;
+  fileName:string;generatedAt:string;version:number;
+};
+export type CkdArchiveRow = GeneratedCkdReport & {
+  assessmentDate:string;generatedBy:string;hospital:string;reportType:string;documentStatus:string;
+  fileSize:number;position:number;status:string;
+};
+export type CkdArchivePage = {
+  patientId:string;total:number;matched:number;items:CkdArchiveRow[];
+  canRead:boolean;canGenerate:boolean;canAssess:boolean;canPrint:boolean;canDownload:boolean;
+};
+export type CkdReportSelection = {clinicalSnapshotId?:string;outlookSnapshotId?:string;baseReportId?:string;requestId?:string};
+const reportBase = "/api/ai-cdss/ckd/assessments";
+
+export async function getCkdReports(patientId:string, filters:Record<string,string>, signal:AbortSignal) {
+  const page = await apiRequest<CkdArchivePage>(reportBase+"/patients/"+encodeURIComponent(patientId)+"/reports?"+new URLSearchParams(filters),
+    { signal,cache:"no-store" });
+  if (page.patientId!==patientId || page.items.some(row=>row.patientId!==patientId))
+    throw new Error("Unable to verify the report patient.");
+  return page;
+}
+
+export async function getReportAssessment(row:CkdArchiveRow, signal:AbortSignal) {
+  const result = await apiRequest<CkdPrediction & {reviewStatus:string}>(reportBase+"/"+encodeURIComponent(row.assessmentId),
+    {signal,cache:"no-store"});
+  if (result.patientId!==row.patientId || result.predictionId!==row.assessmentId)
+    throw new Error("Unable to verify the related assessment.");
+  return result;
+}
+
+export async function generateCkdReport(assessmentId:string,signal?:AbortSignal,selection:CkdReportSelection={}) {
+  const path = reportBase+"/"+encodeURIComponent(assessmentId)+"/report";
+  const body = JSON.stringify({...selection,requestId:selection.requestId ?? crypto.randomUUID()});
+  const save = () => apiRequest<GeneratedCkdReport>(path,{method:"POST",signal,body});
+  try { return await save(); }
+  catch (error) {
+    // The server may already have committed when the connection dropped.
+    if (signal?.aborted || (error as {status?:number})?.status!==0) throw error;
+    return save();
+  }
+}
+
+export async function fetchGeneratedCkdPdf(report:GeneratedCkdReport,signal?:AbortSignal,purpose:"preview"|"print"|"download"="download"){
   const token=localStorage.getItem(CDSS_TOKEN);
-  const response=await fetch(`${CDSS_API_BASE}/api/ai-cdss/ckd/assessments/reports/${encodeURIComponent(report.id)}/download`,{
+  const response=await fetch(`${CDSS_API_BASE}/api/ai-cdss/ckd/assessments/reports/${encodeURIComponent(report.id)}/${purpose}`,{
     signal,mode:"cors",cache:"no-store",headers:{Accept:"application/pdf","Content-Type":"application/json","X-Request-ID":crypto.randomUUID(),"Cache-Control":"no-store",Pragma:"no-cache",...(token?{Authorization:`Bearer ${token}`}:{})},
   });
   if(!response.ok)throw new Error(`Unable to download saved CKD report (${response.status}).`);
