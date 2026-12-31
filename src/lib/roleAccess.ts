@@ -38,6 +38,7 @@ export const routePolicies: RoutePolicy[] = [
   { pattern: /^\/doctor(?:\/workspace(?:\/[^/]+)?)?$/, roles: clinicians, permissions: ["CONSULTATION_VIEW"] },
   { pattern: /^\/(consultation|e-prescription)$/, roles: clinicians, permissions: ["CONSULTATION_VIEW"] },
   { pattern: /^\/opd$/, roles: [...clinicians, "nurse", "receptionist", "opd_officer", "emergency_staff"], permissions: ["QUEUE_VIEW"] },
+  { pattern: /^\/clinics$/, roles: [...admins, "doctor", "nurse", "receptionist", "opd_officer"], permissions: ["APPOINTMENT_VIEW"] },
   { pattern: /^\/appointments$/, roles: [...clinicians, "nurse", "receptionist", "opd_officer"], permissions: ["APPOINTMENT_VIEW"] },
   { pattern: /^\/nurse-notes$/, roles: [...admins, "nurse"], permissions: ["WARD_VIEW", "ADMISSION_VIEW"] },
   { pattern: /^\/admin\/wards$/, roles: [...admins, "ward_manager"], permissions: ["WARD_MANAGE"] },

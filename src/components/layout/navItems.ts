@@ -48,6 +48,7 @@ const links = [
   { href: "/emergency", label: "Emergency", translationKey: "nav.emergency", icon: Ambulance },
   { href: "/mortuary", label: "Mortuary", translationKey: "nav.mortuary", icon: Archive },
   { href: "/appointments", label: "Appointments", translationKey: "nav.appointments", icon: CalendarDays },
+  { href: "/clinics", label: "Clinics", translationKey: "nav.clinics", icon: Stethoscope },
   { href: "/reports", label: "Reports", translationKey: "nav.reports", icon: BarChart3 },
   { href: "/medical-report-review", label: "Medical Report Review", translationKey: "nav.medicalReportReview", icon: FileCheck2 },
   { href: "/notifications", label: "Notifications", translationKey: "nav.notifications", icon: Activity },

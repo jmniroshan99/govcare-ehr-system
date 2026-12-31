@@ -1,3 +1,4 @@
+import { useClinicCount } from "../../services/clinicService";
 import { MortuaryNav, allowedTabs, sections } from "../mortuary/MortuaryNav";
 import { clinicalAssessmentHref } from "../../utils/patientNavigation";
 import {
@@ -109,6 +110,7 @@ const sidebarGroups: SidebarGroup[] = [
       { href: "/guardians", label: "Guardian Management", translationKey: "nav.guardianManagement", icon: UsersRound },
       { href: "/opd", label: "OPD Queue", translationKey: "nav.opdQueue", icon: ClipboardList, shortcut: "O" },
       { href: "/appointments", label: "Appointments", translationKey: "nav.appointments", icon: BellRing },
+      { href: "/clinics", label: "Clinics", translationKey: "nav.clinics", icon: Stethoscope },
     ],
   },
   {
@@ -189,9 +191,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { isDark, toggleTheme } = useTheme();
   const { showToast } = useToast();
   const { online, queued, syncing, syncNow } = useOfflineStatus();
+  const clinicCount=useClinicCount(canAccessPath(profile,"/clinics")?profile?.id:undefined,location.pathname);
   const [unreadNotifications, setUnreadNotifications] = useState(() => unreadCountForRole(role));
 
   useEffect(() => {
+    if (location.pathname === "/clinics") setOpenGroups(current=>({...current,"Patient Management":true}));
     if (location.pathname === "/mortuary") setOpenGroups(current=>({...current,"Clinical Care":true}));
     if (location.pathname === "/ai-cdss" || location.pathname.startsWith("/ai-cdss/")) {
       setOpenGroups((current) => ({ ...current, "Clinical Intelligence": true }));
@@ -231,10 +235,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             const matches = !query || translatedEntry.toLowerCase().includes(query) || translatedGroup.toLowerCase().includes(query);
             return allowed && (matches || (entry.href==="/mortuary" && matchesMortuary));
           })
-          .map((entry) => entry.href === "/notifications" ? { ...entry, badge: unreadNotifications > 0 ? String(unreadNotifications) : undefined } : entry),
+          .map((entry) => entry.href === "/clinics" && clinicCount ? {...entry,badge:String(clinicCount)} : entry.href === "/notifications" ? { ...entry, badge: unreadNotifications > 0 ? String(unreadNotifications) : undefined } : entry),
       }))
       .filter((group) => group.entries.length > 0);
-  }, [navSearch, profile, role, t, unreadNotifications]);
+  }, [navSearch, profile, role, t, unreadNotifications, clinicCount]);
 
   async function handleLogout() {
     await logout("logged_out");

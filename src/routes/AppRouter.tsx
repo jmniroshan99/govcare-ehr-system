@@ -18,6 +18,7 @@ const ResetPassword = lazyPage(() => import("../pages/ResetPassword"), "ResetPas
 const ChangeTemporaryPassword = lazyPage(() => import("../pages/ChangeTemporaryPassword"), "ChangeTemporaryPassword");
 const AdmissionsManagement = lazyPage(() => import("../pages/AdmissionsManagement"), "AdmissionsManagement");
 const NewAdmission = lazyPage(() => import("../pages/NewAdmission"), "NewAdmission");
+const ClinicManagement = lazyPage(() => import("../pages/ClinicManagement"), "ClinicManagement");
 const AppointmentManagement = lazyPage(() => import("../pages/AppointmentManagement"), "AppointmentManagement");
 const AuditLogs = lazy(() => import("../pages/AuditLogs"));
 const CareSummary = lazyPage(() => import("../pages/CareSummary"), "CareSummary");
@@ -274,6 +275,7 @@ export function AppRouter() {
           <Route path="/radiology" element={<Protected><RadiologyManagement /></Protected>} />
           <Route path="/emergency" element={<Protected><EmergencyManagement /></Protected>} />
           <Route path="/mortuary" element={<Protected><MortuaryManagement /></Protected>} />
+          <Route path="/clinics" element={<Protected><ClinicManagement /></Protected>} />
           <Route path="/appointments" element={<Protected><AppointmentManagement /></Protected>} />
           <Route path="/reports" element={<Protected><Reports /></Protected>} />
           <Route path="/medical-report-review" element={<Protected><MedicalDecisionReview /></Protected>} />
