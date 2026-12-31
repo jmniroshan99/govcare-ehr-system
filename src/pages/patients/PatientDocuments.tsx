@@ -257,7 +257,11 @@ export function PatientDocuments() {
       {tab === "documents" ? (
         <>
           <Card>
-            <CardHeader><CardTitle className="flex items-center gap-2"><Filter className="h-5 w-5 text-accent" />Search and filters</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Filter className="h-5 w-5 text-accent" />Search and filters</CardTitle>
+              <Button variant="outline" aria-pressed={filters.search==="CKD Assessment Reports"} onClick={()=>setFilters(
+                filters.search==="CKD Assessment Reports"?{sort:"newest"}:{sort:"newest",search:"CKD Assessment Reports"}
+              )}>CKD Assessment Reports</Button>
+            </CardHeader>
             <CardContent className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
               <label className="relative md:col-span-2"><Search className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" /><Input className="pl-9" value={filters.search ?? ""} onChange={(event) => setFilters((current) => ({ ...current, search: event.target.value }))} placeholder="Title, patient, department, file..." /></label>
               <Select value={filters.documentType ?? ""} onChange={(event) => setFilters((current) => ({ ...current, documentType: event.target.value as PatientDocumentFilters["documentType"] }))}>{documentTypes.map((type) => <option key={type || "all"} value={type}>{type ? type.replaceAll("_", " ") : "All document types"}</option>)}</Select>

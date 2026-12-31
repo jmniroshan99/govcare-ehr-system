@@ -8,7 +8,7 @@ import { SriLankanRenalPanel } from "./SriLankanRenalPanel";
 import { LearnedModelReadiness } from "./outlook/LearnedModelReadiness";
 import type { AuthorizedPatient } from "../../services/patientService";
 import { recordVerifiedMeasurement, type Metric } from "../../services/predictiveIntelligenceService";
-import { generateCkdReport, downloadGeneratedCkdReport } from "../../services/aiCdssService";
+import { generateCkdReport, previewSavedCkdReport } from "../../services/aiCdssService";
 import { calculateCkdOutlook, exploreCkdOutlook, getCkdOutlook, reviewCkdOutlook, type CkdOutlook, type OutlookMilestone, type OutlookScenario, type OutlookReviewInput } from "../../services/ckdOutlookService";
 import { outlookActions, outlookCohort, outlookDate, outlookHistory, outlookPercent } from "../../lib/ckdOutlook";
 import type { CkdWorkspaceView } from "../../lib/ckdWorkspace";
@@ -57,7 +57,7 @@ export function CkdFiveYearOutlook({patient,onNavigate}:{patient:AuthorizedPatie
     if(busy||!lifetime.current)return;const signal=lifetime.current.signal;setBusy(key);setOperationError("");
     try{await operation(signal);}catch(e){if(!signal.aborted)setOperationError(e instanceof Error?e.message:"The operation could not be completed.");}finally{if(!signal.aborted)setBusy(null);}
   };
-  const report=(clinicalSnapshotId?:string)=>void run("report",async signal=>{if(!data?.reportAssessmentId)return;const saved=await generateCkdReport(data.reportAssessmentId,signal,{clinicalSnapshotId,outlookSnapshotId:data.assessment?.id});await downloadGeneratedCkdReport(saved,signal);if(!signal.aborted)setNotice("Report exported from stored clinical assessments. No new long-term inference was run.");});
+  const report=(clinicalSnapshotId?:string)=>void run("report",async signal=>{if(!data?.reportAssessmentId)return;const saved=await generateCkdReport(data.reportAssessmentId,signal,{clinicalSnapshotId,outlookSnapshotId:data.assessment?.id});signal.throwIfAborted();previewSavedCkdReport(saved);if(!signal.aborted)setNotice("PDF saved in Generated Reports.");});
   const open=(kind:Modal)=>{
     if(!data)return;setOperationError("");setModal(kind);
     if(kind==="calculate"){setSex(String(data.evidence.inputs.sex.value??""));setChronic(false);setNoKrt(false);setStable(false);setSourceNote("");}
@@ -88,7 +88,7 @@ export function CkdFiveYearOutlook({patient,onNavigate}:{patient:AuthorizedPatie
   const canCalculate=data.canWrite&&data.readiness.canCalculateAfterConfirmation;
 
   return <section className="ckd-outlook" aria-labelledby="co-title">
-    <header className="co-heading"><div><span className="co-kicker"><CalendarClock size={14}/> Longitudinal clinical intelligence</span><h2 id="co-title">5-Year CKD Outlook<span className="co-beta">Research preview</span></h2><p>Future risk, current evidence, and clinical planning</p></div><div className="co-heading-actions"><button className="co-icon-button" title="Refresh clinical evidence" aria-label="Refresh clinical evidence" disabled={!!busy} onClick={refresh}><RefreshCw size={18}/></button><Button variant="outline" onClick={()=>onNavigate?.("assessment")}>CKD assessment<ArrowUpRight size={15}/></Button><Button onClick={()=>report()} disabled={!data.canWrite||!data.reportAssessmentId||!!busy} title={!data.reportAssessmentId?"Save a CKD assessment to enable the existing PDF report":"Export stored clinical assessments"}><FileDown size={16}/>{busy==="report"?"Exporting…":"Generate report"}</Button></div></header>
+    <header className="co-heading"><div><span className="co-kicker"><CalendarClock size={14}/> Longitudinal clinical intelligence</span><h2 id="co-title">5-Year CKD Outlook<span className="co-beta">Research preview</span></h2><p>Future risk, current evidence, and clinical planning</p></div><div className="co-heading-actions"><button className="co-icon-button" title="Refresh clinical evidence" aria-label="Refresh clinical evidence" disabled={!!busy} onClick={refresh}><RefreshCw size={18}/></button><Button variant="outline" onClick={()=>onNavigate?.("assessment")}>CKD assessment<ArrowUpRight size={15}/></Button><Button onClick={()=>report()} disabled={!data.canWrite||!data.reportAssessmentId||!!busy} title={!data.reportAssessmentId?"Save a CKD assessment to enable the existing PDF report":"Export stored clinical assessments"}><FileDown size={16}/>{busy==="report"?"Exporting…":"Generate 2-Page PDF"}</Button></div></header>
     <div className="co-trust-strip"><span><ShieldCheck size={15}/> Published equation · local validation pending</span><span><History size={15}/> Recorded history stays separate from future estimates</span><span><ClipboardCheck size={15}/> Clinician controlled</span></div>
     {notice&&<div className="co-notice" role="status"><Check size={16}/>{notice}</div>}
     {changed&&<div className="co-warning" role="status"><Info size={18}/><span>The evidence changed after the saved assessment on {outlookDate(stored?.assessedAt)}. Its probabilities are retained in assessment history. Review current eligibility and calculate again.</span></div>}

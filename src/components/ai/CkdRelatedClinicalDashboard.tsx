@@ -97,7 +97,7 @@ export function CkdRelatedClinicalDashboard({ onMissing, data, canWrite, busyMod
       <div className="ckd-related-header-actions">
         <small>{ckdDate(data.generatedAt)}</small>
         <Button variant="outline" onClick={onMissing}><ClipboardList size={15}/>Review missing data</Button>
-        {onGenerateReport&&<Button variant="outline" onClick={()=>onGenerateReport(data.snapshotId)}>Generate report</Button>}
+        {onGenerateReport&&<Button variant="outline" onClick={()=>onGenerateReport(data.snapshotId)}>Generate 2-Page PDF</Button>}
       </div>
     </header>
     <div className="ckd-review-priorities" aria-label="Filter clinical assessments" role="group">

@@ -242,7 +242,7 @@ function RenalPatientWorkspace({ patient, onSummary, onGenerateReport, onExportZ
           </Button>
           <small id="ckd-zip-info">PDF, all risk cards and measurements · Unencrypted patient data</small>
         </>}
-        {onGenerateReport&&<Button variant="outline" disabled={reportBusy||loading||Boolean(busyModel)} onClick={()=>onGenerateReport(scopedData?.snapshotId)}><Download size={15}/>{reportBusy?"Preparing report…":"Generate report"}</Button>}</div>
+        {onGenerateReport&&<Button variant="outline" disabled={reportBusy||loading||Boolean(busyModel)} onClick={()=>onGenerateReport(scopedData?.snapshotId)}><Download size={15}/>{reportBusy?"Preparing report…":"Generate 2-Page PDF"}</Button>}</div>
       <p className="sri-renal-footer"><ShieldCheck size={14} /> Forecasts are continuous research estimates, not disease probabilities or treatment recommendations. A clinician must reconcile source data and review each snapshot.</p>
     </>}
     {observationOpen && <RenalObservationDialog patient={patient} focusKey={entryFocus} onClose={() => setObservationOpen(false)} onSave={saveObservation} onVerify={saveDialysisVerification} />}

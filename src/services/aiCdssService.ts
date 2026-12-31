@@ -73,6 +73,11 @@ export async function generateCkdReport(assessmentId:string,signal?:AbortSignal,
   }
 }
 
+export const CKD_REPORT_PREVIEW = "govcare:ckd-report-preview";
+export function previewSavedCkdReport({id,patientId,assessmentId}:GeneratedCkdReport) {
+  window.dispatchEvent(new CustomEvent(CKD_REPORT_PREVIEW,{detail:{id,patientId,assessmentId}}));
+}
+
 export async function fetchGeneratedCkdPdf(report:GeneratedCkdReport,signal?:AbortSignal,purpose:"preview"|"print"|"download"="download"){
   const token=localStorage.getItem(CDSS_TOKEN);
   const response=await fetch(`${CDSS_API_BASE}/api/ai-cdss/ckd/assessments/reports/${encodeURIComponent(report.id)}/${purpose}`,{
