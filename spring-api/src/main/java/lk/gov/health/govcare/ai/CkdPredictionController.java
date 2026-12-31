@@ -19,7 +19,9 @@ public class CkdPredictionController {
     }
 
     @PostMapping("/predict")
-    public Map<String,Object> predict(@RequestBody PredictionRequest request) { return service.predict(current.get(),request); }
+    public Map<String,Object> predict(@RequestBody PredictionRequest request,@RequestParam(required=false) UUID clinicAppointment) {
+        return clinicAppointment==null?service.predict(current.get(),request):service.predictForClinic(current.get(),request,clinicAppointment);
+    }
 
     @PostMapping("/validate")
     public Map<String,Object> validate(@RequestBody PredictionRequest request) { return service.validate(current.get(),request); }

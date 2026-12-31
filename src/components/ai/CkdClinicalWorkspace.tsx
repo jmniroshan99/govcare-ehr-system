@@ -43,10 +43,12 @@ export function CkdClinicalWorkspace({ assessment }: { assessment: (patient: Aut
     const { params: current, setParams: updateParams } = route.current;
     if (next && current.get("patientId") !== next.id) {
       const updated = new URLSearchParams(current);
+      updated.delete("clinicAppointment");
       updated.set("patientId", next.id);
       updateParams(updated, { replace: true });
     } else if (!next && previousId && current.has("patientId")) {
       const updated = new URLSearchParams(current);
+      updated.delete("clinicAppointment");
       updated.delete("patientId");
       updateParams(updated, { replace: true });
     }
@@ -65,6 +67,8 @@ export function CkdClinicalWorkspace({ assessment }: { assessment: (patient: Aut
   ];
   const age = calculateAgeYears(patient?.date_of_birth);
   return <PageTransition><div className="space-y-5">
+    {params.get("clinicAppointment") && <a className="inline-flex rounded-lg border border-border bg-surface px-4 py-2 font-bold text-primary"
+      href={"/clinics?visit="+encodeURIComponent(params.get("clinicAppointment")!)}>← Return to clinic consultation</a>}
     <PageHeader eyebrow="GovCare · Clinical Intelligence" icon={<BrainCircuit size={17} />} title="CKD care workspace"
       description="Assess current kidney risk and review the patient's recorded history in one place."
       actions={<Badge><ShieldCheck size={14} /> Clinician controlled</Badge>} />

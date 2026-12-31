@@ -44,6 +44,28 @@ import lk.gov.health.govcare.common.*;import lk.gov.health.govcare.security.*;im
    if(state.isPresent()&&Boolean.TRUE.equals(state.get().get("verification_required"))&&!Boolean.TRUE.equals(state.get().get("confirmed")))missing.add(entry.getKey());
   }return missing;
  }
+ @Transactional
+ public Map<String,Object> predictForClinic(GovCarePrincipal a,PredictionRequest q,UUID booking){
+  if(!"doctor".equals(a.role())||q==null||q.patientId()==null)throw ApiException.forbidden("An assigned doctor is required.");
+  var patient=sql.uuid(q.patientId(),"patientId");
+  var params=new HashMap<String,Object>();
+  params.put("h",a.hospitalId());params.put("p",patient);params.put("u",a.id());params.put("key",booking);
+  var visit=sql.required("""
+    select v.id from appointments a join clinics c on c.id=a.clinic_id and c.hospital_id=a.hospital_id
+    join clinic_staff f on f.clinic_id=c.id and f.staff_id=:u
+    join visits v on v.appointment_id=a.id and v.patient_id=a.patient_id and v.hospital_id=a.hospital_id
+    join consultations n on n.visit_id=v.id and n.doctor_id=:u and n.patient_id=:p and n.hospital_id=:h
+    where a.id=:key and a.doctor_id=:u and a.patient_id=:p and a.hospital_id=:h and c.ckd and c.active
+    and n.workflow_status not in ('completed','cancelled') and a.workflow_status not in ('cancelled','completed','no_show')
+    for update of a,n
+    """,params,"Active CKD clinic consultation not found.");
+  var result=predict(a,q);
+  params.put("visit",visit.get("id"));params.put("id",sql.uuid(result.get("predictionId"),"assessment"));
+  if(sql.update("update ai_assessments set encounter_id=:visit where id=:id and patient_id=:p and hospital_id=:h and created_by=:u and encounter_id is null",params)!=1)
+    throw ApiException.conflict("Could not link the assessment to this consultation.");
+  return result;
+ }
+
  @Transactional public Map<String,Object> predict(GovCarePrincipal a,PredictionRequest q){
   if(q==null||q.patientId()==null||q.features()==null||q.requestId()==null||q.requestId().isBlank())throw ApiException.badRequest("Patient, clinical features, and request ID are required.");
   UUID patient=sql.uuid(q.patientId(),"patientId");a=access.clinicalScope(a,patient,true);Map<String,Object> patientRow=sql.required("select id,patient_no,full_name,date_of_birth from patients where id=:patient and hospital_id=:hospital and status<>'deleted'",Map.of("patient",patient,"hospital",a.hospitalId()),"Patient not found.");
