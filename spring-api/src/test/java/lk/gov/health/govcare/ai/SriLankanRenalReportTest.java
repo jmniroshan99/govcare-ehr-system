@@ -27,10 +27,11 @@ class SriLankanRenalReportTest {
                 Instant.parse("2026-01-01T12:00:00Z"), "DEFER", 2);
         var identity = Map.<String,Object>of("patient_no", "P-1", "full_name", "Test patient", "model_version", "Test",
                 "probability", .1, "risk_category", "LOW", "confidence", .8);
-        byte[] pdf = CkdAssessmentReportService.pdf(identity, List.of(), List.of(), List.of(), UUID.randomUUID(), null, Map.of(), List.of(prediction));
+        var rendered = CkdAssessmentReportService.pdf(identity, List.of(), List.of(), List.of(), UUID.randomUUID(), null, Map.of(), List.of(prediction));
+        byte[] pdf=rendered.bytes();
         try (var document = Loader.loadPDF(pdf)) {
             String text=CkdPdfTestSupport.concise(document);
-            var source=CkdPdfTestSupport.source(document);
+            var source=rendered.source();
             var stored=source.path("renalPredictions").get(0);
             CkdPdfTestSupport.assertSourceEquals(output,stored.path("outputs"));
             assertEquals(id.toString(),stored.path("id").asText());
@@ -76,10 +77,11 @@ class SriLankanRenalReportTest {
                 List.of(first,second),List.of(hyper),composite,true,false);
         var identity = Map.<String,Object>of("patient_no", "P-2", "full_name", "Research fixture", "model_version", "Test",
                 "probability", .2, "risk_category", "MODERATE", "confidence", .7);
-        byte[] pdf = CkdAssessmentReportService.pdf(identity, List.of(), List.of(), List.of(), UUID.randomUUID(), null, Map.of(), List.of(hyper), overview);
+        var rendered = CkdAssessmentReportService.pdf(identity, List.of(), List.of(), List.of(), UUID.randomUUID(), null, Map.of(), List.of(hyper), overview);
+        byte[] pdf=rendered.bytes();
         try (var document = Loader.loadPDF(pdf)) {
             String text=CkdPdfTestSupport.concise(document);
-            var source=CkdPdfTestSupport.source(document);
+            var source=rendered.source();
             CkdPdfTestSupport.assertSourceEquals(hyperOutput,source.path("renalPredictions").get(0).path("outputs"));
             var retained=source.path("renalOverview");
             assertEquals(2,retained.path("observations").size());

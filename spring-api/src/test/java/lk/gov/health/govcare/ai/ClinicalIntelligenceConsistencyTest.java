@@ -30,13 +30,14 @@ class ClinicalIntelligenceConsistencyTest {
         assertEquals(output.path("hyperkalemia").path("clinicalAssessment").path("clinicalSignal"),contract.path("results").path("hyperkalemia").path("clinicalSignal"));
         assertEquals(output.path("hyperkalemia").path("clinicalAssessment").path("coverage"),contract.path("results").path("hyperkalemia").path("coverage"));
         var identity=new HashMap<String,Object>();identity.put("patient_no","SYNTHETIC-CLINICAL-REVIEW");identity.put("full_name","SYNTHETIC SOFTWARE FIXTURE - NOT A REAL PATIENT");identity.put("model_version","Software demonstration only");identity.put("date_of_birth","1987-01-01");identity.put("gender","male");identity.put("created_at",ClinicalIntelligenceRulesTest.NOW);
-        byte[] bytes=CkdAssessmentReportService.pdf(identity,List.of(),List.of(),List.of(),UUID.fromString(SNAPSHOT),null,Map.of(),List.of(),null,output);
+        var rendered = CkdAssessmentReportService.pdf(identity,List.of(),List.of(),List.of(),UUID.fromString(SNAPSHOT),null,Map.of(),List.of(),null,output);
+        byte[] bytes=rendered.bytes();
         try(var document=Loader.loadPDF(bytes)){
             String text=CkdPdfTestSupport.concise(document);
-            CkdPdfTestSupport.assertSourceEquals(output,CkdPdfTestSupport.source(document).path("clinicalSnapshot"));
+            CkdPdfTestSupport.assertSourceEquals(output,rendered.source().path("clinicalSnapshot"));
             for(String expected:List.of("Potassium","2.0 mmol/L","Severe low potassium","Date unverified","Not established"))assertTrue(text.contains(expected),expected);
             assertFalse(text.contains("Missing information: Listed monitoring inputs recorded"));assertFalse(text.contains("low hyperkalemia risk"));
-            assertFalse(text.contains(SNAPSHOT),"Technical identifiers remain in the complete source attachment");
+            assertFalse(text.contains(SNAPSHOT),"Technical identifiers remain in the complete server-side source");
             String directory=System.getProperty("govcare.clinical.rules.qa.output");
             if(directory!=null){
                 Path target=Path.of(directory);Files.createDirectories(target);Files.write(target.resolve("govcare-clinical-intelligence-synthetic.pdf"),bytes);Files.writeString(target.resolve("pdf-text.txt"),text);

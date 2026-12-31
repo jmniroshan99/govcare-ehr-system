@@ -40,10 +40,11 @@ class CkdAssessmentReportTest {
     }
 
     @Test void concisePdfSummarizesScoresAndRetainsCompleteAssessment() throws Exception {
-        byte[] bytes = CkdAssessmentReportService.pdf(fixture(true), List.of(), List.of(), List.of(), ASSESSMENT);
+        var rendered = CkdAssessmentReportService.pdf(fixture(true), List.of(), List.of(), List.of(), ASSESSMENT);
+        byte[] bytes=rendered.bytes();
         try (var document = Loader.loadPDF(bytes)) {
             String text=CkdPdfTestSupport.concise(document);
-            var source=CkdPdfTestSupport.source(document);
+            var source=rendered.source();
             assertEquals(.32145,source.path("assessment").path("probability").asDouble(),1e-12);
             assertEquals(.99,source.path("assessment").path("confidence").asDouble(),1e-12);
             assertTrue(text.contains("0.3215")||text.contains("32.15%"));
@@ -58,10 +59,11 @@ class CkdAssessmentReportTest {
     }
 
     @Test void oldAssessmentPdfDoesNotInventHistoricalAvailability() throws Exception {
-        byte[] bytes = CkdAssessmentReportService.pdf(fixture(false), List.of(), List.of(), List.of(), ASSESSMENT);
+        var rendered = CkdAssessmentReportService.pdf(fixture(false), List.of(), List.of(), List.of(), ASSESSMENT);
+        byte[] bytes=rendered.bytes();
         try (var document = Loader.loadPDF(bytes)) {
             String text=CkdPdfTestSupport.concise(document);
-            var source=CkdPdfTestSupport.source(document);
+            var source=rendered.source();
             assertTrue(source.path("clinicalSnapshot").isNull());
             assertTrue(source.path("forecasts").isEmpty());
             String lower=text.toLowerCase();
@@ -93,11 +95,12 @@ class CkdAssessmentReportTest {
         var overview=new PredictiveIntelligenceService.Overview(Map.of("id",PATIENT),analysis,List.of(),List.of(risk),
                 List.of(),true,false,medications.limitation(),medications);
 
-        byte[] bytes=CkdAssessmentReportService.pdf(fixture(true),List.of(),List.of(),List.of(),ASSESSMENT,overview,forecasts);
+        var rendered = CkdAssessmentReportService.pdf(fixture(true),List.of(),List.of(),List.of(),ASSESSMENT,overview,forecasts);
+        byte[] bytes=rendered.bytes();
 
         try(var document=Loader.loadPDF(bytes)) {
             String text=CkdPdfTestSupport.concise(document);
-            var source=CkdPdfTestSupport.source(document);
+            var source=rendered.source();
             assertEquals(3,source.path("forecasts").size());
             for(int horizon:List.of(3,6,12)){
                 var saved=source.path("forecasts").path(String.valueOf(horizon));

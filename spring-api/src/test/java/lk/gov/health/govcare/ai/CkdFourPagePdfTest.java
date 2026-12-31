@@ -21,7 +21,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Production export regressions for the four-page clinical summary and its lossless source attachment. */
+/** Production export regressions for the two-page clinical summary and its lossless server-side source. */
 class CkdFourPagePdfTest {
     private static final ObjectMapper JSON=new ObjectMapper().findAndRegisterModules()
             .enable(com.fasterxml.jackson.databind.DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
@@ -30,8 +30,9 @@ class CkdFourPagePdfTest {
     private static final String LONG_IDENTIFIER="LONG_RAW_IDENTIFIER_BEGIN_"+"abcdef0123456789".repeat(48)+"_LONG_RAW_IDENTIFIER_END";
     private static final String LONG_NOTE="LONG_NOTE_BEGIN "+"Synthetic saved clinical review context must be retained in its original source. ".repeat(300)+" LONG_NOTE_END";
 
-    @Test void missingDataUsesFourIntentionalReadablePagesWithoutInventingResults()throws Exception{
-        byte[] bytes=export(identity(),List.of(),List.of(),List.of(),null,null);
+    @Test void missingDataUsesTwoIntentionalReadablePagesWithoutInventingResults()throws Exception{
+        var rendered = export(identity(),List.of(),List.of(),List.of(),null,null);
+        byte[] bytes=rendered.bytes();
         temporaryArtifact("missing-source.pdf",bytes);
         try(var pdf=Loader.loadPDF(bytes)){
             inspectPages(pdf);
@@ -39,7 +40,7 @@ class CkdFourPagePdfTest {
             assertTrue(text.contains("not recorded")||text.contains("not available")||text.contains("unavailable"));
             assertFalse(text.contains("recorded hemoglobin: 0"));
             assertFalse(text.contains("recorded potassium: 0"));
-            JsonNode source=attachment(pdf);
+            JsonNode source=rendered.source();
             assertEquals(ASSESSMENT.toString(),source.path("assessmentId").asText());
             CkdPdfTestSupport.assertSourceEquals(JSON.valueToTree(identity()),source.path("assessment"));
             assertTrue(source.path("inputs").isArray());
@@ -59,7 +60,8 @@ class CkdFourPagePdfTest {
         var recommendations=List.<Map<String,Object>>of(Map.of("sequence_no",1,"recommendation_text","Review the verified source and saved clinical decisions."));
         ObjectNode outlook=JSON.createObjectNode().put("id","SYNTHETIC-OUTLOOK-SOURCE").put("status","UNAVAILABLE")
                 .put("interpretation","No new outlook is calculated during export.");
-        byte[] bytes=export(identity(),inputs,factors,recommendations,clinical,outlook);
+        var rendered = export(identity(),inputs,factors,recommendations,clinical,outlook);
+        byte[] bytes=rendered.bytes();
         try(var pdf=Loader.loadPDF(bytes)){
             inspectPages(pdf);
             String printed=text(pdf);
@@ -71,7 +73,7 @@ class CkdFourPagePdfTest {
             assertTrue(printed.contains("2 mmol/L")||printed.contains("2.0 mmol/L")||printed.contains("2.00 mmol/L")||printed.contains("Severe low potassium"));
             assertFalse(printed.contains(LONG_IDENTIFIER));
             assertFalse(printed.contains("DETAILED_FACTOR_SOURCE_SENTINEL"));
-            JsonNode source=attachment(pdf);
+            JsonNode source=rendered.source();
             CkdPdfTestSupport.assertSourceEquals(original,source.path("clinicalSnapshot"));
             CkdPdfTestSupport.assertSourceEquals(JSON.valueToTree(inputs),source.path("inputs"));
             CkdPdfTestSupport.assertSourceEquals(JSON.valueToTree(factors),source.path("factors"));
@@ -123,7 +125,8 @@ class CkdFourPagePdfTest {
                 .put("title","SYNTHETIC_FOLLOW_UP_MILESTONE_"+i+" "+"Retain the complete stored follow-up plan. ".repeat(8));
         JsonNode original=clinical.deepCopy();
         JsonNode originalOutlook=outlook.deepCopy();
-        byte[] bytes=export(patient,inputs,factors,recommendations,clinical,outlook);
+        var rendered = export(patient,inputs,factors,recommendations,clinical,outlook);
+        byte[] bytes=rendered.bytes();
         temporaryArtifact("large-source.pdf",bytes);
         try(var pdf=Loader.loadPDF(bytes)){
             inspectPages(pdf);
@@ -133,12 +136,12 @@ class CkdFourPagePdfTest {
             assertTrue(printed.contains("Use verified source dates for follow-up"),"Keep the concise review reason visible");
             assertTrue(printed.contains("Severe low potassium")||printed.toLowerCase(java.util.Locale.ROOT).contains("severe low potassium"),
                     "A significant recorded warning must remain in the clinical summary");
-            assertFalse(printed.contains("LONG_NOTE_END"),"Long notes belong in the complete source attachment");
+            assertFalse(printed.contains("LONG_NOTE_END"),"Long notes belong in the complete server-side source");
             assertFalse(printed.contains(LONG_IDENTIFIER),"Raw long identifiers must not consume printed pages");
             assertTrue(printed.toLowerCase(java.util.Locale.ROOT).contains("attach")||printed.toLowerCase(java.util.Locale.ROOT).contains("complete source"),
                     "Readers need a clear pointer to the complete evidence/notes");
-            assertTrue(printed.length()<28000,"The four printed pages must remain concise");
-            JsonNode source=attachment(pdf);
+            assertTrue(printed.length()<28000,"The two printed pages must remain concise");
+            JsonNode source=rendered.source();
             CkdPdfTestSupport.assertSourceEquals(original,source.path("clinicalSnapshot"));
             CkdPdfTestSupport.assertSourceEquals(originalOutlook,source.path("outlookSnapshot"));
             assertEquals(100,source.path("outlookSnapshot").path("review").path("milestones").size());
@@ -160,20 +163,21 @@ class CkdFourPagePdfTest {
                 ClinicalResultCalculationsTest.prediction("urr",rows,68)));
         assertEquals(11.25,clinical.path("anemia").path("clinicalAssessment").path("prediction").path("value").asDouble());
         assertEquals(68,clinical.path("dialysisAdequacy").path("clinicalAssessment").path("prediction").path("value").asDouble());
-        byte[] bytes=export(identity(),List.of(),List.of(),List.of(),clinical,null);
+        var rendered = export(identity(),List.of(),List.of(),List.of(),clinical,null);
+        byte[] bytes=rendered.bytes();
         try(var pdf=Loader.loadPDF(bytes)){
             inspectPages(pdf);
-            String measurements=pageText(pdf,2).toLowerCase(java.util.Locale.ROOT);
-            String predictions=pageText(pdf,3).toLowerCase(java.util.Locale.ROOT);
+            String measurements=pageText(pdf,1).toLowerCase(java.util.Locale.ROOT);
+            String predictions=pageText(pdf,2).toLowerCase(java.util.Locale.ROOT);
             assertTrue(measurements.contains("10.5"));
             assertTrue(predictions.contains("11.25"),"The saved Hb output must be displayed without recomputation");
             assertTrue(predictions.contains("68"),"The saved URR output must be displayed without recomputation");
             assertTrue(predictions.contains("research")||predictions.contains("forecast"));
-            CkdPdfTestSupport.assertSourceEquals(clinical,attachment(pdf).path("clinicalSnapshot"));
+            CkdPdfTestSupport.assertSourceEquals(clinical,rendered.source().path("clinicalSnapshot"));
         }
     }
 
-    private static byte[] export(Map<String,Object> assessment,List<Map<String,Object>> inputs,List<Map<String,Object>> factors,
+    private static CkdConcisePdfReport.Rendered export(Map<String,Object> assessment,List<Map<String,Object>> inputs,List<Map<String,Object>> factors,
                                  List<Map<String,Object>> recommendations,JsonNode clinical,JsonNode outlook){
         return CkdAssessmentReportService.pdf(assessment,inputs,factors,recommendations,ASSESSMENT,
                 null,Map.of(),List.of(),null,clinical,outlook);
@@ -199,20 +203,12 @@ class CkdFourPagePdfTest {
         }
         throw new IOException("Synthetic saved source fixture is missing");
     }
-    private static JsonNode attachment(PDDocument pdf)throws IOException{
-        var names=pdf.getDocumentCatalog().getNames();assertNotNull(names,"Retain the complete source as a PDF attachment");
-        var embedded=names.getEmbeddedFiles();assertNotNull(embedded);
-        var file=embedded.getNames().get("saved-clinical-snapshot.json");assertNotNull(file);
-        JsonNode source=JSON.readTree(file.getEmbeddedFile().toByteArray());
-        for(String key:List.of("assessment","assessmentId","inputs","factors","recommendations","clinicalSnapshot","outlookSnapshot","renalPredictions","forecasts","predictive","renalOverview"))
-            assertTrue(source.has(key),"Source envelope field missing: "+key);
-        return source;
-    }
     private static void inspectPages(PDDocument pdf)throws IOException{
-        assertEquals(4,pdf.getNumberOfPages(),"Every report uses the four planned clinical pages and can never exceed four");
-        String[] concepts={"patient","measurement","prediction","review"};
+        CkdPdfTestSupport.concise(pdf);
+        assertEquals(2,pdf.getNumberOfPages());
+        String[] concepts={"measurement","prediction"};
         var geometry=new Geometry();geometry.getText(pdf);
-        for(int page=1;page<=4;page++){
+        for(int page=1;page<=2;page++){
             String visible=pageText(pdf,page).toLowerCase(java.util.Locale.ROOT);
             assertTrue(visible.contains(concepts[page-1]),"Wrong content on planned page "+page);
             assertTrue(visible.length()>90,"Avoid blank or caption-only page "+page);

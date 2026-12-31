@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Production four-page summary preserves the complete saved clinical source separately. */
+/** Production two-page summary preserves the complete saved clinical source separately. */
 class CkdSavedEvidencePdfLayoutTest {
     private static final ObjectMapper JSON=new ObjectMapper();
     private static final UUID ASSESSMENT=UUID.fromString("a618f2f2-a428-4a46-bffd-c40170d7e714");
@@ -23,10 +23,11 @@ class CkdSavedEvidencePdfLayoutTest {
 
     @Test void jdbcAssessmentTimestampKeepsItsInstantAndPrecisionInSource()throws Exception{
         var at=java.time.Instant.parse("2026-10-28T10:09:14.123456789Z");
-        byte[] bytes=CkdAssessmentReportService.pdf(Map.of("patient_no","SYNTHETIC-TIMESTAMP-QA","created_at",java.sql.Timestamp.from(at)),List.of(),List.of(),List.of(),ASSESSMENT);
+        var rendered = CkdAssessmentReportService.pdf(Map.of("patient_no","SYNTHETIC-TIMESTAMP-QA","created_at",java.sql.Timestamp.from(at)),List.of(),List.of(),List.of(),ASSESSMENT);
+        byte[] bytes=rendered.bytes();
         try(var pdf=Loader.loadPDF(bytes)){
             String text=CkdPdfTestSupport.concise(pdf);
-            assertEquals(at.toString(),CkdPdfTestSupport.source(pdf).path("assessment").path("created_at").asText());
+            assertEquals(at.toString(),rendered.source().path("assessment").path("created_at").asText());
             assertTrue(text.contains("28 Oct 2026")||text.contains("2026-10-28"));
         }
     }
@@ -39,10 +40,11 @@ class CkdSavedEvidencePdfLayoutTest {
             factors.add(Map.of("feature_key","FamilyHistoryKidneyDisease","input_value",1,"unit","binary",
                     "contribution_direction","INCREASE","contribution_value",.125));
         }
-        byte[] bytes=CkdAssessmentReportService.pdf(Map.of("patient_no","SYNTHETIC-TABLE-ROWS"),inputs,factors,List.of(),ASSESSMENT);
+        var rendered = CkdAssessmentReportService.pdf(Map.of("patient_no","SYNTHETIC-TABLE-ROWS"),inputs,factors,List.of(),ASSESSMENT);
+        byte[] bytes=rendered.bytes();
         try(var pdf=Loader.loadPDF(bytes)){
             String text=CkdPdfTestSupport.concise(pdf);
-            var source=CkdPdfTestSupport.source(pdf);
+            var source=rendered.source();
             assertEquals(45,source.path("inputs").size());
             assertEquals(45,source.path("factors").size());
             for(int i=0;i<45;i++){
@@ -55,9 +57,10 @@ class CkdSavedEvidencePdfLayoutTest {
     }
 
     @Test void missingSnapshotProducesExplicitUnavailableSummaryWithoutInventingValues()throws Exception{
-        try(var pdf=Loader.loadPDF(export(null))){
+        var rendered=export(null);
+        try(var pdf=Loader.loadPDF(rendered.bytes())){
             String text=CkdPdfTestSupport.concise(pdf);
-            var source=CkdPdfTestSupport.source(pdf);
+            var source=rendered.source();
             assertTrue(source.path("clinicalSnapshot").isNull());
             assertTrue(source.path("inputs").isEmpty());
             String lower=text.toLowerCase();
@@ -79,9 +82,10 @@ class CkdSavedEvidencePdfLayoutTest {
         var differentTime=row.deepCopy().put("observedAt","2026-10-22T19:16:03.525Z");
         ((ObjectNode)clinical.path("explanation")).set("evidence",JSON.createArrayNode().add(row).add(row.deepCopy()).add(differentSource).add(differentTime));
         JsonNode original=saved.deepCopy();
-        try(var pdf=Loader.loadPDF(export(saved))){
+        var rendered=export(saved);
+        try(var pdf=Loader.loadPDF(rendered.bytes())){
             String text=CkdPdfTestSupport.concise(pdf);
-            var source=CkdPdfTestSupport.source(pdf).path("clinicalSnapshot");
+            var source=rendered.source().path("clinicalSnapshot");
             CkdPdfTestSupport.assertSourceEquals(original,source);
             assertEquals(4,source.path("anemia").path("clinicalAssessment").path("explanation").path("evidence").size(),
                     "Source attachment retains every original row; presentation never rewrites the evidence");
@@ -97,10 +101,11 @@ class CkdSavedEvidencePdfLayoutTest {
         assertEquals(original,saved,"Rendering does not mutate the immutable input contract");
         var review=(ObjectNode)module.path("clinicianReview");
         review.putNull("clinical_note").putNull("modified_interpretation").putNull("actor_id").putNull("created_at");
-        try(var pdf=Loader.loadPDF(export(saved))){
+        var rendered=export(saved);
+        try(var pdf=Loader.loadPDF(rendered.bytes())){
             String text=CkdPdfTestSupport.concise(pdf);
             assertTrue(text.contains("Synthetic review reason"));
-            assertTrue(CkdPdfTestSupport.source(pdf).path("clinicalSnapshot").path("anemia").path("clinicianReview").path("clinical_note").isNull());
+            assertTrue(rendered.source().path("clinicalSnapshot").path("anemia").path("clinicianReview").path("clinical_note").isNull());
             for(String invalid:List.of("Clinical notes: null","Revised interpretation: null","Reviewed by: null"))assertFalse(text.contains(invalid),invalid);
         }
     }
@@ -120,9 +125,10 @@ class CkdSavedEvidencePdfLayoutTest {
         ((ObjectNode)clinical.path("explanation")).set("evidence",rows);
         ((ObjectNode)clinical.path("rule")).putArray("sources").add(longUrl);
         JsonNode original=saved.deepCopy();
-        try(var pdf=Loader.loadPDF(export(saved))){
+        var rendered=export(saved);
+        try(var pdf=Loader.loadPDF(rendered.bytes())){
             String text=CkdPdfTestSupport.concise(pdf);
-            var source=CkdPdfTestSupport.source(pdf).path("clinicalSnapshot");
+            var source=rendered.source().path("clinicalSnapshot");
             CkdPdfTestSupport.assertSourceEquals(original,source);
             assertEquals(note,source.path("anemia").path("clinicianReview").path("clinical_note").asText());
             var evidence=source.path("anemia").path("clinicalAssessment").path("explanation").path("evidence");
@@ -153,7 +159,7 @@ class CkdSavedEvidencePdfLayoutTest {
                 .put("modified_interpretation",interpretation).put("actor_id","synthetic-reviewing-clinician").put("created_at",REVIEW_TIME);
     }
 
-    private static byte[] export(JsonNode snapshot){
+    private static CkdConcisePdfReport.Rendered export(JsonNode snapshot){
         var identity=new HashMap<String,Object>();
         identity.put("patient_id","2c5edc6b-7fc8-4962-b694-6a686593a7ae");identity.put("patient_no","SYNTHETIC-PDF-LAYOUT-QA");
         identity.put("full_name","SYNTHETIC SOFTWARE FIXTURE - NOT A REAL PATIENT");identity.put("model_version","Synthetic software verification only");

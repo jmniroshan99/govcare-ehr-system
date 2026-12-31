@@ -215,14 +215,25 @@ public class CkdAssessmentReportService {
         List<SriLankanRenalIntelligenceService.PredictionView> renalPredictions = renalOverview == null ? List.of() : renalOverview.predictions();
         JsonNode moduleSnapshot = renalModules == null ? null : clinicalSnapshotId==null?renalModules.assessmentReportSnapshot(actor, patient, assessmentId):renalModules.selectedReportSnapshot(actor,patient,assessmentId,clinicalSnapshotId);
         JsonNode outlookSnapshot = outlook == null ? null : outlookSnapshotId==null?outlook.storedForReport(actor, patient):outlook.selectedForReport(actor,patient,outlookSnapshotId);
-        byte[] bytes = pdf(m, inputs, factors, recommendations, assessmentId, predictive, forecasts, renalPredictions, renalOverview, moduleSnapshot,
+        UUID reportId = UUID.randomUUID();
+        UUID reportUuid = UUID.randomUUID();
+        Instant generatedAt = Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
+        String fhirId = "ckd-document-" + reportId;
+        var details = new LinkedHashMap<String,Object>(m);
+        details.put("report_uuid", reportUuid.toString());
+        details.put("version",version);
+        details.put("generated_at",generatedAt);
+        details.put("fhir_document","DocumentReference/" + fhirId);
+        var rendered = pdf(details, inputs, factors, recommendations, assessmentId, predictive, forecasts, renalPredictions, renalOverview, moduleSnapshot,
                 outlook == null ? null : outlookSnapshot == null ? com.fasterxml.jackson.databind.node.NullNode.getInstance() : outlookSnapshot);
-        String filename = "govcare-ckd-" + m.get("patient_no") + "-" + assessmentId + ".pdf";
+        byte[] bytes=rendered.bytes();
+        String filename = "govcare-ckd-summary-" + reportUuid + ".pdf";
         var snapshot = new LinkedHashMap<String,Object>();
         snapshot.put("clinicalId",key.get("clinical"));
         snapshot.put("outlookId",key.get("outlook"));
         snapshot.put("baseId",key.get("base"));
-        snapshot.put("assessment",m);
+        snapshot.put("format","CKD_TWO_PAGE_V1");
+        snapshot.put("assessment",rendered.source().path("assessment"));
         snapshot.put("inputs",inputs);
         snapshot.put("factors",factors);
         snapshot.put("recommendations",recommendations);
@@ -232,37 +243,38 @@ public class CkdAssessmentReportService {
         snapshot.put("forecasts",forecasts);
         snapshot.put("renal",renalOverview);
         String frozen = json.write(snapshot);
-        UUID reportId = UUID.randomUUID();
         AuditService.trackPdf(actor,patient,reportId,"PDF_STORAGE_FAILED");
         DocumentStorageService.StoredFile f = storage.storeBytes(actor.hospitalId(), patient, "OTHER_CLINICAL_DOCUMENT", bytes, filename, "application/pdf");
 
         UUID document = UUID.randomUUID();
         Map<String, Object> dp = new HashMap<>();
         dp.put("id", document); dp.put("h", actor.hospitalId()); dp.put("p", patient); dp.put("dep", actor.departmentId());
-        dp.put("title", "CKD AI Clinical Decision Support Report"); dp.put("file", f.fileName()); dp.put("original", f.originalFileName());
+        dp.put("title", "CKD Assessment Reports / Two-Page Clinical Summary"); dp.put("file", f.fileName()); dp.put("original", f.originalFileName());
         dp.put("size", f.size()); dp.put("key", f.storageKey()); dp.put("sha", f.checksum()); dp.put("actor", actor.id());
-        sql.update("insert into patient_documents(id,hospital_id,patient_id,source_department_id,document_type,title,description,file_name,original_file_name,mime_type,file_size_bytes,storage_key,sha256_checksum,document_status,patient_release_status,visibility_level,created_by) values(:id,:h,:p,:dep,'OTHER_CLINICAL_DOCUMENT',:title,'Structured CKD AI assessment with coding assistance; clinician review required',:file,:original,'application/pdf',:size,:key,:sha,'SUBMITTED','NOT_RELEASED','CARE_TEAM',:actor)", dp);
+        sql.update("insert into patient_documents(id,hospital_id,patient_id,source_department_id,document_type,title,description,file_name,original_file_name,mime_type,file_size_bytes,storage_key,sha256_checksum,document_status,patient_release_status,visibility_level,created_by) values(:id,:h,:p,:dep,'OTHER_CLINICAL_DOCUMENT',:title,'Two-page CKD clinical summary for clinician review',:file,:original,'application/pdf',:size,:key,:sha,'SUBMITTED','NOT_RELEASED','CARE_TEAM',:actor)", dp);
 
         Map<String, Object> gp = new HashMap<>();
         gp.put("h", actor.hospitalId()); gp.put("p", patient); gp.put("a", assessmentId); gp.put("d", document); gp.put("file", filename);
         gp.put("key", f.storageKey()); gp.put("sha", f.checksum()); gp.put("actor", actor.id());
         gp.put("id",reportId);
+        gp.put("publicId",reportUuid);
+        gp.put("generated",java.sql.Timestamp.from(generatedAt));
         gp.put("version",version);
         gp.put("request",requestId);
         gp.put("snapshot",frozen);
         Map<String, Object> saved = sql.required("""
                 insert into generated_reports(id,hospital_id,patient_id,assessment_id,patient_document_id,report_type,
-                    file_name,storage_key,sha256_hash,generated_by,version,ckd_request_id,ckd_snapshot,generated_at)
-                values(:id,:h,:p,:a,:d,'CKD_AI_PDF',:file,:key,:sha,:actor,:version,:request,cast(:snapshot as jsonb),clock_timestamp())
+                    file_name,storage_key,sha256_hash,generated_by,version,ckd_request_id,ckd_snapshot,generated_at,report_uuid)
+                values(:id,:h,:p,:a,:d,'CKD_AI_PDF',:file,:key,:sha,:actor,:version,:request,cast(:snapshot as jsonb),:generated,:publicId)
                 returning id::text,report_uuid::text "reportUuid",generated_at "generatedAt",version
                 """, gp, "Unable to save generated CKD report.");
 
-        String fhirId = "ckd-document-" + saved.get("id");
+
         DocumentReference documentReference = new DocumentReference();
         documentReference.setId(fhirId);
         documentReference.setStatus(Enumerations.DocumentReferenceStatus.CURRENT);
         documentReference.setSubject(new Reference("Patient/patient-" + patient));
-        documentReference.setDescription("GovCare structured CKD AI clinical decision support report");
+        documentReference.setDescription("GovCare CKD Assessment Reports / Two-Page Clinical Summary");
         documentReference.addContent().setAttachment(new Attachment().setContentType("application/pdf").setTitle(filename));
         documentReference.addExtension().setUrl("urn:govcare:forecast-method").setValue(new CodeType("TREND_PROJECTION"));
         documentReference.addExtension().setUrl("urn:govcare:model-version").setValue(new StringType(CkdProgressionForecastService.MODEL_VERSION));
@@ -322,19 +334,19 @@ public class CkdAssessmentReportService {
         return archive.forAssessment(a,patient,assessment);
     }
 
-    static byte[] pdf(Map<String, Object> m, List<Map<String, Object>> inputs, List<Map<String, Object>> factors,
+    static CkdConcisePdfReport.Rendered pdf(Map<String, Object> m, List<Map<String, Object>> inputs, List<Map<String, Object>> factors,
                        List<Map<String, Object>> recommendations, UUID assessmentId) {
         return pdf(m, inputs, factors, recommendations, assessmentId, null, Map.of());
     }
 
-    static byte[] pdf(Map<String, Object> m, List<Map<String, Object>> inputs, List<Map<String, Object>> factors,
+    static CkdConcisePdfReport.Rendered pdf(Map<String, Object> m, List<Map<String, Object>> inputs, List<Map<String, Object>> factors,
                       List<Map<String, Object>> recommendations, UUID assessmentId,
                       PredictiveIntelligenceService.Overview predictive,
                       Map<Integer,CkdProgressionForecastService.Forecast> forecasts) {
         return pdf(m, inputs, factors, recommendations, assessmentId, predictive, forecasts, List.of());
     }
 
-    static byte[] pdf(Map<String, Object> m, List<Map<String, Object>> inputs, List<Map<String, Object>> factors,
+    static CkdConcisePdfReport.Rendered pdf(Map<String, Object> m, List<Map<String, Object>> inputs, List<Map<String, Object>> factors,
                       List<Map<String, Object>> recommendations, UUID assessmentId,
                       PredictiveIntelligenceService.Overview predictive,
                       Map<Integer,CkdProgressionForecastService.Forecast> forecasts,
@@ -342,7 +354,7 @@ public class CkdAssessmentReportService {
         return pdf(m, inputs, factors, recommendations, assessmentId, predictive, forecasts, renalPredictions, null);
     }
 
-    static byte[] pdf(Map<String, Object> m, List<Map<String, Object>> inputs, List<Map<String, Object>> factors,
+    static CkdConcisePdfReport.Rendered pdf(Map<String, Object> m, List<Map<String, Object>> inputs, List<Map<String, Object>> factors,
                       List<Map<String, Object>> recommendations, UUID assessmentId,
                       PredictiveIntelligenceService.Overview predictive,
                       Map<Integer,CkdProgressionForecastService.Forecast> forecasts,
@@ -350,7 +362,7 @@ public class CkdAssessmentReportService {
                       SriLankanRenalIntelligenceService.Overview renalOverview) {
         return pdf(m, inputs, factors, recommendations, assessmentId, predictive, forecasts, renalPredictions, renalOverview, null);
     }
-    static byte[] pdf(Map<String,Object> m, List<Map<String,Object>> inputs, List<Map<String,Object>> factors,
+    static CkdConcisePdfReport.Rendered pdf(Map<String,Object> m, List<Map<String,Object>> inputs, List<Map<String,Object>> factors,
             List<Map<String,Object>> recommendations, UUID assessmentId, PredictiveIntelligenceService.Overview predictive,
             Map<Integer,CkdProgressionForecastService.Forecast> forecasts,
             List<SriLankanRenalIntelligenceService.PredictionView> renalPredictions,
@@ -358,7 +370,7 @@ public class CkdAssessmentReportService {
         return pdf(m,inputs,factors,recommendations,assessmentId,predictive,forecasts,renalPredictions,renalOverview,moduleSnapshot,null);
     }
 
-    static byte[] pdf(Map<String,Object> m, List<Map<String,Object>> inputs, List<Map<String,Object>> factors,
+    static CkdConcisePdfReport.Rendered pdf(Map<String,Object> m, List<Map<String,Object>> inputs, List<Map<String,Object>> factors,
             List<Map<String,Object>> recommendations, UUID assessmentId, PredictiveIntelligenceService.Overview predictive,
             Map<Integer,CkdProgressionForecastService.Forecast> forecasts,
             List<SriLankanRenalIntelligenceService.PredictionView> renalPredictions,

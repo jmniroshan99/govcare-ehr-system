@@ -8,7 +8,7 @@ import org.apache.pdfbox.text.PDFTextStripper;
 import java.io.IOException;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Verifies the concise printed report separately from its lossless source attachment. */
+/** Verifies the concise printed report separately from its server-side source. */
 final class CkdPdfTestSupport {
     private static final ObjectMapper JSON=new ObjectMapper()
         .enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS,DeserializationFeature.USE_BIG_INTEGER_FOR_INTS);
@@ -19,9 +19,14 @@ final class CkdPdfTestSupport {
     }
 
     static String concise(PDDocument pdf)throws IOException{
-        assertTrue(pdf.getNumberOfPages()>0&&pdf.getNumberOfPages()<=4,"Every production report is limited to four pages");
+        assertEquals(2,pdf.getNumberOfPages());
+        assertTrue(pdf.getDocumentCatalog().getNames()==null || pdf.getDocumentCatalog().getNames().getEmbeddedFiles()==null);
+        for(var page:pdf.getPages()){
+            assertEquals(595,page.getMediaBox().getWidth(),1);
+            assertEquals(842,page.getMediaBox().getHeight(),1);
+        }
         String text=text(pdf);
-        for(String heading:new String[]{"CKD CLINICAL SUMMARY","MEASUREMENTS AND TRENDS","SAVED PREDICTIONS","CLINICIAN REVIEW AND FOLLOW-UP"})
+        for(String heading:new String[]{"CHRONIC KIDNEY DISEASE - CLINICAL ASSESSMENT","Measurements and trends","PREDICTIVE INTELLIGENCE AND CLINICAL REVIEW","Page 1 of 2","Page 2 of 2"})
             assertTrue(text.contains(heading),"Missing concise clinical section: "+heading);
         assertFalse(text.contains("\ufffd"),"Report text remains selectable without replacement glyphs");
         return text;
@@ -30,7 +35,7 @@ final class CkdPdfTestSupport {
     /** Compare the JSON wire content with exact numeric values, independent of node width or decimal scale. */
     static void assertSourceEquals(JsonNode expected,JsonNode actual)throws IOException{
         assertNotNull(expected,"Expected source is a JSON node");
-        assertNotNull(actual,"Attached source is a JSON node");
+        assertNotNull(actual,"Stored source is a JSON node");
         assertEquals(expected.isMissingNode(),actual.isMissingNode(),"Saved source field presence is preserved");
         if(expected.isMissingNode())return;
         JsonNode canonicalExpected=JSON.readTree(JSON.writeValueAsBytes(expected));
@@ -74,15 +79,4 @@ final class CkdPdfTestSupport {
         return node.getClass().getSimpleName()+(value.isEmpty()?"":" "+value);
     }
 
-    static JsonNode source(PDDocument pdf)throws IOException{
-        var catalog=pdf.getDocumentCatalog().getNames();assertNotNull(catalog,"The report retains a source attachment");
-        var tree=catalog.getEmbeddedFiles();assertNotNull(tree,"The report retains a source attachment");
-        var names=tree.getNames();assertNotNull(names,"Source attachment names are present");
-        var spec=names.get("saved-clinical-snapshot.json");
-        if(spec==null)spec=names.values().stream().filter(s->"saved-clinical-snapshot.json".equals(s.getFile())).findFirst().orElse(null);
-        assertNotNull(spec,"Full saved evidence remains attached");
-        var file=spec.getEmbeddedFile();if(file==null)file=spec.getEmbeddedFileUnicode();
-        assertNotNull(file,"The source attachment has content");
-        return JSON.readTree(file.toByteArray());
-    }
 }

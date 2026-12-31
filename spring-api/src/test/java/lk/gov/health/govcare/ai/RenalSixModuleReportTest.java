@@ -19,10 +19,11 @@ class RenalSixModuleReportTest {
         var output=RenalClinicalModules.assemble(overview,new RenalModelMetadata("").enrich(registry),now);output.put("snapshotId",UUID.randomUUID().toString());
         for(String key:RenalClinicalModules.ORDER) {var m=(com.fasterxml.jackson.databind.node.ObjectNode)output.get(key);m.put("moduleReviewState","AWAITING_REVIEW");m.put("moduleReviewVersion",0);}
         var identity=Map.<String,Object>of("patient_no","OPERATIONAL-UI-QA-ONLY","full_name","Operational fixture — not a clinical record","model_version","Test","probability",.1,"risk_category","LOW","confidence",.8);
-        byte[] bytes=CkdAssessmentReportService.pdf(identity,List.of(),List.of(),List.of(),UUID.randomUUID(),null,Map.of(),List.of(p),overview,output);
+        var rendered = CkdAssessmentReportService.pdf(identity,List.of(),List.of(),List.of(),UUID.randomUUID(),null,Map.of(),List.of(p),overview,output);
+        byte[] bytes=rendered.bytes();
         try(var pdf=Loader.loadPDF(bytes)) {
             String text=CkdPdfTestSupport.concise(pdf);
-            var source=CkdPdfTestSupport.source(pdf);
+            var source=rendered.source();
             CkdPdfTestSupport.assertSourceEquals(output,source.path("clinicalSnapshot"));
             CkdPdfTestSupport.assertSourceEquals(prediction,source.path("renalPredictions").get(0).path("outputs"));
             assertTrue(text.contains("42"),"The stored uncalibrated research score remains visible");

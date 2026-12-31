@@ -104,10 +104,11 @@ class ClinicalResultCalculationsTest {
         assertEquals(potassium.path("researchScore").asDouble()*100,potassium.path("researchScoreDisplay").path("percent").asDouble(),1e-12);
         assertEquals(potassium.path("researchScoreDisplay"),ClinicalIntelligenceRules.fhirContract(current).path("results").path("hyperkalemia").path("prediction").path("researchScoreDisplay"));
         var identity=new HashMap<String,Object>();identity.put("patient_no","SYNTHETIC-V60");identity.put("full_name","SYNTHETIC SOFTWARE DEMONSTRATION - NOT A REAL PATIENT");identity.put("created_at",NOW);
-        byte[] bytes=CkdAssessmentReportService.pdf(identity,List.of(),List.of(),List.of(),UUID.fromString(current.path("snapshotId").asText()),null,Map.of(),List.of(),null,current);
+        var rendered = CkdAssessmentReportService.pdf(identity,List.of(),List.of(),List.of(),UUID.fromString(current.path("snapshotId").asText()),null,Map.of(),List.of(),null,current);
+        byte[] bytes=rendered.bytes();
         try(var pdf=Loader.loadPDF(bytes)){
             String text=CkdPdfTestSupport.concise(pdf);
-            var source=CkdPdfTestSupport.source(pdf).path("clinicalSnapshot");
+            var source=rendered.source().path("clinicalSnapshot");
             CkdPdfTestSupport.assertSourceEquals(current,source);
             assertTrue(text.contains("6.92%"),"Saved uncalibrated research score remains visible");
             assertTrue(text.toLowerCase().contains("research"));

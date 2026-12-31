@@ -51,12 +51,13 @@ class CkdOutlookUiAndPdfTest {
     @Test void concisePdfShowsSavedOutlookAndPreservesItsFullSource() throws Exception {
         var data=fixture("available");var snapshot=data.path("assessment");
         var row=new HashMap<String,Object>();row.put("patient_id",PATIENT.toString());row.put("patient_no","SYNTHETIC-OUTLOOK-QA");row.put("full_name","SYNTHETIC SOFTWARE DEMONSTRATION - NOT A CLINICAL RECORD");row.put("probability",.32);row.put("confidence",.8);row.put("risk_category","MODERATE");row.put("model_version","SOFTWARE-QA");row.put("created_at",Instant.now().toString());
-        byte[] bytes=CkdAssessmentReportService.pdf(row,List.of(),List.of(),List.of(),UUID.randomUUID(),null,Map.of(),List.of(),null,null,snapshot);
+        var rendered = CkdAssessmentReportService.pdf(row,List.of(),List.of(),List.of(),UUID.randomUUID(),null,Map.of(),List.of(),null,null,snapshot);
+        byte[] bytes=rendered.bytes();
         try(var pdf=Loader.loadPDF(bytes)){
             String text=CkdPdfTestSupport.concise(pdf);
-            CkdPdfTestSupport.assertSourceEquals(snapshot,CkdPdfTestSupport.source(pdf).path("outlookSnapshot"));
-            assertTrue(text.contains("30.63%"),"Saved five-year risk remains visible");
-            assertTrue(text.contains("9.01%"),"Saved two-year risk remains visible");
+            CkdPdfTestSupport.assertSourceEquals(snapshot,rendered.source().path("outlookSnapshot"));
+            assertFalse(text.contains("30.63%"),"Long-term estimates stay in the saved EHR snapshot");
+            assertFalse(text.contains("9.01%"),"Long-term estimates stay in the saved EHR snapshot");
             assertTrue(text.contains("Review verified renal measurements"),"Saved follow-up action is summarized");
             assertFalse(text.contains("Projected eGFR in five years"));
         }

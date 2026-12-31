@@ -14,7 +14,7 @@ class CkdEstablishedEvidencePdfTest {
         byte[] bytes=CkdAssessmentReportService.pdf(Map.of("patient_no","SYNTH-CKD-ND-PDF","full_name","SYNTHETIC SOFTWARE DEMONSTRATION - NOT A REAL PATIENT","model_version","Existing GovCare CKD model; software QA"),List.of(),List.of(),List.of(),UUID.randomUUID(),null,Map.of(),List.of(),null,output);
         try(var doc=Loader.loadPDF(bytes)) {
             String text=CkdPdfTestSupport.concise(doc);
-            CkdPdfTestSupport.assertSourceEquals(output,CkdPdfTestSupport.source(doc).path("clinicalSnapshot"));
+            CkdPdfTestSupport.assertSourceEquals(output,rendered.source().path("clinicalSnapshot"));
             assertTrue(text.contains("SYNTHETIC"));
             assertTrue(text.toLowerCase().contains("cardiovascular"),"The unsupported cardiovascular output remains identified");
             assertFalse(text.contains("% Ready"));
