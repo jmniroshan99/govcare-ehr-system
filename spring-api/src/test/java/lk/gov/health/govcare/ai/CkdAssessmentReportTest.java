@@ -170,6 +170,73 @@ class CkdAssessmentReportTest {
         verify(storage,times(1)).storeBytes(any(),any(),any(),any(),any(),any());
     }
 
+    @Test void suggestedIcdKeepsItsExactSavedSystemStageAndReviewBand()throws Exception{
+        var m=fixture(false);
+        m.put("suggested_icd_code","N18.31");
+        m.put("suggested_icd_system","http://hl7.org/fhir/sid/icd-10-cm");
+        m.put("suggested_icd_display","Chronic kidney disease, stage 3a");
+        m.put("suggested_ckd_g_category","G3a");
+        m.put("suggested_ckd_stage","Stage 3a");
+        m.put("risk_category","URGENT_REVIEW");
+        m.put("coding_status","AI_ASSISTED_SUGGESTION");
+        m.put("review_status","AWAITING_REVIEW");
+        try(var doc=Loader.loadPDF(CkdAssessmentReportService.pdf(m,List.of(),List.of(),List.of(),ASSESSMENT).bytes())){
+            CkdPdfTestSupport.concise(doc);
+            var stripper=new PDFTextStripper();
+            stripper.setEndPage(1);
+            String page=stripper.getText(doc).replaceAll("\\s+"," ");
+            for(String part:List.of("Suggested ICD-10-CM N18.31","Chronic kidney disease, stage 3a","Stage 3a / G3a",
+                    "urgent review","clinician confirmation required","awaiting review"))assertTrue(page.contains(part),part);
+        }
+        m.remove("suggested_icd_code");
+        try(var doc=Loader.loadPDF(CkdAssessmentReportService.pdf(m,List.of(),List.of(),List.of(),ASSESSMENT).bytes())){
+            String text=CkdPdfTestSupport.concise(doc);
+            assertTrue(text.contains("ICD code unavailable"));
+            assertFalse(text.contains("N18.31"));
+        }
+    }
+
+    @Test void doctorReviewRequiresAssignedDoctorAndIsAuditedOnlyOnce(){
+        var sql=mock(SqlSupport.class);
+        var access=mock(ClinicalPatientAccess.class);
+        var predictions=mock(CkdPredictionService.class);
+        var service=new CkdAssessmentReportService(sql,mock(DocumentStorageService.class),access,predictions);
+        var doctor=actor();
+        for(String role:List.of("nurse","super_admin","patient","hospital_admin")){
+            var other=new GovCarePrincipal(UUID.randomUUID(),doctor.hospitalId(),null,null,"x@example.org","Test",role,Set.of("*"),true,false,1);
+            assertThrows(ApiException.class,()->service.markReviewed(other,ASSESSMENT,PATIENT));
+        }
+        verifyNoInteractions(sql,predictions);
+        when(predictions.assessmentScope(doctor,ASSESSMENT,true)).thenReturn(doctor);
+        var wrongPatient=UUID.randomUUID();
+        doThrow(ApiException.forbidden("Not assigned")).when(access).requireClinicalWrite(doctor,wrongPatient);
+        assertThrows(ApiException.class,()->service.markReviewed(doctor,ASSESSMENT,wrongPatient));
+        verifyNoInteractions(sql);
+        when(sql.update(contains("update ai_assessments"),anyMap())).thenReturn(1,0);
+        when(sql.required(contains("review_status"),anyMap(),anyString())).thenReturn(Map.of("status","REVIEWED"));
+        assertEquals("REVIEWED",service.markReviewed(doctor,ASSESSMENT,PATIENT).get("status"));
+        assertThrows(ApiException.class,()->service.markReviewed(doctor,ASSESSMENT,PATIENT));
+        verify(sql).update(contains("insert into audit_logs"),argThat(p->doctor.id().equals(p.get("actor"))
+            && "CKD_ASSESSMENT_REVIEWED".equals(p.get("action")) && PATIENT.equals(p.get("patient"))));
+    }
+
+    @Test void reviewedAssessmentKeepsDoctorDateAndRelatedFindings()throws Exception{
+        var m=fixture(false);
+        m.put("review_status","REVIEWED");
+        m.put("assessment_reviewer","Dr Synthetic");
+        m.put("reviewed_at",Instant.parse("2026-10-07T10:00:00Z"));
+        var saved=new com.fasterxml.jackson.databind.ObjectMapper().readTree("""
+            {"hyperkalemia":{"moduleReviewState":"DEFER","clinicalAssessment":{"clinicalSignal":{"label":"Stored signal"}}},
+             "cardiovascularMonitoring":{"clinicalSignal":{"label":"Surveillance recommended"}}}
+            """);
+        var rendered=CkdAssessmentReportService.pdf(m,List.of(),List.of(),List.of(),ASSESSMENT,null,Map.of(),List.of(),null,saved);
+        try(var doc=Loader.loadPDF(rendered.bytes())){
+            String text=CkdPdfTestSupport.concise(doc);
+            for(String part:List.of("Related risks","CKD progression","Acute kidney injury","Stored signal","defer","Surveillance recommended","Dr Synthetic",
+                "Reviewed 07 Oct 2026","unsigned summary"))assertTrue(text.contains(part),part);
+        }
+    }
+
     @Test void deniedAssessmentCannotReadDataOrGenerateAFile() {
         SqlSupport sql = mock(SqlSupport.class); DocumentStorageService storage = mock(DocumentStorageService.class);
         ClinicalPatientAccess access = mock(ClinicalPatientAccess.class); CkdPredictionService predictions = mock(CkdPredictionService.class);

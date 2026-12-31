@@ -80,6 +80,26 @@ class CkdTwoPageSampleTest {
         actions.addObject().put("title","Confirm the renal clinic appointment").put("owner","Clinic team").put("dueDate","20 Nov 2026");
         return CkdAssessmentReportService.pdf(m,List.of(),List.of(),List.of(),ID,null,Map.of(),List.of(),null,snapshot,outlook);
     }
+    @Test void relatedRisksCoverEveryCardAndRequireAnExplicitBloodPressurePair()throws Exception{
+        var data=scenario();
+        var pair=data.putObject("cardiovascularMonitoring").putObject("bloodPressurePair")
+            .put("verified",false).put("value","134/78 mmHg");
+        pair.set("systolic",data.at("/clinicalFeatureData/current/systolic"));
+        pair.set("diastolic",data.at("/clinicalFeatureData/current/diastolic"));
+        for(boolean verified:List.of(false,true)){
+            pair.put("verified",verified);
+            try(var doc=Loader.loadPDF(render(data).bytes())){
+                CkdFourPagePdfTest.inspectPages(doc);
+                var text=CkdPdfTestSupport.concise(doc);
+                String risks=text.substring(text.indexOf("Related risks"),text.indexOf("Potassium score / SHAP"));
+                for(String label:List.of("Anaemia","Potassium","Dialysis adequacy","Creatinine change",
+                    "CKD progression","Acute kidney injury","Kidney failure","Cardiovascular","Kidney function",
+                    "eGFR / 8","Blood pressure"))assertTrue(risks.contains(label),label);
+                assertEquals(verified,risks.contains("134/78 mmHg"));
+                assertEquals(!verified,risks.contains("Paired reading unavailable"));
+            }
+        }
+    }
     @Test void twoPageSample()throws Exception{
         var export=render(scenario());
         try(var doc=Loader.loadPDF(export.bytes())){

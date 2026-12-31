@@ -146,6 +146,7 @@ public class CkdGeneratedReports {
         boolean clinical = Set.of("doctor","surgeon","anesthetist","super_admin").contains(actor.role());
         return Map.of("patientId",patient,"items",items,"total",counts.get("total"),"matched",counts.get("matched"),
                 "canRead",!"hospital_admin".equals(actor.role()),"canAssess",clinical,
+                "canDoctorReview","doctor".equals(actor.role()) && (has(actor,"CONSULTATION_CREATE") || has(actor,"CONSULTATION_UPDATE")),
                 "canGenerate",clinical && (has(actor,"CONSULTATION_CREATE") || has(actor,"CONSULTATION_UPDATE")),
                 "canPrint",has(actor,"DOCUMENT_PRINT") && !"hospital_admin".equals(actor.role()),
                 "canDownload",clinical || (has(actor,"DOCUMENT_DOWNLOAD") && !"hospital_admin".equals(actor.role())));

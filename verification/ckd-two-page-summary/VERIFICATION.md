@@ -12,7 +12,7 @@ The Java renderer reads the saved assessment and snapshots. It performs no infer
 
 | Check | Observed result |
 | --- | --- |
-| Isolated Maven test run using project sources, repository model artifacts and synthetic fixtures | 383 tests discovered, 376 passed, 7 skipped, 0 failures and 0 errors |
+| Isolated Maven test run using project sources, repository model artifacts and synthetic fixtures | 386 project tests discovered, 379 passed, 7 skipped, 0 failures and 0 errors |
 | Skipped environment-dependent tests | Five CKD submission JDBC tests, one mortuary workflow and one pharmacy workflow |
 | PDF layout and content | PDFBox checked A4 size, page headings, body font size, glyph bounds, overlap, exact stored values in fixtures and absence of embedded files. Poppler reported two 595 × 842 point portrait pages. Independent pypdf inspection found zero attachments. |
 | Evidence coverage | Missing, single and dated longitudinal measurements, dialysis and outside-population cases, differing sample contexts, absent or stale predictions, signed SHAP values, long notes and identifiers, wrapped critical alerts and alert overflow |
@@ -21,7 +21,11 @@ The Java renderer reads the saved assessment and snapshots. It performs no infer
 | Chrome | The real report history component used synthetic API responses. The test compared saved preview and download bytes with the sample file, triggered the print endpoint and viewer, checked historical rows, rejected a mismatched patient event and hid restricted actions. |
 | Additional account setup check | The combined 96-test frontend and role run passed 95 tests. The remaining local provisioned-account check requires the absent file `database/postgresql/local-role-credentials.json`. No credentials were created or changed. |
 
-The synthetic preview images were rendered at 145 dpi. Both pages were visually reviewed. The sample carries demonstration identifiers and contains no live patient data. The checks did not use live patient records, a physical printer or production database writes. Active Spring processes were left running and must load the new build to serve the updated format.
+The synthetic preview images were rendered at 145 dpi. Both pages were visually reviewed. The sample carries demonstration identifiers and contains no live patient data. The checks did not use live patient records, a physical printer or production database writes. Both local Spring instances were restarted. Their health endpoints reported PostgreSQL connectivity. The renderer and service class files in each active JVM classpath matched the tested binaries byte for byte. The frontends on 5300 and 5173 both served the updated history component. The signed-in browser was unavailable for a new EHR write.
+
+## ICD and four-page regression check
+
+A separate one-time replay of the supplied synthetic four-page snapshot passed alongside the project tests, bringing the isolated run to 387 tests including seven skips. The original was preserved. The new local copy contains exactly two A4 pages, zero attachments and the saved coding system, suggested code, stage, G category and review band. The report distinguishes a different potassium input used for screening from the historical source result. The Chrome test now opens an earlier report and generates a new two-page version from its preview. The production build and 46 CKD frontend tests passed again.
 
 ## Reproducing the checks
 
@@ -37,8 +41,28 @@ node scripts/verify-ckd-summary-browser.mjs
 pdftoppm -png -r 145 output/pdf/GovCare-CKD-Summary.pdf output/pdf/GovCare-CKD-Summary
 ```
 
+## Related risks and doctor review
+
+Page two lists anaemia, potassium, dialysis adequacy, creatinine change, CKD progression, acute kidney injury, kidney failure and cardiovascular monitoring. It prints saved findings and available review states. Missing estimates stay unavailable. A measurement or a missing observation never creates a new probability.
+
+An assigned doctor with clinical write permission can open **Doctor review** from a saved assessment result, the latest report or its preview. The doctor must confirm review before saving. An atomic update records the first reviewer and review time with an audit entry. Existing PDFs, suggested coding and separate renal module decisions remain unchanged. Generate a new version to show a saved review in the PDF.
+
+The Spring tests checked doctor-only access, an unassigned patient, repeated submission, the audit entry and rendering of a recorded review. The Chrome component test used synthetic API responses to exercise confirmation, recorded review, restricted controls and generation. No doctor review was submitted to the running EHR. Both the historical synthetic case and the SHAP sample were visually checked. The production build and all 46 selected frontend tests passed.
+
 ## Modified and added files
 
+- `output/pdf/26265-related-risks.pdf`
+- `output/pdf/26265-related-risks-1.png`
+- `output/pdf/26265-related-risks-2.png`
+- `spring-api/src/main/java/lk/gov/health/govcare/ai/CkdAssessmentReportController.java`
+- `spring-api/src/main/java/lk/gov/health/govcare/ai/CkdGeneratedReports.java`
+- `src/components/ai/CkdDoctorReview.tsx`
+- `src/components/ai/ckd-generated-reports.css`
+
+
+- `output/pdf/26265-two-page.pdf`
+- `output/pdf/26265-two-page-1.png`
+- `output/pdf/26265-two-page-2.png`
 - `output/pdf/GovCare-CKD-Summary-1.png`
 - `output/pdf/GovCare-CKD-Summary-2.png`
 - `output/pdf/GovCare-CKD-Summary.pdf`

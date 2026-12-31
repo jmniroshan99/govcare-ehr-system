@@ -40,7 +40,7 @@ export type CkdArchiveRow = GeneratedCkdReport & {
 };
 export type CkdArchivePage = {
   patientId:string;total:number;matched:number;items:CkdArchiveRow[];
-  canRead:boolean;canGenerate:boolean;canAssess:boolean;canPrint:boolean;canDownload:boolean;
+  canRead:boolean;canGenerate:boolean;canDoctorReview?:boolean;canAssess:boolean;canPrint:boolean;canDownload:boolean;
 };
 export type CkdReportSelection = {clinicalSnapshotId?:string;outlookSnapshotId?:string;baseReportId?:string;requestId?:string};
 const reportBase = "/api/ai-cdss/ckd/assessments";
@@ -51,6 +51,21 @@ export async function getCkdReports(patientId:string, filters:Record<string,stri
   if (page.patientId!==patientId || page.items.some(row=>row.patientId!==patientId))
     throw new Error("Unable to verify the report patient.");
   return page;
+}
+
+export type CkdDoctorReviewState = {
+  assessmentId:string;patientId:string;status:string;assessedAt:string;riskBand?:string;
+  reviewedBy?:string;reviewedAt?:string;stage?:string;suggestedCode?:string;
+};
+
+export async function ckdDoctorReview(patientId:string,assessmentId:string,save:boolean,signal:AbortSignal) {
+  const path=reportBase+"/"+encodeURIComponent(assessmentId)+"/doctor-review";
+  const state=await apiRequest<CkdDoctorReviewState>(save?path:path+"?"+new URLSearchParams({patientId}),{
+    signal,cache:"no-store",...(save?{method:"POST",body:JSON.stringify({patientId,acknowledged:true})}:{})
+  });
+  if(state.patientId!==patientId || state.assessmentId!==assessmentId)
+    throw new Error("The review does not match the selected assessment.");
+  return state;
 }
 
 export async function getReportAssessment(row:CkdArchiveRow, signal:AbortSignal) {

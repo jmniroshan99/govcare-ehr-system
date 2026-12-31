@@ -39,3 +39,8 @@
   .ckd-report-actions {margin-top:.5rem}
   .ckd-report-actions button {min-width:44px;min-height:44px}
 }
+.ckd-doctor-review {text-align:left;white-space:normal;font-size:.94rem;line-height:1.5;font-weight:400}
+.ckd-doctor-review p,.ckd-doctor-review label {display:block;margin:.85rem 0}
+.ckd-doctor-review label {font-weight:600}
+.ckd-doctor-review input[type=checkbox] {width:1rem;height:1rem;vertical-align:middle;margin-right:.4rem}
+.ckd-doctor-review [role=alert] {color:var(--text-danger,inherit)}

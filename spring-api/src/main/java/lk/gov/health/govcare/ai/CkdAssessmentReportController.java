@@ -23,6 +23,19 @@ public class CkdAssessmentReportController {
         return predictions.assessment(current.get(),id);
     }
 
+    public record DoctorReview(UUID patientId,boolean acknowledged) {}
+
+    @GetMapping("/{id}/doctor-review")
+    public ResponseEntity<Map<String,Object>> reviewState(@PathVariable UUID id,@RequestParam UUID patientId){
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(reports.doctorReview(current.get(),id,patientId));
+    }
+
+    @PostMapping("/{id}/doctor-review")
+    public ResponseEntity<Map<String,Object>> review(@PathVariable UUID id,@RequestBody DoctorReview body){
+        if(!body.acknowledged())throw lk.gov.health.govcare.common.ApiException.badRequest("Confirm assessment review first.");
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(reports.markReviewed(current.get(),id,body.patientId()));
+    }
+
     public record ReportSelection(UUID clinicalSnapshotId,UUID outlookSnapshotId,UUID requestId,UUID baseReportId) {}
 
     @PostMapping("/{id}/report")

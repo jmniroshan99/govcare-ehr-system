@@ -118,13 +118,14 @@ final class CkdConcisePdfReport {
         text(47,740,240,29,value(assessment.get("full_name")),11,Font.BOLD,INK);
         label(47,710,238,age()+"  /  "+value(assessment.get("gender"))+"  /  "+value(assessment.get("patient_no")),9,false,INK);
         label(47,695,238,"Assessed "+date(value(assessment.get("created_at"))),9,false,GRAY);
-        label(298,740,248,value(assessment.get("hospital_name")),10,true,TEAL);
-        label(298,723,248,"Department  "+value(assessment.get("department_name")),9,false,INK);
-        label(298,708,248,"Assessed by  "+value(assessment.get("clinician_name")),9,false,INK);
+        text(298,740,248,27,value(assessment.get("hospital_name")),10,Font.BOLD,TEAL);
+        label(298,712,248,"Department  "+value(assessment.get("department_name")),9,false,INK);
+        label(298,697,248,"Assessed by  "+value(assessment.get("clinician_name")),9,false,INK);
         label(47,678,500,"Report  "+reportId+"    /    Reviewer  "+reviewer(),9,false,GRAY);
 
+        coding();
         List<String> warnings=alerts();
-        float y=653;
+        float y=612;
         var parts=new ArrayList<String>();
         for(String warning:warnings){
             String alert=CkdPdfLayout.clean(warning).replaceAll("\\s+"," ").trim();
@@ -162,7 +163,8 @@ final class CkdConcisePdfReport {
         y-=20;
         int capacity=(int)((y-245)/14);
         if(keys.size()>capacity){
-            keys.sort(Comparator.comparingInt(k->!latest(k).path("value").isNumber()?2:latest(k).hasNonNull("interpretation")?0:1));
+            keys.sort(Comparator.comparingInt(k->!latest(k).path("value").isNumber()?3:
+                List.of("egfr","creatinine","potassium","hemoglobin").contains(k)?0:latest(k).hasNonNull("interpretation")?1:2));
             keys=new ArrayList<>(keys.subList(0,capacity));
         }
         float rowHeight=Math.min(24,(y-245)/keys.size());
@@ -181,7 +183,29 @@ final class CkdConcisePdfReport {
         float chartY=y-26;
         chart(LEFT,chartY,selectSeries("egfr","creatinine"));
         chart(LEFT+264,chartY,selectSeries("potassium","hemoglobin"));
-        text(LEFT,102,WIDTH,32,"A single eGFR does not establish chronicity. Classification reflects the saved assessment. See the authorised EHR for complete source details and additional findings.",9,Font.NORMAL,GRAY);
+        String basis=first(source.path("assessment"),"coding_basis");
+        text(LEFT,105,WIDTH,40,(basis.isBlank()?"":"Coding basis / "+basis.replaceFirst("[. ]+$","")+".   ")+"A single eGFR does not establish chronicity. See the authorised EHR for complete source details and additional findings.",9,Font.NORMAL,GRAY);
+    }
+    private void coding()throws DocumentException{
+        var saved=source.path("assessment");
+        String code=first(saved,"suggested_icd_code");
+        String system=switch(first(saved,"suggested_icd_system")){
+            case "http://hl7.org/fhir/sid/icd-10-cm" -> "ICD-10-CM";
+            case "http://hl7.org/fhir/sid/icd-10" -> "ICD-10";
+            case "" -> "ICD";
+            default -> first(saved,"suggested_icd_system");
+        };
+        String stage=first(saved,"suggested_ckd_stage"),category=first(saved,"suggested_ckd_g_category");
+        String classification=String.join("  /  ",java.util.stream.Stream.of(stage,category).filter(v->!v.isBlank()).toList());
+        String band=first(saved,"risk_category"),status=first(saved,"coding_status");
+        fill(LEFT,656,WIDTH,38,MINT);
+        label(47,653,185,code.isBlank()?"ICD code unavailable":"Suggested "+system+"  "+code,9,true,TEAL);
+        label(239,653,118,classification.isBlank()?"Stage unavailable":classification,9,true,TEAL);
+        label(359,653,190,"Review band  "+(band.isBlank()?"Not recorded":readable(band)),9,true,
+            band.matches("URGENT_REVIEW|CRITICAL|HIGH")?ALERT:TEAL);
+        label(47,636,278,code.isBlank()?"No code inferred during export":val(saved.path("suggested_icd_display"),"Description unavailable"),9,false,INK);
+        label(327,636,222,code.isBlank()?"Check coding in EHR":status.equals("AI_ASSISTED_SUGGESTION")?
+            "AI suggestion / clinician confirmation required":status.isBlank()?"Coding status not recorded":readable(status),9,false,GRAY);
     }
     private static String first(JsonNode n,String...fields){
         for(String key:fields)if(!n.path(key).asText("").isBlank())return n.path(key).asText("").trim();
@@ -197,9 +221,20 @@ final class CkdConcisePdfReport {
             String severity=first(signal,"severity","level").toUpperCase(Locale.ROOT);
             String priority=first(signal,"reviewPriority").toUpperCase(Locale.ROOT);
             String message=val(signal.path("label"),title(k)+" requires review");
+            if(priority.equals("PROMPT_VERIFICATION_AND_REVIEW"))message+=" / Prompt source verification and review";
+            if(first(signal,"currentRelevance").startsWith("HISTORICAL"))message+=" (historical)";
             if(priority.matches(".*(PROMPT|URGENT|CRITICAL|IMMEDIATE).*")||severity.matches("SEVERE|CRITICAL|URGENT"))
                 urgent.add(message);
             else if(signal.path("abnormal").asBoolean())others.add(message);
+        }
+        var potassium=latest("potassium");
+        for(var input:inputs){
+            if(!"SerumElectrolytesPotassium".equals(input.get("feature_key"))||!potassium.path("value").isNumber()
+                ||!(input.get("value_numeric") instanceof Number n)||first(potassium,"unit").isBlank()
+                ||!first(potassium,"unit").equals(input.get("unit")))continue;
+            if(potassium.path("value").decimalValue().compareTo(new java.math.BigDecimal(n.toString()))!=0)
+                urgent.add("Potassium differs / screening input "+number(tree(n))+" "+input.get("unit")+
+                    " / recorded result "+number(potassium.path("value"))+" "+input.get("unit")+". Verify dates and sources.");
         }
         for(var alert:snapshot.path("alerts")){
             String message=alert.isTextual()?alert.asText():first(alert,"message","label","title");
@@ -224,6 +259,7 @@ final class CkdConcisePdfReport {
     private static String quality(JsonNode r){
         if(!r.path("value").isNumber())return "Not recorded";
         if(instant(r.path("observedAt").asText(""))==null)return "Date unverified";
+        if("STALE".equals(first(r,"state")))return verified(r)?"Stale / verified source":"Stale / verify source";
         if(!verified(r))return "Source review";
         return val(r.path("interpretation"),"Verified");
     }
@@ -254,7 +290,7 @@ final class CkdConcisePdfReport {
         fill(x,top,WIDTH,height,index<0?TEAL:index%2==0?LIGHT:Color.WHITE);
         for(int i=0;i<cells.length;i++){
             float h=Math.max(12,height-3);
-            text(x+5,top-(height>=19?3:1),widths[i]-9,height==34&&(i==1||i==2)?12:h,cells[i],9,i==0||index<0?Font.BOLD:Font.NORMAL,index<0?Color.WHITE:INK);
+            text(x+5,top-(height>=19?3:1),widths[i]-9,height==29&&(i==1||i==2)?12:h,cells[i],9,i==0||index<0?Font.BOLD:Font.NORMAL,index<0?Color.WHITE:INK);
             x+=widths[i];
         }
     }
@@ -340,10 +376,10 @@ final class CkdConcisePdfReport {
         table(724,21,widths,new String[]{"Assessment","Saved output","Timeframe","Model / status","Review"},-1);
         String review=readable(value(assessment.get("review_status")));
         boolean hasScore=assessment.get("probability") instanceof Number;
-        table(703,34,widths,new String[]{"CKD screening",hasScore?score(assessment.get("probability"))+" score":"Not saved",
-            "At assessment",value(assessment.get("model_version"))+" / uncalibrated",review},0);
-        label(154,686,100,hasScore?"Saved inputs":"Unavailable",9,false,GRAY);
-        label(264,686,90,day(value(assessment.get("created_at"))),9,false,GRAY);
+        table(703,29,widths,new String[]{"CKD screening",hasScore?score(assessment.get("probability"))+" score":"Not saved",
+            "At assessment",value(assessment.get("model_version")),review},0);
+        label(154,687,100,hasScore?"Saved inputs":"Unavailable",9,false,GRAY);
+        label(264,687,90,day(value(assessment.get("created_at"))),9,false,GRAY);
         for(int i=0;i<MODELS.size();i++){
             String key=MODELS.get(i);
             boolean potassium=i==0;
@@ -359,25 +395,87 @@ final class CkdConcisePdfReport {
             String validation=validity.equals("CLINICALLY_VALIDATED")?"Validated":validity.equals("Unknown")?"Unverified":"Research";
             String status=val(module(key).path("moduleReviewState"),val(saved.path("review_state"),"Not reviewed"));
             String ready=usable?(p.path("ready").asBoolean()?"Inputs ready":"Check inputs"):
-                p.hasNonNull("sourcePredictionId")?"Check inputs":"Unavailable";
-            float top=669-i*34;
-            table(top,34,widths,new String[]{List.of("High potassium","Haemoglobin","URR").get(i),
+                p.hasNonNull("sourcePredictionId")?"Check inputs":"MISSING_REQUIRED_INFORMATION".equals(first(p,"status"))?"Check inputs":"Unavailable";
+            float top=674-i*29;
+            table(top,29,widths,new String[]{List.of("High potassium","Haemoglobin","URR").get(i),
                 result,"14-62 days",version+" / "+validation,readable(status)},i+1);
-            label(154,top-17,100,ready,9,false,GRAY);
-            label(264,top-17,90,instant(first(p,"originAt"))==null?"Origin unknown":day(first(p,"originAt")),9,false,GRAY);
+            label(154,top-16,100,ready,9,false,GRAY);
+            if(p.hasNonNull("sourcePredictionId"))label(264,top-16,90,instant(first(p,"originAt"))==null?"Origin unknown":day(first(p,"originAt")),9,false,GRAY);
         }
         String confidence=assessment.get("confidence") instanceof Number?" Selected-class score "+score(assessment.get("confidence"))+".":"";
-        text(LEFT,561,WIDTH,41,"Scores are uncalibrated, not patient event probabilities."+confidence+
+        text(LEFT,582,WIDTH,41,"Scores are uncalibrated, not patient event probabilities."+confidence+
             " High potassium means pre-HD K ≥5.5 mmol/L at the immediate next observation only if recorded 14-62 days later. No later substitution. Hb and URR are continuous estimates.",9,Font.NORMAL,INK);
+        relatedRisks();
         shap();
         followUp();
         reviews();
-        fill(LEFT,137,WIDTH,1,BORDER);
-        label(LEFT,133,WIDTH,"Report  "+reportId+"   /   Version "+value(assessment.get("version")),9,true,TEAL);
-        label(LEFT,117,WIDTH,"Assessment  "+assessmentId+"   /   Saved EHR snapshot",9,false,INK);
+        fill(LEFT,122,WIDTH,1,BORDER);
+        label(LEFT,120,WIDTH,"Report  "+reportId+"   /   Version "+value(assessment.get("version")),9,true,TEAL);
+        label(LEFT,106,WIDTH,"Assessment  "+assessmentId+"   /   Saved EHR snapshot",9,false,INK);
         String ref=Objects.toString(assessment.get("fhir_document"),"Not linked");
-        label(LEFT,101,WIDTH,"FHIR R4   "+ref,9,false,INK);
-        label(LEFT,83,WIDTH,"Complete source, additional actions and full notes remain in the authorised EHR.",9,false,GRAY);
+        label(LEFT,92,WIDTH,"FHIR R4   "+ref,9,false,INK);
+        label(LEFT,78,WIDTH,"Complete source, additional actions and full notes remain in the authorised EHR.",9,false,GRAY);
+    }
+    private void relatedRisks()throws DocumentException{
+        heading(539,"Related risks","Saved findings and review status");
+        Map<String,DiseaseProbabilitySnapshot.Entry> estimates=new HashMap<>();
+        if(assessment.get("probability") instanceof Number score && assessment.get("model_version")!=null){
+            var stored=DiseaseProbabilitySnapshot.fromStored(assessment.get("disease_probability_snapshot"),
+                score.doubleValue(),value(assessment.get("model_version")));
+            for(var entry:stored.entries())if(!entry.key().equals("ckd"))estimates.put(entry.key(),entry);
+        }
+        int n=0;
+        for(String key:List.of("anemia","hyperkalemia","dialysisAdequacy","renalTrajectory","ckd_progression",
+                "renalDeterioration","kidneyFailureStatus","cardiovascularMonitoring")){
+            JsonNode c=clinical(key),signal=c.path("clinicalSignal");
+            String finding=first(signal,"label");
+            if(key.equals("kidneyFailureStatus")&&!first(c,"riskLevel").isBlank())finding=first(c,"riskLevel");
+            if(finding.isBlank())finding=first(c,"resultTitle");
+            if(finding.isBlank())finding=first(module(key),"resultTitle","interpretation");
+            String outcome=switch(key){
+                case "renalDeterioration" -> "aki";
+                case "kidneyFailureStatus" -> "kfre";
+                case "cardiovascularMonitoring" -> "cardiovascular";
+                default -> key;
+            };
+            var estimate=estimates.get(outcome);
+            if(estimate!=null && "AVAILABLE".equals(estimate.status()) && "VALIDATED".equals(estimate.validationStatus())
+                &&estimate.probability()!=null&&Double.isFinite(estimate.probability())
+                &&estimate.probability()>=0&&estimate.probability()<=1)
+                finding=score(estimate.probability())+" / "+estimate.horizon()+" / "+estimate.modelVersion();
+            if(finding.isBlank())finding=estimate==null?"Not assessed":"Estimate "+readable(estimate.status());
+            String name=switch(key){
+                case "anemia" -> "Anaemia";
+                case "hyperkalemia" -> "Potassium";
+                case "renalTrajectory" -> "Creatinine change";
+                case "renalDeterioration" -> "Acute kidney injury";
+                case "ckd_progression" -> "CKD progression";
+                case "kidneyFailureStatus" -> "Kidney failure";
+                default -> title(key);
+            };
+            String state=key.equals("ckd_progression")?"":first(review(key),"status");
+            if(state.isBlank())state=first(module(key),"moduleReviewState");
+            riskRow(n++,name,finding,key.equals("ckd_progression")?"Assessment only":
+                key.equals("cardiovascularMonitoring")?"Monitoring only":state.isBlank()?"No review recorded":readable(state),
+                signal.path("abnormal").asBoolean());
+        }
+        // These two monitoring cards have no independent prediction or clinician-decision record.
+        var egfr=latest("egfr");
+        String kidney=egfr.path("value").isNumber()?reading("egfr",egfr)+" "+first(egfr,"unit")+" / "+quality(egfr):"No recorded eGFR";
+        riskRow(n++,"Kidney function", "eGFR / "+kidney,"Monitoring only",false);
+        var pair=clinical("cardiovascularMonitoring").path("bloodPressurePair");
+        boolean paired=pair.path("verified").asBoolean()&&!first(pair,"value").isBlank();
+        String pressure=paired?first(pair,"value")+" / "+day(first(pair.path("systolic"),"observedAt")):
+            "Paired reading unavailable / verify sources";
+        boolean stale="STALE".equals(first(pair.path("systolic"),"state"))||"STALE".equals(first(pair.path("diastolic"),"state"));
+        riskRow(n,"Blood pressure",pressure,!paired?"Check inputs":stale?"Historical pair":"Verified pair",false);
+    }
+    private void riskRow(int position,String name,String finding,String status,boolean flagged)throws DocumentException{
+        float y=520-position*13;
+        if(position%2==0)fill(LEFT,y,WIDTH,13,LIGHT);
+        label(43,y-0.5f,116,name,9,true,TEAL);
+        label(161,y-0.5f,277,finding,9,false,flagged?ALERT:INK);
+        label(441,y-0.5f,111,status,9,false,GRAY);
     }
     private void shap()throws DocumentException{
         var p=prediction("hyperkalemia");
@@ -390,20 +488,32 @@ final class CkdConcisePdfReport {
                 if(factor.path("contribution").isNumber()&&!first(factor,"feature").isBlank())rows.add(factor);
         }
         rows.sort(Comparator.comparingDouble((JsonNode f)->Math.abs(f.path("contribution").asDouble())).reversed());
-        heading(515,"Potassium score  /  SHAP",rows.isEmpty()?"Explanation unavailable":"Saved contributions in log odds");
+        heading(384,"Potassium score  /  SHAP",rows.isEmpty()?"Explanation unavailable":"Saved contributions in log odds");
         if(rows.isEmpty()){
-            fill(LEFT,493,WIDTH,64,LIGHT);
-            text(LEFT+12,483,WIDTH-24,47,"SHAP unavailable for this saved assessment. The report requires an eligible prediction and a linked explanation with a recorded contribution scale. No inference is run during export.",10,Font.NORMAL,GRAY);
+            var reasons=new LinkedHashMap<String,List<String>>();
+            for(String key:MODELS){
+                var model=prediction(key);
+                String reason=first(model,"reason");
+                if(!eligible(model)&&!reason.isBlank())
+                    reasons.computeIfAbsent(reason,k->new ArrayList<>()).add(key.equals("dialysisAdequacy")?"URR":title(key));
+            }
+            fill(LEFT,362,WIDTH,reasons.isEmpty()?54:127,LIGHT);
+            text(LEFT+10,356,WIDTH-20,29,"SHAP unavailable. No eligible saved explanation with a verified contribution scale was found.",9,Font.NORMAL,GRAY);
+            int row=0;
+            for(var reason:reasons.entrySet()){
+                String words=String.join(" and ",reason.getValue())+" / "+reason.getKey();
+                text(LEFT+10,329-row++*30,WIDTH-20,27,words,9,Font.NORMAL,INK);
+            }
             return;
         }
         double peak=Math.max(1e-12,Math.abs(rows.getFirst().path("contribution").asDouble()));
-        label(LEFT,494,175,"Model feature",9,true,GRAY);
-        label(211,494,123,"Input",9,true,GRAY);
-        label(339,494,204,"Lower          0          Higher",9,true,GRAY);
+        label(LEFT,363,175,"Model feature",9,true,GRAY);
+        label(211,363,123,"Input",9,true,GRAY);
+        label(339,363,204,"Lower          0          Higher",9,true,GRAY);
         for(int i=0;i<Math.min(rows.size(),5);i++){
             var f=rows.get(i);
             double v=f.path("contribution").asDouble();
-            float y=478-18*i;
+            float y=347-18*i;
             if(i%2==0)fill(LEFT,y,WIDTH,18,LIGHT);
             String key=first(f,"feature"),unit=first(f,"unit");
             if(unit.isBlank())unit=featureUnit(key);
@@ -416,7 +526,7 @@ final class CkdConcisePdfReport {
             fill(389,y-2,1,14,GRAY);
             label(454,y-2,100,String.format(Locale.ROOT,"%+.4f",v)+(v>0?" up":v<0?" down":" neutral"),9,true,c);
         }
-        text(LEFT,385,WIDTH,25,"Positive values raise the model score. Negative values lower it. These are associations, not causes or treatment advice.",9,Font.NORMAL,GRAY);
+        text(LEFT,254,WIDTH,25,"Positive values raise the model score. Negative values lower it. These are associations, not causes or treatment advice.",9,Font.NORMAL,GRAY);
     }
     private static String featureLabel(String key){
         String name=key.replace("potassium_pre","Pre-dialysis potassium").replace("potassium_post","Post-dialysis potassium")
@@ -437,7 +547,7 @@ final class CkdConcisePdfReport {
         return key.endsWith("_slope_per_day")&&!unit.isBlank()?unit+"/day":unit;
     }
     private void followUp()throws DocumentException{
-        heading(354,"Follow-up actions","Confirm the plan with the reviewing clinician.");
+        heading(224,"Follow-up actions","Clinician review / unsigned summary");
         var actions=new LinkedHashSet<String>();
         JsonNode plan=outlook.path("review");
         for(var row:plan.path("milestones")){
@@ -453,14 +563,16 @@ final class CkdConcisePdfReport {
         if(actions.isEmpty())actions.add("No saved follow-up actions recorded.");
         int i=0;
         for(String action:actions.stream().limit(3).toList()){
-            float y=333-i*26;
+            float y=203-i*26;
             label(LEFT,y,24,"0"+(++i),9,true,GREEN);
-            text(LEFT+24,y,WIDTH-24,25,action,9,Font.NORMAL,INK);
+            text(LEFT+20,y,242,25,action,9,Font.NORMAL,INK);
         }
-        if(actions.size()>3)label(LEFT,254,WIDTH,"+"+(actions.size()-3)+" additional actions in the EHR",9,true,TEAL);
+
     }
     private JsonNode review(String k){return ClinicalPdfData.review(snapshot,moduleKey(k),clinical(k));}
     private String reviewer(){
+        String doctor=first(source.path("assessment"),"assessment_reviewer");
+        if(!doctor.isBlank())return doctor;
         for(String key:MODULES){
             String name=first(review(key),"reviewer_name","reviewerName","reviewed_by_name","clinician_name");
             if(!name.isBlank())return name;
@@ -468,8 +580,7 @@ final class CkdConcisePdfReport {
         return "Not recorded";
     }
     private void reviews()throws DocumentException{
-        heading(238,"Clinician review","Unsigned summary  /  Verify in the EHR");
-        fill(LEFT,217,WIDTH,73,LIGHT);
+        fill(307,206,250,81,LIGHT);
         String name=reviewer(),role="",next="";
         var notes=new ArrayList<String>();
         for(String key:MODULES){
@@ -481,10 +592,12 @@ final class CkdConcisePdfReport {
             if(next.isBlank())next=first(r,"next_review_date","nextReviewDate");
             notes.add(title(key)+" / "+readable(status)+"   "+detail);
         }
-        label(48,213,288,"Reviewer  "+name+(role.isBlank()?"":" / "+role),9,true,TEAL);
-        label(339,213,208,"Next review  "+(next.isBlank()?"Not recorded":next),9,false,GRAY);
-        if(notes.isEmpty())notes.add("No saved clinician remarks. Check the review status for each assessment above.");
-        text(48,195,WIDTH-20,46,String.join("   |   ",notes),9,Font.NORMAL,INK);
+        boolean doctorReview=assessment.get("reviewed_at")!=null;
+        label(313,204,237,(doctorReview?"Doctor  ":"Reviewer  ")+name+(role.isBlank()?"":" / "+role),9,true,TEAL);
+        if(doctorReview)label(313,190,237,"Reviewed "+date(value(assessment.get("reviewed_at"))),9,false,GRAY);
+        if(!next.isBlank())notes.addFirst("Next review "+next);
+        if(notes.isEmpty())notes.add("No module remarks recorded. See the EHR for the full record.");
+        text(313,doctorReview?176:188,238,doctorReview?49:60,String.join("   |   ",notes),9,Font.NORMAL,INK);
     }
     private JsonNode clinical(String key){
         return key.equals("cardiovascularMonitoring")?module(key):module(key).path("clinicalAssessment");

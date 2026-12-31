@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { formatResearchScorePercent, researchScorePercent } from "../../lib/researchScorePresentation";
 import { ckdDate, measurement, type ReviewSummary } from "../../lib/ckdDisplay";
 import "./ckd-summary.css";
+import { CkdDoctorReview } from "./CkdDoctorReview";
+import { useAuthStore } from "../../stores/authStore";
 import { SriLankanRenalPanel } from "./SriLankanRenalPanel";
 import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, BrainCircuit, CheckCircle2, ChevronDown, ClipboardList, Database, Download, FileText, Info, Printer, ShieldCheck } from "lucide-react";
 import { PatientPhoto } from "../patient/PatientPhoto";
@@ -31,6 +33,8 @@ function Gauge({value,stroke}:{value:number;stroke:string}){
 }
 function Factor({f}:{f:CkdPrediction["importantFactors"][number]}){const inc=up(f.direction),dec=down(f.direction);return <div className={`rounded-xl border p-3 ${inc?"border-danger-border bg-danger-surface":dec?"border-success-border bg-success-surface":"border-info-border bg-info-surface"}`}><div className="flex gap-3"><div className={`h-fit rounded-lg p-2 ${inc?"bg-danger-surface text-danger":dec?"bg-success-surface text-success":"bg-info-surface text-info"}`}>{inc?<ArrowUpRight className="h-4 w-4"/>:dec?<ArrowDownRight className="h-4 w-4"/>:<Activity className="h-4 w-4"/>}</div><div><p className="font-semibold text-foreground">{LABELS[f.feature]??f.feature}</p><p className="mt-1 text-lg font-bold text-foreground">{displayValue(f.feature,f.value)}</p><p className={`mt-1 text-xs font-bold uppercase ${inc?"text-danger":dec?"text-success":"text-info"}`}>{inc?"Increases model prediction":dec?"Decreases model prediction":"Model contribution"}</p>{f.explanation&&<p className="mt-2 text-xs leading-5 text-muted-foreground">{f.explanation}</p>}</div></div></div>}
 export function CKDRiskResultDashboard({result,patient,values,sources}:Props){
+const profile=useAuthStore(state=>state.profile);
+const doctorCanReview=profile?.role==="doctor" && profile.permissions?.some(p=>["*","CONSULTATION_UPDATE","CONSULTATION_CREATE"].includes(p));
 const [exporting,setExporting]=useState(false),[exportError,setExportError]=useState("");
 const exportOperation=useRef<AbortController|null>(null);
 useEffect(()=>{
@@ -83,6 +87,7 @@ return <section tabIndex={-1} className="ckd-result-print rounded-2xl border bor
  <article>
   <h3><ClipboardList/> Clinical review priority</h3>
   <strong className={t.text}><StatusIcon size={32}/>{t.label}</strong>
+  {doctorCanReview && patient?.id===result.patientId && <CkdDoctorReview key={profile.id+result.predictionId} patientId={result.patientId} assessmentId={result.predictionId} disabled={exporting}/>}
   <p>Renal module review</p>
   <small>{review?.patient===result.patientId ? (review.state?.replaceAll("_"," ")||"Status unavailable")+(review.count!=null?" · "+review.count+" flagged for review":""):"Review status unavailable"}</small>
  </article>

@@ -142,11 +142,12 @@ public class CkdAssessmentReportService {
             select p.id::text,p.patient_id::text patient_id,p.probability,p.risk_category,p.confidence,
                    p.model_version,p.created_at,p.disease_probability_snapshot,pt.patient_no,pt.full_name,pt.date_of_birth,pt.gender::text,
                    a.suggested_ckd_g_category,a.suggested_ckd_stage,a.suggested_icd_code,a.suggested_icd_system,
-                   a.suggested_icd_display,a.coding_status,a.coding_basis,a.review_status,
+                   a.suggested_icd_display,a.coding_status,a.coding_basis,a.review_status,a.reviewed_at,reviewer.full_name assessment_reviewer,
                    h.name hospital_name,d.name department_name,u.full_name clinician_name
               from ai_ckd_predictions p
               join patients pt on pt.id=p.patient_id
               join ai_assessments a on a.id=p.id and a.patient_id=p.patient_id and a.hospital_id=p.hospital_id
+              left join app_users reviewer on reviewer.id=a.reviewed_by and reviewer.hospital_id=a.hospital_id
               left join hospitals h on h.id=p.hospital_id
               left join app_users u on u.id=p.created_by
               left join departments d on d.id=u.department_id and d.hospital_id=p.hospital_id
@@ -318,6 +319,49 @@ public class CkdAssessmentReportService {
 
     public StoredReport content(GovCarePrincipal actor, UUID id, CkdGeneratedReports.Purpose purpose) throws IOException {
         return archive.content(actor,id,purpose);
+    }
+
+    private GovCarePrincipal doctorScope(GovCarePrincipal actor, UUID assessmentId, UUID patient){
+        if(!"doctor".equals(actor.role()))throw ApiException.forbidden("Doctor review requires a doctor account.");
+        if(patient==null)throw ApiException.badRequest("A patient is required.");
+        var scoped=predictions.assessmentScope(actor,assessmentId,true);
+        access.requireClinicalWrite(scoped,patient);
+        return scoped;
+    }
+
+    private Map<String,Object> reviewState(GovCarePrincipal doctor,UUID id,UUID patient){
+        return sql.required("""
+            select a.id::text "assessmentId",a.patient_id::text "patientId",a.review_status "status",
+                   a.reviewed_at "reviewedAt",u.full_name "reviewedBy",a.risk_category "riskBand",
+                   a.suggested_icd_code "suggestedCode",a.suggested_ckd_stage "stage",a.created_at "assessedAt"
+              from ai_assessments a
+              join ai_ckd_predictions p on p.id=a.id and p.patient_id=a.patient_id and p.hospital_id=a.hospital_id
+              left join app_users u on u.id=a.reviewed_by and u.hospital_id=a.hospital_id
+             where a.id=:id and a.patient_id=:p and a.hospital_id=:h
+            """,Map.of("id",id,"p",patient,"h",doctor.hospitalId()),"CKD assessment not found.");
+    }
+
+    @Transactional(readOnly=true)
+    public Map<String,Object> doctorReview(GovCarePrincipal actor,UUID id,UUID patient){
+        return reviewState(doctorScope(actor,id,patient),id,patient);
+    }
+
+    @Transactional
+    public Map<String,Object> markReviewed(GovCarePrincipal actor,UUID id,UUID patient){
+        var doctor=doctorScope(actor,id,patient);
+        var params=Map.of("id",id,"p",patient,"h",doctor.hospitalId(),"doctor",doctor.id());
+        // Serialize with report generation. A concurrent reviewer must never replace the first decision.
+        sql.required("""
+            select id from ai_ckd_predictions where id=:id and patient_id=:p and hospital_id=:h for update
+            """,params,"CKD assessment not found.");
+        int changed=sql.update("""
+            update ai_assessments set review_status='REVIEWED',reviewed_by=:doctor,reviewed_at=now(),updated_at=now()
+             where id=:id and hospital_id=:h and patient_id=:p and review_status='AWAITING_REVIEW'
+               and reviewed_by is null and reviewed_at is null
+            """,params);
+        if(changed!=1)throw ApiException.conflict("This assessment is no longer pending. Refresh to see its review.");
+        AuditService.clinical(sql,doctor,"CKD_ASSESSMENT_REVIEWED","ai_assessments",id,patient,"{}");
+        return reviewState(doctor,id,patient);
     }
 
     public Map<String,Object> history(GovCarePrincipal actor, UUID patient, Map<String,String> filters) {

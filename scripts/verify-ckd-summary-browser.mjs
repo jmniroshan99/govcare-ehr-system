@@ -23,7 +23,7 @@ try {
     version:1,generatedAt:"2026-01-01T00:00:00Z",assessmentDate:"2026-01-01T00:00:00Z",
     position:1,fileName:"original.pdf",documentStatus:"VERIFIED"};
   const latest={...legacy,id:"new",version:2,reportUuid:"demo",fileName:"govcare-ckd-summary-demo.pdf"};
-  let generated=false,restricted=false;
+  let generated=false,restricted=false,reviewed=false;
   await page.route("**/*",async route=>{
     const url=new URL(route.request().url());
     if(url.origin!==site)return route.abort();
@@ -43,20 +43,42 @@ try {
     if(path==="patients/synthetic/reports"){
       const items=generated?[latest,{...legacy,position:2}]:[legacy];
       return route.fulfill({json:{items,total:items.length,matched:items.length,patientId:"synthetic",
-        canRead:!restricted,canPrint:!restricted,canDownload:!restricted,canGenerate:!restricted}});
+        canDoctorReview:!restricted,canRead:!restricted,canPrint:!restricted,canDownload:!restricted,canGenerate:!restricted}});
+    }
+    if(path==="test/doctor-review"){
+      if(route.request().method()==="POST"){
+        assert.deepEqual(route.request().postDataJSON(),{patientId:"synthetic",acknowledged:true});
+        assert.ok(!reviewed);
+        reviewed=true;
+      } else assert.equal(url.searchParams.get("patientId"),"synthetic");
+      return route.fulfill({json:{patientId:"synthetic",assessmentId:"test",assessedAt:legacy.assessmentDate,
+        status:reviewed?"REVIEWED":"AWAITING_REVIEW",suggestedCode:"N18.31",
+        ...(reviewed?{reviewedBy:"Dr Synthetic",reviewedAt:legacy.generatedAt}:{})}});
     }
     if(path==="test/report"){
       assert.equal(route.request().postDataJSON().baseReportId,"old");
       generated=true;
       return route.fulfill({json:latest});
     }
+    if(path==="reports/old/preview")return route.fulfill({contentType:"application/pdf",body:pdf});
     if(/^reports\/new\/(preview|download|print)$/.test(path))return route.fulfill({contentType:"application/pdf",body:pdf});
     return route.fulfill({status:403});
   });
   const button=name=>page.getByRole("button",{name,exact:true});
   await page.goto(site+"/qa");
   await page.getByRole("button",{name:/Generated Reports/}).click();
-  await button("Generate 2-Page PDF").click();
+  await button("Doctor review").click();
+  await page.getByText("N18.31",{exact:true}).waitFor();
+  assert.ok(await button("Mark as reviewed").isDisabled());
+  await page.getByRole("checkbox",{name:/I have reviewed/}).check();
+  await button("Mark as reviewed").click();
+  await page.getByText(/Dr Synthetic/).waitFor();
+  assert.ok(reviewed);
+  assert.equal(await button("Mark as reviewed").count(),0);
+  await button("Close").click();
+  await button("Preview Report").click();
+  await page.getByText(/keeps its original page count/).waitFor();
+  await page.locator("dialog").getByText("Generate 2-Page PDF").click();
   await page.locator("dialog").getByText("Generate 2-Page PDF").click();
   await page.locator("dialog iframe[src^='blob:']").waitFor();
   assert.ok(calls.includes("reports/new/preview"));
@@ -79,10 +101,10 @@ try {
   restricted=true;
   await button("Refresh").click();
   await button("Preview Report").first().waitFor({state:"detached"});
-  for(const name of ["Generate 2-Page PDF","Download PDF","Print PDF"])assert.equal(await button(name).count(),0);
+  for(const name of ["Doctor review","View doctor review","Generate 2-Page PDF","Download PDF","Print PDF"])assert.equal(await button(name).count(),0);
   assert.deepEqual(calls.slice(before),["patients/synthetic/reports"]);
   assert.deepEqual(errors,[]);
-  console.log("PASS - new version, exact preview bytes, download, print request, legacy history, patient isolation, restricted actions");
+  console.log("PASS - doctor review, explicit confirmation, new version, exact preview bytes, download, print request, legacy history, patient isolation, restricted actions");
 } finally {
   await browser?.close();
   await server.close();
