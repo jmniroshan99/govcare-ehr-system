@@ -1,3 +1,4 @@
+import { ReportDeath } from "../components/mortuary/WardCustody";
 import { ChartTooltip as Tooltip } from "../theme/ChartTooltip";
 ﻿import {
   Activity,
@@ -140,7 +141,7 @@ export function EmergencyManagement() {
   }
 
   return (
-    <PageTransition>
+    <PageTransition><ReportDeath emergency/>
       <div className="space-y-5">
         <div className="page-hero flex flex-wrap items-start justify-between gap-4">
           <div>

@@ -26,7 +26,7 @@ public class AuditMaintenance {
             insert into audit_logs(hospital_id,department_id,ward_id,module,action,entity_type,entity_id)
             select t.hospital_id,t.department_id,t.ward_id,'workflow_monitor',
                 case when t.escalated then 'task_escalated' else 'task_overdue' end,t.kind,t.id
-            from monitor_work t where (t.overdue or t.escalated) and not exists (
+            from (select * from monitor_work union all select * from mortuary_work) t where (t.overdue or t.escalated) and not exists (
                 select 1 from audit_logs e where e.module='workflow_monitor' and e.entity_id=t.id
                 and e.action=case when t.escalated then 'task_escalated' else 'task_overdue' end)
             limit 1000 on conflict do nothing

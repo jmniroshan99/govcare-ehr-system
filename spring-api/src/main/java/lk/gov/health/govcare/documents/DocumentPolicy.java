@@ -75,6 +75,7 @@ final class DocumentPolicy {
             case "EMERGENCY_REPORT" -> "emergency";
             case "OPERATION_THEATRE_REPORT" -> "operation-theatre";
             case "PATIENT_REGISTRATION", "PATIENT_ID_CARD", "CONSENT_FORM" -> "administrative";
+            case "MORTUARY" -> "mortuary";
             default -> "other";
         };
     }

@@ -24,6 +24,7 @@ public class MonitorQuery {
     static String workScope(GovCarePrincipal a) {
         if(central(a) && !a.role().equals("ict_admin")) return "true";
         List<String> scopes=new ArrayList<>();
+        scopes.add("(t.kind='mortuary' and t.owner_role=:role and (t.owner_id=:me or (t.owner_id is null and (:role in ('records_officer','mortuary_officer') or t.department_id=:dept))))");
         scopes.add("(t.kind='assigned' and t.owner_id=:me and t.owner_role=:role and (t.department_id is null or t.department_id=:dept))");
         var p=a.permissions();
         if(p.contains("DOCUMENT_VIEW") && !a.role().equals("ict_admin"))
@@ -66,7 +67,7 @@ public class MonitorQuery {
                  case when t.state='completed' then 'No further action' else t.next_action end next_action,
                  floor(extract(epoch from coalesce(t.completed_at,now())-t.created_at)/60) elapsed_minutes,
                  case when t.escalated then 3 when t.overdue or t.state in ('failed','requires review') then 2 else 0 end risk
-                from monitor_work t left join app_users u on u.id=t.owner_id and u.hospital_id=t.hospital_id
+                from (select * from monitor_work union all select * from mortuary_work) t left join app_users u on u.id=t.owner_id and u.hospital_id=t.hospital_id
                 left join hospitals h on h.id=t.hospital_id left join departments d on d.id=t.department_id
                 left join wards w on w.id=t.ward_id where %s and %s
                 """.formatted(quality?"null::text":"u.full_name",quality?"null::uuid":"t.owner_id",scope,workScope(a));

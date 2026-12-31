@@ -59,7 +59,7 @@ export const routePolicies: RoutePolicy[] = [
   { pattern: /^\/radiology\/documents$/, roles: [...admins, "radiologist", "radiology_technician"], permissions: ["DOCUMENT_VIEW"] },
   { pattern: /^\/radiology$/, roles: radiology, permissions: ["RADIOLOGY_REQUEST_VIEW"] },
   { pattern: /^\/emergency$/, roles: [...clinicians, "nurse", "receptionist", "emergency_staff"], permissions: ["EMERGENCY_VIEW", "QUEUE_VIEW"] },
-  { pattern: /^\/mortuary$/, roles: [...clinicians, "mortuary_officer", "records_officer"], permissions: ["PATIENT_VIEW"] },
+  { pattern: /^\/mortuary$/, roles: [...wards, "mortuary_officer", "records_officer", "pathologist", "quality_officer"], permissions: ["DASHBOARD_VIEW", "PATIENT_VIEW_CLINICAL", "DOCUMENT_VIEW", "WARD_VIEW", "AUDIT_VIEW"] },
   { pattern: /^\/media$/, roles: [...roleGroups.staff, "patient"], permissions: ["MEDIA_VIEW"] },
   { pattern: /^\/reports$/, roles: roleGroups.staff, permissions: ["REPORT_VIEW"] },
   { pattern: /^\/medical-report-review$/, roles: [...clinicians, "records_officer"], permissions: ["PATIENT_VIEW_CLINICAL"] },

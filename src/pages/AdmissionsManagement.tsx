@@ -1,3 +1,4 @@
+import { ReportDeath } from "../components/mortuary/WardCustody";
 import { Activity, Ambulance, BedDouble, BellRing, ClipboardCheck, ClipboardList, DoorOpen, FileCheck2, Filter, HeartPulse, Hospital, Layers3, MoveRight, Pill, Search, ShieldAlert, Stethoscope, TestTube2, UserRoundCheck, XCircle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { getAdmissions, type ActiveAdmission } from "../services/admissionService";
@@ -186,9 +187,9 @@ export function AdmissionsManagement() {
               <Td>{item.admissionNumber}</Td>
               <Td><Link className="font-semibold text-accent" to={"/patients/" + item.patientId}>{item.patientName}</Link><br />{item.patientNumber}</Td>
               <Td>{item.wardName ?? "Unassigned"}</Td><Td>{item.bedCode ?? "Pending"}</Td>
-              <Td><Link className="font-semibold text-accent underline" to={item.bedId ? "/transfers/internal" : "/admissions/bed-allocation"}
+              <Td>{item.transferCase ? <Link to={"/mortuary?case="+item.transferCase}>Awaiting mortuary transfer</Link> : <div className="flex flex-wrap gap-2 items-center"><ReportDeath admission={item.id}/><Link className="font-semibold text-accent underline" to={item.bedId ? "/transfers/internal" : "/admissions/bed-allocation"}
                 state={{ admission: { value: item.id, label: item.patientName, description: item.admissionNumber + " / " + item.patientNumber, meta: { bed_id: item.bedId } } }}>
-                {item.bedId ? "Transfer" : "Allocate bed"}</Link></Td>
+                {item.bedId ? "Transfer" : "Allocate bed"}</Link></div>}</Td>
             </tr>)}</tbody>
           </Table>
         </>}

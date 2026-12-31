@@ -1,3 +1,4 @@
+import { ReportDeath } from "../components/mortuary/WardCustody";
 import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, ClipboardCheck, FlaskConical, Pencil, Pill, Plus, RotateCcw, Save, Send, ShieldCheck, Stethoscope, Trash2, ScanLine } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -481,7 +482,7 @@ export function DoctorWorkspace() {
   }
 
   return (
-    <div className="space-y-5 pb-10">
+    <div className="space-y-5 pb-10"><ReportDeath patient={patient?.patientUuid}/>
       <div className="sticky top-16 z-30 space-y-3 bg-background/95 pb-2 backdrop-blur">
         <div id="doctor-patient-details" hidden={!patientDetailsExpanded}>
           <PatientIdentityCard patient={patient} compact />

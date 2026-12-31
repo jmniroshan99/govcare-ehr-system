@@ -1,3 +1,4 @@
+import { WardCustody } from "../../components/mortuary/WardCustody";
 import { BedDouble, Building2, ClipboardPlus, Hospital, RefreshCw, Repeat2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -52,7 +53,7 @@ export function WardDashboard() {
             <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Manage wards, reserve and allocate beds, and coordinate safe internal and inter-hospital patient movement.</p>
           </div>
           <Button variant="outline" onClick={() => void load()} disabled={loading}><RefreshCw className="h-4 w-4" />Refresh</Button>
-        </header>
+        </header><WardCustody/>
 
         <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {[

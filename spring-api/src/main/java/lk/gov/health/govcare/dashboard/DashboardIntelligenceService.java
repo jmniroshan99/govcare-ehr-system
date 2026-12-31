@@ -84,7 +84,7 @@ public class DashboardIntelligenceService {
             case "emergency" -> emergency(actor, scope, params);
             case "quality" -> quality(actor, scope, params);
             case "it" -> itAdmin(actor, scope, params);
-            case "mortuary" -> mortuary();
+            case "mortuary" -> mortuary(params);
             default -> throw ApiException.forbidden("No intelligence dashboard is configured for this role.");
         };
 
@@ -763,12 +763,19 @@ public class DashboardIntelligenceService {
         return p;
     }
 
-    private Payload mortuary() {
-        Payload p = new Payload("mortuary", "Mortuary operations", "A dedicated dashboard is reserved, but no persisted mortuary case model exists in this source release.");
-        p.metrics.add(unavailableMetric("activeCases", "Active cases", "no_source", null, "No mortuary case table exists."));
-        p.metrics.add(unavailableMetric("pendingRelease", "Pending releases", "no_source", null, "No body-release workflow is persisted."));
-        p.charts.add(unavailableChart("caseTrend", "Mortuary case trend", "no_source", "No mortuary case source is implemented."));
-        p.unavailableCapabilities.add(capability("mortuaryCases", "Mortuary case workflow", "no_source"));
+    private Payload mortuary(Map<String,Object> params) {
+        Payload p = new Payload("mortuary","Mortuary operations","Restricted hospital register and custody tasks.");
+        var row=safeOne("mortuary metrics","""
+            select count(*) filter(where closed_at is null) active,
+            count(*) filter(where custody='TRANSIT') incoming,
+            count(*) filter(where release='APPROVED') awaiting,
+            count(*) filter(where released_at>=:startAt and released_at<:endAt) released
+            from mortuary_cases where hospital_id=:hospitalId
+            """,params);
+        addMetrics(p,row,spec("activeCases","Active cases","active",null,"info","Open register entries"),
+            spec("inTransit","In transit","incoming",null,"info","Awaiting acceptance"),
+            spec("pendingRelease","Awaiting collection","awaiting",null,"warning","Release approved"),
+            spec("releasedToday","Released today","released",null,"success","Acknowledged handovers"));
         return p;
     }
 

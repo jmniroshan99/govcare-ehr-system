@@ -56,8 +56,12 @@ public class AdmissionService {
         params.put("hospital", hospital);
         params.put("status", clean(status));
         params.put("search", clean(search));
+        params.put("staff",actor.id());params.put("dept",actor.departmentId());
+        params.put("operational",Set.of("super_admin","hospital_admin").contains(actor.role()));
         StringBuilder query = new StringBuilder("""
                 select a.id::text id,a.admission_no "admissionNumber",a.admission_type "admissionType",
+                       (select m.id from mortuary_cases m where m.admission_id=a.id and m.clinical='CONFIRMED' and m.custody='WARD'
+                        and (:operational or m.clinician_id=:staff or m.department_id=:dept)) "transferCase",
                        a.patient_id::text "patientId",p.patient_no "patientNumber",p.full_name "patientName",
                        p.gender::text gender,p.date_of_birth "dateOfBirth",govcare_patient_age_years(p.date_of_birth) "ageYears",
                        a.ward_id::text "wardId",w.ward_code "wardCode",w.name "wardName",

@@ -190,8 +190,12 @@ public class WardBedService {
         support.expireReservations(hospital);
         Map<String,Object> p=new HashMap<>(); p.put("hospital",hospital); p.put("ward",wardId); p.put("room",roomId);
         p.put("status",status==null?null:support.upper(status,null)); p.put("type",bedType==null?null:support.upper(bedType,null));
+        p.put("custodyAdmin",Set.of("super_admin","hospital_admin").contains(actor.role()));
+        p.put("staff",actor.id());p.put("dept",actor.departmentId());
         StringBuilder q=new StringBuilder("""
             select b.id::text id,b.hospital_id::text "hospitalId",b.ward_id::text "wardId",b.room_id::text "roomId",
+              (select m.id from mortuary_cases m where m.admission_id=b.current_admission_id and m.clinical='CONFIRMED'
+                and m.custody='WARD' and (:custodyAdmin or m.clinician_id=:staff or m.department_id=:dept)) "transferCase",
               b.bed_no "bedNumber",b.bed_code "bedCode",b.bed_type "bedType",b.status,
               b.gender_restriction "genderRestriction",b.age_restriction "ageRestriction",
               (b.isolation_support or w.isolation_capable) "isolationSupport",b.oxygen_support "oxygenSupport",b.ventilator_support "ventilatorSupport",
@@ -392,6 +396,9 @@ public class WardBedService {
         Map<String,Object> bed=support.bed(bedId,true); support.requireHospitalAccess(actor,support.uuid(bed.get("hospital_id")));
         String next=support.upper(input.status(),null); if(!BED_STATUSES.contains(next)) throw ApiException.badRequest("Unsupported bed status.");
         String current=Objects.toString(bed.get("status"),"");
+        if ("CLEANING".equals(current) && !Set.of("CLEANING","AVAILABLE").contains(next)
+                && sql.one("select id from mortuary_cases where bed_id=:id and dispatched_at is not null and bed_ready_at is null",Map.of("id",bedId)).isPresent())
+            throw ApiException.conflict("Complete cleaning before changing this bed.");
         if ("RESERVED".equals(current) || "RESERVED".equals(next) || "OCCUPIED".equals(next))
             throw ApiException.conflict("Use the reservation and allocation workflow for this bed.");
         boolean assigned=bed.get("current_patient_id")!=null || bed.get("current_admission_id")!=null
@@ -403,6 +410,26 @@ public class WardBedService {
             throw ApiException.conflict("Release or transfer the patient before changing the bed status.");
         Map<String,Object> p=new HashMap<>();p.put("id",bedId);p.put("status",next);p.put("reason",support.clean(input.reason()));p.put("actor",actor.id());
         sql.update("update beds set status=:status,blocked_reason=case when :status in ('BLOCKED','MAINTENANCE','INFECTION_CONTROL','OUT_OF_SERVICE') then :reason else null end,updated_by=:actor,version=version+1 where id=:id",p);
+        if ("CLEANING".equals(current) && "AVAILABLE".equals(next)) {
+            p.put("dept",actor.departmentId());
+            var pending=sql.one("""
+                select id,department_id from mortuary_cases where bed_id=:id and dispatched_at is not null and bed_ready_at is null for update
+                """,p);
+            if(pending.isPresent()){
+                if(!"CLEANING_CONFIRMED".equals(input.reason()))throw ApiException.conflict("Confirm cleaning and readiness on the Bed Board.");
+                if(!Set.of("ward_manager","nurse").contains(actor.role()) || actor.departmentId()==null
+                        || !actor.departmentId().equals(pending.get().get("department_id")))
+                    throw ApiException.forbidden("Assigned ward cleaning confirmation required.");
+                p.put("case",pending.get().get("id"));
+                sql.update("update mortuary_cases set bed_ready_at=clock_timestamp() where id=:case",p);
+                sql.update("update beds set last_cleaned_at=clock_timestamp() where id=:id",p);
+                sql.update("""
+                    update mortuary_tasks set completed_at=clock_timestamp(),owner_id=:actor
+                    where case_id=:case and workflow='Bed cleaning' and completed_at is null
+                    """,p);
+                support.audit(actor,"BED_CLEANING_COMPLETED","mortuary_cases",(UUID)p.get("case"),null,null);
+            }
+        }
         String action=switch(next){case "BLOCKED","INFECTION_CONTROL","OUT_OF_SERVICE"->"BED_BLOCKED";case "CLEANING"->"BED_MARKED_CLEANING";case "AVAILABLE"->"BED_MARKED_AVAILABLE";default->"BED_UPDATED";};
         support.audit(actor,action,"beds",bedId,Map.of("status",current),Map.of("status",next,"reason",Objects.toString(input.reason(),"")));
         return bedDetail(actor,bedId);

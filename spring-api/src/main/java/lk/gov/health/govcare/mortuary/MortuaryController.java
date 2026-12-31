@@ -1,0 +1,44 @@
+package lk.gov.health.govcare.mortuary;
+
+import lk.gov.health.govcare.common.ApiException;
+import lk.gov.health.govcare.security.CurrentUser;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
+import java.io.IOException;
+import java.util.*;
+
+@RestController
+@RequestMapping("/api/mortuary")
+public class MortuaryController {
+    private final MortuaryService service;
+    private final CurrentUser user;
+    public MortuaryController(MortuaryService service, CurrentUser user) {
+        this.service=service;
+        this.user=user;
+    }
+
+    @GetMapping
+    public Map<String,Object> register(@RequestParam Map<String,String> filters) {
+        return service.register(user.get(),filters);
+    }
+
+    @GetMapping("/{id}")
+    public Map<String,Object> detail(@PathVariable UUID id) {
+        return service.detail(user.get(),id);
+    }
+
+    @PostMapping
+    public Map<String,Object> command(@RequestBody Map<String,String> input) throws IOException {
+        if(input.size()>45 || input.entrySet().stream().anyMatch(e->e.getValue()==null
+                || e.getValue().length()>switch(e.getKey()){case "pdf" -> 12_000_000; case "signature" -> 250_000; default -> 3000;}))
+            throw ApiException.badRequest("Invalid form or attachment size.");
+        return service.execute(user.get(),input);
+    }
+
+    @GetMapping("/{id}/documents/{document}")
+    public ResponseEntity<byte[]> download(@PathVariable UUID id,@PathVariable UUID document) throws IOException {
+        return ResponseEntity.ok().contentType(MediaType.APPLICATION_PDF).cacheControl(CacheControl.noStore())
+                .header(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename=\"GovCare-"+document+".pdf\"")
+                .body(service.download(user.get(),id,document));
+    }
+}

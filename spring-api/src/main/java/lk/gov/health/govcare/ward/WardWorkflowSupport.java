@@ -67,6 +67,9 @@ public class WardWorkflowSupport {
     }
 
     public void requireNoTransfer(UUID admission) {
+        if(sql.one("select id from mortuary_cases where admission_id=:id and clinical='CONFIRMED' and custody='WARD'",
+                Map.of("id",admission)).isPresent())
+            throw ApiException.conflict("Awaiting mortuary transfer. Use the custody handover workflow.");
         if (sql.one("""
                 select id from internal_transfer_requests where admission_id=:id
                 and status not in ('CANCELLED','REJECTED','COMPLETED')

@@ -1,3 +1,4 @@
+import { ReportDeath } from "../components/mortuary/WardCustody";
 import { ChartTooltip as Tooltip } from "../theme/ChartTooltip";
 import {
   Activity,
@@ -274,7 +275,7 @@ export function NurseModule() {
               {selected ? <div className="selection-panel p-3 text-sm">
                 <p className="font-bold text-foreground">{selected.name}</p>
                 <p className="text-muted-foreground">{selected.ward} · Bed {selected.bed} | Allergy: {selected.allergies} | BMI {bmi}</p>
-                <p className="text-xs text-muted-foreground">Admission {selected.admissionId} · {selected.latestVitalStatus}</p>
+                <ReportDeath admission={selected.admissionId}/><p className="text-xs text-muted-foreground">Admission {selected.admissionId} · {selected.latestVitalStatus}</p>
               </div> : <div className="rounded-xl border border-dashed p-5 text-center text-sm text-muted-foreground">Select a ward patient before recording bedside observations.</div>}
               <div className="grid gap-3 md:grid-cols-3">
                 <label className="text-sm font-medium">Systolic blood pressure<MeasurementField kind="systolic" value={systolic} onChange={setSystolic} /></label>

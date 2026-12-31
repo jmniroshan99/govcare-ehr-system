@@ -57,6 +57,7 @@ export interface WardDashboardResponse {
 }
 
 export interface WardBed {
+  transferCase?: string;
   allocatable?: boolean;
   id: string;
   hospitalId: string;

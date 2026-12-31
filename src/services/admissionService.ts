@@ -12,6 +12,7 @@ export type AdmissionReference = {
 };
 
 export type ActiveAdmission = {
+  transferCase?: string;
   id: string;
   hospitalId: string;
   hospitalName: string;

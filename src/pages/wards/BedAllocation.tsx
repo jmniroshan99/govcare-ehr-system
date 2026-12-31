@@ -1,3 +1,4 @@
+import { ReportDeath } from "../../components/mortuary/WardCustody";
 import { CheckCircle2, Search, ShieldCheck } from "lucide-react";
 import { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -86,6 +87,7 @@ export function BedAllocation() {
 
   return (
     <PageTransition><div className="space-y-5"><header className="page-hero"><p className="text-sm font-semibold text-accent">Admission workflow</p><h1 className="mt-1 text-2xl font-bold text-foreground">Suitable Bed Allocation</h1><p className="mt-2 text-sm text-muted-foreground">Choose an active admission without a bed. For a new patient, use <Link className="underline" to="/admissions/new">New admission</Link>.</p></header>
+      {admissionId && <ReportDeath admission={admissionId}/>}
       <Card><CardHeader><CardTitle>Patient admission requirements</CardTitle></CardHeader><CardContent className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <label className="space-y-1 text-sm font-semibold">Active admission *<AdmissionSearchSelector required disabled={busy} value={admissionId} selectedOption={selection}
           onChange={(_, option) => { clearResults(); setComplete(false); setSelection(option); }} /></label>
