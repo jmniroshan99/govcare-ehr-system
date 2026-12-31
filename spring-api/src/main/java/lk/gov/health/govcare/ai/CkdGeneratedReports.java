@@ -91,6 +91,11 @@ public class CkdGeneratedReports {
         throw ApiException.badRequest("Invalid report page or page size.");
     }
 
+    List<Map<String,Object>> forAssessment(GovCarePrincipal actor,UUID patient,UUID assessment) {
+        return sql.list("select " + FIELDS + SOURCE + " and g.assessment_id=:assessment order by g.generated_at desc,g.id desc",
+                Map.of("patient",patient,"hospital",actor.hospitalId(),"assessment",assessment));
+    }
+
     public Map<String,Object> history(GovCarePrincipal actor, UUID patient, Map<String,String> filters) {
         AuditService.trackPdf(actor,null,null,"PDF_HISTORY_FAILED");
         var scoped = scope(actor,patient);
@@ -142,7 +147,7 @@ public class CkdGeneratedReports {
         return Map.of("patientId",patient,"items",items,"total",counts.get("total"),"matched",counts.get("matched"),
                 "canRead",!"hospital_admin".equals(actor.role()),"canAssess",clinical,
                 "canGenerate",clinical && (has(actor,"CONSULTATION_CREATE") || has(actor,"CONSULTATION_UPDATE")),
-                "canPrint",clinical ? has(actor,"DOCUMENT_PRINT") : has(actor,"DOCUMENT_PRINT") && !"hospital_admin".equals(actor.role()),
+                "canPrint",has(actor,"DOCUMENT_PRINT") && !"hospital_admin".equals(actor.role()),
                 "canDownload",clinical || (has(actor,"DOCUMENT_DOWNLOAD") && !"hospital_admin".equals(actor.role())));
     }
 
