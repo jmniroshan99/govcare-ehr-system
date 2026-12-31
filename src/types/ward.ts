@@ -39,6 +39,7 @@ export interface WardSummary {
 }
 
 export interface BedBoardSummary {
+  clinicalCensus?: number;
   totalBeds: number;
   availableBeds: number;
   occupiedBeds: number;

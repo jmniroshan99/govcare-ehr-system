@@ -45,6 +45,13 @@ public class ActivityFilter extends OncePerRequestFilter {
                     "generated_reports", pdf.report(), null, null, denied ? "denied" : "failed", "HTTP " + status);
             return;
         }
+        if(status>=400 && req.getRequestURI().startsWith(req.getContextPath()+"/api/mortuary")) {
+            boolean denied=status==401 || status==403 || status==404;
+            boolean release=Boolean.TRUE.equals(req.getAttribute("mortuary.release"));
+            audit.write(req,actor,"mortuary",release?"RELEASE_DENIED":denied?"UNAUTHORIZED_ACCESS_ATTEMPT":"MORTUARY_ACTION_FAILED",
+                    "mortuary_cases",(UUID)req.getAttribute("mortuary.case"),null,null,denied?"denied":"failed","HTTP "+status);
+            return;
+        }
         String pattern=Objects.toString(req.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE),"/api/security");
         String route=pattern.replaceFirst("^/api/","").replaceAll("\\{[^}]+}","").replaceAll("/+","/").replaceAll("/$","");
         String module=route.split("/")[0];

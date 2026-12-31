@@ -57,6 +57,7 @@ export function WardDashboard() {
 
         <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {[
+            ["Clinical census", summary?.clinicalCensus ?? 0, "neutral"],
             ["Total beds", summary?.totalBeds ?? 0, "neutral"],
             ["Available", summary?.availableBeds ?? 0, "success"],
             ["Occupied", summary?.occupiedBeds ?? 0, "danger"],

@@ -56,6 +56,11 @@ public class MortuaryFiles {
         var writer=PdfWriter.getInstance(doc,output);
         doc.open();
         var title=new Font(Font.HELVETICA,17,Font.BOLD,new java.awt.Color(10,88,80));
+        try(var stream=MortuaryFiles.class.getResourceAsStream("/ckd-report-logo.png")){
+            if(stream!=null){
+                Image logo=Image.getInstance(stream.readAllBytes());logo.scaleToFit(42,42);doc.add(logo);
+            }
+        }
         doc.add(new Paragraph("GovCare EHR  |  "+c.get("hospital"),title));
         doc.add(new Paragraph("Restricted internal hospital record - not an official certificate",new Font(Font.HELVETICA,9)));
         doc.add(new Paragraph(event.replace('_',' '),new Font(Font.HELVETICA,14,Font.BOLD)));
@@ -67,7 +72,7 @@ public class MortuaryFiles {
         var state=(Map<?,?>)c.get("data");
         for(String key:new String[]{"patient_no","full_name","ward","bed_code","confirmed_by","death_at","reference"})
             if(c.get(key)!=null)doc.add(new Paragraph(key.replace('_',' ')+" - "+c.get(key)));
-        for(String key:new String[]{"registration","place","destination","storage","approval","receipt","recipientName","relationship","proof","verifiedBy"})
+        if(!event.equals("IDENTIFICATION_LABEL"))for(String key:new String[]{"registration","place","destination","storage","approval","receipt","recipientName","relationship","proof","verifiedBy"})
             if(state.get(key)!=null)doc.add(new Paragraph(key+" - "+state.get(key)));
         for(var e:input.entrySet())if(!Set.of("identity","address","contact","tag","action","signature","pdf").contains(e.getKey()))
             doc.add(new Paragraph(e.getKey()+" - "+e.getValue()));

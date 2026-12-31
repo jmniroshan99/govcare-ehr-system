@@ -32,7 +32,13 @@ public class MortuaryController {
         if(input.size()>45 || input.entrySet().stream().anyMatch(e->e.getValue()==null
                 || e.getValue().length()>switch(e.getKey()){case "pdf" -> 12_000_000; case "signature" -> 250_000; default -> 3000;}))
             throw ApiException.badRequest("Invalid form or attachment size.");
-        return service.execute(user.get(),input);
+        var request=org.springframework.web.context.request.RequestContextHolder.currentRequestAttributes();
+        if(Set.of("HANDOVER","APPROVE").contains(input.getOrDefault("action","")))
+            request.setAttribute("mortuary.release",true,0);
+        var response=service.execute(user.get(),input);
+        if(Boolean.TRUE.equals(response.get("blocked")))
+            throw ApiException.conflict("Identity mismatch recorded. Transfer or release suspended for investigation.");
+        return response;
     }
 
     @GetMapping("/{id}/documents/{document}")

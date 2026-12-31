@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "../ui/button";
 import { AdmissionSearchSelector } from "../selectors";
 import { getAdmission, getActiveAdmission, type ActiveAdmission } from "../../services/admissionService";
-import { label, type RecordDetail, type Register, type Values } from "../../services/mortuaryService";
+import { label, type Slot, type RecordDetail, type Register, type Values } from "../../services/mortuaryService";
 
 export const definitions:Record<string,[string,string,string]>={
   REPORT:["Report death","register","source clinician place"],
@@ -74,7 +74,7 @@ function Signature({onChange}:{onChange:(s:string)=>void}){
       onPointerUp={e=>onChange(e.currentTarget.toDataURL().split(",")[1])}/>
     <Button variant="ghost" onClick={()=>{canvas.current?.getContext("2d")?.clearRect(0,0,480,140);onChange("");}}>Clear signature</Button></div>;
 }
-export type Operation={name:string;slot?:Register["slots"] extends (infer T)[]|undefined?T:never;admission?:string;patient?:string;emergency?:boolean};
+export type Operation={name:string;slot?:Slot;admission?:string;patient?:string;emergency?:boolean};
 export function CaseAction({op,record,register,busy,save,cancel,error}:{
   op:Operation;record?:RecordDetail;register:Register;busy:boolean;save:(v:Values)=>Promise<void>;cancel:()=>void;error:string;
 }){
@@ -114,7 +114,7 @@ export function CaseAction({op,record,register,busy,save,cancel,error}:{
     const v:Values={action:op.name,requestId:request.current};
     form.forEach((value,key)=>{if(typeof value==="string"&&value)v[key]=value;});
     if(op.name==="REPORT" && source==="INPATIENT"){
-      if(!admission){setWarning("Select an active admission.");return;}
+      if(!admission || selected && admission.id!==selected){setWarning("Select an active admission.");return;}
       v.admission=admission.id;
     }
     if(op.slot){v.slot=op.slot.id;v.version=String(op.slot.version);}

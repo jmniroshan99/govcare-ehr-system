@@ -247,7 +247,8 @@ public class DashboardIntelligenceService {
         Map<String, Object> row = safeOne("hospital-admin metrics", """
                 select
                   (select count(distinct patient_id)::int from opd_queue where hospital_id=:hospitalId and created_at>=:startAt and created_at<:endAt) opd_today,
-                  (select count(*)::int from admissions where hospital_id=:hospitalId and status='active' and discharged_at is null) active_admissions,
+                  (select count(*)::int from admissions a where hospital_id=:hospitalId and status='active' and discharged_at is null
+                     and not exists(select 1 from mortuary_cases m where m.admission_id=a.id and m.clinical='CONFIRMED')) active_admissions,
                   (select count(*)::int from beds b join wards w on w.id=b.ward_id where b.hospital_id=:hospitalId and {available}) available_beds,
                   (select count(*)::int from beds where hospital_id=:hospitalId and upper(status)='PENDING_DISCHARGE') pending_discharges,
                   (select case when count(*)=0 then null else round(100.0*count(*) filter(where upper(status) in ('OCCUPIED','PENDING_DISCHARGE'))/count(*),1) end from beds where hospital_id=:hospitalId and upper(status)<>'OUT_OF_SERVICE') bed_occupancy,

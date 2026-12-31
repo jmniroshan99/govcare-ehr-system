@@ -7,6 +7,7 @@ export type Entry = {
   location?:string;stored_at?:string;overdue:boolean;clinician:string;received_at?:string;bed_id?:string;admission_id?:string;
 };
 export type RecordDetail = Entry & {
+  work:{workflow:string;owner_role:string;assignee?:string;completed_at?:string;due_at?:string;evidence?:string;escalated:boolean}[];
   actions:string[];events:{action:string;staff:string;created_at:string;details?:Values}[];
   data?:Values;documents?:{id:string;kind:string;version:number;created_at:string;original:boolean}[];
   property?:{id:string;description:string;quantity:number;collected:number;missing:boolean;seal:string;location:string}[];

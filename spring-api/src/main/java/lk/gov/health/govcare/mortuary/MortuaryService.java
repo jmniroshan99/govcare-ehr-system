@@ -218,11 +218,11 @@ public class MortuaryService {
         boolean released="RELEASED".equals(stage);
         boolean held=Boolean.TRUE.equals(c.get("legal_hold"));
         if(d.containsKey("correction")){
-            if(doctor && a.id().toString().equals(d.get("reviewer")))list.add("CORRECT");
+            if(doctor && !Boolean.TRUE.equals(c.get("legal_hold")) && a.id().toString().equals(d.get("reviewer")))list.add("CORRECT");
             if(clinical)list.add("CANCEL_CORRECTION");
             return list;
         }
-        if((clinical || a.id().equals(c.get("reported_by"))) && !released)list.add("REQUEST_CORRECTION");
+        if((clinical || a.id().equals(c.get("reported_by"))) && !released && !held && !Boolean.TRUE.equals(c.get("outstanding")))list.add("REQUEST_CORRECTION");
         if(reported){
             if(clinical)list.add("CONFIRM");
             return list;
@@ -235,14 +235,14 @@ public class MortuaryService {
             if(Boolean.TRUE.equals(c.get("outstanding")))list.addAll(List.of("COLLECT","INVESTIGATE"));
             if(!released)list.addAll(List.of("DISPUTE","UNCLAIMED","DOCUMENTS"));
         }
-        if(!released && (clinical || officer || jmo))list.addAll(List.of("HOLD","MISMATCH"));
+        if(!released && (clinical || officer || jmo || a.role().equals("nurse")))list.addAll(List.of("HOLD","MISMATCH"));
         if(!released && (clinical||officer))list.add("ASSIGN_LEGAL");
         if(jmo && held)list.addAll(List.of("LEGAL","POSTMORTEM","CLEAR"));
-        if(stage.equals("WARD") && (clinical||a.role().equals("nurse")||a.role().equals("emergency_staff")))list.add("DISPATCH");
+        if(stage.equals("WARD") && !d.containsKey("mismatch") && (clinical||a.role().equals("nurse")||a.role().equals("emergency_staff")))list.add("DISPATCH");
         if(officer){
             if(stage.equals("TRANSIT"))list.add("RECEIVE");
             if(stage.equals("RECEIVED"))list.addAll(List.of("RESERVE","ALTERNATIVE"));
-            if(stage.equals("RECEIVED")||stage.equals("STORED"))list.add("STORE");
+            if(!d.containsKey("mismatch") && (stage.equals("RECEIVED")||stage.equals("STORED")))list.add("STORE");
             if(stage.equals("STORED") && !held && d.containsKey("documents") && d.containsKey("recipient") && c.get("reference")!=null){
                 if("APPROVED".equals(c.get("release")))list.add("HANDOVER");
                 else if(Boolean.TRUE.equals(c.get("approver")))list.add("APPROVE");
@@ -272,14 +272,27 @@ public class MortuaryService {
                 (filesAllowed?",e.details - 'identity' - 'address' - 'contact' - 'signature'"+(legal?"":" - 'cause' - 'clinicalRemarks' - 'legalNotes'"):"")+
                 " from mortuary_events e join app_users u on u.id=e.actor where case_id=:id order by e.created_at desc",params));
         if(custody)c.put("property",sql.list("select * from mortuary_property where case_id=:id order by description",params));
-        if(filesAllowed)c.put("documents",sql.list("select id,kind,version,created_at,original from mortuary_documents where case_id=:id order by created_at desc",params));
+        if(filesAllowed)c.put("documents",sql.list("select id,kind,version,created_at,original from mortuary_documents where case_id=:id "+documentScope(a)+" order by created_at desc",params));
+        c.put("work",sql.list("""
+            select t.workflow,t.due_at,t.completed_at,t.evidence,t.owner_role,u.full_name assignee,
+              exists(select 1 from audit_logs e where e.entity_id=t.id and e.action='task_escalated') escalated
+            from mortuary_tasks t left join app_users u on u.id=t.owner_id where t.case_id=:id order by t.created_at desc
+            """,params));
         audit.record(a,"mortuary","CASE_VIEWED","mortuary_cases",id,null,null);
         return c;
+    }
+
+    private String documentScope(GovCarePrincipal actor){
+        if(actor.role().equals("mortuary_officer")||actor.role().equals("records_officer"))
+            return " and kind not in ('CAUSE_OF_DEATH','POST_MORTEM','POST_MORTEM_RECORDED','LEGAL_REVIEW_RECORDED','DEATH_CONFIRMED')";
+        return " and kind not in ('RECIPIENT_PROOF','IDENTITY_VERIFIED','BODY_HANDED_OVER','PROPERTY_HANDED_OVER','AUTHORIZATION')";
     }
 
     public byte[] download(GovCarePrincipal a,UUID id,UUID document)throws IOException{
         load(a,id,false);
         allow(DOCTORS.contains(a.role())||Set.of("pathologist","records_officer","mortuary_officer").contains(a.role()));
+        sql.required("select id from mortuary_documents where case_id=:id and id=:doc "+documentScope(a),
+                Map.of("id",id,"doc",document),"Document unavailable.");
         byte[] bytes=files.read(id,document);
         audit.record(a,"mortuary","DOCUMENT_DOWNLOADED","mortuary_cases",id,null,null);
         return bytes;
@@ -347,7 +360,7 @@ public class MortuaryService {
         UUID request=id(in,"requestId");
         p.put("request",request);p.put("action",action);
         sql.list("select pg_advisory_xact_lock(hashtextextended(cast(:request as text),0))",p);
-        var previous=sql.one("select action,case_id from mortuary_events where actor=:actor and request_id=:request and hospital_id=:hospital",p);
+        var previous=sql.one("select action,case_id,details->>'event'='IDENTITY_MISMATCH' as blocked from mortuary_events where actor=:actor and request_id=:request and hospital_id=:hospital",p);
         if(previous.isPresent()){
             var prev=previous.get();
             check(action.equals(prev.get("action")) && (!in.containsKey("caseId")||id(in,"caseId").equals(prev.get("case_id"))),"Request already processed.");
@@ -358,6 +371,19 @@ public class MortuaryService {
         p.put("id",caseId);
         var c=load(a,caseId,true);
         allow(a.hospitalId()!=null && a.hospitalId().equals(c.get("hospital_id")));
+        var requestContext=org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
+        if(requestContext!=null)requestContext.setAttribute("mortuary.case",caseId,0);
+        if(action.equals("CLAIM")){
+            allow(!MONITORS.contains(a.role()));
+            p.put("taskId",id(in,"taskId"));
+            check(sql.update("""
+                update mortuary_tasks set owner_id=:actor where id=:taskId and case_id=:id and owner_role=:role
+                and owner_id is null and completed_at is null
+                """,p)==1,"Task no longer available to your role.");
+            record(p,Map.of("taskId",in.get("taskId")));
+            log(a,"TASK_CLAIMED",caseId);
+            return Map.of("case_id",caseId,"action",action);
+        }
         if(!action.equals("REPORT")){
             check(number(in,"version")==((Number)c.get("version")).intValue(),"Case changed. Refresh before continuing.");
             allow(actions(a,c).contains(action));
@@ -365,6 +391,20 @@ public class MortuaryService {
         var d=data(c);
         p.put("patient",c.get("patient_id"));p.put("bed",c.get("bed_id"));p.put("admission",c.get("admission_id"));
         p.put("ward",c.get("ward_id"));p.put("hold",c.get("legal_hold"));
+        boolean mismatch=Set.of("DISPATCH","RECEIVE","STORE","RESERVE","APPROVE","HANDOVER").contains(action)
+                && !c.get("tag").toString().replace("-","").equalsIgnoreCase(need(in,"tag").replace("-",""));
+        if(action.equals("HANDOVER") && !need(in,"identity").equals(d.get("identity")))mismatch=true;
+        if(mismatch){
+            hold(c,d);
+            d.put("mismatch",true);d.remove("recipient");d.remove("approval");
+            c.put("release","PENDING");
+            p.put("state",json.write(d));
+            sql.update("update mortuary_cases set legal_hold=true,release='PENDING',data=cast(:state as jsonb),version=version+1,updated_at=now() where id=:id",p);
+            UUID evidence=record(p,Map.of("event","IDENTITY_MISMATCH","action",action));
+            log(a,"LEGAL_HOLD_APPLIED",caseId);
+            tasks(a,c,p,evidence);
+            return Map.of("blocked",true,"case_id",caseId);
+        }
         String event=transition(a,in,c,d,p,action);
         if(!Set.of("APPROVE","HANDOVER").contains(action) && "APPROVED".equals(c.get("release"))){
             c.put("release","PENDING");d.remove("approval");
@@ -380,15 +420,23 @@ public class MortuaryService {
             """,p);
         if(action.equals("DISPATCH"))vacate(a,c,p);
         if(action.equals("CONFIRM")){
+            files.generate(a,c,"IDENTIFICATION_LABEL",Map.of("case",c.get("case_no").toString()),null);
             log(a,"MORTUARY_CASE_CREATED",caseId);log(a,"TRANSFER_REQUESTED",caseId);
         }
         var detail=new LinkedHashMap<>(in);
+        if(action.equals("DISPATCH"))detail.put("source",Objects.toString(c.get("ward"),d.get("place").toString())+" "+Objects.toString(c.get("bed_code"),""));
+        if(action.equals("RECEIVE"))detail.put("transport",Objects.toString(d.get("transport"),""));
         for(String k:List.of("pdf","signature","requestId","caseId","confirmed","version"))detail.remove(k);
         detail.put("event",event);detail.put("holder",Objects.toString(c.get("holder"),""));
         detail.put("custody",c.get("custody").toString());
         if(action.equals("HANDOVER"))detail.put("receipt",d.get("receipt").toString());
         UUID evidence=record(p,detail);
         if(action.equals("UPLOAD")){
+            String kind=need(in,"kind");
+            if(Set.of("CAUSE_OF_DEATH","POST_MORTEM","MEDICAL_CONFIRMATION").contains(kind))
+                allow(DOCTORS.contains(a.role())||a.role().equals("pathologist"));
+            if(Set.of("RECIPIENT_PROOF","AUTHORIZATION").contains(kind))
+                allow(Set.of("records_officer","mortuary_officer").contains(a.role()));
             files.upload(a,caseId,in);
             if(!"RELEASED".equals(c.get("custody")))d.remove("documents");
             if(!"RELEASED".equals(c.get("custody")))sql.update("update mortuary_cases set data=data-'documents' where id=:id",p);
@@ -441,6 +489,7 @@ public class MortuaryService {
             case "CORRECT":
                 allow(a.id().toString().equals(d.get("reviewer")));
                 require(in,"reason reconciliation");
+                check(!Boolean.TRUE.equals(c.get("legal_hold")),"Legal hold must be resolved before correction.");
                 if(!"WARD".equals(c.get("custody"))){
                     yes(in,"custodyReconciled");
                     check(!Boolean.TRUE.equals(c.get("outstanding")) && !Boolean.TRUE.equals(c.get("legal_hold")),
@@ -464,6 +513,10 @@ public class MortuaryService {
                     check(!death.isBefore(((java.sql.Timestamp)row.get("admitted_at")).toInstant()),"Death time predates admission.");
                     ward.requireNoTransfer((UUID)c.get("admission_id"));
                 }
+                if(!"INPATIENT".equals(c.get("source"))){
+                    check(Boolean.TRUE.equals(c.get("allow_external")),"External case policy is not active.");
+                    if(c.get("patient_id")!=null)check(sql.one("select id from admissions where patient_id=:patient and status='active'",p).isEmpty(),"Reconcile the active admission before confirmation.");
+                }
                 String assessment=need(in,"medicoLegal");
                 check(Set.of("REFERRED","NATURAL","PENDING").contains(assessment),"Select medico-legal assessment.");
                 if(!"NATURAL".equals(assessment)||Set.of("DOA","UNIDENTIFIED").contains(c.get("source")))hold(c,d);
@@ -479,7 +532,7 @@ public class MortuaryService {
                 tag(c,in);yes(in,"removed");require(in,"destination condition");
                 UUID transport=id(in,"transport");
                 staff(a,transport,Set.of("mortuary_officer","nurse","emergency_staff"));
-                d.put("destination",in.get("destination"));d.put("sender",a.id().toString());
+                d.put("transport",transport.toString());d.put("destination",in.get("destination"));d.put("sender",a.id().toString());
                 c.put("holder",transport);c.put("custody","TRANSIT");c.put("dispatched_at",now());
                 return "BODY_DISPATCHED";
             }
@@ -723,6 +776,7 @@ public class MortuaryService {
         if(c.get("bed_id")!=null&&c.get("dispatched_at")!=null&&c.get("bed_ready_at")==null)work.put("Bed cleaning","ward_manager");
         if(sql.one("select id from mortuary_slots where cleaning_case=:id",p).isPresent())work.put("Storage cleaning",officer);
         p.put("e",evidence);
+        if("TRANSIT".equals(c.get("custody"))) work.put("Transport custody",officer);
         p.put("needed",work.isEmpty()?List.of("-"):work.keySet());
         sql.update("""
             update mortuary_tasks set completed_at=clock_timestamp(),evidence=:e
@@ -731,6 +785,7 @@ public class MortuaryService {
         for(var entry:work.entrySet()){
             String task=entry.getKey(),role=entry.getValue();
             Object owner=switch(task){
+                case "Transport custody" -> c.get("holder");
                 case "Correction review" -> UUID.fromString(d.get("reviewer").toString());
                 case "Medical confirmation" -> c.get("clinician_id");
                 case "Legal clearance","Post-mortem" -> d.containsKey("legalOfficer")?UUID.fromString(d.get("legalOfficer").toString()):c.get("clinician_id");
@@ -746,8 +801,14 @@ public class MortuaryService {
                  left join mortuary_policy policy on policy.hospital_id=h.id where h.id=:hospital
                 on conflict do nothing
                 """,p);
-            if(created>0)ward.notifyRole(a.hospitalId(),role,"Assigned work","Review your restricted task queue.",
-                    task.equals("Bed cleaning")?"/wards/bed-board":"/mortuary?tab=tasks",a);
+            if(created>0){
+                p.put("url",task.equals("Bed cleaning")?"/wards/bed-board":"/mortuary?tab=tasks");
+                sql.update("""
+                    insert into notifications(hospital_id,target_user_id,target_role,title,message,module,priority,action_url,status,created_by)
+                    values(:hospital,:owner,case when cast(:owner as uuid) is null then cast(:ownerRole as user_role) end,
+                    'Assigned work','Review your restricted task queue.','mortuary','routine',:url,'active',:actor)
+                    """,p);
+            }
             else if(owner!=null)sql.update("update mortuary_tasks set owner_id=:owner,owner_role=:ownerRole where case_id=:id and workflow=:task and completed_at is null",p);
         }
     }

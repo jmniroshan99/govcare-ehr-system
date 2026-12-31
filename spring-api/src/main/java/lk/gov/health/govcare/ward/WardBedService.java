@@ -29,6 +29,9 @@ public class WardBedService {
         support.expireReservations(hospital);
         Map<String,Object> summary = sql.required("""
             select count(*) "totalBeds",
+                   (select count(*) from admissions adm where adm.hospital_id=:hospital and adm.status='active'
+                    and adm.discharged_at is null and not exists (select 1 from mortuary_cases m
+                    where m.admission_id=adm.id and m.clinical='CONFIRMED')) "clinicalCensus",
                    count(*) filter(where %s) "availableBeds",
                    count(*) filter(where b.status='OCCUPIED') "occupiedBeds",
                    count(*) filter(where b.status='RESERVED') "reservedBeds",
@@ -271,6 +274,7 @@ public class WardBedService {
                 order by con.updated_at desc limit 1
               ) c on true
             where a.hospital_id=:hospital and a.ward_id=:ward and a.status='active' and a.discharged_at is null
+            and not exists(select 1 from mortuary_cases m where m.admission_id=a.id and m.clinical='CONFIRMED')
             order by b.bed_no,p.full_name
             """,Map.of("hospital",hospital,"ward",wardId));
     }
@@ -421,10 +425,16 @@ public class WardBedService {
                         || !actor.departmentId().equals(pending.get().get("department_id")))
                     throw ApiException.forbidden("Assigned ward cleaning confirmation required.");
                 p.put("case",pending.get().get("id"));
+                p.put("role",actor.role());
+                p.put("evidence",sql.required("""
+                    insert into mortuary_events(case_id,hospital_id,actor,actor_role,request_id,action,details)
+                    select id,hospital_id,:actor,cast(:role as user_role),gen_random_uuid(),'BED_CLEANING_COMPLETED','{}'::jsonb
+                    from mortuary_cases where id=:case returning id
+                    """,p,"Unable to save cleaning evidence.").get("id"));
                 sql.update("update mortuary_cases set bed_ready_at=clock_timestamp() where id=:case",p);
                 sql.update("update beds set last_cleaned_at=clock_timestamp() where id=:id",p);
                 sql.update("""
-                    update mortuary_tasks set completed_at=clock_timestamp(),owner_id=:actor
+                    update mortuary_tasks set completed_at=clock_timestamp(),owner_id=:actor,evidence=:evidence
                     where case_id=:case and workflow='Bed cleaning' and completed_at is null
                     """,p);
                 support.audit(actor,"BED_CLEANING_COMPLETED","mortuary_cases",(UUID)p.get("case"),null,null);

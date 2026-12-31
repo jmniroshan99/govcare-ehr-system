@@ -33,6 +33,8 @@ public class BedAllocationService {
         UUID hospital=support.uuid(row.get("hospital_id"));
         support.requireHospitalAccess(actor,hospital);
         support.hospital(hospital);
+        if(sql.one("select id from mortuary_cases where admission_id=:id and clinical='CONFIRMED'",Map.of("id",id)).isPresent())
+            throw ApiException.conflict("Routine bed allocation is closed for this admission.");
         if (!"active".equals(row.get("status")) || row.get("discharged_at")!=null)
             throw ApiException.conflict("This admission is no longer active.");
         if (!"active".equals(row.get("patient_status")) || (!hospital.equals(row.get("patient_hospital")) && !Boolean.TRUE.equals(row.get("received"))))
