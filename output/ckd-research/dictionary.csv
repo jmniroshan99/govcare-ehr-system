@@ -1,0 +1,17 @@
+variable,definition,documented_unit,use
+patient_id,Pseudonymous patient grouping key,identifier,group only
+source_row,Historical workbook row reference; excluded predictor,row number,excluded
+observed_at,Recorded monthly observation date; may be month anchor,ISO date,chronology only
+hb,Hemoglobin,g/dL,provisional numeric input
+albumin,Serum albumin; NOT urine ACR,g/L,provisional numeric input
+calcium,Serum calcium,mmol/L,provisional numeric input
+sodium,Pre-HD serum sodium,mmol/L,provisional numeric input
+potassium_pre,Pre-HD serum potassium,mmol/L,provisional numeric input
+potassium_post,Post-HD serum potassium,mmol/L,excluded
+creatinine_pre,Pre-HD serum creatinine,umol/L,provisional numeric input
+creatinine_post,Post-HD serum creatinine,umol/L,provisional numeric input
+urea_pre,Pre-HD blood urea; absolute predictor excluded,UNVERIFIED_SOURCE_UNIT,excluded
+urea_post,Post-HD blood urea; absolute predictor excluded,UNVERIFIED_SOURCE_UNIT,excluded
+uric_acid_source,Source UA; excluded due unit uncertainty,UNVERIFIED (source says mg/dL),excluded
+urr_source,Historical supplied URR; excluded predictor,%,excluded
+urr,URR recomputed from paired urea; assumes matched pre/post units,%,"secondary only, conditional on matched urea units"

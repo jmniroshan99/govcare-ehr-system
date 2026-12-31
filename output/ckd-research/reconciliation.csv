@@ -1,0 +1,109 @@
+variable,statistic,computed,supplied,matches
+hb,N,385.0,385.0,True
+hb,Mean,10.732207792207792,10.732207792207792,True
+hb,Median,10.6,10.6,True
+hb,SD,1.8593518019397577,1.8593518019397577,True
+hb,Minimum,6.3,6.3,True
+hb,Maximum,17.8,17.8,True
+hb,Q1,9.3,9.3,True
+hb,Q3,12.2,12.2,True
+hb,IQR outliers,1.0,1.0,True
+albumin,N,386.0,386.0,True
+albumin,Mean,34.177590673575125,34.177590673575125,True
+albumin,Median,34.3,34.3,True
+albumin,SD,4.260714365847746,4.260714365847746,True
+albumin,Minimum,21.0,21.0,True
+albumin,Maximum,53.0,53.0,True
+albumin,Q1,31.4,31.4,True
+albumin,Q3,37.0,37.0,True
+albumin,IQR outliers,5.0,5.0,True
+calcium,N,386.0,386.0,True
+calcium,Mean,2.256917098445596,2.256917098445596,True
+calcium,Median,2.27,2.27,True
+calcium,SD,0.23414298743295014,0.2341429874329501,True
+calcium,Minimum,1.08,1.08,True
+calcium,Maximum,2.98,2.98,True
+calcium,Q1,2.1225,2.1225,True
+calcium,Q3,2.4,2.4,True
+calcium,IQR outliers,10.0,10.0,True
+sodium,N,386.0,386.0,True
+sodium,Mean,137.710103626943,137.710103626943,True
+sodium,Median,138.0,138.0,True
+sodium,SD,3.86562963264279,3.86562963264279,True
+sodium,Minimum,115.8,115.8,True
+sodium,Maximum,149.0,149.0,True
+sodium,Q1,135.0,135.0,True
+sodium,Q3,140.0,140.0,True
+sodium,IQR outliers,6.0,6.0,True
+potassium_pre,N,386.0,386.0,True
+potassium_pre,Mean,4.833108808290155,4.833108808290155,True
+potassium_pre,Median,4.8,4.8,True
+potassium_pre,SD,0.8590884166432021,0.8590884166432021,True
+potassium_pre,Minimum,2.14,2.14,True
+potassium_pre,Maximum,12.3,12.3,True
+potassium_pre,Q1,4.265,4.265,True
+potassium_pre,Q3,5.4,5.4,True
+potassium_pre,IQR outliers,2.0,2.0,True
+potassium_post,N,386.0,386.0,True
+potassium_post,Mean,3.47800518134715,3.47800518134715,True
+potassium_post,Median,3.55,3.55,True
+potassium_post,SD,0.6650026149536269,0.6650026149536269,True
+potassium_post,Minimum,2.1,2.1,True
+potassium_post,Maximum,5.5,5.5,True
+potassium_post,Q1,3.1,3.1,True
+potassium_post,Q3,3.9,3.9,True
+potassium_post,IQR outliers,2.0,2.0,True
+creatinine_pre,N,386.0,386.0,True
+creatinine_pre,Mean,840.8744041450777,840.8744041450777,True
+creatinine_pre,Median,845.75,845.75,True
+creatinine_pre,SD,237.31404986791023,237.31404986791023,True
+creatinine_pre,Minimum,279.0,279.0,True
+creatinine_pre,Maximum,1460.0,1460.0,True
+creatinine_pre,Q1,650.0,650.0,True
+creatinine_pre,Q3,1020.25,1020.25,True
+creatinine_pre,IQR outliers,0.0,0.0,True
+creatinine_post,N,385.0,385.0,True
+creatinine_post,Mean,299.49210389610386,299.49210389610386,True
+creatinine_post,Median,291.0,291.0,True
+creatinine_post,SD,146.08808545342603,146.08808545342606,True
+creatinine_post,Minimum,11.1,11.1,True
+creatinine_post,Maximum,925.0,925.0,True
+creatinine_post,Q1,199.0,199.0,True
+creatinine_post,Q3,378.5,378.5,True
+creatinine_post,IQR outliers,6.0,6.0,True
+urea_pre,N,386.0,386.0,True
+urea_pre,Mean,15.801528497409326,15.801528497409326,True
+urea_pre,Median,15.49,15.49,True
+urea_pre,SD,7.5206601323592945,7.5206601323592945,True
+urea_pre,Minimum,3.32,3.32,True
+urea_pre,Maximum,129.0,129.0,True
+urea_pre,Q1,11.92,11.92,True
+urea_pre,Q3,19.3875,19.3875,True
+urea_pre,IQR outliers,1.0,1.0,True
+urea_post,N,386.0,386.0,True
+urea_post,Mean,4.242046632124352,4.242046632124352,True
+urea_post,Median,4.2,4.2,True
+urea_post,SD,2.527370114668822,2.527370114668822,True
+urea_post,Minimum,0.02,0.02,True
+urea_post,Maximum,20.81,20.81,True
+urea_post,Q1,2.7975,2.7975,True
+urea_post,Q3,5.7,5.7,True
+urea_post,IQR outliers,5.0,5.0,True
+uric_acid_source,N,386.0,386.0,True
+uric_acid_source,Mean,348.7746113989637,348.7746113989637,True
+uric_acid_source,Median,345.5,345.5,True
+uric_acid_source,SD,82.97728705646621,82.97728705646621,True
+uric_acid_source,Minimum,63.0,63.0,True
+uric_acid_source,Maximum,648.0,648.0,True
+uric_acid_source,Q1,292.0,292.0,True
+uric_acid_source,Q3,404.0,404.0,True
+uric_acid_source,IQR outliers,6.0,6.0,True
+urr,N,384.0,384.0,True
+urr,Mean,72.2462918372293,72.2462918372293,True
+urr,Median,71.18666444314738,71.18666444314738,True
+urr,SD,14.688309199062564,14.688309199062564,True
+urr,Minimum,0.43062200956937735,0.4306220095693773,True
+urr,Maximum,99.85,99.85,True
+urr,Q1,64.08611404141914,64.08611404141914,True
+urr,Q3,79.40453296703296,79.40453296703296,True
+urr,IQR outliers,7.0,7.0,True
