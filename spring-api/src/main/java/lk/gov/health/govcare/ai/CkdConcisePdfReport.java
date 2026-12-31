@@ -18,7 +18,7 @@ import java.util.List;
 final class CkdConcisePdfReport {
     private static final Color INK=CkdPdfLayout.NAVY, TEAL=CkdPdfLayout.TEAL, GRAY=CkdPdfLayout.MUTED;
     private static final Color LIGHT=new Color(241,247,247), BORDER=CkdPdfLayout.BORDER, ALERT=new Color(164,31,42);
-    private static final float LEFT=38, WIDTH=PageSize.A4.getWidth()-76, TOP=738, BODY=9f;
+    private static final float LEFT=38, WIDTH=PageSize.A4.getWidth()-76;
     private static final List<String> MODULES=List.of("anemia","hyperkalemia","dialysisAdequacy","renalTrajectory","renalDeterioration","kidneyFailureStatus","cardiovascularMonitoring");
     private static final List<String> METRICS=List.of("egfr","creatinine","potassium","hemoglobin","acr","albumin","urea","bun","sodium","calcium","systolic","diastolic","hba1c","urr");
     private static final Color GREEN=new Color(0,117,94), MINT=new Color(230,246,240), ROSE=new Color(255,242,236);
@@ -29,7 +29,7 @@ final class CkdConcisePdfReport {
         .setSerializationInclusion(JsonInclude.Include.ALWAYS).disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     private final Map<String,Object> assessment;
     private final List<Map<String,Object>> inputs,recommendations;
-    
+
     private final JsonNode snapshot,outlook;
     private final ObjectNode source;
     private PdfContentByte canvas;
@@ -42,7 +42,7 @@ final class CkdConcisePdfReport {
         reportId=Objects.toString(assessment.get("report_uuid"),"Not assigned");
         generated=date(value(assessment.get("generated_at")));
         this.assessment=assessment;this.inputs=inputs;this.recommendations=recommendations;
-        
+
         this.snapshot=snapshot==null?MissingNode.getInstance():snapshot;this.outlook=outlook==null?MissingNode.getInstance():outlook;
         source=JSON.createObjectNode().put("schema","GOVCARE_CKD_REPORT_SOURCE_1").put("assessmentId",id.toString());
         source.set("assessment",tree(assessment));source.set("inputs",tree(inputs));source.set("factors",tree(factors));
