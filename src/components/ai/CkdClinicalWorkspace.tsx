@@ -14,6 +14,7 @@ import { patientUuidPattern } from "../../utils/patientNavigation";
 import { calculateAgeYears } from "../../utils/age";
 import type { AuthorizedPatient } from "../../services/patientService";
 import type { ReactNode } from "react";
+import { CkdGeneratedReports } from "./CkdGeneratedReports";
 import { CkdResearchDemoTools } from "./CkdEvidenceSetup";
 import { isSyntheticCkdPatient } from "../../services/ckdClinicalEvidenceService";
 
@@ -85,6 +86,7 @@ export function CkdClinicalWorkspace({ assessment }: { assessment: (patient: Aut
         <AuthorizedPatientSelect value={patient?.id ?? ""} initialIdentifier={initialIdentifier} onChange={selectPatient}
           assessmentLabel="CKD assessment and clinical intelligence" showSelectedSummary={false} />
       </div>
+      {patient && !chooserOpen && <CkdGeneratedReports key={profile?.id+":"+patient.id} patientId={patient.id}/>}
       {patient && <div className="gov-patient-footer"><ShieldCheck size={14} />{profile?.role === "super_admin" ? "Authorized hospital-network access" : "Authorized patient access"} · Changing the patient clears the clinical workspace.</div>}
       {profile?.role==="super_admin"&&<CkdResearchDemoTools onSelect={p=>{selectPatient(p);setParams(current=>{const next=new URLSearchParams(current);next.set("patientId",p.id);next.set("view","intelligence");return next;},{replace:true});}}/>}
     </section>

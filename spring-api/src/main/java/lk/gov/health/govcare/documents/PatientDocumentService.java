@@ -155,6 +155,14 @@ public class PatientDocumentService {
     ) throws IOException {
         actor = access.scopedPatient(actor, patientId);
         Map<String, Object> document = access.requireDocument(actor, patientId, documentId);
+        var generated = sql.one("""
+                select id,storage_key,sha256_hash,status,patient_id,hospital_id,assessment_id,
+                    exists(select 1 from ai_ckd_predictions p where p.id=g.assessment_id
+                        and p.patient_id=g.patient_id and p.hospital_id=g.hospital_id) as linked
+                from generated_reports g where patient_document_id=:id and report_type='CKD_AI_PDF'
+                """,Map.of("id",documentId));
+        if (generated.isPresent())
+            lk.gov.health.govcare.audit.AuditService.trackPdf(actor,patientId,(UUID)generated.get().get("id"),"PDF_STORAGE_FAILED");
         String action;
         if (print) {
             access.requirePrint(actor, document);
@@ -166,7 +174,23 @@ public class PatientDocumentService {
             access.requireView(actor, document, "DOCUMENT_VIEWED");
             action = "DOCUMENT_VIEWED";
         }
-        Resource resource = storage.resource(String.valueOf(document.get("storageKey")));
+        Resource resource;
+        if (generated.isPresent()) {
+            var row = generated.get();
+            if (!"ACTIVE".equals(row.get("status")) || !Boolean.TRUE.equals(row.get("linked"))
+                    || !patientId.equals(row.get("patient_id")) || !actor.hospitalId().equals(row.get("hospital_id"))
+                    || Set.of("ARCHIVED","REJECTED").contains(document.get("documentStatus"))
+                    || !Objects.equals(row.get("storage_key"),document.get("storageKey"))
+                    || !Objects.equals(row.get("sha256_hash"),document.get("sha256Checksum")))
+                throw ApiException.conflict("Stored report verification failed.");
+            resource = storage.verifiedPdf((String)row.get("storage_key"),(String)row.get("sha256_hash"),
+                    ((Number)document.get("fileSizeBytes")).longValue());
+            lk.gov.health.govcare.audit.AuditService.clinical(sql,actor,
+                    print ? "PDF_PRINT_REQUESTED" : download ? "PDF_DOWNLOADED" : "PDF_PREVIEWED",
+                    "generated_reports",(UUID)row.get("id"),patientId,"{}");
+        } else {
+            resource = storage.resource(String.valueOf(document.get("storageKey")));
+        }
         audit.record(actor, document, action, "SUCCESS");
         return new DocumentContent(document, resource);
     }

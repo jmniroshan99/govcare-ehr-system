@@ -112,11 +112,11 @@ public class CkdGeneratedReports {
             String term = filters.getOrDefault(name,"").trim();
             if (term.isEmpty()) continue;
             if (term.length()>150) throw ApiException.badRequest("Report filter too long.");
-            params.put(name,term);
+            params.put("filter_"+name,term);
             // Identifiers come exclusively from the fixed list above.
             query += name.equals("assessmentId") || name.equals("reportType")
-                    ? " and \"" + name + "\"=:" + name
-                    : " and strpos(lower(\"" + name + "\"),lower(:" + name + "))>0";
+                    ? " and \"" + name + "\"=:filter_" + name
+                    : " and strpos(lower(\"" + name + "\"),lower(:filter_" + name + "))>0";
         }
         for (String key : List.of("from","to","assessmentDate")) {
             String value = filters.getOrDefault(key,"");
@@ -162,14 +162,16 @@ public class CkdGeneratedReports {
                 select patient_id from generated_reports where id=:id and report_type='CKD_AI_PDF'
                     and (:network or hospital_id=:home) and status='ACTIVE'
                 """,params,missing).get("patient_id");
+        AuditService.trackPdf(actor,patient,id,"PDF_STORAGE_FAILED");
         var scoped = scope(actor,patient);
         if ("hospital_admin".equals(actor.role())) throw ApiException.forbidden("Clinical content requires clinical access.");
         params.put("patient", patient);
         params.put("hospital", scoped.hospitalId());
         var row = sql.required("""
-                select g.file_name,g.storage_key,g.sha256_hash,d.file_size_bytes,d.id
+                select g.file_name,g.storage_key,g.sha256_hash,d.file_size_bytes,d.id,
+                       d.storage_key as document_key,d.sha256_checksum as document_hash
                 """ + SOURCE + visibility(scoped,params) + """
-                and g.id=:id and d.storage_key=g.storage_key and d.sha256_checksum=g.sha256_hash
+                and g.id=:id
                 """,params,missing);
         AuditService.trackPdf(scoped,patient,id,"PDF_STORAGE_FAILED");
         if (Set.of("nurse","patient","guardian").contains(actor.role())) {
@@ -182,6 +184,9 @@ public class CkdGeneratedReports {
         } else if (purpose == Purpose.PRINT && !has(actor,"DOCUMENT_PRINT")) {
             throw ApiException.forbidden("Document print permission required.");
         }
+        if (!Objects.equals(row.get("storage_key"),row.get("document_key"))
+                || !Objects.equals(row.get("sha256_hash"),row.get("document_hash")))
+            throw ApiException.conflict("Stored report verification failed.");
         var resource = storage.verifiedPdf((String)row.get("storage_key"),(String)row.get("sha256_hash"),
                 ((Number)row.get("file_size_bytes")).longValue());
         String action = switch (purpose) {
