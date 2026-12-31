@@ -252,48 +252,48 @@
     "conflicts" : [ ],
     "processingStages" : [ {
       "stage" : "PATIENT_ACCESS",
-      "message" : "Patient and document access checked before reading.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Patient and document access checked before reading."
     }, {
       "stage" : "PDF_VALIDATION",
-      "message" : "PDF signature and size checked.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "PDF signature and size checked."
     }, {
       "stage" : "TEXT_EXTRACTION",
-      "message" : "Selectable text extracted locally.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Selectable text extracted locally."
     }, {
       "stage" : "OCR",
-      "message" : "Embedded text is available.",
-      "status" : "SKIPPED"
+      "status" : "SKIPPED",
+      "message" : "Embedded text is available."
     }, {
       "stage" : "MEASUREMENT_RECOGNITION",
-      "message" : "7 supported measurement types recognized.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "7 supported measurement types recognized."
     }, {
       "stage" : "NORMALIZATION_AND_VALIDATION",
-      "message" : "0 results retained for manual review.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "0 results retained for manual review."
     }, {
       "stage" : "CONFLICT_REVIEW",
-      "message" : "0 measurement types have competing results.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "0 measurement types have competing results."
     }, {
       "stage" : "CLINICIAN_REVIEW",
-      "message" : "Review and approve values before applying them. No observations were saved.",
-      "status" : "REVIEW_REQUIRED"
+      "status" : "REVIEW_REQUIRED",
+      "message" : "Review and approve values before applying them. No observations were saved."
     }, {
       "stage" : "IDENTIFIERS_AND_DATES",
-      "message" : "Printed identity retained for comparison.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Printed identity retained for comparison."
     }, {
       "stage" : "PATIENT_IDENTITY",
-      "message" : "Printed identity matches the selected patient.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Printed identity matches the selected patient."
     }, {
       "stage" : "DUPLICATE_CHECK",
-      "message" : "No matching saved source found for this patient.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "No matching saved source found for this patient."
     } ],
     "identityConflict" : false,
     "patientIdentity" : {
@@ -303,7 +303,7 @@
     "reportDates" : {
       "reportDate" : "2026-09-28"
     },
-    "patientId" : "e99db613-0a47-4aa3-8a6a-3fc5d1652c39",
+    "patientId" : "ace636dd-0bfa-44f6-98af-1de5293e2537",
     "fileName" : "01_full_ckd_text_report.pdf",
     "fingerprint" : "2cad674f3fd1a15d8cde2dc20df1888781f54040eed1636296a18bb068c9a041",
     "reportId" : "2cad674f3fd1a15d8cde2dc20df1888781f54040eed1636296a18bb068c9a041",
@@ -433,48 +433,48 @@
     "conflicts" : [ ],
     "processingStages" : [ {
       "stage" : "PATIENT_ACCESS",
-      "message" : "Patient and document access checked before reading.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Patient and document access checked before reading."
     }, {
       "stage" : "PDF_VALIDATION",
-      "message" : "PDF signature and size checked.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "PDF signature and size checked."
     }, {
       "stage" : "TEXT_EXTRACTION",
-      "message" : "Selectable text extracted locally.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Selectable text extracted locally."
     }, {
       "stage" : "OCR",
-      "message" : "Embedded text is available.",
-      "status" : "SKIPPED"
+      "status" : "SKIPPED",
+      "message" : "Embedded text is available."
     }, {
       "stage" : "MEASUREMENT_RECOGNITION",
-      "message" : "3 supported measurement types recognized.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "3 supported measurement types recognized."
     }, {
       "stage" : "NORMALIZATION_AND_VALIDATION",
-      "message" : "0 results retained for manual review.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "0 results retained for manual review."
     }, {
       "stage" : "CONFLICT_REVIEW",
-      "message" : "0 measurement types have competing results.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "0 measurement types have competing results."
     }, {
       "stage" : "CLINICIAN_REVIEW",
-      "message" : "Review and approve values before applying them. No observations were saved.",
-      "status" : "REVIEW_REQUIRED"
+      "status" : "REVIEW_REQUIRED",
+      "message" : "Review and approve values before applying them. No observations were saved."
     }, {
       "stage" : "IDENTIFIERS_AND_DATES",
-      "message" : "Printed identity retained for comparison.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Printed identity retained for comparison."
     }, {
       "stage" : "PATIENT_IDENTITY",
-      "message" : "Printed identity matches the selected patient.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Printed identity matches the selected patient."
     }, {
       "stage" : "DUPLICATE_CHECK",
-      "message" : "No matching saved source found for this patient.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "No matching saved source found for this patient."
     } ],
     "identityConflict" : false,
     "patientIdentity" : {
@@ -484,7 +484,7 @@
     "reportDates" : {
       "reportDate" : "2026-09-28"
     },
-    "patientId" : "e99db613-0a47-4aa3-8a6a-3fc5d1652c39",
+    "patientId" : "ace636dd-0bfa-44f6-98af-1de5293e2537",
     "fileName" : "02_partial_ckd_text_report.pdf",
     "fingerprint" : "37aedfc4593e9e096062ccdd2f835fd3843eb610e0d2e5279253488a185731da",
     "reportId" : "37aedfc4593e9e096062ccdd2f835fd3843eb610e0d2e5279253488a185731da",
@@ -557,14 +557,14 @@
     },
     "detectedCount" : 3,
     "unrecognizedResults" : [ {
-      "text" : "C-Reactive Protein 8.2 mg/L < 5",
-      "reason" : "No mapping to the configured CKD model input contract"
+      "reason" : "No mapping to the configured CKD model input contract",
+      "text" : "C-Reactive Protein 8.2 mg/L < 5"
     }, {
-      "text" : "ALT 31 U/L 7 - 56",
-      "reason" : "No mapping to the configured CKD model input contract"
+      "reason" : "No mapping to the configured CKD model input contract",
+      "text" : "ALT 31 U/L 7 - 56"
     }, {
-      "text" : "CRP and ALT as unrecognized/unsupported rather than inventing CKD mappings.",
-      "reason" : "No mapping to the configured CKD model input contract"
+      "reason" : "No mapping to the configured CKD model input contract",
+      "text" : "CRP and ALT as unrecognized/unsupported rather than inventing CKD mappings."
     } ],
     "warnings" : [ "Urine albumin/creatinine ratio was extracted but no LOINC code was assigned because report semantics/specimen are not sufficiently specific." ],
     "measurementCandidates" : {
@@ -623,48 +623,48 @@
     "conflicts" : [ ],
     "processingStages" : [ {
       "stage" : "PATIENT_ACCESS",
-      "message" : "Patient and document access checked before reading.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Patient and document access checked before reading."
     }, {
       "stage" : "PDF_VALIDATION",
-      "message" : "PDF signature and size checked.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "PDF signature and size checked."
     }, {
       "stage" : "TEXT_EXTRACTION",
-      "message" : "Selectable text extracted locally.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Selectable text extracted locally."
     }, {
       "stage" : "OCR",
-      "message" : "Embedded text is available.",
-      "status" : "SKIPPED"
+      "status" : "SKIPPED",
+      "message" : "Embedded text is available."
     }, {
       "stage" : "MEASUREMENT_RECOGNITION",
-      "message" : "3 supported measurement types recognized.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "3 supported measurement types recognized."
     }, {
       "stage" : "NORMALIZATION_AND_VALIDATION",
-      "message" : "3 results retained for manual review.",
-      "status" : "REVIEW_REQUIRED"
+      "status" : "REVIEW_REQUIRED",
+      "message" : "3 results retained for manual review."
     }, {
       "stage" : "CONFLICT_REVIEW",
-      "message" : "0 measurement types have competing results.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "0 measurement types have competing results."
     }, {
       "stage" : "CLINICIAN_REVIEW",
-      "message" : "Review and approve values before applying them. No observations were saved.",
-      "status" : "REVIEW_REQUIRED"
+      "status" : "REVIEW_REQUIRED",
+      "message" : "Review and approve values before applying them. No observations were saved."
     }, {
       "stage" : "IDENTIFIERS_AND_DATES",
-      "message" : "Printed identity retained for comparison.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Printed identity retained for comparison."
     }, {
       "stage" : "PATIENT_IDENTITY",
-      "message" : "Printed identity matches the selected patient.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Printed identity matches the selected patient."
     }, {
       "stage" : "DUPLICATE_CHECK",
-      "message" : "No matching saved source found for this patient.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "No matching saved source found for this patient."
     } ],
     "identityConflict" : false,
     "patientIdentity" : {
@@ -674,7 +674,7 @@
     "reportDates" : {
       "reportDate" : "2026-09-28"
     },
-    "patientId" : "e99db613-0a47-4aa3-8a6a-3fc5d1652c39",
+    "patientId" : "ace636dd-0bfa-44f6-98af-1de5293e2537",
     "fileName" : "03_unit_conversion_and_unrecognized_report.pdf",
     "fingerprint" : "185a9a7339903a7231f83320d78aca67198c49a4767eb988bf16844a0a099535",
     "reportId" : "185a9a7339903a7231f83320d78aca67198c49a4767eb988bf16844a0a099535",
@@ -698,51 +698,51 @@
     "warnings" : [ "This scan needs OCR. Local OCR is not enabled; enter measured values manually or use a text-based report." ],
     "processingStages" : [ {
       "stage" : "PATIENT_ACCESS",
-      "message" : "Patient and document access checked before reading.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Patient and document access checked before reading."
     }, {
       "stage" : "PDF_VALIDATION",
-      "message" : "PDF signature and size checked.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "PDF signature and size checked."
     }, {
       "stage" : "TEXT_EXTRACTION",
-      "message" : "Some pages have no embedded text.",
-      "status" : "REVIEW_REQUIRED"
+      "status" : "REVIEW_REQUIRED",
+      "message" : "Some pages have no embedded text."
     }, {
       "stage" : "OCR",
-      "message" : "This scan needs OCR. Local OCR is not enabled; enter measured values manually or use a text-based report.",
-      "status" : "REVIEW_REQUIRED"
+      "status" : "REVIEW_REQUIRED",
+      "message" : "This scan needs OCR. Local OCR is not enabled; enter measured values manually or use a text-based report."
     }, {
       "stage" : "IDENTIFIERS_AND_DATES",
-      "message" : "No readable text is available; OCR or manual review is required.",
-      "status" : "SKIPPED"
+      "status" : "SKIPPED",
+      "message" : "No readable text is available; OCR or manual review is required."
     }, {
       "stage" : "MEASUREMENT_RECOGNITION",
-      "message" : "No readable text is available; OCR or manual review is required.",
-      "status" : "SKIPPED"
+      "status" : "SKIPPED",
+      "message" : "No readable text is available; OCR or manual review is required."
     }, {
       "stage" : "NORMALIZATION_AND_VALIDATION",
-      "message" : "No readable text is available; OCR or manual review is required.",
-      "status" : "SKIPPED"
+      "status" : "SKIPPED",
+      "message" : "No readable text is available; OCR or manual review is required."
     }, {
       "stage" : "CONFLICT_REVIEW",
-      "message" : "No readable text is available; OCR or manual review is required.",
-      "status" : "SKIPPED"
+      "status" : "SKIPPED",
+      "message" : "No readable text is available; OCR or manual review is required."
     }, {
       "stage" : "CLINICIAN_REVIEW",
-      "message" : "Review the scan and supply measured values manually until OCR is available.",
-      "status" : "REVIEW_REQUIRED"
+      "status" : "REVIEW_REQUIRED",
+      "message" : "Review the scan and supply measured values manually until OCR is available."
     }, {
       "stage" : "PATIENT_IDENTITY",
-      "message" : "No identity match is assumed; clinician confirmation is required.",
-      "status" : "REVIEW_REQUIRED"
+      "status" : "REVIEW_REQUIRED",
+      "message" : "No identity match is assumed; clinician confirmation is required."
     }, {
       "stage" : "DUPLICATE_CHECK",
-      "message" : "No matching saved source found for this patient.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "No matching saved source found for this patient."
     } ],
     "ocrStatus" : "NOT_CONFIGURED",
-    "patientId" : "e99db613-0a47-4aa3-8a6a-3fc5d1652c39",
+    "patientId" : "ace636dd-0bfa-44f6-98af-1de5293e2537",
     "fileName" : "04_image_only_scanned_ckd_report.pdf",
     "fingerprint" : "eaabd9eb64c0d14e931639499b394374d4899822432b3d72d7657733b036d604",
     "reportId" : "eaabd9eb64c0d14e931639499b394374d4899822432b3d72d7657733b036d604",
@@ -798,8 +798,8 @@
     },
     "detectedCount" : 2,
     "unrecognizedResults" : [ {
-      "text" : "ALT 29 U/L 7 - 56",
-      "reason" : "No mapping to the configured CKD model input contract"
+      "reason" : "No mapping to the configured CKD model input contract",
+      "text" : "ALT 29 U/L 7 - 56"
     } ],
     "warnings" : [ "Platelet count was extracted but no LOINC code was assigned because report semantics/specimen are not sufficiently specific." ],
     "measurementCandidates" : {
@@ -841,48 +841,48 @@
     "conflicts" : [ ],
     "processingStages" : [ {
       "stage" : "PATIENT_ACCESS",
-      "message" : "Patient and document access checked before reading.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Patient and document access checked before reading."
     }, {
       "stage" : "PDF_VALIDATION",
-      "message" : "PDF signature and size checked.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "PDF signature and size checked."
     }, {
       "stage" : "TEXT_EXTRACTION",
-      "message" : "Selectable text extracted locally.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Selectable text extracted locally."
     }, {
       "stage" : "OCR",
-      "message" : "Embedded text is available.",
-      "status" : "SKIPPED"
+      "status" : "SKIPPED",
+      "message" : "Embedded text is available."
     }, {
       "stage" : "MEASUREMENT_RECOGNITION",
-      "message" : "2 supported measurement types recognized.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "2 supported measurement types recognized."
     }, {
       "stage" : "NORMALIZATION_AND_VALIDATION",
-      "message" : "1 results retained for manual review.",
-      "status" : "REVIEW_REQUIRED"
+      "status" : "REVIEW_REQUIRED",
+      "message" : "1 results retained for manual review."
     }, {
       "stage" : "CONFLICT_REVIEW",
-      "message" : "0 measurement types have competing results.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "0 measurement types have competing results."
     }, {
       "stage" : "CLINICIAN_REVIEW",
-      "message" : "Review and approve values before applying them. No observations were saved.",
-      "status" : "REVIEW_REQUIRED"
+      "status" : "REVIEW_REQUIRED",
+      "message" : "Review and approve values before applying them. No observations were saved."
     }, {
       "stage" : "IDENTIFIERS_AND_DATES",
-      "message" : "Printed identity retained for comparison.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Printed identity retained for comparison."
     }, {
       "stage" : "PATIENT_IDENTITY",
-      "message" : "Printed identity matches the selected patient.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "Printed identity matches the selected patient."
     }, {
       "stage" : "DUPLICATE_CHECK",
-      "message" : "No matching saved source found for this patient.",
-      "status" : "SUCCESS"
+      "status" : "SUCCESS",
+      "message" : "No matching saved source found for this patient."
     } ],
     "identityConflict" : false,
     "patientIdentity" : {
@@ -892,7 +892,7 @@
     "reportDates" : {
       "reportDate" : "2026-09-28"
     },
-    "patientId" : "e99db613-0a47-4aa3-8a6a-3fc5d1652c39",
+    "patientId" : "ace636dd-0bfa-44f6-98af-1de5293e2537",
     "fileName" : "05_no_ckd_values_report.pdf",
     "fingerprint" : "49c7c40a07c29f8b571b11005c21a0c256990e0737135ab81bf85d121a111104",
     "reportId" : "49c7c40a07c29f8b571b11005c21a0c256990e0737135ab81bf85d121a111104",
