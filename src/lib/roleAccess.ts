@@ -59,7 +59,12 @@ export const routePolicies: RoutePolicy[] = [
   { pattern: /^\/radiology\/documents$/, roles: [...admins, "radiologist", "radiology_technician"], permissions: ["DOCUMENT_VIEW"] },
   { pattern: /^\/radiology$/, roles: radiology, permissions: ["RADIOLOGY_REQUEST_VIEW"] },
   { pattern: /^\/emergency$/, roles: [...clinicians, "nurse", "receptionist", "emergency_staff"], permissions: ["EMERGENCY_VIEW", "QUEUE_VIEW"] },
-  { pattern: /^\/mortuary$/, roles: [...wards, "mortuary_officer", "records_officer", "pathologist", "quality_officer"], permissions: ["DASHBOARD_VIEW", "PATIENT_VIEW_CLINICAL", "DOCUMENT_VIEW", "WARD_VIEW", "AUDIT_VIEW"] },
+  { pattern: /^\/mortuary$/, roles: [...admins, "mortuary_officer"], permissions: ["DASHBOARD_VIEW"] },
+  { pattern: /^\/mortuary$/, roles: ["doctor","surgeon","anesthetist","nurse","emergency_staff"], permissions: ["PATIENT_VIEW_CLINICAL"] },
+  { pattern: /^\/mortuary$/, roles: ["ward_manager"], permissions: ["WARD_VIEW"] },
+  { pattern: /^\/mortuary$/, roles: ["quality_officer"], permissions: ["AUDIT_VIEW"] },
+  { pattern: /^\/mortuary$/, roles: ["records_officer"], permissions: ["DOCUMENT_VIEW"] },
+  { pattern: /^\/mortuary$/, roles: ["pathologist"], permissions: ["DOCUMENT_VIEW_CLINICAL"] },
   { pattern: /^\/media$/, roles: [...roleGroups.staff, "patient"], permissions: ["MEDIA_VIEW"] },
   { pattern: /^\/reports$/, roles: roleGroups.staff, permissions: ["REPORT_VIEW"] },
   { pattern: /^\/medical-report-review$/, roles: [...clinicians, "records_officer"], permissions: ["PATIENT_VIEW_CLINICAL"] },
@@ -72,19 +77,19 @@ export const routePolicies: RoutePolicy[] = [
   { pattern: /^\/efficiency$/, roles: roleGroups.staff, permissions: ["DASHBOARD_VIEW"] },
 ];
 
-function policyForPath(path: string) {
-  if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\")) return undefined;
+function policiesForPath(path: string) {
+  if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\")) return [];
   const pathname = path.split(/[?#]/)[0].replace(/\/$/, "") || "/";
-  return routePolicies.find((policy) => policy.pattern.test(pathname));
+  return routePolicies.filter((policy) => policy.pattern.test(pathname));
 }
 
 export function rolesForPath(path: string): Role[] {
-  return policyForPath(path)?.roles ?? [];
+  return policiesForPath(path).flatMap(policy=>policy.roles);
 }
 
 export function canAccessPath(profile: AppUser | null | undefined, path: string): boolean {
   if (!profile || profile.status !== "active") return false;
-  const policy = policyForPath(path);
+  const policy = policiesForPath(path).find(p=>p.roles.includes(profile.role));
   if (!policy || !policy.roles.includes(profile.role)) return false;
   const permissions = profile.permissions ?? [];
   return !policy.permissions || permissions.includes("*") || policy.permissions.some((permission) => permissions.includes(permission));
