@@ -1,0 +1,70 @@
+# GovCare CKD two-page clinical summary
+
+## Using the report
+
+Open the selected patient's CKD workspace and generate a two-page PDF from a saved assessment. The workspace opens the stored PDF for preview. Download and Print use separate permission-checked endpoints. In Generated Reports, open Report History for an assessment or choose its latest version to generate a new summary.
+
+Clinical Documents has a **CKD Assessment Reports** filter. It finds the new document title **CKD Assessment Reports / Two-Page Clinical Summary** using the existing patient document search. The archive keeps previous PDFs under their original IDs. No migration or historical re-render is required.
+
+The Java renderer reads the saved assessment and snapshots. It performs no inference. It withholds results whose evidence does not establish eligibility. A critical alert that would exceed the available space blocks generation with an explicit review message. The report is unsigned. It includes the saved report UUID and FHIR DocumentReference, with no QR code because an authorised QR verification service was unavailable.
+
+## Verification on 31 December 2026
+
+| Check | Observed result |
+| --- | --- |
+| Isolated Maven test run using project sources, repository model artifacts and synthetic fixtures | 383 tests discovered, 376 passed, 7 skipped, 0 failures and 0 errors |
+| Skipped environment-dependent tests | Five CKD submission JDBC tests, one mortuary workflow and one pharmacy workflow |
+| PDF layout and content | PDFBox checked A4 size, page headings, body font size, glyph bounds, overlap, exact stored values in fixtures and absence of embedded files. Poppler reported two 595 × 842 point portrait pages. Independent pypdf inspection found zero attachments. |
+| Evidence coverage | Missing, single and dated longitudinal measurements, dialysis and outside-population cases, differing sample contexts, absent or stale predictions, signed SHAP values, long notes and identifiers, wrapped critical alerts and alert overflow |
+| Storage and access | Java tests exercised scope denial, patient access, immutable version allocation, stale base rejection, snapshot contents, document title, audit metadata, FHIR identifier consistency and stored-file integrity with isolated test doubles. |
+| Frontend | Production TypeScript and Vite build passed. All 46 tests in the CKD, renal and clinical-feature suites passed. |
+| Chrome | The real report history component used synthetic API responses. The test compared saved preview and download bytes with the sample file, triggered the print endpoint and viewer, checked historical rows, rejected a mismatched patient event and hid restricted actions. |
+| Additional account setup check | The combined 96-test frontend and role run passed 95 tests. The remaining local provisioned-account check requires the absent file `database/postgresql/local-role-credentials.json`. No credentials were created or changed. |
+
+The synthetic preview images were rendered at 145 dpi. Both pages were visually reviewed. The sample carries demonstration identifiers and contains no live patient data. The checks did not use live patient records, a physical printer or production database writes. Active Spring processes were left running and must load the new build to serve the updated format.
+
+## Reproducing the checks
+
+Run from the repository root with Java 21, Maven, the project frontend dependencies, Playwright and Chrome. The browser check uses `GOVCARE_PLAYWRIGHT_MODULE` if Playwright is installed outside the project. Use an isolated checkout for the full Maven suite because older tests write their own demonstration artifacts.
+
+```powershell
+New-Item -ItemType Directory -Force output/pdf | Out-Null
+mvn.cmd -f spring-api/pom.xml "-Dtest=CkdTwoPageSampleTest" "-Dgovcare.summary.qa.output=$($PWD.Path)/output/pdf" test
+mvn.cmd -f spring-api/pom.xml test
+npm.cmd run build
+node --test scripts/ckd-workspace.test.cjs scripts/ckd-clinical-dashboard.test.cjs scripts/renal-clinical-risk-graphics.test.cjs scripts/renal-api-contracts.test.cjs scripts/clinical-feature-contracts.test.cjs
+node scripts/verify-ckd-summary-browser.mjs
+pdftoppm -png -r 145 output/pdf/GovCare-CKD-Summary.pdf output/pdf/GovCare-CKD-Summary
+```
+
+## Modified and added files
+
+- `output/pdf/GovCare-CKD-Summary-1.png`
+- `output/pdf/GovCare-CKD-Summary-2.png`
+- `output/pdf/GovCare-CKD-Summary.pdf`
+- `scripts/verify-ckd-clinical-dashboard-browser.mjs`
+- `scripts/verify-ckd-outlook-browser.mjs`
+- `scripts/verify-ckd-summary-browser.mjs`
+- `spring-api/src/main/java/lk/gov/health/govcare/ai/CkdAssessmentReportService.java`
+- `spring-api/src/main/java/lk/gov/health/govcare/ai/CkdConcisePdfReport.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/CkdAssessmentReportTest.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/CkdEstablishedEvidencePdfTest.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/CkdFourPagePdfTest.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/CkdOutlookUiAndPdfTest.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/CkdPdfTestSupport.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/CkdSavedEvidencePdfLayoutTest.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/CkdTwoPageSampleTest.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/ClinicalFeatureUiAndPdfTest.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/ClinicalIntelligenceConsistencyTest.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/ClinicalResultCalculationsTest.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/RenalReadinessPdfTest.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/RenalSixModuleReportTest.java`
+- `spring-api/src/test/java/lk/gov/health/govcare/ai/SriLankanRenalReportTest.java`
+- `src/components/ai/CKDRiskResultDashboard.tsx`
+- `src/components/ai/CkdFiveYearOutlook.tsx`
+- `src/components/ai/CkdGeneratedReports.tsx`
+- `src/components/ai/CkdRelatedClinicalDashboard.tsx`
+- `src/components/ai/SriLankanRenalPanel.tsx`
+- `src/pages/patients/PatientDocuments.tsx`
+- `src/services/aiCdssService.ts`
+- `verification/ckd-two-page-summary/VERIFICATION.md`
