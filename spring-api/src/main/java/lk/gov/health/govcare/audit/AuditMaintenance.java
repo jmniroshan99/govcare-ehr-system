@@ -22,6 +22,18 @@ public class AuditMaintenance {
     }
     @Scheduled(fixedDelay=300000,initialDelay=30000)
     public void deadlines() {
+        run("mortuary_reminders","""
+            with due as (
+                update mortuary_tasks t set reminded_at=now()
+                from mortuary_cases c where t.case_id=c.id and t.completed_at is null and t.due_at<now()
+                and t.reminded_at is null and (select reminders from mortuary_routing r
+                where r.hospital_id=c.hospital_id order by revision desc limit 1)
+                returning c.hospital_id,t.owner_id,t.owner_role,t.requester
+            )
+            insert into notifications(hospital_id,target_user_id,target_role,title,message,module,priority,action_url,status,created_by)
+            select hospital_id,owner_id,case when owner_id is null then owner_role::user_role end,'Task reminder',
+            'Review your assigned work.','mortuary','routine','/mortuary?tab=tasks&queue=overdue','active',requester from due
+            """);
         run("check_deadlines","""
             insert into audit_logs(hospital_id,department_id,ward_id,module,action,entity_type,entity_id)
             select t.hospital_id,t.department_id,t.ward_id,'workflow_monitor',

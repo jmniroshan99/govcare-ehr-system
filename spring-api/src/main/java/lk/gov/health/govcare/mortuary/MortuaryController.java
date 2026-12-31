@@ -22,6 +22,18 @@ public class MortuaryController {
         return service.register(user.get(),filters);
     }
 
+    @GetMapping("/badge")
+    public Map<String,Object> badge(){return service.badge(user.get());}
+
+    @GetMapping("/reports")
+    public ResponseEntity<byte[]> report(@RequestParam Map<String,String> filters)throws IOException{
+        return service.export(user.get(),filters);
+    }
+
+    @PostMapping("/routing")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void routing(@RequestBody Map<String,String> input){service.routing(user.get(),input);}
+
     @GetMapping("/{id}")
     public Map<String,Object> detail(@PathVariable UUID id) {
         return service.detail(user.get(),id);

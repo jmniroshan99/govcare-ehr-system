@@ -26,8 +26,9 @@ class MortuaryWorkflowTest {
             admission=UUID.randomUUID(),patient=UUID.randomUUID(),ward=UUID.randomUUID();
     private GovCarePrincipal actor(String role){
         return new GovCarePrincipal(UUID.randomUUID(),hospital,dept,null,role+"@example.invalid",role,role,
-                Set.of("DASHBOARD_VIEW","PATIENT_VIEW_CLINICAL","CONSULTATION_UPDATE","BED_MANAGE","WARD_VIEW"),true,false,1);
+                Set.of("REPORT_VIEW","REPORT_DOWNLOAD","SETTINGS_MANAGE","DASHBOARD_VIEW","PATIENT_VIEW_CLINICAL","CONSULTATION_UPDATE","BED_MANAGE","WARD_VIEW"),true,false,1);
     }
+    private final GovCarePrincipal admin=actor("hospital_admin");
     private final GovCarePrincipal doctor=actor("doctor"),nurse=actor("nurse"),officer=actor("mortuary_officer"),manager=actor("ward_manager");
     private SqlSupport sql;
     private MortuaryService service;
@@ -57,9 +58,16 @@ class MortuaryWorkflowTest {
         new TransactionTemplate(new DataSourceTransactionManager(ds)).executeWithoutResult(tx->{
             tx.setRollbackOnly();
             seed();
+            var routing=command("ROUTING","facility",hospital,"revision",0,"officer",officer.id(),"reason","QA","reminders",true);
+            assertThrows(ApiException.class,()->service.routing(nurse,routing));
+            service.routing(admin,routing);service.routing(admin,routing);
+            assertNotNull(service.register(admin,Map.of("tab","settings")).get("settings"));
+            assertThrows(ApiException.class,()->service.register(officer,Map.of("tab","settings")));
             var request=command("REPORT","source","INPATIENT","admission",admission,"place","Synthetic","clinician",doctor.id());
             id=(UUID)save(nurse,request).get("case_id");
             assertEquals(id,save(nurse,request).get("case_id"));
+            assertEquals(1L,service.badge(doctor).get("pending"));
+            assertEquals(0L,service.badge(nurse).get("pending"));
             var confirm=command("CONFIRM","medicoLegal","NATURAL","deathTime",LocalDateTime.now(ZoneId.of("Asia/Colombo")).minusMinutes(2));
             assertThrows(ApiException.class,()->save(nurse,confirm));
             assertThrows(ApiException.class,()->save(actor("hospital_admin"),confirm));
@@ -79,6 +87,23 @@ class MortuaryWorkflowTest {
             assertThrows(ApiException.class,()->save(officer,command("DOCUMENTS","checked",true,"propertyReviewed",true)));
             assertTrue(sql.list("select id from mortuary_documents where case_id=:id",Map.of("id",id)).size()>=4);
             assertEquals("STORED",service.detail(officer,id).get("custody"));
+            for(String tab:List.of("reports","tasks","history","register")){
+                var report=service.register(admin,Map.of("tab",tab,"facility",hospital.toString(),"department","QA","location","QA","status","Stored"));
+                assertEquals(1,((List<?>)report.get("items")).size());
+                assertFalse(((Map<?,?>)((List<?>)report.get("items")).getFirst()).containsKey("full_name"));
+                if(!tab.equals("register"))assertFalse(((List<?>)report.get(tab.equals("reports")?"analytics":tab)).isEmpty());
+            }
+            assertEquals(1,((List<?>)service.register(officer,Map.of("q",tag.toString().replace("-",""))).get("items")).size());
+            assertFalse(((List<?>)service.register(officer,Map.of("tab","tasks","queue","mine")).get("tasks")).isEmpty());
+            assertThrows(ApiException.class,()->service.export(nurse,Map.of("format","csv")));
+            for(String format:List.of("pdf","csv","xlsx")){
+                try{
+                    var body=service.export(admin,Map.of("format",format,"ward","QA")).getBody();
+                    assertNotNull(body);assertTrue(body.length>100);
+                    if(format.equals("pdf"))assertEquals('%',body[0]);
+                    if(format.equals("xlsx"))assertEquals('P',body[0]);
+                }catch(IOException e){throw new UncheckedIOException(e);}
+            }
         });
     }
 
@@ -102,7 +127,7 @@ class MortuaryWorkflowTest {
         var p=Map.of("h",hospital,"d",dept,"p",patient,"a",admission,"b",bed,"w",ward,"u",doctor.id());
         sql.update("insert into hospitals(id,code,name) values(:h,'MORT-QA','QA hospital')",p);
         sql.update("insert into departments(id,hospital_id,code,name) values(:d,:h,'MORT-QA','QA')",p);
-        for(var user:List.of(doctor,nurse,officer,manager))
+        for(var user:List.of(doctor,nurse,officer,manager,admin))
             sql.update("""
                 insert into app_users(id,hospital_id,department_id,role,email,full_name,professional_registration_no,password_hash)
                 values(:id,:h,:d,cast(:r as user_role),:email,:r,'QA','NO_LOGIN')

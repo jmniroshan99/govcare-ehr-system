@@ -14,16 +14,25 @@ import java.util.*;
 import java.util.List;
 import java.util.zip.*;
 
-final class AuditReport {
+public final class AuditReport {
     private static final DateTimeFormatter DISPLAY=DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z");
     private static String format(Object value) {
         if(value instanceof Timestamp t) return DISPLAY.format(t.toInstant().atZone(MonitorQuery.ZONE));
         return Objects.toString(value,"").replaceAll("[\\p{Cntrl}]"," ");
     }
     static ResponseEntity<byte[]> create(GovCarePrincipal user,Map<String,String> filters,List<Map<String,Object>> records) throws IOException {
+        return render(user,filters,records,null,null);
+    }
+    public static ResponseEntity<byte[]> mortuary(GovCarePrincipal user,Map<String,String> filters,List<Map<String,Object>> records,UUID id,String site)throws IOException{
+        return render(user,filters,records,id,site);
+    }
+    private static ResponseEntity<byte[]> render(GovCarePrincipal user,Map<String,String> filters,List<Map<String,Object>> records,UUID id,String site)throws IOException{
         String format=filters.getOrDefault("format","");
         var header=new ArrayList<String>();
-        header.add("GovCare | "+filters.getOrDefault("view","events")+" | "+records.size()+" records");
+        if(id!=null){
+            header.add("GovCare EHR | "+site+" | Mortuary analytics | "+id);
+            header.add("Reported cohort / date of death in Colombo. Storage capacity is a current facility snapshot. Hours are averages.");
+        }else header.add("GovCare | "+filters.getOrDefault("view","events")+" | "+records.size()+" records");
         header.add("Generated "+DISPLAY.format(ZonedDateTime.now(MonitorQuery.ZONE))+" by "+user.fullName()+" ("+user.id()+")");
         header.add("Scope "+user.role()+" / "+(user.role().equals("super_admin")?"network":user.hospitalId()));
         header.add("Filters "+new TreeMap<>(filters));
@@ -53,7 +62,17 @@ final class AuditReport {
                 var doc=new Document(PageSize.A4.rotate(),32,32,32,32);
                 PdfWriter.getInstance(doc,out);
                 doc.open();
+                if(id!=null)try(var logo=AuditReport.class.getResourceAsStream("/ckd-report-logo.png")){
+                    if(logo!=null){var image=Image.getInstance(logo.readAllBytes());image.scaleToFit(40,40);doc.add(image);}
+                }
                 for(String h:header) doc.add(new Paragraph(h,new Font(Font.HELVETICA,10)));
+                if(id!=null){
+                    var summary=new PdfPTable(new float[]{2,4,1});
+                    summary.setHeaderRows(1);summary.setSpacingBefore(14);summary.setWidthPercentage(100);
+                    for(String h:List.of("Category","Measure","Value"))summary.addCell(h);
+                    for(var row:records)for(String k:List.of("category","label","amount"))summary.addCell(row.get(k)==null?"N/A":format(row.get(k)));
+                    doc.add(summary);doc.close();break;
+                }
                 var table=new PdfPTable(new float[]{2,2,3,5});
                 table.setSpacingBefore(15);table.setWidthPercentage(100);table.setHeaderRows(1);
                 for(String title:List.of("Time (Colombo)","Department / role","Activity / status","Details")) table.addCell(title);
@@ -69,7 +88,7 @@ final class AuditReport {
             }
             default -> throw ApiException.badRequest("Select CSV, Excel or PDF.");
         }
-        return ResponseEntity.ok().header("Content-Disposition","attachment; filename=\"GovCare-audit."+format+"\"")
+        return ResponseEntity.ok().header("Content-Disposition","attachment; filename=\"GovCare-"+(id==null?"audit":"mortuary-"+id)+"."+format+"\"")
             .cacheControl(CacheControl.noStore()).contentType(MediaType.parseMediaType(mime)).body(out.toByteArray());
     }
 

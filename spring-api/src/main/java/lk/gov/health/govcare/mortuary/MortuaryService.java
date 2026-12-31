@@ -110,21 +110,33 @@ public class MortuaryService {
          exists(select 1 from mortuary_tasks t where t.case_id=c.id and t.completed_at is null and t.due_at<now()) overdue
          """;
 
-    public Map<String,Object> register(GovCarePrincipal a,Map<String,String> f) {
+
+    private boolean monitor(GovCarePrincipal a){
+        return MONITORS.contains(a.role()) || a.role().equals("ward_manager");
+    }
+
+    public Map<String,Object> badge(GovCarePrincipal a){
         var p=parameters(a);
-        boolean monitor=MONITORS.contains(a.role()) || a.role().equals("ward_manager");
+        return sql.required("""
+            select count(*) pending from mortuary_tasks t join mortuary_cases c on c.id=t.case_id
+            where t.completed_at is null and
+            """+whereForTasks(a)+(MONITORS.contains(a.role())?"":" and (t.owner_id=:actor or (t.owner_id is null and t.owner_role=:role))"),p,"Task count unavailable.");
+    }
+
+    private String filtered(GovCarePrincipal a,Map<String,String> f,Map<String,Object> p){
+        boolean monitor=monitor(a)||a.role().equals("emergency_staff");
         String where=scope(a);
         String q=f.getOrDefault("q","").trim();
         if(!q.isBlank()){
             p.put("q",q);
             where+=" and (strpos(lower(c.case_no),lower(:q))>0 or c.id::text=:q"
-                    +(monitor?"":" or p.patient_no=:q or c.tag::text=:q or c.source_ref=:q")+") ";
+                    +(monitor?"":" or p.patient_no=:q or replace(c.tag::text,'-','')=replace(lower(:q),'-','') or c.source_ref=:q")+") ";
         }
-        for(String key:List.of("ward","hospital","officer")){
+        for(String key:List.of("ward","hospital","department","location","officer")){
             String val=f.getOrDefault(key,"").trim();
             if(!val.isBlank()){
                 p.put("find_"+key,val);
-                String col=switch(key){case "ward"->"w.name";case "hospital"->"h.name";default->"concat(doc.full_name,' ',(select full_name from app_users where id=c.holder))";};
+                String col=switch(key){case "department"->"dep.name";case "location"->"s.location";case "ward"->"w.name";case "hospital"->"h.name";default->"concat(doc.full_name,' ',(select full_name from app_users where id=c.holder))";};
                 where+=" and strpos(lower("+col+"),lower(:find_"+key+"))>0 ";
             }
         }
@@ -132,6 +144,18 @@ public class MortuaryService {
             try{p.put(key,LocalDate.parse(f.get(key)));}catch(DateTimeException e){throw badRequest("Invalid register date.");}
             where+=" and (c.reported_at at time zone 'Asia/Colombo')::date "+(key.equals("from")?">=":"<=")+":"+key;
         }
+        if(!f.getOrDefault("facility","").isBlank()){
+            p.put("facility",id(f,"facility"));where+=" and c.hospital_id=:facility ";
+        }
+        if(p.containsKey("from") && p.containsKey("to") && ((LocalDate)p.get("from")).isAfter((LocalDate)p.get("to")))
+            throw badRequest("Check the date range.");
+        return where;
+    }
+
+    public Map<String,Object> register(GovCarePrincipal a,Map<String,String> f) {
+        var p=parameters(a);
+        boolean monitor=monitor(a);
+        String where=filtered(a,f,p);
         var conditions=new LinkedHashMap<String,String>();
         conditions.put("Active","clinical<>'CORRECTED' and closed_at is null");
         conditions.put("Reported today","(reported_at at time zone 'Asia/Colombo')::date=(now() at time zone 'Asia/Colombo')::date");
@@ -140,10 +164,14 @@ public class MortuaryService {
         conditions.put("In transit","custody='TRANSIT'");
         conditions.put("Transferred","dispatched_at is not null");
         conditions.put("Received","custody='RECEIVED'");
+        conditions.put("Post-mortem","examination_pending and closed_at is null");
+        conditions.put("Recipient","clinical='CONFIRMED' and not verified and closed_at is null");
+        conditions.put("Property","property_pending");
+        conditions.put("Released","release='RELEASED'");
         conditions.put("Stored","custody='STORED'");
         conditions.put("Legal hold","legal_hold and closed_at is null");
-        conditions.put("Documents","clinical='CONFIRMED' and documentation is null and closed_at is null");
-        conditions.put("Ready for review","custody='STORED' and documentation is not null and not legal_hold and release='PENDING'");
+        conditions.put("Documents","clinical='CONFIRMED' and not reviewed and closed_at is null");
+        conditions.put("Ready for review","custody='STORED' and reviewed and verified and not blocked and not legal_hold and release='PENDING'");
         conditions.put("Awaiting collection","release='APPROVED'");
         conditions.put("Released today","(released_at at time zone 'Asia/Colombo')::date=(now() at time zone 'Asia/Colombo')::date");
         conditions.put("Unclaimed","unclaimed='true' and closed_at is null");
@@ -153,24 +181,48 @@ public class MortuaryService {
         conditions.put("Closed","closed_at is not null");
         var counts=new StringJoiner(",");
         conditions.forEach((label,test)->counts.add("count(*) filter(where "+test+") as \""+label+"\""));
-        String base="select "+SUMMARY+(monitor||a.role().equals("emergency_staff")?"":",p.full_name,p.patient_no ")+JOINS+where;
+        String base="select "+SUMMARY+"""
+            ,dep.name department,c.death_at,(select full_name from app_users where id=c.holder) custodian,
+            c.data->>'postmortem'='REQUIRED' and c.data->>'postmortemRecord' is null examination_pending,
+            c.data->>'recipient' is not null verified,
+            coalesce(c.data->>'documents'=md5(to_jsonb(policy)::text) and policy.reference is not null,false) reviewed,
+            c.data->>'correction' is not null or c.data->>'mismatch' is not null blocked,
+            exists(select 1 from mortuary_property x where x.case_id=c.id and (x.collected<x.quantity or x.missing)) property_pending,
+            (select workflow from mortuary_tasks mt where mt.case_id=c.id and mt.completed_at is null
+             order by (mt.owner_id=:actor or (mt.owner_id is null and mt.owner_role=:role)) desc nulls last,
+             mt.due_at nulls last,mt.created_at limit 1) next_task
+            """+(monitor||a.role().equals("emergency_staff")?"":",p.full_name,p.patient_no ")+JOINS+where;
         var totals=sql.required("select count(*) as \"All\","+counts+" from ("+base+") z",p,"Unable to count cases.");
         String filter=f.getOrDefault("status","All");
         p.put("offset",f.containsKey("page") ? 20*number(f,"page"):0);
         var result=new LinkedHashMap<String,Object>();
         result.put("metrics",totals);
+        result.put("facilities",sql.list("select id,name from hospitals "+(a.role().equals("super_admin")?"":"where id=:hospital ")+"order by name",p));
+        result.put("options",sql.list("select distinct dep.name department,w.name ward "+JOINS+scope(a)
+            +(p.containsKey("facility")?" and c.hospital_id=:facility":"")+" order by 1,2",p));
         result.put("items",sql.list("select * from ("+base+") z where "+conditions.getOrDefault(filter,"true")+" order by reported_at desc,id limit 20 offset :offset",p));
-        result.put("tasks",sql.list("""
-                select t.*,c.case_no,c.id case_id,u.full_name assignee from mortuary_work t
-                join mortuary_tasks mt on mt.id=t.id join mortuary_cases c on c.id=mt.case_id
-                left join app_users u on u.id=t.owner_id where t.completed_at is null and
-                """+whereForTasks(a)+" order by t.due_at nulls last,t.created_at limit 500",p));
+        if("tasks".equals(f.get("tab"))||!f.containsKey("tab"))tasksPage(a,f,p,where,result);
+        if("reports".equals(f.get("tab"))){
+            result.put("analytics",analytics(a,f));
+            audit.record(a,"mortuary","ANALYTICS_VIEWED","mortuary_report",null,null,null);
+        }
+        if("settings".equals(f.get("tab")))settings(a,p,result);
+        if("history".equals(f.get("tab"))) {
+            result.put("history",sql.list("""
+                select e.id,e.case_id,e.created_at,e.actor_role,e.action,c.case_no,u.full_name staff,
+                coalesce(e.details->>'event',e.action) event,count(*) over() total
+                from mortuary_events e join app_users u on u.id=e.actor join
+                (select c.id,c.case_no
+                """+JOINS+where+") c on c.id=e.case_id order by e.created_at desc,e.id limit 20 offset :offset",p));
+            audit.record(a,"mortuary","HISTORY_VIEWED","mortuary_events",null,null,null);
+        }
         if(a.role().equals("mortuary_officer") || MONITORS.contains(a.role())) {
             result.put("slots",sql.list("""
-                select s.id,s.location,s.restricted,s.status,s.version,s.updated_at,h.name hospital,s.case_id,c.case_no
+                select s.id,s.location,s.restricted,s.status,s.version,s.updated_at,h.name hospital,s.hospital_id,s.case_id,c.case_no
                 from mortuary_slots s join hospitals h on h.id=s.hospital_id left join mortuary_cases c on c.id=s.case_id
-                """+(a.role().equals("super_admin")?"":" where s.hospital_id=:hospital ")+" order by h.name,s.location",p));
+                """+(a.role().equals("super_admin")?" where true ":" where s.hospital_id=:hospital ")+(p.containsKey("facility")?" and s.hospital_id=:facility ":"")+" order by h.name,s.location",p));
         }
+        result.put("canExport",canReportView(a)&&has(a,"REPORT_DOWNLOAD"));
         result.put("canReport",DOCTORS.contains(a.role()) || Set.of("nurse","emergency_staff").contains(a.role()));
         result.put("canManage",a.role().equals("mortuary_officer"));
         result.put("monitor",monitor);
@@ -185,6 +237,140 @@ public class MortuaryService {
             """,p));
         return result;
     }
+    private void settings(GovCarePrincipal a,Map<String,Object> p,Map<String,Object> result){
+        allow(Set.of("super_admin","hospital_admin").contains(a.role())&&has(a,"SETTINGS_MANAGE"));
+        if(!p.containsKey("facility")&&a.hospitalId()!=null)p.put("facility",a.hospitalId());
+        if(!p.containsKey("facility"))return;
+        allow(a.role().equals("super_admin")||Objects.equals(a.hospitalId(),p.get("facility")));
+        result.put("settings",Map.of(
+            "id",p.get("facility"),
+            "versions",sql.list("""
+                select revision,operation,recorded_at,snapshot,
+                (select string_agg(u.full_name,', ') from app_users u where u.hospital_id=:facility
+                 and jsonb_exists(snapshot->'approvers',u.id::text)) approvers,
+                (select string_agg(u.full_name,', ') from app_users u where u.hospital_id=:facility
+                 and jsonb_exists(snapshot->'legal_officers',u.id::text)) legal_officers
+                from mortuary_policy_history where hospital_id=:facility order by revision desc
+                """,p),
+            "staff",sql.list("""
+                select id,full_name,role::text from app_users where hospital_id=:facility and status='active'
+                and role in ('mortuary_officer','records_officer') order by full_name
+                """,p),
+            "routing",sql.list("""
+                select r.*,u.full_name staff from mortuary_routing r join app_users u on u.id=r.created_by
+                where r.hospital_id=:facility order by revision desc
+                """,p)));
+        audit.record(a,"mortuary","SETTINGS_VIEWED","hospitals",(UUID)p.get("facility"),null,null);
+    }
+
+    @Transactional
+    public void routing(GovCarePrincipal a,Map<String,String> input){
+        var p=parameters(a);
+        UUID site=id(input,"facility");
+        allow(has(a,"SETTINGS_MANAGE") && (a.role().equals("super_admin")||
+            (a.role().equals("hospital_admin")&&site.equals(a.hospitalId()))));
+        yes(input,"confirmed");p.put("facility",site);
+        sql.required("select id from hospitals where id=:facility for update",p,"Hospital unavailable.");
+        p.put("request",id(input,"requestId"));
+        if(sql.one("select revision from mortuary_routing where request_id=:request and hospital_id=:facility and created_by=:actor",p).isPresent())return;
+        var last=sql.required("select coalesce(max(revision),0) rev from mortuary_routing where hospital_id=:facility",p,"Missing routing.").get("rev");
+        check(last.toString().equals(need(input,"revision")),"Routing changed. Refresh before saving.");
+        for(String key:List.of("officer","records")){
+            UUID chosen=input.getOrDefault(key,"").isBlank()?null:id(input,key);
+            p.put(key,chosen);p.put("expected",key.equals("officer")?"mortuary_officer":"records_officer");
+            if(chosen!=null)allow(sql.one("select id from app_users where hospital_id=:facility and status='active' and role::text=:expected and id=:"+key+" for share",p).isPresent());
+        }
+        p.put("reason",need(input,"reason"));check(input.get("reason").length()<=500,"Reason too long.");
+        p.put("reminders","true".equals(input.get("reminders")));
+        sql.update("""
+            insert into mortuary_routing(hospital_id,created_by,officer,records,reminders,reason,request_id)
+            values(:facility,:actor,:officer,:records,:reminders,:reason,:request)
+            """,p);
+        audit.record(a,"mortuary","TASK_ROUTING_CHANGED","hospitals",site,null,Map.of("previous",last,"request",p.get("request")));
+    }
+
+    private void tasksPage(GovCarePrincipal a,Map<String,String> f,Map<String,Object> p,String where,Map<String,Object> result){
+        String queue=f.getOrDefault("queue","open");
+        String filter=switch(queue){
+            case "mine" -> "t.owner_id=:actor";
+            case "unassigned" -> "t.owner_id is null";
+            case "today" -> "(t.due_at at time zone 'Asia/Colombo')::date=(now() at time zone 'Asia/Colombo')::date";
+            case "overdue" -> "t.overdue";
+            case "approval" -> "t.workflow='Release approval'";
+            case "legal" -> "c.legal_hold";
+            case "documents" -> "t.workflow='Documentation'";
+            case "collection" -> "t.workflow='Recipient collection'";
+            case "cleaning" -> "t.workflow in ('Bed cleaning','Storage cleaning')";
+            case "completed" -> "(t.completed_at at time zone 'Asia/Colombo')::date=(now() at time zone 'Asia/Colombo')::date";
+            default -> "true";
+        };
+        var rows=sql.list("""
+            select t.*,c.case_no,c.id case_id,u.full_name assignee,mt.evidence,count(*) over() total,
+            (select jsonb_agg(jsonb_build_object('event',l.action,'at',l.created_at) order by l.created_at)
+             from audit_logs l where l.entity_id=t.id and l.module='workflow_monitor') escalation_history
+            from mortuary_work t join mortuary_tasks mt on mt.id=t.id
+            left join app_users u on u.id=t.owner_id join (select c.*
+            """+JOINS+where+") c on c.id=mt.case_id where "+whereForTasks(a)+" and "+filter+
+            (queue.equals("completed")?"":" and t.completed_at is null")+
+            " order by t.completed_at desc,t.due_at nulls last,t.created_at,t.id limit 20 offset :offset",p);
+        result.put("tasks",rows);
+    }
+
+    private boolean canReportView(GovCarePrincipal a){
+        return has(a,"REPORT_VIEW") && (MONITORS.contains(a.role())||Set.of("records_officer","mortuary_officer","ward_manager").contains(a.role()));
+    }
+
+    private List<Map<String,Object>> analytics(GovCarePrincipal a,Map<String,String> f){
+        var p=parameters(a);
+        allow(canReportView(a));
+        String where=filtered(a,f,p);
+        // Cohort is selected by report date. Mortality buckets use the recorded local death date.
+        return sql.list("""
+            with cohort as (select c.id,c.clinical,c.death_at,c.dispatched_at,c.confirmed_at,c.received_at,
+            c.released_at,c.legal_hold,c.closed_at,c.data,case when s.status='OCCUPIED' then s.updated_at end stored_at,h.name hospital,w.name ward,dep.name department
+            """+JOINS+where+"""
+            ), deaths as (select * from cohort where clinical='CONFIRMED'),
+            jobs as (select t.*,u.full_name from mortuary_tasks t join cohort x on x.id=t.case_id left join app_users u on u.id=t.owner_id),
+            slots as (select status from mortuary_slots where true
+            """+(a.role().equals("super_admin")?"":" and hospital_id=:hospital ")+(p.containsKey("facility")?" and hospital_id=:facility ":"")+"""
+            )
+            select 'Daily' category,to_char(death_at at time zone 'Asia/Colombo','YYYY-MM-DD') label,count(*) amount from deaths group by 2
+            union all select 'Monthly',to_char(death_at at time zone 'Asia/Colombo','YYYY-MM'),count(*) from deaths group by 2
+            union all select 'Hospital',hospital,count(*) from deaths group by 2
+            union all select 'Ward',coalesce(ward,'—'),count(*) from deaths group by 2
+            union all select 'Department',coalesce(department,'—'),count(*) from deaths group by 2
+            union all select 'Cases','Legal hold',count(*) from deaths where legal_hold
+            union all select 'Cases','Unclaimed',count(*) from deaths where data->>'unclaimed'='true' and closed_at is null
+            union all select 'Cases','Documentation overdue',count(*) from jobs where workflow='Documentation' and completed_at is null and due_at<now()
+            union all select 'Storage',status,count(*) from slots group by 2
+            union all select 'Capacity','Occupied %',round(100.0*count(*) filter(where status='OCCUPIED')/nullif(count(*),0),1) from slots
+            union all select 'Hours','Current storage',round(avg(extract(epoch from now()-stored_at))/3600,2) from deaths where stored_at is not null
+            union all select 'Hours','Transfer',round(avg(extract(epoch from received_at-dispatched_at))/3600,2) from deaths
+            union all select 'Hours','Receipt to release',round(avg(extract(epoch from released_at-received_at))/3600,2) from deaths
+            union all select 'Hours','Documentation',round(avg(extract(epoch from completed_at-created_at))/3600,2) from jobs where workflow='Documentation'
+            union all select 'Hours',workflow,round(avg(extract(epoch from completed_at-created_at))/3600,2) from jobs where workflow in ('Bed cleaning','Storage cleaning') group by 2
+            union all select 'Completed',coalesce(full_name,owner_role),count(*) from jobs where completed_at is not null group by owner_id,2
+            order by 1,2
+            """,p);
+    }
+
+    public org.springframework.http.ResponseEntity<byte[]> export(GovCarePrincipal a,Map<String,String> f)throws IOException{
+        allow(has(a,"REPORT_DOWNLOAD")&&canReportView(a));
+        var filters=new TreeMap<String,String>();
+        for(String key:List.of("facility","department","ward","from","to","format"))
+            if(!f.getOrDefault(key,"").isBlank())filters.put(key,f.get(key));
+        var rows=analytics(a,filters);
+        var reportId=UUID.randomUUID();
+        var p=parameters(a);
+        p.put("site",filters.containsKey("facility")?id(filters,"facility"):a.role().equals("super_admin")?null:a.hospitalId());
+        if(!a.role().equals("super_admin"))allow(a.hospitalId().equals(p.get("site")));
+        String site=p.get("site")==null?"Hospital network":sql.required("select name from hospitals where id=:site",p,"Unknown hospital.").get("name").toString();
+        var file=lk.gov.health.govcare.audit.AuditReport.mortuary(a,filters,rows,reportId,site);
+        audit.record(a,"mortuary","REPORT_GENERATED","mortuary_report",reportId,null,filters);
+        audit.record(a,"mortuary","REPORT_DOWNLOAD","mortuary_report",reportId,null,Map.of("format",filters.get("format")));
+        return file;
+    }
+
     private String whereForTasks(GovCarePrincipal a) {
         return scope(a)+(WARD.contains(a.role())?" and (t.owner_id=:actor or t.owner_role=:role) ":"");
     }
@@ -249,7 +435,7 @@ public class MortuaryService {
             if(stage.equals("RECEIVED"))list.addAll(List.of("RESERVE","ALTERNATIVE"));
             if(!d.containsKey("mismatch") && (stage.equals("RECEIVED")||stage.equals("STORED")))list.add("STORE");
             if(stage.equals("STORED") && !held && d.containsKey("documents") && d.containsKey("recipient") && c.get("reference")!=null){
-                if("APPROVED".equals(c.get("release")))list.add("HANDOVER");
+                if("APPROVED".equals(c.get("release")) && Objects.equals(c.get("policy_version"),d.get("documents")))list.add("HANDOVER");
                 else if(Boolean.TRUE.equals(c.get("approver")))list.add("APPROVE");
             }
             if(released && !Boolean.TRUE.equals(c.get("outstanding")))list.add("CLOSE");
@@ -277,6 +463,7 @@ public class MortuaryService {
             if(!custody)d.keySet().removeAll(Set.of("identity","address","contact","authority","recipientName"));
             c.put("data",d);
         }
+        c.put("reviewed",c.get("reference")!=null && Objects.equals(c.get("documentation"),c.get("policy_version")));
         c.put("actions",available);
         c.put("events",sql.list("select e.action,e.created_at,u.full_name staff,e.actor_role::text"+
                 (filesAllowed?",e.details - 'identity' - 'address' - 'contact' - 'signature'"+(legal?"":" - 'cause' - 'clinicalRemarks' - 'legalNotes'"):"")+
@@ -337,7 +524,7 @@ public class MortuaryService {
             p.put("patient",active.get("patient_id"));p.put("bed",active.get("bed_id"));p.put("ward",active.get("ward_id"));
             p.put("dept",active.get("department_id"));p.put("ref","admission-"+p.get("admission"));
         }else{
-            check(Set.of("EMERGENCY","DOA","UNIDENTIFIED").contains(source),"Unknown origin.");
+            check(Set.of("EMERGENCY","DOA","UNIDENTIFIED","HOME","ESTATE").contains(source),"Unknown origin.");
             allow(sql.one("""
                 select hospital_id from mortuary_policy where hospital_id=:hospital and allow_external
                   and valid_until>=(now() at time zone 'Asia/Colombo')::date
@@ -536,7 +723,7 @@ public class MortuaryService {
                 }
                 String assessment=need(in,"medicoLegal");
                 check(Set.of("REFERRED","NATURAL","PENDING").contains(assessment),"Select medico-legal assessment.");
-                if(!"NATURAL".equals(assessment)||Set.of("DOA","UNIDENTIFIED").contains(c.get("source")))hold(c,d);
+                if(!"NATURAL".equals(assessment)||Set.of("DOA","UNIDENTIFIED","HOME","ESTATE").contains(c.get("source")))hold(c,d);
                 d.put("registration",reg);d.put("medicoLegal",assessment);
                 d.put("cause",in.getOrDefault("cause",""));d.put("clinicalRemarks",in.getOrDefault("clinicalRemarks",""));
                 c.put("confirmed_by",a.id());c.put("death_at",java.sql.Timestamp.from(death));c.put("confirmed_at",now());
@@ -804,6 +991,7 @@ public class MortuaryService {
             update mortuary_tasks set completed_at=clock_timestamp(),evidence=:e
             where case_id=:id and completed_at is null and workflow not in (:needed)
             """,p);
+        var routing=sql.one("select officer,records from mortuary_routing where hospital_id=:hospital order by revision desc limit 1",p).orElse(Map.of());
         for(var entry:work.entrySet()){
             String task=entry.getKey(),role=entry.getValue();
             Object owner=switch(task){
@@ -813,6 +1001,12 @@ public class MortuaryService {
                 case "Legal clearance","Post-mortem" -> d.containsKey("legalOfficer")?UUID.fromString(d.get("legalOfficer").toString()):c.get("clinician_id");
                 default -> null;
             };
+            Object preferred=role.equals("records_officer")?routing.get("records"):role.equals(officer)?routing.get("officer"):null;
+            if(owner==null && preferred!=null && !task.equals("Release approval")){
+                p.put("preferred",preferred);p.put("expected",role);
+                if(sql.one("select id from app_users where id=:preferred and hospital_id=:hospital and status='active' and role::text=:expected",p).isPresent())
+                    owner=preferred;
+            }
             p.put("task",task);p.put("owner",owner);
             if(owner!=null)role=sql.required("select role::text from app_users where id=:owner",p,"Assignee missing.").get("role").toString();
             p.put("ownerRole",role);
@@ -820,7 +1014,7 @@ public class MortuaryService {
                 insert into mortuary_tasks(case_id,workflow,owner_role,owner_id,requester,due_at,escalate_at)
                 select :id,:task,:ownerRole,:owner,:actor,now()+make_interval(mins=>policy.due_minutes),
                  now()+make_interval(mins=>policy.escalate_minutes) from hospitals h
-                 left join mortuary_policy policy on policy.hospital_id=h.id where h.id=:hospital
+                 left join mortuary_policy policy on policy.hospital_id=h.id and policy.valid_until>=(now() at time zone 'Asia/Colombo')::date where h.id=:hospital
                 on conflict do nothing
                 """,p);
             if(created>0){
@@ -831,7 +1025,7 @@ public class MortuaryService {
                     'Assigned work','Review your restricted task queue.','mortuary','routine',:url,'active',:actor)
                     """,p);
             }
-            else if(owner!=null)sql.update("update mortuary_tasks set owner_id=:owner,owner_role=:ownerRole where case_id=:id and workflow=:task and completed_at is null",p);
+            else if(owner!=null && !Objects.equals(owner,preferred))sql.update("update mortuary_tasks set owner_id=:owner,owner_role=:ownerRole where case_id=:id and workflow=:task and completed_at is null",p);
         }
     }
 }
