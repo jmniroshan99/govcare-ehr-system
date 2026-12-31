@@ -15,6 +15,8 @@ npm run dev:full
 
 The existing launcher starts Spring and Vite. The default ports are 4002 and 5300. For packaged deployment use the built Spring JAR and the Vite output together. Flyway applies [V51](../spring-api/src/main/resources/db/migration/V51__activity_monitor.sql) on startup. Existing migrations and audit rows remain intact. No permission grants or demo accounts are part of the migration. Existing sessions with no recorded expiry have unknown expiry. Sign in again for signed session references.
 
+Some earlier installations used V51 for admission coding and V52 for CKD exports. On those databases, Flyway's checksum repair alone leaves the audit tables unchanged. The [compatibility migration](../spring-api/src/main/java/db/migration/R__Restore_activity_monitor.java) checks the recorded V51 script and installs the missing activity monitor objects in one transaction. It skips a complete installation and stops if only some of the checked objects exist. It cannot reconstruct events that failed to save during an outage.
+
 ## Data and policy
 
 - The outer servlet filter covers mapped `/api/**` requests except OPTIONS. The server generates the correlation UUID and validates the signed session identifier. The fallback uses HTTP method, matched route template, available UUID and outcome. It excludes raw bodies, path text, query strings and exception messages. IP is the direct connection peer. Device labels are unverified client metadata.
