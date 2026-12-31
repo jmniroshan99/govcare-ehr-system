@@ -23,6 +23,7 @@ import {
 import { useAuthStore } from "../stores/authStore";
 import type { DashboardDefinition } from "./dashboardDefinitions";
 
+const PersonalMonitor = lazy(() => import("../pages/AuditLogs").then(m => ({ default: m.Monitor })));
 const DashboardChart = lazy(() => import("./DashboardChart"));
 
 const toneStyles: Record<IntelligenceMetric["tone"], string> = {
@@ -111,6 +112,7 @@ function WorklistPanel({ worklist }: { worklist: IntelligenceWorklist }) {
 export function RoleDashboardPage({ definition }: { definition: DashboardDefinition }) {
   const { t } = useTranslation();
   const profile = useAuthStore((state) => state.profile);
+  const [monitor,setMonitor]=useState("");
   const [selectedHospitalId, setSelectedHospitalId] = useState<string | undefined>();
   const [hospitalQuery, setHospitalQuery] = useState("");
   const [hospitalResults, setHospitalResults] = useState<DashboardHospital[]>([]);
@@ -149,7 +151,9 @@ export function RoleDashboardPage({ definition }: { definition: DashboardDefinit
         <PageHeader className="intelligence-hero" eyebrow={<>{definition.eyebrow} · {data.scope.hospitalName}</>} icon={<Icon className="h-4 w-4" />} title={data.title} description={data.subtitle}
           actions={<><Badge tone="success"><ShieldCheck className="h-3.5 w-3.5" />{t("intelligence.scopeEnforced")}</Badge><span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><Clock3 className="h-4 w-4" />{t("intelligence.updated", { time: new Date(data.capturedAt).toLocaleTimeString() })}</span><Button disabled={dashboardQuery.isFetching} onClick={() => void dashboardQuery.refetch()} variant="outline"><RefreshCw className={`h-4 w-4 ${dashboardQuery.isFetching ? "animate-spin" : ""}`} />{t("intelligence.refresh")}</Button></>}>
           {quickActions.map(action => <Link className="gov-button focus-ring inline-flex min-h-11 items-center gap-2 border border-control-border bg-surface px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-accent-surface" key={action.href} to={action.href}>{action.label}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>)}
+          {profile && !["patient","guardian"].includes(profile.role) && ["events","tasks"].map(v=><Button key={v} variant="outline" aria-expanded={monitor===v} onClick={()=>setMonitor(monitor===v?"":v)}>{v==="events"?"My activity":"My tasks"}</Button>)}
         </PageHeader>
+        {monitor && profile && !["patient","guardian"].includes(profile.role) && <Suspense fallback={<Skeleton className="h-40"/>}><PersonalMonitor key={authorizationContextKey(profile)+monitor} personal initial={monitor}/></Suspense>}
 
         {isSuper && <SectionReveal><Card className="rounded-2xl"><CardContent className="space-y-3"><div className="flex flex-wrap items-center justify-between gap-2"><div><p className="font-bold text-foreground">{t("intelligence.networkScope")}</p><p className="text-xs text-muted-foreground">{t("intelligence.networkScopeHelp")}</p></div><Button onClick={() => setSelectedHospitalId(undefined)} variant={!selectedHospitalId ? "primary" : "outline"}>{t("intelligence.allHospitals")}</Button></div><form className="flex flex-col gap-2 sm:flex-row" onSubmit={searchHospitals}><label className="sr-only" htmlFor="dashboard-hospital-search">{t("intelligence.findHospital")}</label><Input id="dashboard-hospital-search" onChange={(event) => setHospitalQuery(event.target.value)} placeholder={t("intelligence.hospitalPlaceholder")} value={hospitalQuery} /><Button type="submit" variant="secondary"><Search className="h-4 w-4" />{t("intelligence.search")}</Button></form>{hospitalSearchError && <p className="text-xs font-semibold text-danger dark:text-danger">{hospitalSearchError}</p>}{hospitalResults.length > 0 && <div className="flex flex-wrap gap-2">{hospitalResults.map((hospital) => <button className={`focus-ring rounded-full border px-3 py-1.5 text-xs font-bold ${selectedHospitalId === hospital.id ? "border-accent-border bg-accent-solid text-foreground" : "border-border bg-surface text-foreground dark:bg-surface dark:text-foreground"}`} key={hospital.id} onClick={() => setSelectedHospitalId(hospital.id)} type="button">{hospital.name}</button>)}</div>}</CardContent></Card></SectionReveal>}
 

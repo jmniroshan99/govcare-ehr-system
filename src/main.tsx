@@ -8,7 +8,10 @@ import { initializeTheme } from "./hooks/useTheme.ts";
 import { registerOfflineSynchronization } from "./services/offlineQueue.ts";
 import { scheduleAfterFirstPaint } from "./utils/schedule.ts";
 
+import { reportBrowserOutput } from "./services/apiClient";
+
 initializeTheme();
+window.addEventListener("beforeprint", () => reportBrowserOutput("print"));
 
 // Legacy cloud service workers and caches were intentionally removed. On first load,
 // unregister old workers and delete GovCare/Firebase/Workbox/Vite cache entries, then

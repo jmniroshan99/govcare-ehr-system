@@ -332,16 +332,30 @@ public class DashboardIntelligenceService {
     }
 
     private Payload nurse(GovCarePrincipal actor, Scope scope, Map<String, Object> params) {
-        Payload p = new Payload("nurse", "Nursing care command", "Ward context with explicit safeguards where nurse-to-patient assignments or task records do not yet exist.");
+        Payload p = new Payload("nurse", "Nursing care command", "Your assigned tasks and deadlines. Patient information requires a verified care assignment.");
         p.metrics.add(unavailableMetric("assignedPatients", "Assigned patients", "no_source", null, "No nurse-to-ward or nurse-to-patient assignment table exists."));
         p.metrics.add(unavailableMetric("medicationRounds", "Medication rounds", "no_source", null, "Medication administration records are not persisted."));
         p.metrics.add(unavailableMetric("pendingObservations", "Pending observations", "no_source", null, "Observation schedules and completion states are not persisted."));
         p.metrics.add(unavailableMetric("criticalPatients", "Critical assigned patients", "no_source", null, "A safe assigned-patient scope cannot be constructed."));
-        p.metrics.add(unavailableMetric("completedTasks", "Completed nursing tasks", "no_source", null, "Nursing task records are not persisted."));
+        String assignmentScope = """
+            from monitor_assignments where assignee=:actorId and assigned_role='nurse' and hospital_id=:hospitalId
+            and (department_id is null or department_id=:departmentId)
+            """;
+        var counts = safeOne("assigned nursing tasks", """
+            select count(*) filter(where completed_at>=:startAt and completed_at<:endAt)::int completed_today,
+            count(*) filter(where state<>'completed')::int pending
+            """ + assignmentScope,params);
+        addMetrics(p,counts,
+            spec("completedTasks","Tasks completed today","completed_today",null,"success","Your confirmed task completions today."),
+            spec("openTasks","Open tasks","pending",null,"warning","Your outstanding assignments. Open My tasks to update them."));
         p.charts.add(unavailableChart("patientMonitoring", "Patient monitoring timeline", "no_source", "Requires nurse assignment and longitudinal vital-sign task data."));
         p.charts.add(unavailableChart("vitalSigns", "Vital signs overview", "no_source", "Cannot aggregate patient vitals without a safe nurse assignment scope."));
         p.charts.add(unavailableChart("medicationStatus", "Medication administration status", "no_source", "Medication administration records are not implemented."));
-        p.worklists.add(unavailableWorklist("nursingTasks", "Today's nursing tasks", "no_source", "Shift rosters and nursing tasks are not implemented."));
+        p.worklists.add(worklistQuery("nursingTasks","My open assignments",List.of(
+            column("workflow","Task"),column("priority","Priority"),column("state","Status"),column("due_at","Due")),
+            "select workflow,priority::text,state,due_at "+assignmentScope+
+            " and state<>'completed' order by due_at nulls last,created_at limit 12",params,
+            "Open My tasks to see deadlines and update your assignments."));
         p.unavailableCapabilities.add(capability("nurseAssignment", "Nurse-to-patient assignment", "no_source"));
         p.unavailableCapabilities.add(capability("mar", "Medication administration record", "no_source"));
         return p;

@@ -43,7 +43,7 @@ public class CkdResearchDemoService {
    patients.add(mapper.valueToTree(ckd.patient(actor,patient)));
   }
   UUID id=UUID.randomUUID();p.put("id",id);p.put("outputs",result.toString());sql.update("insert into ckd_research_demo_runs(id,hospital_id,actor_id,request_id,outputs) values(:id,:h,:actor,:request,cast(:outputs as jsonb))",p);
-  sql.update("insert into audit_logs(hospital_id,actor_id,actor_role,module,action,entity_type,entity_id,after_state) values(:h,:actor,'super_admin','ai_cdss','CKD_SYNTHETIC_DEMO_CREATED','ckd_research_demo_runs',:id,cast(:outputs as jsonb))",p);return result;
+  lk.gov.health.govcare.audit.AuditService.clinical(sql,actor,"CKD_SYNTHETIC_DEMO_CREATED","ckd_research_demo_runs",id,null,"{}");return result;
  }
  static Map<String,BigDecimal> features(boolean hd,double t,LocalDate birth,Instant at){
   Map<String,Double> raw=Map.ofEntries(Map.entry("Age",(double)Period.between(birth,at.atZone(ZoneOffset.UTC).toLocalDate()).getYears()),Map.entry("BMI",26.0),Map.entry("SystolicBP",hd?148.0:138.0),Map.entry("DiastolicBP",hd?86.0:82.0),Map.entry("FastingBloodSugar",hd?130.0:105.0),Map.entry("HbA1c",hd?7.2:6.1),Map.entry("SerumCreatinine",hd?8.0+.2*t:2.0+.8*t),Map.entry("BUNLevels",hd?45.0:40.0),Map.entry("GFR",hd?8.0:45.0-20*t),Map.entry("ProteinInUrine",1.0),Map.entry("ACR",hd?800.0:200.0+100*t),Map.entry("SerumElectrolytesPotassium",hd?4.7+.4*t:4.5+.3*t),Map.entry("HemoglobinLevels",hd?10.2+.6*t:12.2-.4*t),Map.entry("Edema",0.0),Map.entry("FamilyHistoryKidneyDisease",0.0),Map.entry("PreviousAcuteKidneyInjury",0.0),Map.entry("NSAIDsUse",0.0));

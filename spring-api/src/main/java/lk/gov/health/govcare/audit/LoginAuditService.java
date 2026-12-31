@@ -13,6 +13,8 @@ import java.util.UUID;
 
 @Service
 public class LoginAuditService {
+    @org.springframework.beans.factory.annotation.Value("${govcare.jwt.expiration-minutes:480}")
+    private int minutes;
     private final SqlSupport sql;
 
     public LoginAuditService(SqlSupport sql) {
@@ -39,6 +41,7 @@ public class LoginAuditService {
         params.put("userId", user == null || user.getId() == null ? "" : user.getId().toString());
         params.put("departmentId", user == null || user.getDepartmentId() == null ? "" : user.getDepartmentId().toString());
         params.put("sessionId", sessionId);
+        params.put("minutes", minutes);
         params.put("fullName", user == null ? "Unknown user" : user.getFullName());
         params.put("role", user == null || user.getRole() == null ? "" : user.getRole().name());
         params.put("email", attemptedEmail == null ? "" : attemptedEmail.trim().toLowerCase());
@@ -54,7 +57,7 @@ public class LoginAuditService {
             insert into login_activities(
                 hospital_id,user_id,session_id,full_name,role,department_name,email,
                 login_status,logout_status,ip_address,device_browser,operating_system,
-                location,authentication_method,failure_reason,last_activity_time
+                location,authentication_method,failure_reason,last_activity_time,expires_at
             ) values(
                 cast(nullif(:hospitalId,'') as uuid),
                 cast(nullif(:userId,'') as uuid),
@@ -71,18 +74,15 @@ public class LoginAuditService {
                 :location,
                 'email_password',
                 :failureReason,
-                now()
+                now(), case when :loginStatus='success' then now()+make_interval(mins=>:minutes) end
             )
             """, params);
+        if (request != null) request.setAttribute("audit.login", true);
         return sessionId;
     }
 
     private static String clientIp(HttpServletRequest request) {
         if (request == null) return null;
-        String forwarded = request.getHeader("X-Forwarded-For");
-        if (forwarded != null && !forwarded.isBlank()) {
-            return limit(forwarded.split(",")[0].trim(), 120);
-        }
         return limit(request.getRemoteAddr(), 120);
     }
 

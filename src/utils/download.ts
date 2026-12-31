@@ -1,3 +1,5 @@
+import { reportBrowserOutput } from "../services/apiClient";
+
 export function downloadTextFile(filename: string, content: string, mimeType = "text/plain;charset=utf-8") {
   const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
@@ -6,6 +8,7 @@ export function downloadTextFile(filename: string, content: string, mimeType = "
   link.download = filename;
   document.body.appendChild(link);
   link.click();
+  reportBrowserOutput("export");
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 500);
 }

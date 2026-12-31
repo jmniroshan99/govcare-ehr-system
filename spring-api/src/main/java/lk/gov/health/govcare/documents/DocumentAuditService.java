@@ -13,15 +13,18 @@ import java.util.UUID;
 
 @Service
 public class DocumentAuditService {
+    private final lk.gov.health.govcare.audit.AuditService central;
     private final SqlSupport sql;
     private final HttpServletRequest request;
 
-    public DocumentAuditService(SqlSupport sql, HttpServletRequest request) {
+    public DocumentAuditService(SqlSupport sql, HttpServletRequest request, lk.gov.health.govcare.audit.AuditService central) {
+        this.central = central;
         this.sql = sql;
         this.request = request;
     }
 
     public void record(GovCarePrincipal actor, Map<String, Object> document, String action, String result) {
+        if ("SUCCESS".equals(result)) central.record(actor,"documents",action,"patient_documents",uuid(document.get("id")),null,null);
         try {
             Map<String, Object> params = new HashMap<>();
             params.put("document", uuid(document.get("id")));
@@ -40,7 +43,7 @@ public class DocumentAuditService {
                     ) values(:document,:patient,:user,:hospital,:department,:role,:action,:result,:ip,:agent)
                     """, params);
         } catch (Exception ex) {
-            System.err.println("[document-audit] Unable to write document access log: " + ex.getMessage());
+            System.err.println("[document-audit] Unable to write document access log");
         }
     }
 

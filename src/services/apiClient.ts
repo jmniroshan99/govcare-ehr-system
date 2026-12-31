@@ -119,3 +119,13 @@ export function setApiToken(token: string | null) {
   if (token) window.localStorage.setItem(API_TOKEN_KEY, token);
   else window.localStorage.removeItem(API_TOKEN_KEY);
 }
+
+// Browser-only output is telemetry, never evidence that a printer or file write succeeded.
+export function reportBrowserOutput(action: "print" | "export") {
+  const token=window.localStorage.getItem(API_TOKEN_KEY);
+  if(!token) return;
+  void fetch(API_BASE_URL+"/api/audit-logs", {
+    method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+    body:JSON.stringify({module:"browser",action}),
+  }).catch(()=>undefined);
+}

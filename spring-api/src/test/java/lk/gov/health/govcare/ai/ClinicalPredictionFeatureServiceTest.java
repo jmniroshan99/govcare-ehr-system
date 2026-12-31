@@ -28,7 +28,7 @@ class ClinicalPredictionFeatureServiceTest {
         List<Map<String,Object>> saved=new ArrayList<>();when(sql.update(contains("clinical_prediction_features("),anyMap())).thenAnswer(i->{saved.add(new HashMap<>(i.getArgument(1)));return 1;});
         var out=service().capture(actor,p,assessment);assertEquals(2,out.path("features").path("creatinine").path("value").asDouble(),1e-9);assertEquals(10,out.path("features").path("hemoglobin").path("value").asDouble(),1e-9);assertTrue(out.path("features").path("hemoglobin").path("observedAt").isNull());
         assertEquals(1,saved.size());assertEquals(h,saved.getFirst().get("h"));assertEquals(p,saved.getFirst().get("p"));assertEquals(assessment,saved.getFirst().get("a"));assertNull(saved.getFirst().get("potassium"));assertTrue(saved.getFirst().get("date") instanceof java.sql.Timestamp);
-        verify(sql).update(contains("CKD_CLINICAL_FEATURES_NORMALIZED"),anyMap());verify(sql,never()).update(contains("sri_lankan_renal_observations"),anyMap());
+        verify(sql).update(contains("insert into audit_logs"),org.mockito.ArgumentMatchers.argThat(p -> "CKD_CLINICAL_FEATURES_NORMALIZED".equals(p.get("action")) && p.get("actor") != null && p.get("id") != null));verify(sql,never()).update(contains("sri_lankan_renal_observations"),anyMap());
     }
     @Test void invalidSourceAssociationIsRecordedButExcludedFromTheCanonicalValues(){
         when(access.clinicalScope(actor,p,true)).thenReturn(actor);when(sql.required(anyString(),anyMap(),anyString())).thenReturn(Map.of("source_assessment_id",assessment,"raw_inputs",Map.of("SerumCreatinine",2.0),"recorded_at",Instant.now()));

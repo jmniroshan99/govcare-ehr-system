@@ -41,9 +41,13 @@ public class JwtService {
     }
 
     public String generate(GovCarePrincipal principal) {
+        return generate(principal, UUID.randomUUID().toString());
+    }
+
+    public String generate(GovCarePrincipal principal, String sessionId) {
         Instant now = Instant.now();
         return Jwts.builder()
-                .subject(principal.id().toString())
+                .subject(principal.id().toString()).id(sessionId)
                 .claims(Map.of(
                         "role", principal.role(),
                         "hospitalId", principal.hospitalId() == null ? "" : principal.hospitalId().toString(),

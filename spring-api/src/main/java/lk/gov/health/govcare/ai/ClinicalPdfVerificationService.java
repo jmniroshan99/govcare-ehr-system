@@ -71,8 +71,7 @@ public class ClinicalPdfVerificationService {
   p.put("outputs",json.write(outputs));p.put("note",request.note().trim());
   sql.update("insert into clinical_pdf_verifications(hospital_id,patient_id,report_id,actor_id,request_id,input_fingerprint,observations,review_note) values(:h,:p,:report,:actor,:request,:fingerprint,cast(:outputs as jsonb),:note)",p);
   sql.update("update clinical_reports set workflow_status='CLINICAL_DATA_VERIFIED',extraction_metadata=jsonb_set(extraction_metadata,'{verificationStatus}','\"CLINICAL_DATA_VERIFIED\"'::jsonb),updated_at=now() where id=:report and hospital_id=:h and patient_id=:p",p);
-  p.put("details",json.write(Map.of("reportId",report,"count",outputs.size(),"documentClassification",classification,"fingerprint",fingerprint)));
-  sql.update("insert into audit_logs(hospital_id,actor_id,actor_role,module,action,entity_type,entity_id,after_state) values(:h,:actor,cast(:role as user_role),'ai_cdss','CLINICAL_PDF_VALUES_CONFIRMED','clinical_reports',:report,cast(:details as jsonb))",with(p,"role",actor.role()));
+  lk.gov.health.govcare.audit.AuditService.clinical(sql,actor,"CLINICAL_PDF_VALUES_CONFIRMED","clinical_reports",report,patient,"{}");
   return response(patient,report,classification,false,outputs);
  }
  private static Map<String,Object> response(UUID patient,UUID report,String classification,boolean duplicate,Object values){return Map.of("patientId",patient.toString(),"clinicalReportId",report.toString(),"documentClassification",classification,"workflowStatus","CLINICAL_DATA_VERIFIED","duplicate",duplicate,"observations",values);}

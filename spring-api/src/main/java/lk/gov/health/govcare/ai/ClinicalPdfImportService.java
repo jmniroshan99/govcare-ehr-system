@@ -177,7 +177,11 @@ public class ClinicalPdfImportService {
         storeFhir(actor,patient,"Provenance","clinical-source-"+report,provenance);
     }
     private void storeFhir(GovCarePrincipal actor,UUID patient,String type,String id,Map<String,?> body){sql.update("insert into fhir_resource(resource_type,resource_id,patient_id,hospital_id,json_data) values(:type,:id,:p,:h,cast(:body as jsonb)) on conflict(hospital_id,resource_type,resource_id) do nothing",Map.of("type",type,"id",id,"p",patient,"h",actor.hospitalId(),"body",json.write(body)));}
-    private void audit(GovCarePrincipal actor,UUID patient,String action,Map<String,Object> details){var p=new HashMap<String,Object>();p.put("h",actor.hospitalId());p.put("p",patient);p.put("actor",actor.id());p.put("role",actor.role());p.put("action",action);p.put("details",json.write(details));sql.update("insert into audit_logs(hospital_id,actor_id,actor_role,module,action,entity_type,entity_id,after_state) values(:h,:actor,cast(:role as user_role),'ai_cdss',:action,'patients',:p,cast(:details as jsonb))",p);}
+    private void audit(GovCarePrincipal actor,UUID patient,String action,Map<String,Object> details){
+        UUID report=details.containsKey("reportId")?UUID.fromString(details.get("reportId").toString()):null;
+        lk.gov.health.govcare.audit.AuditService.clinical(sql,actor,action,report==null?"patients":"clinical_reports",
+            report==null?patient:report,patient,json.write(Map.of("workflowStatus",Objects.toString(details.get("workflowStatus"),""))));
+    }
     private static Map<String,Object> params(GovCarePrincipal actor,UUID patient,String hash){var p=new HashMap<String,Object>();p.put("h",actor.hospitalId());p.put("p",patient);p.put("hash",hash);return p;}
     private static String identifier(Object value){return Objects.toString(value,"").replaceAll("[^\\p{L}\\p{N}]","").toUpperCase(Locale.ROOT);}
     private static String name(MultipartFile file){return Objects.toString(file.getOriginalFilename(),"clinical-report.pdf");}

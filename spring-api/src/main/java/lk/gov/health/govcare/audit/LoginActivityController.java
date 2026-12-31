@@ -41,11 +41,12 @@ public class LoginActivityController {
     public ResponseEntity<Map<String, Object>> create(@RequestBody Map<String, Object> input,
                                                        HttpServletRequest request) {
         GovCarePrincipal actor = current.get();
-        String sessionId = Objects.toString(input.get("sessionId"), "").trim();
-        if (sessionId.isEmpty()) {
-            throw ApiException.badRequest("sessionId is required.");
+        String sessionId = Objects.toString(request.getAttribute("audit.session"), "");
+        if (!sessionId.isBlank()) {
+            return ResponseEntity.ok(sql.required("select id::text,session_id as \"sessionId\" from login_activities where user_id=:u and session_id=:s",
+                Map.of("u",actor.id(),"s",sessionId),"Login session unavailable."));
         }
-
+        sessionId = java.util.UUID.randomUUID().toString();
         Map<String, Object> user = sql.required("""
                 select u.id::text,
                        u.hospital_id::text,
@@ -70,7 +71,7 @@ public class LoginActivityController {
         params.put("device", input.get("deviceBrowser"));
         params.put("os", input.get("operatingSystem"));
         params.put("location", input.get("location"));
-        params.put("method", Objects.toString(input.getOrDefault("authenticationMethod", "external_provider")));
+        params.put("method", "external_provider");
         params.put("ip", clientIp(request));
 
         Map<String, Object> row = sql.required("""
@@ -85,6 +86,7 @@ public class LoginActivityController {
                 )
                 returning id::text
                 """, params, "Unable to record login activity.");
+        row.put("sessionId",sessionId);
         return ResponseEntity.status(HttpStatus.CREATED).body(row);
     }
 
@@ -128,12 +130,14 @@ public class LoginActivityController {
     }
 
     @PostMapping("/session/close")
-    public Map<String, Object> close(@RequestBody Map<String, Object> input) {
+    public Map<String, Object> close(@RequestBody Map<String, Object> input, HttpServletRequest request) {
         GovCarePrincipal actor = current.get();
         String sessionId = Objects.toString(input.get("sessionId"), "").trim();
         if (sessionId.isEmpty()) {
             throw ApiException.badRequest("sessionId is required.");
         }
+        if (request.getAttribute("audit.session") != null && !sessionId.equals(request.getAttribute("audit.session")))
+            throw ApiException.forbidden("Only the current session can be closed.");
         String logoutStatus = Objects.toString(input.getOrDefault("logoutStatus", "logged_out"));
         if (!ALLOWED_LOGOUT_STATUSES.contains(logoutStatus)) {
             throw ApiException.badRequest("logoutStatus must be logged_out or timed_out.");
@@ -160,14 +164,11 @@ public class LoginActivityController {
         if (updated == 0) {
             throw ApiException.notFound("Active login session was not found.");
         }
+        request.setAttribute("audit.login",true);
         return Map.of("ok", true);
     }
 
     private static String clientIp(HttpServletRequest request) {
-        String forwarded = request.getHeader("X-Forwarded-For");
-        if (forwarded != null && !forwarded.isBlank()) {
-            return forwarded.split(",")[0].trim();
-        }
         return request.getRemoteAddr();
     }
 }

@@ -86,7 +86,7 @@ public class AuthController {
         Map<String, Object> userProfile = profile(user, principal);
         String sessionId = recordLoginSafely(user, email, true, null, input.deviceBrowser(), input.operatingSystem(), input.location(), request);
         return Map.of(
-                "token", jwt.generate(principal),
+                "token", jwt.generate(principal, sessionId),
                 "sessionId", sessionId,
                 "user", userProfile
         );
@@ -140,7 +140,7 @@ public class AuthController {
         Map<String, Object> userProfile = profile(savedUser, principal);
         String sessionId = recordLoginSafely(savedUser, savedUser.getEmail(), true, null, null, null, null, request);
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
-                "token", jwt.generate(principal),
+                "token", jwt.generate(principal, sessionId),
                 "sessionId", sessionId,
                 "user", userProfile
         ));
@@ -242,8 +242,7 @@ public class AuthController {
             );
         } catch (Exception ex) {
             String fallbackSessionId = UUID.randomUUID().toString();
-            log.warn("Unable to write login audit record for {} (success={}). Session {} will continue without an audit row.",
-                    email, success, fallbackSessionId, ex);
+            log.warn("Login audit write failed (success={})", success);
             return fallbackSessionId;
         }
     }

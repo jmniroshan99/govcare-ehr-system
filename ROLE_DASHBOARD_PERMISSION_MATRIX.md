@@ -17,7 +17,7 @@ are required; `*` is accepted by the service for explicit privileged profiles.
 | Super Admin | `super_admin` | Network / selected hospital | USER_VIEW, PATIENT_VIEW, QUEUE_VIEW, ADMISSION_VIEW, AUDIT_VIEW, LOGIN_ACTIVITY_VIEW, LAB_REQUEST_VIEW | Network or validated selected hospital; aggregates |
 | Hospital Admin | `hospital_admin` | Hospital operations | QUEUE_VIEW, ADMISSION_VIEW, BED_VIEW, USER_VIEW, PRESCRIPTION_VIEW, LAB_REQUEST_VIEW | Assigned hospital |
 | Doctor | `doctor` | Clinical decisions | CONSULTATION_VIEW, PATIENT_VIEW_CLINICAL, APPOINTMENT_VIEW, QUEUE_VIEW, PRESCRIPTION_VIEW, LAB_REQUEST_VIEW, RADIOLOGY_REQUEST_VIEW | Assigned clinician relationships in assigned hospital |
-| Nurse | `nurse` | Nursing readiness | No patient data until assignment source exists | No hospital-wide patient list or statistics |
+| Nurse | `nurse` | Nursing assignments | DASHBOARD_VIEW | Own task counts and open assignments within the current hospital and department. No hospital-wide patient list. |
 | Front Desk Officer | `receptionist` | Arrival / registration | QUEUE_VIEW, APPOINTMENT_VIEW, PATIENT_VIEW | Assigned hospital access workflow |
 | OPD Officer | `opd_officer` | OPD flow | QUEUE_VIEW, APPOINTMENT_VIEW, PATIENT_VIEW | Assigned hospital current queue |
 | Ward Manager | `ward_manager` | Ward operations | WARD_VIEW, ADMISSION_VIEW, BED_VIEW, WARD_PATIENT_LIST, PATIENT_VIEW_CLINICAL | Hospital capacity; patient identities only in assigned department |
@@ -84,3 +84,29 @@ V33 adds `HOSPITAL_MANAGE` and grants it only to `super_admin`. Existing ward an
 | Cross-hospital selector | Super Admin | Server-validated hospital scope |
 
 Local test logins and source-seeded initial credentials are listed in LOCAL_ROLE_CREDENTIALS.md.
+
+## Activity and audit center
+
+The following limits apply to the monitoring API, search results, counts, drill-downs and available downloads. V51 grants no permissions. See [activity monitoring](docs/ACTIVITY_MONITOR.md) for API and verification details.
+
+| Access | Required permission | Additional limits |
+| --- | --- | --- |
+| Super Admin | AUDIT_VIEW | Network audit history, record references, safe changes, alerts and tasks |
+| Hospital Admin | AUDIT_VIEW | Same views in assigned hospital |
+| ICT Administrator | AUDIT_VIEW | Assigned hospital technical events, failures and flags, own assigned tasks. No patient, encounter or change payload |
+| Quality Officer | AUDIT_VIEW | Hospital metrics and masked activity and task metadata. No staff names, patient references, IP addresses, sessions or investigation actions |
+| Session history and technical identifiers | LOGIN_ACTIVITY_VIEW and AUDIT_VIEW | Super Admin, Hospital Admin and ICT Administrator in scope |
+| Review management | AUDIT_VIEW | Super Admin, Hospital Admin and ICT Administrator for visible alerts |
+| Assign work and find staff | USER_MANAGE and AUDIT_VIEW | Super Admin and Hospital Admin. The assignee must be active and in scope |
+| Export | REPORT_DOWNLOAD and AUDIT_VIEW | Central roles only, same fields and scope as the selected view |
+| My activity and tasks | DASHBOARD_VIEW | Staff only. Personal events require current identity, role and hospital. Staff can update their own explicit assignments only |
+| Doctor, surgeon, anesthetist | Corresponding module view permission | Own assigned or requested work. Follow-up confirmation requires CONSULTATION_VIEW |
+| Laboratory technician, manager, pathologist | LAB_REQUEST_VIEW | Hospital laboratory tasks |
+| Radiology technician and radiologist | RADIOLOGY_REQUEST_VIEW | Hospital imaging tasks |
+| Pharmacist | PRESCRIPTION_VIEW | Hospital pharmacy stages |
+| Ward manager | WARD_VIEW and ADMISSION_VIEW | Department admissions in managed or unassigned wards |
+| Receptionist and OPD officer | APPOINTMENT_VIEW or QUEUE_VIEW | Corresponding hospital worklist |
+| Emergency staff | EMERGENCY_VIEW and QUEUE_VIEW | Urgent, stat and critical queue entries |
+| Nursing, inventory, records, finance and mortuary officers | DASHBOARD_VIEW | Personal history and explicitly assigned work |
+| Department document acknowledgement | DOCUMENT_VIEW | Active verified shares in the receiving department. No document body or patient information in the task |
+| Patients and guardians | None | No central or staff monitoring routes |

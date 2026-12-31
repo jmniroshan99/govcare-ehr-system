@@ -43,12 +43,8 @@ public class ClinicalPredictionFeatureService {
             """,p);
         // Use the established audit schema, including its required module and typed role.
         // Keep audit persistence in the assessment transaction; a genuine failure must roll back.
-        sql.update("""
-            insert into audit_logs(hospital_id,actor_id,actor_role,module,action,entity_type,entity_id,after_state)
-            values(:h,:actor,cast(:role as user_role),'ai_cdss','CKD_CLINICAL_FEATURES_NORMALIZED',
-              'clinical_prediction_features',:id,cast(:details as jsonb))
-            """,Map.of("h",scoped.hospitalId(),"actor",scoped.id(),"role",scoped.role(),"id",assessment,
-              "details",mapper.createObjectNode().put("assessmentId",assessment.toString()).put("normalizationVersion",ClinicalFeatureNormalizer.VERSION).toString()));
+        lk.gov.health.govcare.audit.AuditService.clinical(sql,scoped,"CKD_CLINICAL_FEATURES_NORMALIZED",
+            "clinical_prediction_features",assessment,patient,mapper.createObjectNode().put("assessmentId",assessment.toString()).toString());
         return normalized;
     }
     public FeatureData load(GovCarePrincipal actor,UUID patient){return load(actor,patient,null);}

@@ -42,6 +42,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             Object version = claims.get("credentialsVersion");
             if (!(version instanceof Number number) || number.longValue() != principal.credentialsVersion())
                 throw new IllegalStateException("Credentials have changed");
+            request.setAttribute("audit.actor", principal);
+            request.setAttribute("audit.session", claims.getId());
         } catch (Exception ex) {
             SecurityContextHolder.clearContext();
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);

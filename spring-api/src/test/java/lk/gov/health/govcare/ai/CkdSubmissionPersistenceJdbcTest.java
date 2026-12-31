@@ -40,7 +40,7 @@ class CkdSubmissionPersistenceJdbcTest {
         assertTrue(url.startsWith("jdbc:postgresql://127.0.0.1:"),"QA JDBC must use the loopback disposable database");
         // One real JDBC session keeps the single-backend PGlite socket adapter deterministic.
         // This fixture does not replace the production Hikari datasource or its connection settings.
-        ds=new SingleConnectionDataSource(url,"postgres","postgres",true);ds.initConnection();
+        ds=new SingleConnectionDataSource(url,"postgres",System.getenv().getOrDefault("GOVCARE_QA_PASSWORD","postgres"),true);ds.initConnection();
     }
     @AfterAll static void disconnect(){if(ds!=null)ds.destroy();}
     @BeforeEach void setup(){

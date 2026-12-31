@@ -17,10 +17,6 @@ export function openLoginSession(sessionId: string) {
   localStorage.setItem(SESSION_KEY, JSON.stringify({ sessionId, loginTime: Date.now() }));
 }
 
-function randomId(prefix: string) {
-  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-}
-
 function clientContext() {
   const ua = navigator.userAgent;
   const browser = /Edg\//.test(ua) ? "Microsoft Edge" : /Chrome\//.test(ua) ? "Google Chrome" : /Firefox\//.test(ua) ? "Mozilla Firefox" : /Safari\//.test(ua) ? "Safari" : "Unknown browser";
@@ -29,19 +25,17 @@ function clientContext() {
 }
 
 export async function recordLoginActivity(input: LoginEventInput) {
-  const sessionId = randomId("SESSION");
-  if (input.loginStatus === "success") openLoginSession(sessionId);
-  await apiRequest("/api/login-activities", {
+  const session = await apiRequest<{ sessionId: string }>("/api/login-activities", {
     method: "POST",
     body: JSON.stringify({
       email: input.email,
       loginStatus: input.loginStatus,
       authenticationMethod: input.authenticationMethod,
       failureReason: input.failureReason,
-      sessionId,
       ...clientContext(),
     }),
   });
+  if (input.loginStatus === "success") openLoginSession(session.sessionId);
 }
 
 export async function closeLoginSession(logoutStatus: Exclude<LogoutActivityStatus, "active" | "unknown"> = "logged_out") {

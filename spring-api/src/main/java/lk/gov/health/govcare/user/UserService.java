@@ -117,7 +117,7 @@ public class UserService {
             u.setMfaEnabled(false);
         }
         if(input.containsKey("status"))u.setStatus(UserStatus.valueOf(String.valueOf(input.get("status"))));users.saveAndFlush(u);
-        Map<String,Object> after=profile(u,security.principal(u));audit.record(actor,"users","update","app_users",u.getId(),before,after);return after;
+        Map<String,Object> after=profile(u,security.principal(u));audit.record(actor,"users",input.containsKey("permissions")?"permissions_updated":"update","app_users",u.getId(),before,after);return after;
     }
 
     @Transactional

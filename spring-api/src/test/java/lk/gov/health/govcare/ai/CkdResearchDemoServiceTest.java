@@ -37,6 +37,6 @@ class CkdResearchDemoServiceTest {
         for(var request:requests){assertTrue(ids.contains(UUID.fromString(request.patientId())));assertEquals(17,request.features().size());assertEquals(17,request.sources().size());request.sources().values().forEach(s->{assertTrue(Instant.parse(s.get("clinicalDate").toString()).isBefore(Instant.now()));assertTrue(s.get("sourceNote").toString().startsWith("SYNTHETIC"));});}
         verify(renal,times(3)).recordObservation(eq(admin),argThat(ids::contains),argThat(s->s.maintenanceHemodialysisVerified()&&s.sourceVerified()&&s.measurements().containsKey("urea_pre")&&s.measurements().containsKey("urea_post")));
         verify(dialysis,times(2)).verify(eq(admin),argThat(ids::contains),any());verify(evidence,times(2)).verifyDiabetes(eq(admin),argThat(ids::contains),any());
-        verify(sql,times(1)).update(contains("CKD_SYNTHETIC_DEMO_CREATED"),anyMap());
+        verify(sql,times(1)).update(contains("insert into audit_logs"),org.mockito.ArgumentMatchers.argThat(p -> "CKD_SYNTHETIC_DEMO_CREATED".equals(p.get("action")) && p.get("actor") != null && p.get("id") != null));
     }
 }

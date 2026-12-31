@@ -243,7 +243,7 @@ export function Login() {
       <section className="brand-panel clinical-grid relative flex flex-col justify-between overflow-hidden p-8 text-on-solid">
         <div className="absolute inset-0 brand-gradient" />
         <motion.div className="relative flex items-center gap-3" initial={{ opacity: 0, y: -14, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
-          <img className="h-14 w-14 rounded-md bg-paper object-contain p-1 shadow-sm" src="/ministry-health-logo.png" alt="Ministry of Health logo" />
+          <img className="h-12 w-24 shrink-0 rounded-md shadow-sm sm:h-14 sm:w-28" src="/govcare-ehr-login.png" alt="Ministry of Health and EHR" />
           <div>
             <h1 className="text-2xl font-bold">{t("appName")}</h1>
             <p className="text-sm text-on-solid">{t("login.securePlatform")}</p>

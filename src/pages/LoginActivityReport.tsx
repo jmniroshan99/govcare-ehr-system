@@ -18,6 +18,7 @@ import { useToast } from "../components/ui/toast-context";
 import { seedLoginActivitiesForDemo, subscribeToLoginActivities } from "../services/loginActivityService";
 import { useAuthStore } from "../stores/authStore";
 import type { LoginActivity } from "../types/ehr";
+import { reportBrowserOutput } from "../services/apiClient";
 import { downloadTextFile, timestampedFilename, toCsv } from "../utils/download";
 
 const PAGE_SIZE = 10;
@@ -101,6 +102,7 @@ export function LoginActivityReport() {
     doc.setFontSize(16); doc.text("GovCare EHR - User Login Activity", 14, 16);
     autoTable(doc, { startY: 22, head: [["Name", "Role", "Department", "Login", "Logout", "Time", "Duration", "Device", "Method"]], body: filtered.map((r) => [r.fullName, r.role ?? "Unknown", r.departmentName ?? "-", r.loginStatus, r.logoutStatus, formatDate(r.loginTime), formatDuration(r.sessionDurationSeconds), r.deviceBrowser, r.authenticationMethod]), styles: { fontSize: 7 }, headStyles: { fillColor: [15, 118, 110] } });
     doc.save(timestampedFilename("govcare-login-activity", "pdf"));
+    reportBrowserOutput("export");
     showToast("PDF report downloaded.", "success");
   }
 
