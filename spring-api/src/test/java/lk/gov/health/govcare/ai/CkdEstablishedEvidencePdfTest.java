@@ -17,7 +17,7 @@ class CkdEstablishedEvidencePdfTest {
             String text=CkdPdfTestSupport.concise(doc);
             CkdPdfTestSupport.assertSourceEquals(output,rendered.source().path("clinicalSnapshot"));
             assertTrue(text.contains("SYNTHETIC"));
-            assertTrue(text.toLowerCase().contains("cardiovascular"),"The unsupported cardiovascular output remains identified");
+            assertFalse(text.contains("Cardiovascular forecast"),"Unsupported cardiovascular predictions must not appear");
             assertFalse(text.contains("% Ready"));
             assertFalse(text.contains("Projected eGFR"),"Measured history must not become a new laboratory forecast");
 
