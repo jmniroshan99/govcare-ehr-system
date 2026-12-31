@@ -28,6 +28,15 @@ public class AuditService {
         write(request,actor,module,action,type,id,before,after,"success",null);
     }
 
+    // The outer filter persists failures only after the clinical transaction has rolled back.
+    record PdfOperation(GovCarePrincipal actor, UUID patient, UUID report, String failure) {}
+
+    public static void trackPdf(GovCarePrincipal actor, UUID patient, UUID report, String failure) {
+        var attrs = org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
+        if (attrs instanceof org.springframework.web.context.request.ServletRequestAttributes servlet)
+            servlet.getRequest().setAttribute("audit.pdf", new PdfOperation(actor, patient, report, failure));
+    }
+
     public void denied(GovCarePrincipal actor,String path) {
         // The outer filter records the denied request after transaction rollback.
         request.setAttribute("audit.denied", true);
@@ -51,11 +60,13 @@ public class AuditService {
         p.put("correlation",req==null?null:req.getAttribute("audit.id"));
         p.put("outcome",outcome);
         p.put("failure",failure);
+        p.put("patient",req!=null && req.getAttribute("audit.pdf") instanceof PdfOperation pdf
+                && "generated_reports".equals(type) ? pdf.patient() : null);
         jdbc.update("""
             insert into audit_logs(hospital_id,actor_id,actor_role,module,action,entity_type,entity_id,before_state,after_state,
-                ip_address,device_info,session_ref,correlation_id,outcome,failure)
+                ip_address,device_info,session_ref,correlation_id,outcome,failure,patient_ref)
             values(:hospital,:actor,cast(:role as user_role),:module,:action,:type,:id,cast(:before as jsonb),cast(:after as jsonb),
-                :ip,left(:device,240),:session,coalesce(:correlation,gen_random_uuid()),:outcome,:failure)
+                :ip,left(:device,240),:session,coalesce(:correlation,gen_random_uuid()),:outcome,:failure,:patient)
             """,p);
         if(req!=null) req.setAttribute("audit.written",true);
     }

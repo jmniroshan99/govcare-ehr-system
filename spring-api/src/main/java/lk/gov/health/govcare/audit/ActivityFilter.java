@@ -39,6 +39,12 @@ public class ActivityFilter extends OncePerRequestFilter {
     private void finish(HttpServletRequest req,int status) {
         if(req.getAttribute("audit.login")!=null || (status<400 && req.getAttribute("audit.written")!=null)) return;
         var actor=(GovCarePrincipal)req.getAttribute("audit.actor");
+        if (status >= 400 && req.getAttribute("audit.pdf") instanceof AuditService.PdfOperation pdf) {
+            boolean denied = status == 401 || status == 403 || (status == 404 && pdf.patient() == null);
+            audit.write(req, pdf.actor(), "ai_cdss", denied ? "PDF_ACCESS_DENIED" : pdf.failure(),
+                    "generated_reports", pdf.report(), null, null, denied ? "denied" : "failed", "HTTP " + status);
+            return;
+        }
         String pattern=Objects.toString(req.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE),"/api/security");
         String route=pattern.replaceFirst("^/api/","").replaceAll("\\{[^}]+}","").replaceAll("/+","/").replaceAll("/$","");
         String module=route.split("/")[0];

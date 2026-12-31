@@ -82,7 +82,27 @@ public class DocumentStorageService {
         Files.createDirectories(folder);
         Path target = folder.resolve(UUID.randomUUID() + extension).normalize();
         ensureInsideRoot(target);
-        Files.write(target, bytes);
+        try {
+            Files.write(target, bytes, java.nio.file.StandardOpenOption.CREATE_NEW);
+        } catch (java.nio.file.FileAlreadyExistsException collision) {
+            throw collision;
+        } catch (IOException failure) {
+            Files.deleteIfExists(target);
+            throw failure;
+        }
+        if (org.springframework.transaction.support.TransactionSynchronizationManager.isSynchronizationActive()) {
+            org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
+                new org.springframework.transaction.support.TransactionSynchronization() {
+                    @Override public void afterCompletion(int status) {
+                        if (status != STATUS_ROLLED_BACK) return;
+                        try { Files.deleteIfExists(target); }
+                        catch (IOException ex) {
+                            org.slf4j.LoggerFactory.getLogger(DocumentStorageService.class)
+                                    .error("Unable to clean up rolled back document {}", target.getFileName());
+                        }
+                    }
+                });
+        }
         MessageDigest digest = sha256();
         digest.update(bytes);
         return new StoredFile(
@@ -93,6 +113,19 @@ public class DocumentStorageService {
                 bytes.length,
                 HexFormat.of().formatHex(digest.digest())
         );
+    }
+
+    /** Verify the same bounded byte array that is served, even if the file changes later. */
+    public Resource verifiedPdf(String key, String checksum, long size) throws IOException {
+        if (size < 5 || size > maxBytes || size >= Integer.MAX_VALUE || checksum == null)
+            throw ApiException.conflict("Stored report verification failed.");
+        try (var input = resource(key).getInputStream()) {
+            byte[] bytes = input.readNBytes((int)size + 1);
+            if (bytes.length != size || !checksum.equalsIgnoreCase(HexFormat.of().formatHex(sha256().digest(bytes)))
+                    || !new String(bytes, 0, 5, java.nio.charset.StandardCharsets.US_ASCII).equals("%PDF-"))
+                throw ApiException.conflict("Stored report verification failed.");
+            return new org.springframework.core.io.ByteArrayResource(bytes);
+        }
     }
 
     public Resource resource(String storageKey) throws IOException {
