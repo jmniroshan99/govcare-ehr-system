@@ -37,9 +37,9 @@ class SriLankanRenalReportTest {
             assertEquals(id.toString(),stored.path("id").asText());
             assertEquals("DEFER",stored.path("review_state").asText());
             assertEquals(2,stored.path("review_version").asInt());
-            assertTrue(text.contains("10.5"),"Saved Hb result remains visible");
+            assertTrue(text.contains("Withheld")&&!text.contains("10.5"),"A raw Hb baseline with no verified eligibility remains historical");
             assertTrue(text.toLowerCase().contains("defer"),"Saved clinician decision remains visible");
-            assertFalse(text.contains(id.toString()),"Long provenance identifiers belong in the attachment");
+            assertFalse(text.contains(id.toString()),"Prediction identifiers remain in the secured snapshot");
 
         }
     }
@@ -88,7 +88,7 @@ class SriLankanRenalReportTest {
             assertEquals(100,retained.path("deteriorationComposite").path("scorePercent").asInt());
             assertEquals(6,retained.path("deteriorationComposite").path("components").size());
             assertEquals("G5D",retained.path("currentRenalStatus").path("stage").asText());
-            assertTrue(text.contains("42"),"The saved research score is still summarized");
+            assertTrue(text.contains("Withheld")&&!text.contains("42.00%"),"A raw score without verified applicability must remain historical");
             assertFalse(text.contains("RELATED DISEASE PROBABILITIES"));
 
         }

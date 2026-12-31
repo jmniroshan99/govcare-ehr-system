@@ -235,8 +235,7 @@ final class CkdConcisePdfReport {
     private void card(float x,float y,String key)throws DocumentException{
         boolean stage=key.equals("stage");
         var row=stage?MissingNode.getInstance():latest(key);
-        if(key.equals("egfr")&&!verified(row))row=points(key).stream().filter(CkdConcisePdfReport::verified)
-            .reduce((a,b)->b).orElse(MissingNode.getInstance());
+        if(key.equals("egfr"))row=chartSource(key);
         var prior=previous(key,row);
         fill(x,y,126,78,MINT);
         label(x+7,y-5,113,stage?"CKD assessment":metric(key),9,true,TEAL);
@@ -280,11 +279,16 @@ final class CkdConcisePdfReport {
         var series=comparable(k,current);
         return series.size()<2?MissingNode.getInstance():series.get(series.size()-2);
     }
+    private JsonNode chartSource(String key){
+        var current=latest(key);
+        return verified(current)?current:points(key).stream().filter(CkdConcisePdfReport::verified)
+            .reduce((a,b)->b).orElse(MissingNode.getInstance());
+    }
     private String selectSeries(String primary,String secondary){
-        return comparable(primary,latest(primary)).size()<2&&comparable(secondary,latest(secondary)).size()>=2?secondary:primary;
+        return comparable(primary,chartSource(primary)).size()<2&&comparable(secondary,chartSource(secondary)).size()>=2?secondary:primary;
     }
     private void chart(float x,float y,String key)throws DocumentException{
-        var latest=latest(key);
+        var latest=chartSource(key);
         var series=comparable(key,latest);
         float height=y-117;
         fill(x,y,255,height,LIGHT);
@@ -350,7 +354,7 @@ final class CkdConcisePdfReport {
             boolean usable=eligible(p)&&v.isNumber()&&(potassium||!first(p,"unit").isBlank());
             String result=usable?(potassium?ResearchScorePresentation.formatPercent(v)+" score":number(v)+" "+first(p,"unit")):
                 p.hasNonNull("sourcePredictionId")?"Withheld":"Not saved";
-            String version=val(p.path("model").path("modelVersion"),val(out.path("model_version"),"-"));
+            String version=val(out.path("model_version"),val(p.path("model").path("modelVersion"),"-"));
             String validity=val(p.path("clinicalValidation"),val(out.path("clinical_validation"),"Unknown"));
             String validation=validity.equals("CLINICALLY_VALIDATED")?"Validated":validity.equals("Unknown")?"Unverified":"Research";
             String status=val(module(key).path("moduleReviewState"),val(saved.path("review_state"),"Not reviewed"));
@@ -378,6 +382,7 @@ final class CkdConcisePdfReport {
     private void shap()throws DocumentException{
         var p=prediction("hyperkalemia");
         var explanation=linked("hyperkalemia",p).path("outputs").path("explanation");
+        if(!explanation.isObject())explanation=p.path("attribution");
         var rows=new ArrayList<JsonNode>();
         if(eligible(p)&&p.path("researchScore").isNumber()&&"SHAP".equals(first(explanation,"method"))&&
             first(explanation,"contribution_unit").toLowerCase(Locale.ROOT).contains("log odds")){
@@ -385,7 +390,7 @@ final class CkdConcisePdfReport {
                 if(factor.path("contribution").isNumber()&&!first(factor,"feature").isBlank())rows.add(factor);
         }
         rows.sort(Comparator.comparingDouble((JsonNode f)->Math.abs(f.path("contribution").asDouble())).reversed());
-        heading(515,"Potassium score  /  SHAP","Saved contributions in log odds");
+        heading(515,"Potassium score  /  SHAP",rows.isEmpty()?"Explanation unavailable":"Saved contributions in log odds");
         if(rows.isEmpty()){
             fill(LEFT,493,WIDTH,64,LIGHT);
             text(LEFT+12,483,WIDTH-24,47,"SHAP unavailable for this saved assessment. The report requires an eligible prediction and a linked explanation with a recorded contribution scale. No inference is run during export.",10,Font.NORMAL,GRAY);
@@ -472,7 +477,7 @@ final class CkdConcisePdfReport {
             String status=first(r,"status");
             String detail=String.join(" / ",java.util.stream.Stream.of(first(r,"modifiedInterpretation"),first(r,"reason"),first(r,"note")).filter(s->!s.isBlank()).distinct().toList());
             if(detail.isBlank()&&(status.isBlank()||status.contains("AWAITING")))continue;
-            if(role.isBlank())role=first(r,"designation","reviewer_role","reviewerRole");
+            if(role.isBlank()&&name.equals(first(r,"reviewer_name","reviewerName","reviewed_by_name","clinician_name")))role=first(r,"designation","reviewer_role","reviewerRole");
             if(next.isBlank())next=first(r,"next_review_date","nextReviewDate");
             notes.add(title(key)+" / "+readable(status)+"   "+detail);
         }
@@ -501,12 +506,33 @@ final class CkdConcisePdfReport {
             return historical;
         }
         // A raw forecast without its eligibility snapshot cannot establish current applicability.
+        if(!snapshot.isObject()){
+            String model=switch(key){case "anemia"->"hb";case "dialysisAdequacy"->"urr";default->"hyperkalemia";};
+            JsonNode last=null;
+            for(var candidate:source.path("renalPredictions")){
+                if(!model.equals(first(candidate,"model_key","modelKey")))continue;
+                if(last==null||first(candidate,"created_at","createdAt").compareTo(first(last,"created_at","createdAt"))>0)last=candidate;
+            }
+            if(last!=null)return JSON.createObjectNode().put("sourcePredictionId",first(last,"id")).put("ready",false);
+        }
         return MissingNode.getInstance();
     }
     private JsonNode latest(String key){
         var current=snapshot.path("clinicalFeatureData").path("current").path(key);
         if(current.isObject()&&!current.path("available").asBoolean(true))return MissingNode.getInstance();
-        if(current.path("value").isNumber()&&current.path("available").asBoolean(true))return current;
+        if(current.path("value").isNumber()){
+            // The panel can omit verification metadata already present on the same dated timeline observation.
+            if(!verified(current)&&current.path("included").asBoolean(true)){
+                for(var point:snapshot.path("renalTimeline").path("series").path(key)){
+                    if(verified(point)&&point.path("included").asBoolean()
+                        &&point.path("observedAt").equals(current.path("observedAt"))
+                        &&point.path("sampleContext").asText("SERUM").equals(current.path("sampleContext").asText("SERUM"))
+                        &&point.path("unit").equals(current.path("unit"))
+                        &&point.path("value").decimalValue().compareTo(current.path("value").decimalValue())==0)return point;
+                }
+            }
+            return current;
+        }
         String area=switch(key){case "hemoglobin"->"anemia";case "potassium"->"hyperkalemia";case "creatinine"->"renalTrajectory";case "urr"->"dialysisAdequacy";default->"";};
         if(!area.isBlank()){
             var saved=clinical(area).path("currentValue").isNumber()?clinical(area):module(area);

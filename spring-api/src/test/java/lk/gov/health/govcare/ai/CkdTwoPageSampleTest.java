@@ -84,12 +84,41 @@ class CkdTwoPageSampleTest {
         var export=render(scenario());
         try(var doc=Loader.loadPDF(export.bytes())){
             var text=CkdPdfTestSupport.concise(doc);
+            CkdFourPagePdfTest.inspectPages(doc);
+            assertTrue(text.contains("Sodium 137")&&text.contains("Calcium 2.2")&&!text.contains("Glucose 137"));
             assertTrue(text.contains("31.20%")&&text.contains("+0.3800")&&text.contains("-0.1600"));
             assertTrue(text.contains("DEMO-042")&&text.contains("1d92ba25-bf44-446c-9df3-96455a126d8e"));
             assertFalse(text.contains("1971-06-05"));
         }
         var folder=System.getProperty("govcare.summary.qa.output");
         if(folder!=null)Files.write(Path.of(folder,"GovCare-CKD-Summary.pdf"),export.bytes());
+    }
+    @Test void wrappedCriticalAlertsTakePrecedenceAndOverflowFailsClosed()throws Exception{
+        var data=scenario();
+        var alerts=data.putArray("alerts");
+        for(int i=0;i<9;i++)alerts.addObject().put("severity","LOW").put("message","Reminder "+i);
+        for(int i=0;i<3;i++)alerts.addObject().put("priority","CRITICAL").put("message",
+            "Check the saved source and collection context for the following synthetic critical observation number "+i);
+        try(var doc=Loader.loadPDF(render(data).bytes())){
+            String text=CkdPdfTestSupport.concise(doc);
+            CkdFourPagePdfTest.inspectPages(doc);
+            for(int i=0;i<3;i++)assertTrue(text.contains("number "+i),text);
+            assertTrue(text.contains("more in EHR"));
+        }
+        for(int i=0;i<40;i++)alerts.addObject().put("severity","CRITICAL").put("message","Critical synthetic case requiring review "+i);
+        assertThrows(lk.gov.health.govcare.common.ApiException.class,()->render(data));
+    }
+    @Test void outsidePopulationAndSingleObservationDoNotYieldPredictionsOrTrends()throws Exception{
+        var data=scenario();
+        data.remove("renalTimeline");
+        for(var module:List.of("anemia","hyperkalemia","dialysisAdequacy"))
+            ((ObjectNode)data.at("/"+module+"/clinicalAssessment/prediction")).put("status","OUTSIDE_ELIGIBLE_POPULATION");
+        try(var doc=Loader.loadPDF(render(data).bytes())){
+            var text=CkdPdfTestSupport.concise(doc);
+            assertFalse(text.contains("31.20%")||text.contains("10.3 g/dL")||text.contains("68 %"));
+            assertEquals(2,text.split("Trend not established",-1).length-1);
+            assertTrue(text.contains("Withheld")&&text.contains("SHAP unavailable"));
+        }
     }
     @Test void differentContextsAndUnverifiedEvidenceCannotProduceTrendsOrShap()throws Exception{
         var data=scenario();

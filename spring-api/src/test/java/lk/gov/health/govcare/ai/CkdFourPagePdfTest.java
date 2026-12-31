@@ -86,7 +86,7 @@ class CkdFourPagePdfTest {
         assertEquals(original,clinical,"Rendering must leave the complete saved snapshot unchanged");
     }
 
-    @Test void arbitrarilyLongHistoryAndNotesRemainWithinFourPagesAndRetainFullAttachedRecords()throws Exception{
+    @Test void longHistoryAndNotesFitTwoPagesWithCompleteServerSideEvidence()throws Exception{
         ObjectNode clinical=savedSnapshot();
         ObjectNode module=(ObjectNode)clinical.path("anemia");
         module.put("moduleReviewState","MODIFY").put("moduleReviewVersion",7);
@@ -185,7 +185,7 @@ class CkdFourPagePdfTest {
     private static Map<String,Object> identity(){
         var identity=new HashMap<String,Object>();
         identity.put("patient_id","2c5edc6b-7fc8-4962-b694-6a686593a7ae");
-        identity.put("patient_no","SYNTHETIC-FOUR-PAGE-QA");
+        identity.put("patient_no","SYNTHETIC-TWO-PAGE-QA");
         identity.put("full_name","SYNTHETIC SOFTWARE FIXTURE - NOT A REAL PATIENT");
         identity.put("date_of_birth","1981-01-01");identity.put("gender","male");
         identity.put("created_at","2026-10-28T10:09:14.123456789Z");
@@ -203,7 +203,7 @@ class CkdFourPagePdfTest {
         }
         throw new IOException("Synthetic saved source fixture is missing");
     }
-    private static void inspectPages(PDDocument pdf)throws IOException{
+    static void inspectPages(PDDocument pdf)throws IOException{
         CkdPdfTestSupport.concise(pdf);
         assertEquals(2,pdf.getNumberOfPages());
         String[] concepts={"measurement","prediction"};
