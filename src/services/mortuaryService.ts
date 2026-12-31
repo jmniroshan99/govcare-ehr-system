@@ -19,7 +19,9 @@ export type RecordDetail = Entry & {
 export type Register = {
   canExport:boolean;
   facilities:{id:string;name:string}[];
-  options:{department?:string;ward?:string}[];
+  alerts?:Register["tasks"];
+  taskCounts?:{overdue:number;pending:number};
+  options:{hospital_id:string;department?:string;ward?:string}[];
   history?:{id:string;case_id:string;case_no?:string;staff:string;actor_role:string;event:string;created_at:string;total:number}[];
   analytics?:{category:string;label:string;amount:number|null}[];
   settings?:{

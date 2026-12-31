@@ -68,6 +68,13 @@ class MortuaryWorkflowTest {
             assertEquals(id,save(nurse,request).get("case_id"));
             assertEquals(1L,service.badge(doctor).get("pending"));
             assertEquals(0L,service.badge(nurse).get("pending"));
+            var overview=service.register(doctor,Map.of("tab","overview","page","1"));
+            for(String key:List.of("alerts","tasks","history"))
+                assertFalse(((List<?>)overview.get(key)).isEmpty(),key);
+            assertEquals(1L,((Map<?,?>)overview.get("taskCounts")).get("pending"));
+            assertTrue(((List<?>)service.register(nurse,Map.of("tab","overview")).get("tasks")).isEmpty());
+            assertEquals(1,((List<?>)service.register(admin,Map.of("tab","tasks","queue","attention")).get("tasks")).size());
+            assertTrue(((List<?>)service.register(admin,Map.of("tab","overview","facility",UUID.randomUUID().toString())).get("history")).isEmpty());
             var confirm=command("CONFIRM","medicoLegal","NATURAL","deathTime",LocalDateTime.now(ZoneId.of("Asia/Colombo")).minusMinutes(2));
             assertThrows(ApiException.class,()->save(nurse,confirm));
             assertThrows(ApiException.class,()->save(actor("hospital_admin"),confirm));

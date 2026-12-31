@@ -198,7 +198,7 @@ public class MortuaryService {
         var result=new LinkedHashMap<String,Object>();
         result.put("metrics",totals);
         result.put("facilities",sql.list("select id,name from hospitals "+(a.role().equals("super_admin")?"":"where id=:hospital ")+"order by name",p));
-        result.put("options",sql.list("select distinct dep.name department,w.name ward "+JOINS+scope(a)
+        result.put("options",sql.list("select distinct c.hospital_id,dep.name department,w.name ward "+JOINS+scope(a)
             +(p.containsKey("facility")?" and c.hospital_id=:facility":"")+" order by 1,2",p));
         result.put("items",sql.list("select * from ("+base+") z where "+conditions.getOrDefault(filter,"true")+" order by reported_at desc,id limit 20 offset :offset",p));
         if("tasks".equals(f.get("tab"))||!f.containsKey("tab"))tasksPage(a,f,p,where,result);
@@ -207,14 +207,28 @@ public class MortuaryService {
             audit.record(a,"mortuary","ANALYTICS_VIEWED","mortuary_report",null,null,null);
         }
         if("settings".equals(f.get("tab")))settings(a,p,result);
-        if("history".equals(f.get("tab"))) {
+        boolean overview="overview".equals(f.get("tab"));
+        if(overview){
+            // Preview queues are scoped independently of the register page number.
+            var preview=new HashMap<>(p);
+            preview.put("offset",0);
+            var attention=new HashMap<String,Object>();
+            tasksPage(a,Map.of("queue","attention","tab","overview"),preview,where,attention);
+            result.put("alerts",attention.get("tasks"));
+            tasksPage(a,Map.of("queue",MONITORS.contains(a.role())?"open":"assigned","tab","overview"),preview,where,result);
+            result.put("taskCounts",sql.required("""
+                 select count(*) filter(where t.overdue) overdue,count(*) pending from mortuary_work t
+                 join mortuary_tasks mt on mt.id=t.id join (select c.*
+                 """+JOINS+where+") c on c.id=mt.case_id where t.completed_at is null and "+whereForTasks(a),preview,"Tasks unavailable."));
+        }
+        if(overview || "history".equals(f.get("tab"))) {
             result.put("history",sql.list("""
                 select e.id,e.case_id,e.created_at,e.actor_role,e.action,c.case_no,u.full_name staff,
                 coalesce(e.details->>'event',e.action) event,count(*) over() total
                 from mortuary_events e join app_users u on u.id=e.actor join
                 (select c.id,c.case_no
-                """+JOINS+where+") c on c.id=e.case_id order by e.created_at desc,e.id limit 20 offset :offset",p));
-            audit.record(a,"mortuary","HISTORY_VIEWED","mortuary_events",null,null,null);
+                """+JOINS+where+") c on c.id=e.case_id order by e.created_at desc,e.id "+(overview?"limit 4":"limit 20 offset :offset"),p));
+            if(!overview)audit.record(a,"mortuary","HISTORY_VIEWED","mortuary_events",null,null,null);
         }
         if(a.role().equals("mortuary_officer") || MONITORS.contains(a.role())) {
             result.put("slots",sql.list("""
@@ -293,6 +307,8 @@ public class MortuaryService {
         String queue=f.getOrDefault("queue","open");
         String filter=switch(queue){
             case "mine" -> "t.owner_id=:actor";
+            case "assigned" -> "(t.owner_id=:actor or (t.owner_id is null and t.owner_role=:role))";
+            case "attention" -> "(t.overdue or t.escalated or t.priority='urgent' or t.workflow in ('Legal clearance','Unclaimed review','Post-mortem','Documentation','Identity verification','Release approval'))";
             case "unassigned" -> "t.owner_id is null";
             case "today" -> "(t.due_at at time zone 'Asia/Colombo')::date=(now() at time zone 'Asia/Colombo')::date";
             case "overdue" -> "t.overdue";
@@ -312,7 +328,8 @@ public class MortuaryService {
             left join app_users u on u.id=t.owner_id join (select c.*
             """+JOINS+where+") c on c.id=mt.case_id where "+whereForTasks(a)+" and "+filter+
             (queue.equals("completed")?"":" and t.completed_at is null")+
-            " order by t.completed_at desc,t.due_at nulls last,t.created_at,t.id limit 20 offset :offset",p);
+            " order by t.completed_at desc,t.escalated desc,t.overdue desc,(t.priority='urgent') desc,t.due_at nulls last,t.created_at,t.id "+
+            ("overview".equals(f.get("tab"))?"limit 4":"limit 20 offset :offset"),p);
         result.put("tasks",rows);
     }
 

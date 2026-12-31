@@ -18,6 +18,16 @@ Use `case=<uuid>` to open a case within a section. Report links from wards conti
 
 The badge counts incomplete work assigned to the user or available to the user's role, within the authorised scope. Monitoring roles see the outstanding count in their scope. The count refreshes on successful writes, on return to the page and every minute while visible. The task register also includes completed-today history. A task assignment never grants permission to perform its associated action.
 
+### Reading the overview
+
+The six cards open filtered workspaces. **Awaiting collection** shows release approvals pending physical collection. **Overdue tasks** counts tasks, so a case with multiple delayed steps can contribute more than once. The register's **Overdue** filter counts cases. Roles without storage access see a documents card instead of capacity. The occupancy chart always covers current slots at the selected facility.
+
+**Requires attention** shows the highest-ranked open item. The full list is available at `/mortuary?tab=tasks&queue=attention`. It prioritises escalated, overdue and urgent items, then outstanding clearance, identity, examination, documentation, unclaimed and approval reviews. It does not make clinical or legal decisions. The personal queue at `/mortuary?tab=tasks&queue=assigned` includes named assignments and unclaimed work for the current role. The overview shows up to four tasks and four recent events independent of register page number.
+
+Use **More filters** in the register for department, ward, officer and storage location. Date presets use Colombo calendar dates. Search accepts keyboard scanner input. The page refreshes at one-minute intervals while visible. If a request fails, use **Retry** or supply the error reference to hospital IT. Missing data must never be read as a count of zero.
+
+If the Spring log reports `No static resource api/mortuary`, check which process is serving the configured API port. A frontend refresh cannot load a new Java controller into an older JVM. During an approved maintenance window, stop the old development stack and start `npm run dev:full` in the project root. That launcher recompiles the backend and runs Flyway on the configured database. Check the printed frontend and API ports and verify an authorised request to `/api/mortuary?tab=overview` and `/api/mortuary/badge`.
+
 ## Deployment and hospital sign-off
 
 The Spring application applies [R__zz_mortuary.sql](../spring-api/src/main/resources/db/migration/R__zz_mortuary.sql) through Flyway. It runs after the V51 compatibility migration and leaves both historical V51/V52 versions intact. Test a backup on staging first. Use the existing protected storage root and back up both PostgreSQL and the document volume together. Restrict direct database and storage access to authorised operators.
