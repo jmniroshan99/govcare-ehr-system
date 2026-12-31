@@ -26,9 +26,9 @@ class RenalSixModuleReportTest {
             var source=rendered.source();
             CkdPdfTestSupport.assertSourceEquals(output,source.path("clinicalSnapshot"));
             CkdPdfTestSupport.assertSourceEquals(prediction,source.path("renalPredictions").get(0).path("outputs"));
-            var saved=output.at("/hyperkalemia/clinicalAssessment/prediction");
-            assertEquals(.42,saved.path("savedResearchScore").asDouble());
-            assertTrue(text.contains("42.00%"),"Score status "+saved.path("status")+" / "+saved.path("ready")+" / "+saved.path("validity")+" / "+saved.path("researchScore"));
+            assertEquals("CURRENT_VERIFIED_INPUTS",output.at("/hyperkalemia/predictionValidity").asText());
+            assertEquals(.42,output.at("/hyperkalemia/researchRiskScore").asDouble());
+            assertTrue(text.contains("42.00%"), "The eligible legacy module score remains visible");
             assertTrue(text.contains("10.2"),"Latest measured Hb remains visible");
             assertTrue(text.contains("5.6"),"Latest measured potassium remains visible");
             assertFalse(text.contains("RELATED DISEASE PROBABILITIES"));

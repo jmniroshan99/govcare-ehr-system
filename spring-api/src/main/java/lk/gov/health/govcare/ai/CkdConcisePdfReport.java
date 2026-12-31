@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.*;
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.*;
 import lk.gov.health.govcare.ai.predictive.CkdProgressionForecastService;
+import lk.gov.health.govcare.common.ApiException;
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.time.*;
@@ -28,8 +29,7 @@ final class CkdConcisePdfReport {
         .setSerializationInclusion(JsonInclude.Include.ALWAYS).disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     private final Map<String,Object> assessment;
     private final List<Map<String,Object>> inputs,recommendations;
-    private final Map<Integer,CkdProgressionForecastService.Forecast> forecasts;
-    private final List<SriLankanRenalIntelligenceService.PredictionView> renal;
+    
     private final JsonNode snapshot,outlook;
     private final ObjectNode source;
     private PdfContentByte canvas;
@@ -42,7 +42,7 @@ final class CkdConcisePdfReport {
         reportId=Objects.toString(assessment.get("report_uuid"),"Not assigned");
         generated=date(value(assessment.get("generated_at")));
         this.assessment=assessment;this.inputs=inputs;this.recommendations=recommendations;
-        this.forecasts=forecasts;this.renal=renal;
+        
         this.snapshot=snapshot==null?MissingNode.getInstance():snapshot;this.outlook=outlook==null?MissingNode.getInstance():outlook;
         source=JSON.createObjectNode().put("schema","GOVCARE_CKD_REPORT_SOURCE_1").put("assessmentId",id.toString());
         source.set("assessment",tree(assessment));source.set("inputs",tree(inputs));source.set("factors",tree(factors));
@@ -70,7 +70,8 @@ final class CkdConcisePdfReport {
             try{if(reader.getNumberOfPages()!=2)throw new IllegalStateException("The CKD report must contain exactly two summary pages.");}
             finally{reader.close();}
             return new Rendered(result, report.source);
-        }catch(Exception e){throw new IllegalStateException("Unable to generate two-page CKD summary",e);}
+        }catch(ApiException e){throw e;}
+        catch(Exception e){throw new IllegalStateException("Unable to generate two-page CKD summary",e);}
     }
 
 
@@ -125,21 +126,28 @@ final class CkdConcisePdfReport {
         List<String> warnings=alerts();
         float y=653;
         var parts=new ArrayList<String>();
-        for(String alert:warnings){
+        for(String warning:warnings){
+            String alert=CkdPdfLayout.clean(warning).replaceAll("\\s+"," ").trim();
+            while(!fits(alert,495,12,9,Font.BOLD,ALERT)){
+                int split=alert.lastIndexOf(' ',Math.min(alert.length()-1,115));
+                while(split>0&&!fits(alert.substring(0,split),495,12,9,Font.BOLD,ALERT))split=alert.lastIndexOf(' ',split-1);
+                if(split<1 || parts.size()>=8)throw excessiveAlerts();
+                parts.add(alert.substring(0,split));
+                alert=alert.substring(split+1);
+            }
             if(parts.isEmpty()||!fits(parts.getLast()+"   /   "+alert,495,12,9,Font.BOLD,ALERT))
                 parts.add(alert);
             else parts.set(parts.size()-1,parts.getLast()+"   /   "+alert);
         }
         if(parts.isEmpty())parts.add("No saved alerts available. Check the source record before interpretation.");
         float height=26+13*parts.size();
-        if(height>130||parts.stream().anyMatch(a->a.length()>250))
-            throw new IllegalArgumentException("Critical alerts exceed the two-page layout. Review all alerts in the EHR.");
+        if(height>130)throw excessiveAlerts();
         Color accent=warnings.isEmpty()?TEAL:ALERT;
         fill(LEFT,y,WIDTH,height,warnings.isEmpty()?MINT:ROSE);fill(LEFT,y,3,height,accent);
         label(48,y-4,492,"Clinical alerts   /   Saved findings",9,true,accent);
         for(int i=0;i<parts.size();i++){
             if(!fits(parts.get(i),495,12,9,Font.BOLD,accent))
-                throw new IllegalArgumentException("A critical alert requires full EHR review before export.");
+                throw excessiveAlerts();
             label(48,y-19-i*13,495,parts.get(i),9,true,accent);
         }
         y-=height+10;
@@ -179,6 +187,9 @@ final class CkdConcisePdfReport {
         for(String key:fields)if(!n.path(key).asText("").isBlank())return n.path(key).asText("").trim();
         return "";
     }
+    private static ApiException excessiveAlerts(){
+        return ApiException.unprocessable("Saved alerts exceed two pages. Export stopped to prevent omissions. Review the full record in the EHR.");
+    }
     private List<String> alerts(){
         var urgent=new LinkedHashSet<String>();var others=new LinkedHashSet<String>();
         for(String k:MODULES){
@@ -193,7 +204,8 @@ final class CkdConcisePdfReport {
         for(var alert:snapshot.path("alerts")){
             String message=alert.isTextual()?alert.asText():first(alert,"message","label","title");
             if(message.isBlank())continue;
-            if(first(alert,"severity","priority").toUpperCase(Locale.ROOT).matches("CRITICAL|URGENT|HIGH|SEVERE"))urgent.add(message);
+            if(alert.path("critical").asBoolean()||message.toUpperCase(Locale.ROOT).contains("CRITICAL")||
+                (first(alert,"severity")+" "+first(alert,"priority")).toUpperCase(Locale.ROOT).matches(".*(CRITICAL|URGENT|HIGH|SEVERE|IMMEDIATE).*"))urgent.add(message);
             else others.add(message);
         }
         for(var flag:snapshot.path("dataQuality").path("flags"))if(flag.isTextual())others.add(readable(flag.asText()));
@@ -223,24 +235,27 @@ final class CkdConcisePdfReport {
     private void card(float x,float y,String key)throws DocumentException{
         boolean stage=key.equals("stage");
         var row=stage?MissingNode.getInstance():latest(key);
+        if(key.equals("egfr")&&!verified(row))row=points(key).stream().filter(CkdConcisePdfReport::verified)
+            .reduce((a,b)->b).orElse(MissingNode.getInstance());
         var prior=previous(key,row);
         fill(x,y,126,78,MINT);
         label(x+7,y-5,113,stage?"CKD assessment":metric(key),9,true,TEAL);
-        String status=value(assessment.getOrDefault("suggested_ckd_g_category",assessment.get("suggested_ckd_stage")));
-        if(status.equals("Not recorded"))status=readable(value(assessment.get("review_status")));
+        String status=first(source.path("assessment"),"suggested_ckd_g_category","suggested_ckd_stage");
+        boolean classified=!status.isBlank();
+        if(!classified)status=readable(value(assessment.get("review_status")));
         String current=stage?status:reading(key,row);
         label(x+7,y-18,113,current,current.length()>9?10:14,true,INK);
-        label(x+7,y-37,113,stage?"Saved suggestion":row.path("unit").asText("Unit unavailable"),9,false,INK);
+        label(x+7,y-37,113,stage?(classified?"Saved suggestion":"Review status"):row.path("unit").asText("Unit unavailable"),9,false,INK);
         label(x+7,y-50,113,day(stage?value(assessment.get("created_at")):row.path("observedAt").asText("")),9,false,GRAY);
-        label(x+7,y-63,113,stage?readable(value(assessment.get("review_status"))):
+        label(x+7,y-63,113,stage?(classified?readable(value(assessment.get("review_status"))):"No saved stage"):
             verified(row)?prior.isMissingNode()?"No verified prior":"Prior "+reading(key,prior)+" / "+change(row,prior):quality(row),9,false,TEAL);
     }
     private void table(float top,float height,float[] widths,String[] cells,int index)throws DocumentException{
         float x=LEFT;
         fill(x,top,WIDTH,height,index<0?TEAL:index%2==0?LIGHT:Color.WHITE);
         for(int i=0;i<cells.length;i++){
-            float h=height-3;
-            text(x+5,top-(height>=19?3:1),widths[i]-9,h,cells[i],9,i==0||index<0?Font.BOLD:Font.NORMAL,index<0?Color.WHITE:INK);
+            float h=Math.max(12,height-3);
+            text(x+5,top-(height>=19?3:1),widths[i]-9,height==34&&(i==1||i==2)?12:h,cells[i],9,i==0||index<0?Font.BOLD:Font.NORMAL,index<0?Color.WHITE:INK);
             x+=widths[i];
         }
     }
@@ -311,17 +326,20 @@ final class CkdConcisePdfReport {
         return MissingNode.getInstance();
     }
     private boolean eligible(JsonNode p){
-        return p.hasNonNull("sourcePredictionId")&&p.path("ready").asBoolean(true)
-            &&(!p.hasNonNull("validity")||"CURRENT_VERIFIED_INPUTS".equals(p.path("validity").asText()))
-            &&(!p.has("fallback")||"AVAILABLE".equals(p.path("status").asText()));
+        return !first(p,"sourcePredictionId").isBlank()&&p.path("ready").asBoolean()
+            &&"CURRENT_VERIFIED_INPUTS".equals(first(p,"validity"))
+            &&!first(p,"status").matches("ERROR|MODEL_UNAVAILABLE|OUTSIDE_ELIGIBLE_POPULATION|BLOCKED_BY_SAFETY_GATE|MISSING_REQUIRED_INFORMATION");
     }
     private void intelligence()throws DocumentException{
         heading(745,"Saved predictions","Research use  /  Clinician review required");
         float[] widths={111,110,96,112,90};
         table(724,21,widths,new String[]{"Assessment","Saved output","Timeframe","Model / status","Review"},-1);
         String review=readable(value(assessment.get("review_status")));
-        table(703,34,widths,new String[]{"CKD screening",score(assessment.get("probability"))+" score",
+        boolean hasScore=assessment.get("probability") instanceof Number;
+        table(703,34,widths,new String[]{"CKD screening",hasScore?score(assessment.get("probability"))+" score":"Not saved",
             "At assessment",value(assessment.get("model_version"))+" / uncalibrated",review},0);
+        label(154,686,100,hasScore?"Saved inputs":"Unavailable",9,false,GRAY);
+        label(264,686,90,day(value(assessment.get("created_at"))),9,false,GRAY);
         for(int i=0;i<MODELS.size();i++){
             String key=MODELS.get(i);
             boolean potassium=i==0;
@@ -385,7 +403,7 @@ final class CkdConcisePdfReport {
             String key=first(f,"feature"),unit=first(f,"unit");
             if(unit.isBlank())unit=featureUnit(key);
             String input=f.path("imputed").asBoolean()?"Imputed":f.path("value").isNumber()?number(f.path("value"))+" "+unit:"Unavailable";
-            label(42,y-2,164,key.replace('_',' '),9,false,INK);
+            label(42,y-2,164,featureLabel(key),9,false,INK);
             label(211,y-2,112,input,9,false,INK);
             float length=(float)(v/peak)*58;
             Color c=v<0?TEAL:new Color(150,69,16);
@@ -394,6 +412,12 @@ final class CkdConcisePdfReport {
             label(454,y-2,100,String.format(Locale.ROOT,"%+.4f",v)+(v>0?" up":v<0?" down":" neutral"),9,true,c);
         }
         text(LEFT,385,WIDTH,25,"Positive values raise the model score. Negative values lower it. These are associations, not causes or treatment advice.",9,Font.NORMAL,GRAY);
+    }
+    private static String featureLabel(String key){
+        String name=key.replace("potassium_pre","Pre-dialysis potassium").replace("potassium_post","Post-dialysis potassium")
+            .replace("creatinine_pre","Pre-dialysis creatinine").replace("hb","Haemoglobin")
+            .replace("_previous"," (prior)").replace('_',' ');
+        return Character.toUpperCase(name.charAt(0))+name.substring(1);
     }
     private static String featureUnit(String key){
         if(key.endsWith("pct_change"))return "%";
@@ -464,18 +488,20 @@ final class CkdConcisePdfReport {
     private JsonNode module(String key){return snapshot.path(moduleKey(key));}
     private JsonNode prediction(String key){
         var p=clinical(key).path("prediction");if(p.isObject())return p;
-        if(snapshot.isObject()&&module(key).isObject())return MissingNode.getInstance();
-        var saved=storedRenal(key);
-        if(saved==null)return MissingNode.getInstance();
-        var out=saved.outputs();var normalized=JSON.createObjectNode().put("fallback",true).put("sourcePredictionId",saved.id().toString()).put("status",saved.status())
-            .put("unit",out.path("unit").asText("")).put("originAt",out.path("forecast_origin_date").asText("")).put("clinicalValidation",out.path("clinical_validation_status").asText("Not established"));
-        normalized.set("value",out.path("prediction"));normalized.set("researchScore",out.has("research_score")?out.path("research_score"):out.path("probability"));
-        normalized.put("reason",out.path("message").asText(out.path("horizon_definition").asText("Stored research output; clinical validation not completed.")));
-        return normalized;
-    }
-    private SriLankanRenalIntelligenceService.PredictionView storedRenal(String key){
-        String model=switch(key){case "anemia"->"hb";case "hyperkalemia"->"hyperkalemia";case "dialysisAdequacy"->"urr";default->"";};
-        return renal.stream().filter(r->r.modelKey().equals(model)).max(Comparator.comparing(SriLankanRenalIntelligenceService.PredictionView::createdAt)).orElse(null);
+        // Older snapshots carry the same verified output directly on their module.
+        var prior=module(key);
+        if(prior.isObject()){
+            if(!prior.hasNonNull("predictionId")||prior.has("clinicalAssessment"))return MissingNode.getInstance();
+            var historical=JSON.createObjectNode().put("sourcePredictionId",first(prior,"predictionId"))
+                .put("validity",first(prior,"predictionValidity")).put("ready","AVAILABLE".equals(first(prior,"status")))
+                .put("unit",first(prior,"unit")).put("originAt",first(prior,"currentAt"));
+            historical.set("researchScore",prior.path("researchRiskScore"));
+            historical.set("value",prior.path("forecast"));
+            historical.putObject("model").put("modelVersion",first(prior,"modelVersion"));
+            return historical;
+        }
+        // A raw forecast without its eligibility snapshot cannot establish current applicability.
+        return MissingNode.getInstance();
     }
     private JsonNode latest(String key){
         var current=snapshot.path("clinicalFeatureData").path("current").path(key);
@@ -560,5 +586,5 @@ final class CkdConcisePdfReport {
     private static String safePrefix(String text,int length){int end=Math.min(length,text.length());if(end>0&&Character.isHighSurrogate(text.charAt(end-1)))end--;return text.substring(0,end);}
     private static String shortText(String value,int maximum){return value.length()<=maximum?value:safePrefix(value,Math.max(0,maximum-3))+"...";}
     private static String title(String key){return switch(key){case "anemia"->"Hemoglobin";case "hyperkalemia"->"Potassium";case "dialysisAdequacy"->"Dialysis adequacy";case "renalTrajectory"->"Renal function";case "renalDeterioration"->"Acute creatinine review";case "kidneyFailureStatus"->"Kidney / dialysis status";default->"Cardiovascular";};}
-    private static String metric(String key){return switch(key){case "hemoglobin"->"Haemoglobin";case "potassium"->"Potassium";case "creatinine"->"Creatinine";case "egfr"->"eGFR";case "acr"->"Urine ACR";case "urea"->"Urea";case "bun"->"BUN";case "urr"->"Measured URR";case "albumin"->"Albumin";case "systolic"->"Systolic BP";case "diastolic"->"Diastolic BP";case "hba1c"->"HbA1c";case "bmi"->"BMI";default->"Glucose";};}
+    private static String metric(String key){return switch(key){case "hemoglobin"->"Haemoglobin";case "potassium"->"Potassium";case "creatinine"->"Creatinine";case "egfr"->"eGFR";case "acr"->"Urine ACR";case "urea"->"Urea";case "bun"->"BUN";case "urr"->"Measured URR";case "albumin"->"Albumin";case "sodium"->"Sodium";case "calcium"->"Calcium";case "systolic"->"Systolic BP";case "diastolic"->"Diastolic BP";case "hba1c"->"HbA1c";case "bmi"->"BMI";case "glucose"->"Glucose";default->throw new IllegalArgumentException("Unknown laboratory metric");};}
 }
