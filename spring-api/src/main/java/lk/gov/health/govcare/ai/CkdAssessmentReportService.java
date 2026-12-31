@@ -21,6 +21,9 @@ import com.lowagie.text.pdf.PdfPageEventHelper;
 import com.lowagie.text.pdf.PdfWriter;
 import com.lowagie.text.pdf.PdfTemplate;
 import lk.gov.health.govcare.common.SqlSupport;
+import lk.gov.health.govcare.common.ApiException;
+import lk.gov.health.govcare.common.JsonSupport;
+import lk.gov.health.govcare.audit.AuditService;
 import lk.gov.health.govcare.ai.predictive.CkdProgressionForecastService;
 import lk.gov.health.govcare.documents.DocumentStorageService;
 import lk.gov.health.govcare.security.GovCarePrincipal;
@@ -75,12 +78,17 @@ public class CkdAssessmentReportService {
     private final RenalClinicalModuleService renalModules;
     private final CkdOutlookService outlook;
 
+    private final CkdGeneratedReports archive;
+    private final JsonSupport json;
+
     @Autowired
     public CkdAssessmentReportService(SqlSupport sql, DocumentStorageService storage,
                                       lk.gov.health.govcare.security.ClinicalPatientAccess access,
                                       CkdPredictionService predictions, PredictiveIntelligenceService intelligence,
                                       SriLankanRenalIntelligenceService renalIntelligence, RenalClinicalModuleService renalModules,
-                                      CkdOutlookService outlook) {
+                                      CkdOutlookService outlook, CkdGeneratedReports archive, JsonSupport json) {
+        this.archive = archive;
+        this.json = json;
         this.outlook = outlook;
         this.renalModules = renalModules;
         this.sql = sql; this.storage = storage; this.access = access; this.predictions = predictions;
@@ -92,7 +100,8 @@ public class CkdAssessmentReportService {
             lk.gov.health.govcare.security.ClinicalPatientAccess access, CkdPredictionService predictions,
             PredictiveIntelligenceService intelligence, SriLankanRenalIntelligenceService renalIntelligence,
             RenalClinicalModuleService renalModules) {
-        this(sql, storage, access, predictions, intelligence, renalIntelligence, renalModules, null);
+        this(sql, storage, access, predictions, intelligence, renalIntelligence, renalModules, null,
+                new CkdGeneratedReports(sql,access,null,storage), new JsonSupport(new com.fasterxml.jackson.databind.ObjectMapper().findAndRegisterModules()));
     }
 
     public CkdAssessmentReportService(SqlSupport sql, DocumentStorageService storage,
@@ -110,20 +119,25 @@ public class CkdAssessmentReportService {
 
     /** Compatibility constructor for isolated PDF and authorization tests. */
     public CkdAssessmentReportService(SqlSupport sql, DocumentStorageService storage, lk.gov.health.govcare.security.ClinicalPatientAccess access, CkdPredictionService predictions) {
-        this.sql = sql; this.storage = storage; this.access = access; this.predictions = predictions;
-        this.intelligence = null;
-        this.renalIntelligence = null;
-        this.renalModules = null;
-        this.outlook = null;
+        this(sql,storage,access,predictions,null);
     }
 
-    @Transactional
-    public Map<String, Object> generate(GovCarePrincipal actor, UUID assessmentId) throws IOException {
+    @Transactional(rollbackFor = IOException.class)
+    public Map<String,Object> generate(GovCarePrincipal actor, UUID assessmentId) throws IOException {
         return generate(actor,assessmentId,null,null);
     }
-    @Transactional
-    public Map<String,Object> generate(GovCarePrincipal actor,UUID assessmentId,UUID clinicalSnapshotId,UUID outlookSnapshotId)throws IOException{
+
+    @Transactional(rollbackFor = IOException.class)
+    public Map<String,Object> generate(GovCarePrincipal actor, UUID assessmentId, UUID clinicalSnapshotId, UUID outlookSnapshotId) throws IOException {
+        return generate(actor,assessmentId,clinicalSnapshotId,outlookSnapshotId,null,null);
+    }
+
+    @Transactional(rollbackFor = IOException.class)
+    public Map<String,Object> generate(GovCarePrincipal actor, UUID assessmentId, UUID clinicalSnapshotId,
+                                       UUID outlookSnapshotId, UUID requestId, UUID baseReportId) throws IOException {
+        AuditService.trackPdf(actor,null,null,"PDF_GENERATION_FAILED");
         actor = predictions.assessmentScope(actor, assessmentId, true);
+        // Serialize version allocation for this assessment only. A waiting retry sees the committed row.
         Map<String, Object> m = sql.required("""
             select p.id::text,p.patient_id::text patient_id,p.probability,p.risk_category,p.confidence,
                    p.model_version,p.created_at,p.disease_probability_snapshot,pt.patient_no,pt.full_name,pt.date_of_birth,pt.gender::text,
@@ -132,15 +146,50 @@ public class CkdAssessmentReportService {
                    h.name hospital_name,d.name department_name,u.full_name clinician_name
               from ai_ckd_predictions p
               join patients pt on pt.id=p.patient_id
-              left join ai_assessments a on a.id=p.id
+              join ai_assessments a on a.id=p.id and a.patient_id=p.patient_id and a.hospital_id=p.hospital_id
               left join hospitals h on h.id=p.hospital_id
               left join app_users u on u.id=p.created_by
               left join departments d on d.id=u.department_id and d.hospital_id=p.hospital_id
-             where p.id=:id and p.hospital_id=:h
+             where p.id=:id and p.hospital_id=:h for update of p
             """, Map.of("id", assessmentId, "h", actor.hospitalId()), "CKD assessment not found.");
 
         UUID patient = UUID.fromString(String.valueOf(m.get("patient_id")));
         access.requireClinicalWrite(actor, patient);
+        AuditService.trackPdf(actor,patient,null,"PDF_GENERATION_FAILED");
+        var key = new HashMap<String,Object>();
+        key.put("h",actor.hospitalId());
+        key.put("p",patient);
+        key.put("a",assessmentId);
+        key.put("actor",actor.id());
+        key.put("request",requestId);
+        key.put("clinical",Objects.toString(clinicalSnapshotId,""));
+        key.put("outlook",Objects.toString(outlookSnapshotId,""));
+        key.put("base",Objects.toString(baseReportId,""));
+        var existing = sql.one("""
+                select g.id::text,g.report_uuid::text "reportUuid",g.patient_id::text "patientId",
+                    g.assessment_id::text "assessmentId",g.patient_document_id::text "documentId",
+                    g.file_name "fileName",g.generated_at "generatedAt",g.version
+                from generated_reports g join patient_documents d on d.id=g.patient_document_id
+                    and d.hospital_id=g.hospital_id and d.patient_id=g.patient_id
+                where g.hospital_id=:h and g.patient_id=:p and g.assessment_id=:a and g.generated_by=:actor
+                  and g.report_type='CKD_AI_PDF' and g.status='ACTIVE' and d.document_status not in ('ARCHIVED','REJECTED')
+                  and g.ckd_snapshot->>'clinicalId'=:clinical and g.ckd_snapshot->>'outlookId'=:outlook
+                  and g.ckd_snapshot->>'baseId'=:base
+                  and (g.ckd_request_id=:request or (cast(:request as uuid) is null and g.ckd_request_id is null
+                       and g.generated_at >= now()-interval '15 seconds'))
+                order by g.generated_at desc limit 1
+                """,key);
+        if (existing.isPresent()) return existing.get();
+        if (requestId != null && sql.one("select id from generated_reports where generated_by=:actor and ckd_request_id=:request",key).isPresent())
+            throw ApiException.conflict("Report request already used for another selection.");
+        var versionInfo = sql.required("""
+                select coalesce(max(version),0)+1 as next,
+                       (array_agg(id order by generated_at desc,id desc) filter(where status='ACTIVE'))[1] as latest
+                from generated_reports where assessment_id=:a and patient_id=:p and hospital_id=:h and report_type='CKD_AI_PDF'
+                """,key,"Unable to determine report version.");
+        int version = ((Number)versionInfo.get("next")).intValue();
+        if (baseReportId != null && !baseReportId.equals(versionInfo.get("latest")))
+            throw ApiException.conflict("A newer report exists. Refresh the report history.");
         List<Map<String, Object>> inputs = sql.list("""
             select i.feature_key,i.value_numeric,i.value_text,i.unit,i.source_type,i.manual_override,i.source_metadata,
                    o.coding_system,o.code,o.extraction_confidence,r.original_filename source_report
@@ -169,6 +218,22 @@ public class CkdAssessmentReportService {
         byte[] bytes = pdf(m, inputs, factors, recommendations, assessmentId, predictive, forecasts, renalPredictions, renalOverview, moduleSnapshot,
                 outlook == null ? null : outlookSnapshot == null ? com.fasterxml.jackson.databind.node.NullNode.getInstance() : outlookSnapshot);
         String filename = "govcare-ckd-" + m.get("patient_no") + "-" + assessmentId + ".pdf";
+        var snapshot = new LinkedHashMap<String,Object>();
+        snapshot.put("clinicalId",key.get("clinical"));
+        snapshot.put("outlookId",key.get("outlook"));
+        snapshot.put("baseId",key.get("base"));
+        snapshot.put("assessment",m);
+        snapshot.put("inputs",inputs);
+        snapshot.put("factors",factors);
+        snapshot.put("recommendations",recommendations);
+        snapshot.put("clinical",moduleSnapshot);
+        snapshot.put("outlook",outlookSnapshot);
+        snapshot.put("predictive",predictive);
+        snapshot.put("forecasts",forecasts);
+        snapshot.put("renal",renalOverview);
+        String frozen = json.write(snapshot);
+        UUID reportId = UUID.randomUUID();
+        AuditService.trackPdf(actor,patient,reportId,"PDF_STORAGE_FAILED");
         DocumentStorageService.StoredFile f = storage.storeBytes(actor.hospitalId(), patient, "OTHER_CLINICAL_DOCUMENT", bytes, filename, "application/pdf");
 
         UUID document = UUID.randomUUID();
@@ -181,7 +246,16 @@ public class CkdAssessmentReportService {
         Map<String, Object> gp = new HashMap<>();
         gp.put("h", actor.hospitalId()); gp.put("p", patient); gp.put("a", assessmentId); gp.put("d", document); gp.put("file", filename);
         gp.put("key", f.storageKey()); gp.put("sha", f.checksum()); gp.put("actor", actor.id());
-        Map<String, Object> saved = sql.required("insert into generated_reports(hospital_id,patient_id,assessment_id,patient_document_id,report_type,file_name,storage_key,sha256_hash,generated_by) values(:h,:p,:a,:d,'CKD_AI_PDF',:file,:key,:sha,:actor) returning id::text,report_uuid::text \"reportUuid\",generated_at \"generatedAt\"", gp, "Unable to save generated CKD report.");
+        gp.put("id",reportId);
+        gp.put("version",version);
+        gp.put("request",requestId);
+        gp.put("snapshot",frozen);
+        Map<String, Object> saved = sql.required("""
+                insert into generated_reports(id,hospital_id,patient_id,assessment_id,patient_document_id,report_type,
+                    file_name,storage_key,sha256_hash,generated_by,version,ckd_request_id,ckd_snapshot,generated_at)
+                values(:id,:h,:p,:a,:d,'CKD_AI_PDF',:file,:key,:sha,:actor,:version,:request,cast(:snapshot as jsonb),clock_timestamp())
+                returning id::text,report_uuid::text "reportUuid",generated_at "generatedAt",version
+                """, gp, "Unable to save generated CKD report.");
 
         String fhirId = "ckd-document-" + saved.get("id");
         DocumentReference documentReference = new DocumentReference();
@@ -218,27 +292,34 @@ public class CkdAssessmentReportService {
                 "metadata", "{\"assessmentId\":\"" + assessmentId + "\",\"method\":\"TREND_PROJECTION\",\"modelVersion\":\""
                         + CkdProgressionForecastService.MODEL_VERSION + "\"}"));
 
+        AuditService.clinical(sql,actor,"PDF_GENERATED","generated_reports",reportId,patient,"{}");
+        AuditService.clinical(sql,actor,"PDF_STORED","generated_reports",reportId,patient,"{}");
+        if (version > 1) AuditService.clinical(sql,actor,"PDF_VERSION_CREATED","generated_reports",reportId,patient,"{}");
         Map<String, Object> out = new LinkedHashMap<>(saved);
         out.put("patientId", patient.toString()); out.put("assessmentId", assessmentId.toString()); out.put("documentId", document.toString()); out.put("fileName", filename);
         return out;
     }
 
     public StoredReport content(GovCarePrincipal a, UUID reportId) throws IOException {
-        Map<String,Object> lookup = new HashMap<>();
-        lookup.put("id", reportId); lookup.put("h", a.hospitalId()); lookup.put("network", access.canAccessNetwork(a));
-        var identity = sql.required("select patient_id from generated_reports where id=:id and (:network or hospital_id=:h) and status='ACTIVE'", lookup, "Generated report not found.");
-        a = access.clinicalScope(a, (UUID) identity.get("patient_id"), false);
-        Map<String, Object> r = sql.required("select id::text,patient_id::text \"patientId\",file_name \"fileName\",storage_key \"storageKey\" from generated_reports where id=:id and hospital_id=:h and status='ACTIVE'", Map.of("id", reportId, "h", a.hospitalId()), "Generated report not found.");
-        UUID patient = UUID.fromString(String.valueOf(r.get("patientId")));
-        access.requireClinical(a, patient);
-        return new StoredReport(storage.resource(String.valueOf(r.get("storageKey"))), String.valueOf(r.get("fileName")));
+        return archive.content(a,reportId,CkdGeneratedReports.Purpose.DOWNLOAD);
+    }
+
+    public StoredReport content(GovCarePrincipal actor, UUID id, CkdGeneratedReports.Purpose purpose) throws IOException {
+        return archive.content(actor,id,purpose);
+    }
+
+    public Map<String,Object> history(GovCarePrincipal actor, UUID patient, Map<String,String> filters) {
+        return archive.history(actor,patient,filters);
     }
 
     public List<Map<String, Object>> list(GovCarePrincipal a, UUID assessment) {
+        AuditService.trackPdf(a,null,null,"PDF_HISTORY_FAILED");
         a = predictions.assessmentScope(a, assessment, false);
-        Map<String,Object> row = sql.required("select patient_id from ai_ckd_predictions where id=:a and hospital_id=:h", Map.of("a", assessment, "h", a.hospitalId()), "CKD assessment not found.");
-        access.requireClinical(a, (UUID) row.get("patient_id"));
-        return sql.list("select id::text,report_uuid::text \"reportUuid\",patient_document_id::text \"documentId\",file_name \"fileName\",generated_at \"generatedAt\",status from generated_reports where hospital_id=:h and assessment_id=:a order by generated_at desc", Map.of("h", a.hospitalId(), "a", assessment));
+        var row = sql.required("select patient_id from ai_ckd_predictions where id=:a and hospital_id=:h",
+                Map.of("a", assessment,"h",a.hospitalId()), "CKD assessment not found.");
+        UUID patient = (UUID) row.get("patient_id");
+        access.requireClinical(a,patient);
+        return archive.forAssessment(a,patient,assessment);
     }
 
     static byte[] pdf(Map<String, Object> m, List<Map<String, Object>> inputs, List<Map<String, Object>> factors,
