@@ -32,3 +32,7 @@ __pycache__/
 
 # 12ui improve kits: candidates, captures and targets are not source
 .improve/
+
+# Local study outputs
+/output/ckd-research/
+/output/ckd-research.zip

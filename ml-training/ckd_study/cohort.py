@@ -20,6 +20,8 @@ def digest(path):
 
 
 def load(csv, descriptive, out):
+    if digest(descriptive) != "921544a0a6584c7ec29ac0b245d9719bd147ad9a662e46dae1723ad1bc00437f":
+        raise ValueError("Use the descriptive table associated with the audited monthly snapshot.")
     if digest(csv) != PACKAGED_SHA:
         raise ValueError("Reconcile the new source schema, timing and units before using this mapping.")
     raw = pd.read_csv(csv, dtype={ID: str}, float_precision="round_trip")
@@ -106,14 +108,15 @@ def features(d, target):
     return x[names].copy()
 
 
-def pairs(data,target):
+def pairs(data,target, *, retain_review_value=False):
     d = data.sort_values([ID,DATE]).reset_index(drop=True).copy()
     if d[[ID,DATE]].isna().any().any() or d.duplicated([ID,DATE]).any():
         raise ValueError("Ambiguous chronology")
     for col in set(COMPACT+[target]) & set(RANGES):
         d[col] = d[col].where(d[col].between(*RANGES[col]))
     # Keep suspect visits in sequence so that no observation can bridge a withheld result.
-    d.loc[d[K].ge(8),K] = np.nan
+    if not retain_review_value:
+        d.loc[d[K].ge(8),K] = np.nan
     g=d.groupby(ID,sort=False)
     nxt=g[DATE].shift(-1)
     days=(nxt-d[DATE]).dt.total_seconds()/86400

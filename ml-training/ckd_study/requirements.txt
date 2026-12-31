@@ -1,0 +1,7 @@
+pandas==2.2.3
+numpy==2.3.5
+scikit-learn==1.8.0
+scipy==1.17.0
+matplotlib==3.10.8
+xgboost==3.4.1
+threadpoolctl==3.7.0

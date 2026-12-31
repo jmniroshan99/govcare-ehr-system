@@ -189,6 +189,23 @@ class SriLankanRenalIntelligenceServiceTest {
         assertFalse(resources.stream().anyMatch(row -> "Observation".equals(row.get("type"))));
     }
 
+    @Test void indexAdultEvidenceRequiredBeforeSendingLabHistory() {
+        allow(true); allow(false);
+        when(sql.required(contains("from predictive_model_registry"), anyMap(), anyString()))
+                .thenReturn(Map.of("id", UUID.randomUUID(), "runtime_status", "ACTIVE"));
+        when(sql.list(contains("from sri_lankan_renal_observations"), anyMap())).thenReturn(
+                List.of(1, 32).stream().map(days -> Map.<String,Object>of("id", UUID.randomUUID(),
+                        "observed_at", Instant.now().minusSeconds(86400L * days), "maintenance_hemodialysis_verified", true,
+                        "measurements", Map.of("potassium_pre", 4.6), "units", Map.of("potassium_pre", "mmol/L"))).toList());
+        when(sql.one(contains("as adult"), anyMap())).thenReturn(Optional.of(Map.of("adult",false)));
+        var blocked = new IllegalStateException("Test stopped before persistence");
+        when(ml.unavailable(eq("hyperkalemia"), eq("INSUFFICIENT_DATA"),
+                eq("ADULT_ELIGIBILITY_AT_INDEX_NOT_ESTABLISHED"), anyList())).thenThrow(blocked);
+        assertSame(blocked, assertThrows(IllegalStateException.class, () -> service().predict(actor,patient,
+                new SriLankanRenalIntelligenceService.PredictRequest(UUID.randomUUID(), "hyperkalemia"))));
+        verify(ml, never()).predict(any(), any(), any(), anyList());
+    }
+
     @Test void inferenceUsesOnlyStoredNormalizedHistoryAndPersistsContinuousForecastAsClinicalImpression() throws Exception {
         allow(true);allow(false);
         UUID model = UUID.randomUUID();
@@ -203,6 +220,7 @@ class SriLankanRenalIntelligenceServiceTest {
         AtomicReference<Map<String,Object>> saved = new AtomicReference<>();
         when(sql.one(anyString(), anyMap())).thenAnswer(invocation -> {
             String statement = invocation.getArgument(0);
+            if (statement.contains("as adult")) return Optional.of(Map.of("adult", true));
             if (statement.contains("from predictive_prediction_snapshots s")) return Optional.ofNullable(saved.get());
             if (statement.contains("resource_type='Patient'")) return Optional.of(Map.of("resource_id", "patient-" + patient));
             return Optional.empty();
