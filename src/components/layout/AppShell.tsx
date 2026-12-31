@@ -454,6 +454,7 @@ function SidebarContent({
           <SmartSearch
             inputClassName="h-10"
             navigateOnSelect
+            localMatches={navSearch.trim().length>=2&&groups.some(group=>group.entries.some(e=>e.href==="/mortuary"))}
             onChange={setNavSearch}
             placeholder={t("layout.searchModules")}
             value={navSearch}
@@ -488,7 +489,7 @@ function SidebarContent({
                 {(expanded ? isOpen : true) && (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                     {group.entries.map((entry) => entry.href==="/mortuary"
-                      ? <MortuaryNav key={"mortuary-"+profile?.hospitalId+role} expanded={expanded} query={navSearch} close={onNavigate}/>
+                      ? <MortuaryNav key={"mortuary-"+profile?.hospitalId+role} expanded={expanded} query={navSearch} close={()=>{setNavSearch("");onNavigate();}}/>
                       : (
                       <NavLink
                         key={`${group.title}-${entry.label}-${entry.href}`}

@@ -330,7 +330,8 @@ public class MortuaryService {
             c.released_at,c.legal_hold,c.closed_at,c.data,case when s.status='OCCUPIED' then s.updated_at end stored_at,h.name hospital,w.name ward,dep.name department
             """+JOINS+where+"""
             ), deaths as (select * from cohort where clinical='CONFIRMED'),
-            jobs as (select t.*,u.full_name from mortuary_tasks t join cohort x on x.id=t.case_id left join app_users u on u.id=t.owner_id),
+            jobs as (select t.*,u.full_name,u.id staff_id from mortuary_tasks t join cohort x on x.id=t.case_id
+              left join mortuary_events ev on ev.id=t.evidence left join app_users u on u.id=coalesce(ev.actor,t.owner_id)),
             slots as (select status from mortuary_slots where true
             """+(a.role().equals("super_admin")?"":" and hospital_id=:hospital ")+(p.containsKey("facility")?" and hospital_id=:facility ":"")+"""
             )
@@ -349,7 +350,7 @@ public class MortuaryService {
             union all select 'Hours','Receipt to release',round(avg(extract(epoch from released_at-received_at))/3600,2) from deaths
             union all select 'Hours','Documentation',round(avg(extract(epoch from completed_at-created_at))/3600,2) from jobs where workflow='Documentation'
             union all select 'Hours',workflow,round(avg(extract(epoch from completed_at-created_at))/3600,2) from jobs where workflow in ('Bed cleaning','Storage cleaning') group by 2
-            union all select 'Completed',coalesce(full_name,owner_role),count(*) from jobs where completed_at is not null group by owner_id,2
+            union all select 'Completed',coalesce(full_name,owner_role),count(*) from jobs where completed_at is not null group by staff_id,2
             order by 1,2
             """,p);
     }
@@ -434,8 +435,9 @@ public class MortuaryService {
             if(stage.equals("TRANSIT"))list.add("RECEIVE");
             if(stage.equals("RECEIVED"))list.addAll(List.of("RESERVE","ALTERNATIVE"));
             if(!d.containsKey("mismatch") && (stage.equals("RECEIVED")||stage.equals("STORED")))list.add("STORE");
-            if(stage.equals("STORED") && !held && d.containsKey("documents") && d.containsKey("recipient") && c.get("reference")!=null){
-                if("APPROVED".equals(c.get("release")) && Objects.equals(c.get("policy_version"),d.get("documents")))list.add("HANDOVER");
+            if(stage.equals("STORED") && !held && d.containsKey("recipient") && c.get("reference")!=null
+                    && Objects.equals(c.get("policy_version"),d.get("documents")) && Boolean.TRUE.equals(d.get("propertyReviewed"))){
+                if("APPROVED".equals(c.get("release")))list.add("HANDOVER");
                 else if(Boolean.TRUE.equals(c.get("approver")))list.add("APPROVE");
             }
             if(released && !Boolean.TRUE.equals(c.get("outstanding")))list.add("CLOSE");
@@ -462,6 +464,14 @@ public class MortuaryService {
             if(!legal)d.keySet().removeAll(Set.of("cause","clinicalRemarks","legalNotes"));
             if(!custody)d.keySet().removeAll(Set.of("identity","address","contact","authority","recipientName"));
             c.put("data",d);
+        }
+        if(filesAllowed && c.get("required_docs")!=null){
+            var missing=new ArrayList<String>();
+            for(Object kind:(List<?>)c.get("required_docs")){
+                if(sql.one("select id from mortuary_documents where case_id=:id and original and kind=:kind",
+                    Map.of("id",id,"kind",kind)).isEmpty())missing.add(kind.toString());
+            }
+            c.put("missing_docs",missing);
         }
         c.put("reviewed",c.get("reference")!=null && Objects.equals(c.get("documentation"),c.get("policy_version")));
         c.put("actions",available);
@@ -784,6 +794,7 @@ public class MortuaryService {
                 check(Set.of("REQUIRED","NOT_REQUIRED").contains(in.get("postmortem")),"Select a post-mortem decision.");
                 d.remove("postmortemRecord");return "LEGAL_REVIEW_RECORDED";
             case "POSTMORTEM":
+                check("REQUIRED".equals(d.get("postmortem")),"Record the examination decision first.");
                 copy(d,in,"postmortemRecord legalNotes");return "POST_MORTEM_RECORDED";
             case "CLEAR":
                 yes(in,"identityResolved");yes(in,"authorityVerified");

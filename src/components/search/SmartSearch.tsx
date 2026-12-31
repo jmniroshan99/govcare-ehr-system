@@ -19,6 +19,7 @@ interface SmartSearchProps {
   limit?: number;
   navigateOnSelect?: boolean;
   scope?: SearchScope;
+  localMatches?: boolean;
 }
 
 const categoryTone: Record<string, string> = {
@@ -47,6 +48,7 @@ export function SmartSearch({
   limit = 8,
   navigateOnSelect = true,
   scope = "all",
+  localMatches = false,
 }: SmartSearchProps) {
   const profile = useAuthStore((state) => state.profile);
   const [internalValue, setInternalValue] = useState(value ?? "");
@@ -73,7 +75,7 @@ export function SmartSearch({
 
   useEffect(() => {
     const trimmed = searchValue.trim();
-    if (trimmed.length < 2) {
+    if (localMatches || trimmed.length < 2) {
       setSuggestions([]);
       setLoading(false);
       return;
@@ -100,7 +102,7 @@ export function SmartSearch({
     }, 240);
 
     return () => { cancelled = true; window.clearTimeout(timer); };
-  }, [limit, navigateOnSelect, profile, scope, searchValue]);
+  }, [limit, navigateOnSelect, profile, scope, searchValue, localMatches]);
 
   const statusText = useMemo(() => {
     if (loading) return "Loading suggestions";
@@ -122,6 +124,7 @@ export function SmartSearch({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (localMatches) return;
     if (!open && (event.key === "ArrowDown" || event.key === "Enter")) {
       setOpen(true);
       return;
@@ -147,7 +150,7 @@ export function SmartSearch({
       <Input
         aria-autocomplete="list"
         aria-controls={`${id}-suggestions`}
-        aria-expanded={open}
+        aria-expanded={!localMatches && open}
         aria-label={placeholder}
         className={cn("pr-10 pl-9", inputClassName)}
         onChange={(event) => updateValue(event.target.value)}
@@ -166,9 +169,9 @@ export function SmartSearch({
           </button>
         ) : null}
       </div>
-      <span className="sr-only" aria-live="polite">{statusText}</span>
+      <span className="sr-only" aria-live="polite">{localMatches?"":statusText}</span>
       <AnimatePresence>
-        {open && searchValue.trim().length >= 2 && (
+        {!localMatches && open && searchValue.trim().length >= 2 && (
           <motion.div
             animate={{ opacity: 1, y: 0, scale: 1 }}
             className="absolute left-0 right-0 top-[calc(100%+0.35rem)] z-50 overflow-hidden rounded-md border border-border bg-surface shadow-2xl shadow-shadow-tone dark:bg-surface"

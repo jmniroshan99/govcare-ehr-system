@@ -40,6 +40,9 @@ for (const role of allRoles) {
 }
 
 const workflows = [
+  ["mortuary_officer", "/mortuary?tab=storage", "DASHBOARD_VIEW"],
+  ["hospital_admin","/mortuary","DASHBOARD_VIEW"],["pathologist","/mortuary","DOCUMENT_VIEW_CLINICAL"],
+  ["nurse","/mortuary","PATIENT_VIEW_CLINICAL"],["records_officer","/mortuary","DOCUMENT_VIEW"],
   ["super_admin", "/admin/staff", "USER_MANAGE"], ["hospital_admin", "/admin/staff", "USER_MANAGE"],
   ["super_admin", "/admin/facilities", "HOSPITAL_MANAGE"],
   ["doctor", "/doctor/workspace", "CONSULTATION_VIEW"], ["nurse", "/nurse-notes", "WARD_VIEW"],
@@ -54,7 +57,7 @@ for (const [role, route, permission] of workflows) {
   test(`${role}: ${route} follows the API permission grant and revocation`, () => {
     assert.equal(canAccessPath(profile(role, [permission]), route), true);
     assert.equal(canAccessPath(profile(role, []), route), false);
-    assert.equal(canAccessPath(profile(role, undefined), route), false);
+    assert.equal(canAccessPath({...profile(role), permissions:undefined}, route), false);
     assert.equal(rolesForPath(route).includes(role), true);
   });
 }

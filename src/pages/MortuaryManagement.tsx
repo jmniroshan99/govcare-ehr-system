@@ -1,35 +1,40 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation, useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, FileDown, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ChevronRight, RefreshCw, ShieldCheck, ScanLine, LayoutGrid, List, Clock, Lock } from "lucide-react";
 import { PageTransition } from "../components/motion/PageTransition";
 import { Button } from "../components/ui/button";
-import { CaseAction, definitions, type Operation } from "../components/mortuary/CaseAction";
-import { caseDetail, commit, downloadEvidence, elapsed, formatTime, label, register,
-  type RecordDetail, type Register, type Values } from "../services/mortuaryService";
+import { CaseAction, type Operation } from "../components/mortuary/CaseAction";
+import { allowedTabs, sections } from "../components/mortuary/MortuaryNav";
+import { Settings, Reports, Storage } from "../components/mortuary/Operations";
+import { CaseWorkspace } from "../components/mortuary/CaseWorkspace";
+import { caseDetail, commit, elapsed, formatTime, label, register, type RecordDetail, type Register, type Values } from "../services/mortuaryService";
 import { useAuthStore } from "../stores/authStore";
+import {canAccessPath} from "../lib/roleAccess";
 import "./mortuary.css";
 
-const tabs:Values={overview:"Overview",incoming:"Incoming transfers",register:"Mortuary register",storage:"Storage board",
-  documents:"Documentation",legal:"Police / JMO",family:"Family & recipients",property:"Property register",
-  release:"Release & handover",tasks:"Task monitor",history:"Reports & history"};
-const defaults:Values={incoming:"In transit",legal:"Legal hold",documents:"Documents",release:"Awaiting collection",history:"All"};
-const text=(v:unknown):string=>v==null?"—":typeof v==="object"?Object.values(v).map(text).join(" · "):String(v);
+const defaults:Values={report:"Reported today",confirmation:"Confirmation",incoming:"In transit",legal:"Legal hold",postmortem:"Post-mortem",
+  documents:"Documents",family:"Recipient",property:"Property",release:"Ready for review",unclaimed:"Unclaimed"};
+const queues=["open","mine","unassigned","today","overdue","approval","legal","documents","collection","cleaning","completed"];
+const stages=["Confirmation","Awaiting transfer","In transit","Received","Stored","Documents","Recipient","Ready for review","Awaiting collection","Released","Closed"];
 const failure=(e:unknown)=>e instanceof Error?e.message:"Unable to load records.";
 
 export function MortuaryManagement(){
   const user=useAuthStore(s=>s.profile);
-  return <Workspace key={user?.id+":"+user?.hospitalId}/>;
+  return <Workspace key={user?.id+":"+user?.hospitalId+":"+user?.role}/>;
 }
 function Workspace(){
   const {t}=useTranslation();
-  const role=useAuthStore(s=>s.profile?.role);
+  const user=useAuthStore(s=>s.profile);
+  const tabs=allowedTabs(user);
   const [params,setParams]=useSearchParams();
   const location=useLocation();
+  const requested=params.get("tab")??(params.has("status")?"register":"overview");
+  const tab=tabs.includes(requested)?requested:"overview";
   const id=params.get("case")??"";
-  const [tab,setTab]=useState(params.get("tab")??(params.has("status")?"register":"overview"));
-  const [filters,setFilters]=useState<Values>({status:params.get("status")||"All"});
-  const [page,setPage]=useState(0);
+  const queue=params.get("queue")??"open";
+  const status=params.get("status")??defaults[tab]??"All";
+  const page=Math.max(0,Number.parseInt(params.get("page")??"0",10)||0);
   const [cycle,setCycle]=useState(0);
   const [data,setData]=useState<Register>();
   const [item,setItem]=useState<RecordDetail>();
@@ -38,34 +43,55 @@ function Workspace(){
   const [notice,setNotice]=useState("");
   const [busy,setBusy]=useState(false);
   const [loading,setLoading]=useState(false);
-  const [slotFilter,setSlotFilter]=useState("");
-  const [slotStatus,setSlotStatus]=useState("");
-  const attempted=useRef(false);
+  const [cards,setCards]=useState(false);
+  const [updated,setUpdated]=useState("");
+  const [filters,setFilters]=useState<Values>({});
+  const attempted=useRef("");
+  const input=useRef<HTMLInputElement>(null);
   const record=item?.id===id?item:undefined;
   const refresh=()=>setCycle(n=>n+1);
-  const ui=(key:string)=>t("mortuary.ui."+key);
-  const valueLabel=(key:string)=>t("mortuary.values."+key,{defaultValue:label(key)});
   const metric=(key:string)=>t("mortuary.metrics."+key,{defaultValue:key});
+  const ui=(key:string)=>t("mortuary.ui."+key);
+  const title=(key:string)=>t("mortuary.tabs."+key);
+  const value=(key:string)=>t("mortuary.values."+key,{defaultValue:label(key)});
+  const facility=params.get("facility")||filters.facility||"";
+  const applied:Values={facility};
+  if(!["storage","cleaning","settings"].includes(tab)){
+    for(const field of ["department","ward","from","to",...(tab==="reports"?[]:["q","officer","location"])])
+      if(filters[field])applied[field]=filters[field];
+  }
+  const query=JSON.stringify({...applied,tab,queue,status,page:String(page)});
   useEffect(()=>{
     const a=new AbortController();
-    setLoading(true);setError("");
-    Promise.all([register({...filters,page:String(page)},a.signal),id?caseDetail(id,a.signal):undefined])
+    setLoading(true);setError("");setOp(undefined);
+    Promise.all([register(JSON.parse(query),a.signal),id?caseDetail(id,a.signal):undefined])
       .then(([list,row])=>{
         if(a.signal.aborted)return;
-        setData(list);setItem(row);
-        if(list.canReport && params.has("report") && !attempted.current){
-          attempted.current=true;setOp({...location.state,name:"REPORT"});
+        setData(list);setItem(row);setUpdated(new Date().toISOString());
+        if(list.canReport && params.has("report") && !id && attempted.current!==location.key){
+          attempted.current=location.key;setOp({...location.state,name:"REPORT"});
         }
       })
       .catch(e=>{if(!a.signal.aborted){setError(failure(e));setItem(undefined);setData(undefined);}})
       .finally(()=>{if(!a.signal.aborted)setLoading(false);});
     return ()=>a.abort();
-  },[id,filters,page,cycle]);
-  function go(key:string,status=defaults[key]??"All"){
-    setTab(key);setParams({tab:key});setFilters({status});setPage(0);setError("");setNotice("");setOp(undefined);
+  },[id,query,cycle,location.key]);
+  useEffect(()=>{
+    if(op||busy||id||tab==="settings")return;
+    const timer=setInterval(()=>{if(!document.hidden)refresh();},60000);
+    return ()=>clearInterval(timer);
+  },[op,busy,id,tab]);
+  function go(key:string,extra:Values={}){
+    setParams({tab:key,...extra});setError("");setNotice("");setOp(undefined);
   }
-  function openCase(value:string){
-    setParams({case:value,tab});setNotice("");setError("");window.scrollTo(0,0);
+  function update(values:Values){
+    const next=new URLSearchParams(params);
+    next.delete("report");
+    for(const [k,v] of Object.entries(values))v?next.set(k,v):next.delete(k);
+    setParams(next);setNotice("");setOp(undefined);
+  }
+  function openCase(caseId:string){
+    update({case:caseId,tab});setError("");window.scrollTo(0,0);
   }
   function begin(operation:Operation){setOp(operation);setError("");setNotice("");}
   async function save(v:Values){
@@ -74,114 +100,118 @@ function Workspace(){
     try{
       const response=await commit(v);
       setOp(undefined);
-      if(response.case_id&&!v.action.startsWith("SLOT"))openCase(response.case_id);
+      if(response.case_id&&!v.action.startsWith("SLOT")&&v.action!=="CLAIM")openCase(response.case_id);
       setNotice(t("mortuary.saved"));refresh();
     }catch(e){
       if((e as {status?:number}).status===409){
         setOp(undefined);setNotice(failure(e));refresh();
       }else setError(failure(e));
-    }
-    finally{setBusy(false);}
+    }finally{setBusy(false);}
   }
-  const slots=data?.slots??[];
-  const count=data?.metrics[filters.status]??0;
-  const actions=record?.actions??[];
-  const title=(key:string)=>t("mortuary.tabs."+key,{defaultValue:tabs[key]});
-  const actionButton=(name:string)=><Button key={name} variant={["CONFIRM","HANDOVER","DISPATCH"].includes(name)?"primary":"outline"}
-    onClick={()=>begin({name})} disabled={busy||loading}>{t("mortuary.actions."+name,{defaultValue:definitions[name][0]})}</Button>;
+  const count=tab==="history"?data?.history?.[0]?.total??0:tab==="tasks"?data?.tasks?.[0]?.total??0:data?.metrics[status]??0;
+  const special=["settings","storage","cleaning"].includes(tab);
+  const registerView=!special&&!["reports","history","tasks"].includes(tab);
+  const permitted=tabs.includes(requested);
+  const pager=count>20||page>0?<footer><Button variant="outline" disabled={!page} onClick={()=>update({page:String(page-1)})}>{ui("previous")}</Button>
+      {page+1} / {Math.max(1,Math.ceil(count/20))}<Button disabled={(page+1)*20>=count} onClick={()=>update({page:String(page+1)})}>{ui("next")}</Button></footer>:null;
   return <PageTransition><div className="mort space-y-4">
     <header className="page-hero flex flex-wrap items-center justify-between gap-3">
-      <div><p className="flex items-center gap-2 text-sm font-semibold text-accent"><ShieldCheck size={17}/> {t("mortuary.restricted")}</p>
-        <h1 className="mt-1 text-2xl font-bold">{t("mortuary.title")}</h1></div>
-      <div className="mort-row">{data?.canReport&&!id&&actionButton("REPORT")}
+      <div><p className="flex items-center gap-2 text-xs font-semibold text-accent"><ShieldCheck size={16}/> {t("mortuary.restricted")}</p>
+        <h1 className="text-2xl font-bold">{t("mortuary.title")}</h1><small>{ui("subtitle")}</small></div>
+      <div className="mort-row">{updated&&<small>{ui("updated")} · {formatTime(updated)}</small>}
+        {data?.canReport&&!id&&<Button disabled={loading||busy} onClick={()=>begin({name:"REPORT"})}>{t("mortuary.report")}</Button>}
         <Button variant="outline" disabled={busy||loading} onClick={refresh}><RefreshCw size={16}/>{t("mortuary.refresh")}</Button></div>
     </header>
-    <nav aria-label={t("mortuary.title")}>{Object.keys(tabs).filter(key=>(key!=="storage"||data?.slots)&&
-      (!data?.monitor||!["documents","family","property","release"].includes(key))).map(key=>
-      <button key={key} aria-pressed={key===tab} onClick={()=>go(key)}>{title(key)}</button>)}</nav>
+    <nav aria-label={t("mortuary.title")}>
+      {["overview","tasks","register","incoming","storage","release","reports"].filter(k=>tabs.includes(k)).map(k=>
+        <button key={k} aria-pressed={tab===k} onClick={()=>go(k)}>{title(k)}</button>)}
+      <select value={tab} aria-label={ui("workspace")} onChange={e=>go(e.target.value)}>
+        {sections.map(([group,...items])=>items.some(k=>tabs.includes(k))&&<optgroup key={group} label={group?title(group):t("mortuary.title")}>
+          {items.filter(k=>tabs.includes(k)).map(k=><option key={k} value={k}>{title(k)}</option>)}</optgroup>)}
+      </select>
+    </nav>
+    {!permitted&&<p role="alert">{ui("restrictedTab")}</p>}
     {error&&!op&&<p role="alert">{error}</p>}
-    {(notice||loading)&&<p role="status">{loading?t("mortuary.loading"):notice}</p>}
-    {id&&<Button variant="ghost" onClick={()=>go(tab,filters.status)}><ArrowLeft size={16}/>{t("mortuary.back")}</Button>}
+    {notice&&<p role="status">{notice}</p>}
+    {loading&&!record&&<div role="status" className="mort-loading">{t("mortuary.loading")}</div>}
+    {id&&<Button variant="ghost" onClick={()=>update({case:""})}><ArrowLeft size={16}/>{t("mortuary.back")}</Button>}
+    {!id&&<section className="mort-panel">
+      <form key={tab+JSON.stringify(applied)+status} className="mort-filters" onSubmit={e=>{
+        e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget)) as Values;
+        const chosen=values.status;delete values.status;setFilters(values);update({page:"",facility:"",status:chosen||""});
+      }}>
+        {!special&&tab!=="reports"&&<label>{t("mortuary.search")}<input type="search" ref={input} name="q" defaultValue={filters.q} placeholder={data?.monitor?ui("caseNumber"):ui("search")}/></label>}
+        <label>{t("mortuary.fields.hospital")}<select name="facility" key={data?.facilities?.length} defaultValue={facility}>
+          <option value="">{metric("All")}</option>{data?.facilities?.map(f=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
+        {!special&&<>
+          {["department","ward"].map(k=><label key={k}>{t("mortuary.fields."+k)}<input list={"mort-"+k} name={k} defaultValue={filters[k]}/>
+            <datalist id={"mort-"+k}>{[...new Set(data?.options?.map(v=>v[k as "ward"|"department"]).filter(Boolean))].map(v=><option key={v} value={v}/>)}</datalist></label>)}
+          {["from","to"].map(k=><label key={k}>{t("mortuary.fields."+k)}<input type="date" name={k} defaultValue={filters[k]}/></label>)}
+          {registerView&&<label>{t("mortuary.status")}<select key={Object.keys(data?.metrics??{}).length} name="status" defaultValue={status}>
+            {Object.keys(data?.metrics??{}).map(k=><option key={k} value={k}>{metric(k)}</option>)}</select></label>}
+          {tab!=="reports"&&["officer","location"].map(k=><label key={k}>{t("mortuary.fields."+k)}<input type="search" name={k} defaultValue={filters[k]}/></label>)}
+        </>}
+        <div className="mort-row"><Button type="submit">{t("mortuary.apply")}</Button><Button variant="ghost" onClick={e=>{e.currentTarget.form?.reset();setFilters({});go(tab);}}>{t("mortuary.clear")}</Button></div>
+      </form>
+    </section>}
     {data&&!id&&<>
-      {tab==="overview"&&<section className="mort-grid">
-        {Object.entries(data.metrics).filter(([k])=>k!=="All").map(([k,n])=>
-          <button key={k} onClick={()=>go("register",k)}><span>{metric(k)}</span><strong>{n}</strong></button>)}
-        {data.slots&&<button onClick={()=>{setSlotStatus("AVAILABLE");go("storage");}}><span>{metric("Available slots")}</span><strong>{slots.filter(s=>s.status==="AVAILABLE").length}</strong></button>}
+      {tab==="overview"&&<>
+        <section className="mort-panel"><div className="mort-row"><h2 className="flex-1">{ui("workflow")}</h2>
+          {!data.monitor&&<Button variant="outline" onClick={()=>input.current?.focus()}><ScanLine size={16}/>{t("mortuary.fields.tag")}</Button>}
+          <Button variant="outline" onClick={()=>go("tasks",{queue:data.monitor?"open":"mine"})}><Clock size={16}/>{title("tasks")}</Button></div>
+          <div className="mort-flow">{stages.map(k=><button key={k} onClick={()=>go("register",{status:k})}><strong>{data.metrics[k]}</strong>{metric(k)}<ChevronRight size={15}/></button>)}</div>
+        </section>
+        <section className="mort-grid mort-numbers">
+          {Object.entries(data.metrics).filter(([k])=>k!=="All"&&!stages.includes(k)).map(([k,n])=>
+            <button key={k} onClick={()=>go("register",{status:k})}><span>{metric(k)}</span><strong>{n}</strong></button>)}
+          {data.slots&&<button onClick={()=>go("storage",{slots:"AVAILABLE"})}><span>{metric("Available slots")}</span><strong>{data.slots.filter(s=>s.status==="AVAILABLE").length}</strong></button>}
+          {data.slots&&<button onClick={()=>go("cleaning")}><span>{title("cleaning")}</span><strong>{data.slots.filter(s=>s.status==="CLEANING").length}</strong></button>}
+        </section></>}
+      {tab==="tasks"&&<section className="mort-panel">
+        <h2>{title("tasks")} · {count}</h2>
+        <div className="mort-row">{queues.map(k=><button className="mort-chip" key={k} aria-pressed={queue===k} onClick={()=>update({queue:k,page:""})}>{t("mortuary.queues."+k)}</button>)}</div>
+        {!data.tasks?.length&&<p>{t("mortuary.empty")}</p>}
+        {data.tasks?.map(task=><article className="mort-list" key={task.id}>
+          <div><b>{task.workflow}</b><small>{task.case_no??metric("Confirmation")} · {task.id.slice(0,8)}</small></div>
+          <div>{task.assignee??ui("unassigned")}<small>{label(task.owner_role)} · {task.priority}</small>{formatTime(task.created_at)}</div>
+          <div className={task.overdue?"text-danger":""}>{task.completed_at?ui("completed"):task.escalated?ui("escalated"):task.overdue?metric("Overdue"):value("PENDING")} · {elapsed(task.created_at,task.completed_at)}
+            <small>{task.completed_at?formatTime(task.completed_at):ui("due")+" "+formatTime(task.due_at)}</small>
+            {task.escalation_history?.map((e,i)=><small key={i}>{label(e.event)} · {formatTime(e.at)}</small>)}</div>
+          <div className="mort-row">
+            {task.workflow==="Bed cleaning"&&!task.completed_at&&canAccessPath(user,"/wards/bed-board")?<Link className="text-accent underline" to="/wards/bed-board">{ui("clean")}</Link>
+              :task.workflow==="Storage cleaning"&&!task.completed_at&&tabs.includes("cleaning")?<Button variant="outline" onClick={()=>go("cleaning")}>{ui("clean")}</Button>
+              :<Button variant="outline" onClick={()=>openCase(task.case_id)}>{ui("review")}<ChevronRight size={15}/></Button>}
+            {!task.owner_id&&!task.completed_at&&task.owner_role===user?.role&&<Button disabled={busy} onClick={()=>void save({caseId:task.case_id,action:"CLAIM",taskId:task.id,confirmed:"true",requestId:crypto.randomUUID()})}>{ui("claim")}</Button>}
+          </div></article>)}{pager}
       </section>}
-      {tab==="tasks"?<section className="mort-panel"><h2>{title(tab)}</h2>
-        {!data.tasks.length&&<p>{t("mortuary.empty")}</p>}
-        {data.tasks.map(task=><div className="mort-list" key={task.id}><Button variant="outline" onClick={()=>openCase(task.case_id)}>
-          <strong>{task.workflow}</strong></Button><span>{task.case_no??metric("Confirmation")}</span>
-          <span>{task.assignee??label(task.owner_role)} · {task.priority}</span>
-          <span className={task.overdue?"text-danger":""}>{task.escalated?ui("escalated")+" · ":task.overdue?metric("Overdue")+" · ":""}{elapsed(task.created_at)} · {ui("due")} {formatTime(task.due_at)}
-            {!task.assignee && task.owner_role===role && <Button variant="outline" disabled={busy} onClick={()=>void save({caseId:task.case_id,action:"CLAIM",taskId:task.id,confirmed:"true",requestId:crypto.randomUUID()})}>{ui("claim")}</Button>}
-          </span>
-        </div>)}</section>:tab==="storage"?<section className="mort-panel">
-          <div className="mort-row"><h2>{title(tab)} · {slots.length}</h2>{data.canManage&&actionButton("SLOT_CREATE")}</div>
-          <div className="mort-row"><input type="search" aria-label={t("mortuary.fields.location")} placeholder={ui("location")} value={slotFilter} onChange={e=>setSlotFilter(e.target.value)}/>
-            <select aria-label={t("mortuary.status")} value={slotStatus} onChange={e=>setSlotStatus(e.target.value)}><option value="">{ui("allLocations")}</option>
-            {["AVAILABLE","OCCUPIED","RESERVED","CLEANING","MAINTENANCE","OUT_OF_SERVICE","RESTRICTED"].map(s=><option key={s} value={s}>{valueLabel(s)} ({slots.filter(x=>x.status===s).length})</option>)}</select></div>
-          <div className="mort-grid">{slots.filter(s=>(!slotStatus||s.status===slotStatus)&&s.location.toLowerCase().includes(slotFilter.toLowerCase())).map(s=>
-            <article key={s.id}><small>{s.hospital}</small><h3>{s.location}</h3><p>{valueLabel(s.status)} {s.restricted?"· "+valueLabel("RESTRICTED"):""} · {elapsed(s.updated_at)}</p>
-            {s.case_id?<Button variant="outline" onClick={()=>openCase(s.case_id!)}>{s.case_no}</Button>:data.canManage&&
-              <Button variant="outline" onClick={()=>begin({name:"SLOT_STATUS",slot:s})}>{s.status==="CLEANING"?ui("clean"):t("mortuary.actions.SLOT_STATUS")}</Button>}</article>)}</div>
-          {!slots.length&&<p>{ui("noLocations")}</p>}
-        </section>:<section className="mort-panel">
-          <h2>{title(tab==="overview"?"register":tab)} · {count}</h2>
-          <form key={tab+filters.status} className="mort-filters" onSubmit={e=>{e.preventDefault();setPage(0);setFilters(Object.fromEntries(new FormData(e.currentTarget)) as Values);}}>
-            <label>{t("mortuary.search")}<input type="search" name="q" defaultValue={filters.q} placeholder={ui("search")}/></label>
-            <label>{t("mortuary.status")}<select name="status" defaultValue={filters.status}>{Object.keys(data.metrics).map(k=><option key={k} value={k}>{metric(k)}</option>)}</select></label>
-            {["hospital","ward","officer","from","to"].map(k=><label key={k}>{t("mortuary.fields."+k,{defaultValue:label(k)})}<input type={["from","to"].includes(k)?"date":"search"} name={k} defaultValue={filters[k]}/></label>)}
-            <Button type="submit">{t("mortuary.apply")}</Button>
-            <Button variant="ghost" onClick={e=>{e.currentTarget.form?.querySelectorAll("input").forEach(field=>field.value="");go(tab,"All");}}>{t("mortuary.clear")}</Button>
-          </form>
-          {data.items.map(row=><button className="mort-list" key={row.id} onClick={()=>openCase(row.id)}>
-            <span><strong>{row.case_no??metric("Confirmation")}</strong><small>{formatTime(row.reported_at)}</small></span>
-            <span>{row.full_name??row.admission_no??row.source}<small>{row.hospital} · {row.ward??row.source} {row.bed_code}</small></span>
-            <span>{row.closed_at?metric("Closed"):row.clinical==="REPORTED"?metric("Confirmation"):row.custody==="WARD"?metric("Awaiting transfer"):valueLabel(row.custody)}
-              <small>{row.location??row.clinician} {row.stored_at&&elapsed(row.stored_at)}</small></span>
-            <span className={row.legal_hold||row.overdue?"text-danger":"text-accent"}>{row.legal_hold?metric("Legal hold"):valueLabel(row.release)} {row.overdue&&" · "+metric("Overdue")}</span>
+      {tab==="history"&&<section className="mort-panel"><h2>{title(tab)} · {count}</h2>
+        {!data.history?.length&&<p>{t("mortuary.empty")}</p>}
+        {data.history?.map(e=><button key={e.id} className="mort-list" onClick={()=>openCase(e.case_id)}>
+          <span>{formatTime(e.created_at)}</span><b>{e.case_no??metric("Confirmation")}</b><span>{label(e.event)}</span><span>{e.staff} · {label(e.actor_role)}</span></button>)}{pager}</section>}
+      {tab==="reports"&&<Reports data={data} filters={applied}/>}
+      {tab==="settings"&&<Settings key={data.settings?.id} data={data} refresh={refresh}/>}
+      {(tab==="storage"||tab==="cleaning")&&<Storage key={tab+params.get("slots")} initial={params.get("slots")??""} data={data} clean={tab==="cleaning"} begin={begin} openCase={openCase}/>}
+      {registerView&&<section className="mort-panel">
+        <div className="mort-row"><h2 className="flex-1">{title(tab==="overview"?"register":tab)} · {count}</h2>
+          {tab==="release"&&["Ready for review","Awaiting collection","Released"].map(k=><button key={k} className="mort-chip" aria-pressed={status===k} onClick={()=>update({status:k,page:""})}>{metric(k)}</button>)}
+          <Button variant="ghost" onClick={()=>setCards(!cards)}>{cards?<List size={17}/>:<LayoutGrid size={17}/>}{ui(cards?"table":"cards")}</Button></div>
+        <div className={cards?"mort-grid mort-cards":"mort-register"}>
+          {!cards&&<div className="mort-line mort-columns">{["caseNumber","site","custody","documentation","nextStep"].map(k=><span key={k}>{ui(k)}</span>)}</div>}
+          {data.items.map(row=><button key={row.id} className="mort-line" onClick={()=>openCase(row.id)}>
+            <span><strong>{row.case_no??metric("Confirmation")}</strong><small>{row.full_name} {row.patient_no??row.admission_no}</small>
+              <small>{row.death_at?t("mortuary.fields.deathTime"):t("mortuary.fields.reported")} · {formatTime(row.death_at??row.reported_at)}</small></span>
+            <span>{row.hospital}<small>{[row.department,row.ward??row.source,row.bed_code].filter(Boolean).join(" · ")}</small></span>
+            <span>{row.closed_at?metric("Closed"):row.clinical==="REPORTED"?metric("Confirmation"):row.custody==="WARD"?metric("Awaiting transfer"):value(row.custody)}
+              <small>{row.location} · {elapsed(row.released_at??row.stored_at??row.received_at??row.dispatched_at??row.reported_at,row.closed_at)}</small><small>{row.custodian??row.clinician}</small></span>
+            <span>{row.legal_hold?<b className="mort-row text-danger"><Lock size={14}/>{metric("Legal hold")}</b>:value(row.release)}
+              <small>{row.reviewed?ui("reviewed"):metric("Documents")}</small></span>
+            <span className="text-accent">{row.next_task??ui("review")}{row.overdue&&<small className="text-danger">{metric("Overdue")}</small>}<ChevronRight size={15}/></span>
           </button>)}
-          {!data.items.length&&<p>{t("mortuary.empty")}</p>}
-          {count>20&&<footer><Button variant="outline" disabled={!page} onClick={()=>setPage(n=>n-1)}>{ui("previous")}</Button>
-            {page+1} / {Math.ceil(count/20)}<Button disabled={(page+1)*20>=count} onClick={()=>setPage(n=>n+1)}>{ui("next")}</Button></footer>}
-        </section>}
+        </div>
+        {!data.items.length&&<p>{t("mortuary.empty")}</p>}{pager}
+      </section>}
     </>}
-    {record&&<>
-      <section className="mort-panel">
-        <div className="mort-row"><h2>{record.case_no??metric("Confirmation")}</h2>
-          <b>{valueLabel(record.clinical)} · {valueLabel(record.custody)} · {valueLabel(record.release)}</b>
-          {record.legal_hold&&<strong className="text-danger">{metric("Legal hold")}</strong>}</div>
-        <dl>{Object.entries({patient:record.full_name,number:record.patient_no,age:record.age,gender:record.gender,hospital:record.hospital,
-          department:record.department,ward:record.ward,room:record.room,bed:record.bed_code,admission:record.admission_no,consultant:record.consultant,
-          clinician:record.clinician,custodian:record.custodian,location:record.location,source:record.source,reference:record.source_ref,
-          tag:record.tag,emergencyContact:record.emergency_contact,guardian:record.guardian,reported:formatTime(record.reported_at),
-          confirmed:formatTime(record.confirmed_at),deathTime:formatTime(record.death_at),...record.data}).filter(([k,v])=>v!=null&&v!==""&&k!=="documents")
-          .map(([k,v])=><div key={k}><dt>{t("mortuary.fields."+k,{defaultValue:label(k)})}</dt><dd>{text(v)}</dd></div>)}</dl>
-        {!record.closed_at&&record.clinical==="CONFIRMED"&&<div className="help-strip p-3">
-          {record.reference?<p>{t("mortuary.ui.witnessCount",{policy:record.reference,number:record.witnesses})} · {ui("required")} {record.required_docs?.map(valueLabel).join(", ")||"—"}</p>:
-            <p>{t("mortuary.blocked")}</p>}
-          {record.data&&<p>{ui("recipient")} {record.data.recipient?ui("verified"):valueLabel("PENDING")} · {title("documents")} {record.data.documents?ui("reviewed"):valueLabel("PENDING")} · {metric("Legal hold")} {record.legal_hold?ui("active"):ui("absent")}</p>}
-        </div>}
-      </section>
-      {Object.keys(tabs).map(k=>{
-        const group=actions.filter(name=>definitions[name]?.[1]===k);
-        if(!group.length)return null;
-        return <section className="mort-panel" key={k}><h3>{title(k)}</h3><div className="mort-row">{group.map(actionButton)}</div></section>;
-      })}
-      {record.property?.length? <section className="mort-panel"><h3>{title("property")}</h3>
-        {record.property.map(i=><p key={i.id}>{i.description} · {i.location} · {i.seal} · {i.collected} / {i.quantity} {ui("collected")} {i.missing&&"· "+valueLabel("INVESTIGATING")}</p>)}</section>:null}
-      {record.documents?.length?<section className="mort-panel"><h3>{title("documents")}</h3>
-        {record.documents.map(doc=><button key={doc.id} className="mort-list" onClick={()=>downloadEvidence(id,doc.id).catch(e=>setError(failure(e)))}>
-          <strong><FileDown size={15}/> {valueLabel(doc.kind)}</strong><span>v{doc.version}</span><span>{doc.original?ui("original"):ui("internal")}</span><span>{formatTime(doc.created_at)}</span>
-        </button>)}</section>:null}
-      <section className="mort-panel"><h3>{title("tasks")}</h3>
-        {record.work?.map((job,i)=><p key={i}>{job.workflow} · {job.assignee??label(job.owner_role)} · {job.completed_at?ui("completed")+" "+formatTime(job.completed_at):ui("due")+" "+formatTime(job.due_at)}
-          {job.escalated?" · "+ui("escalated"):""}{job.evidence&&<small>{ui("evidence")} {job.evidence}</small>}</p>)}</section>
-      <section className="mort-panel"><h3>{title("history")}</h3>
-        {record.events.map((event,i)=><details key={i}><summary>{formatTime(event.created_at)} · {label(event.details?.event??event.action)} · {event.staff}</summary>
-          <dl>{Object.entries(event.details??{}).map(([k,v])=><div key={k}><dt>{t("mortuary.fields."+k,{defaultValue:label(k)})}</dt><dd>{text(v)}</dd></div>)}</dl></details>)}</section>
-    </>}
+    {record&&<CaseWorkspace key={record.id} record={record} origin={tab} busy={busy||loading} begin={name=>begin({name})}/>}
     {op&&data&&<CaseAction op={op} record={record} register={data} save={save} busy={busy} error={error} cancel={()=>{setError("");setOp(undefined);}}/>}
   </div></PageTransition>;
 }

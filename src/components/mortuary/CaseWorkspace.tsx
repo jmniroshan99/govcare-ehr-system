@@ -66,6 +66,11 @@ export function CaseWorkspace({record:r,origin,begin,busy}:{record:RecordDetail;
   const pending=r.work.filter(w=>!w.completed_at);
   const priority=["CONFIRM","CORRECT","DISPATCH","RECEIVE","STORE","HANDOVER","APPROVE","CLOSE","LEGAL","POSTMORTEM","CLEAR","CONTACT","VERIFY","DOCUMENTS","UPLOAD"];
   const reason=(k:string)=>{
+    if(k==="DOCUMENTS"&&r.missing_docs?.length)return ui("required")+" · "+r.missing_docs.map(value).join(", ");
+    if(k==="RECEIVE"&&d.mismatch)return ui("investigateFirst");
+    if(k==="VERIFY"&&!r.documents?.some(doc=>doc.original&&doc.kind==="RECIPIENT_PROOF"))return ui("proofFirst");
+    if(k==="POSTMORTEM"&&d.postmortem!=="REQUIRED")return ui("decisionFirst");
+    if(k==="CLEAR"&&!r.documents?.some(doc=>doc.original&&doc.kind==="LEGAL_CLEARANCE"))return ui("clearanceFirst");
     if(["DOCUMENTS","CLEAR","ASSIGN_LEGAL"].includes(k)&&!r.reference)return t("mortuary.blocked");
     if(k==="CLEAR"&&(!d.legalReference||(d.postmortem==="REQUIRED"&&!d.postmortemRecord)))return ui("investigateFirst");
     if(k==="COLLECT"&&(r.legal_hold||!d.recipient))return ui("verifyFirst");
@@ -74,7 +79,7 @@ export function CaseWorkspace({record:r,origin,begin,busy}:{record:RecordDetail;
   const next=priority.find(k=>r.actions.includes(k)&&!reason(k)&&
     !(k==="STORE"&&r.custody==="STORED")&&!(k==="CONTACT"&&d.contacted)&&!(k==="VERIFY"&&d.recipient)&&!(k==="DOCUMENTS"&&r.reviewed)&&!(k==="LEGAL"&&d.legalReference)&&!(k==="POSTMORTEM"&&(d.postmortem!=="REQUIRED"||d.postmortemRecord)));
   const action=(name:string)=><div key={name}><Button variant={name===next?"primary":"outline"} disabled={busy||!!reason(name)} onClick={()=>begin(name)}>{t("mortuary.actions."+name)}</Button>{reason(name)&&<small>{reason(name)}</small>}</div>;
-  const actions=r.actions.filter(k=>view==="summary"||groups[view]?.split(" ").includes(k));
+  const actions=r.actions.filter(k=>view==="summary"||groups[view]?.split(" ").includes(k)||(view==="verification"||view==="legal")&&k==="UPLOAD");
   const events=r.events.filter(e=>view==="history"||eventGroups[view]?.split(" ").includes(e.action));
   const docs=(r.documents??[]).filter(f=>view==="documents"||view==="receipt"&&f.kind==="BODY_HANDED_OVER");
   return <>
@@ -84,6 +89,7 @@ export function CaseWorkspace({record:r,origin,begin,busy}:{record:RecordDetail;
         {r.legal_hold&&<strong className="mort-row text-danger"><Lock size={15}/>{t("mortuary.metrics.Legal hold")}</strong>}
         {next&&view!=="summary"&&!actions.includes(next)&&action(next)}</div>
       <small>{r.location??r.ward??r.source} · {r.custodian??r.clinician} · {title("tasks")} {pending.length} {r.overdue&&t("mortuary.metrics.Overdue")}</small>
+      <select className="mort-case-select" aria-label={title("summary")} value={view} onChange={e=>setView(e.target.value)}>{sections.map(k=><option key={k} value={k}>{title(k)}</option>)}</select>
       <nav>{sections.map(k=><button key={k} aria-pressed={view===k} onClick={()=>setView(k)}>{title(k)}</button>)}</nav>
     </section>
     <section className="mort-panel"><h2>{title(view)}</h2>

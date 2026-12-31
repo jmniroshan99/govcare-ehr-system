@@ -54,6 +54,7 @@ export function MortuaryNav({expanded,query,close}:{expanded:boolean;query:strin
     if(active){setOpen(true);setOpened({});}
   },[active,current]);
   useEffect(()=>{
+    setPending(0);
     if(!canAccessPath(user,"/mortuary"))return;
     let controller:AbortController|undefined;
     const refresh=()=>{
@@ -69,7 +70,7 @@ export function MortuaryNav({expanded,query,close}:{expanded:boolean;query:strin
     window.addEventListener(DATA_MUTATED_EVENT,refresh);
     document.addEventListener("visibilitychange",refresh);
     return ()=>{controller?.abort();clearInterval(timer);window.removeEventListener(DATA_MUTATED_EVENT,refresh);document.removeEventListener("visibilitychange",refresh);};
-  },[user]);
+  },[user?.id,user?.hospitalId,user?.role,user?.permissions?.join()]);
   const term=query.trim().toLowerCase();
   const match=(text:string)=>text.toLowerCase().includes(term);
   const all=match(name+" Mortuary");
@@ -84,7 +85,7 @@ export function MortuaryNav({expanded,query,close}:{expanded:boolean;query:strin
         {expanded&&<span className="min-w-0 flex-1 truncate">{name}</span>}
         {!!pending&&<span className={(expanded?"":"absolute right-0 top-0 ")+"rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground"}>{pending>99?"99+":pending}</span>}
       </Link>
-      {expanded&&<button type="button" aria-label={name} aria-expanded={show} onClick={()=>setOpen(!show)} className="grid h-11 w-10 place-items-center"><ChevronDown size={16} className={show?"rotate-180":""}/></button>}
+      {expanded&&<button type="button" aria-label={name} aria-expanded={show} disabled={!!term} onClick={()=>setOpen(!show)} className="grid h-11 w-10 place-items-center"><ChevronDown size={16} className={show?"rotate-180":""}/></button>}
     </div>
     {expanded&&show&&<div className="ml-4 border-l border-border pl-2">
       {sections.map(([group,...keys])=>{
@@ -92,7 +93,7 @@ export function MortuaryNav({expanded,query,close}:{expanded:boolean;query:strin
         if(!items.length)return null;
         const visible=!group||!!term||(opened[group]??(active&&items.includes(current)));
         return <div key={group}>
-          {group&&<button type="button" aria-expanded={visible} onClick={()=>setOpened(o=>({...o,[group]:!visible}))}
+          {group&&<button type="button" aria-expanded={visible} disabled={!!term} onClick={()=>setOpened(o=>({...o,[group]:!visible}))}
             className="flex min-h-10 w-full items-center justify-between gap-1 px-2 text-left text-xs font-bold text-muted-foreground hover:text-accent">
             {title(group)}<ChevronDown size={14} className={visible?"rotate-180":""}/></button>}
           {visible&&items.map(k=><Link key={k} to={"/mortuary?tab="+k} onClick={close}

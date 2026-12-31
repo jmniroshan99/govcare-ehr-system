@@ -6,10 +6,10 @@ import {Button} from "../ui/button";
 import {elapsed,formatTime,label,reportDownload,saveRouting,type Register,type Slot,type Values} from "../../services/mortuaryService";
 import type {Operation} from "./CaseAction";
 
-export function Storage({data,clean,begin,openCase}:{data:Register;clean:boolean;begin:(o:Operation)=>void;openCase:(id:string)=>void}){
+export function Storage({data,clean,begin,openCase,initial}:{initial:string;data:Register;clean:boolean;begin:(o:Operation)=>void;openCase:(id:string)=>void}){
   const {t}=useTranslation();
   const [search,setSearch]=useState("");
-  const [status,setStatus]=useState(clean?"CLEANING":"");
+  const [status,setStatus]=useState(clean?"CLEANING":initial);
   const [focus,setFocus]=useState<string>();
   const modal=useRef<HTMLDialogElement>(null);
   const slots=data.slots??[];

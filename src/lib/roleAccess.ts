@@ -5,7 +5,7 @@ export const defaultRouteByRole: Record<Role, string> = Object.fromEntries(
   allRoles.map((role) => [role, role === "super_admin" ? "/super-admin" : roleGroups.patient.includes(role) ? "/portal" : "/"]),
 ) as Record<Role, string>;
 
-type RoutePolicy = { pattern: RegExp; roles: Role[]; permissions?: string[] };
+type RoutePolicy = { pattern: RegExp; roles: Role[]; permissions?: string[]; byRole?:Partial<Record<Role,string>> };
 const admins: Role[] = ["super_admin", "hospital_admin"];
 const clinicians: Role[] = [...admins, "doctor", "surgeon", "anesthetist"];
 const wards: Role[] = [...clinicians, "nurse", "ward_manager", "emergency_staff"];
@@ -59,12 +59,12 @@ export const routePolicies: RoutePolicy[] = [
   { pattern: /^\/radiology\/documents$/, roles: [...admins, "radiologist", "radiology_technician"], permissions: ["DOCUMENT_VIEW"] },
   { pattern: /^\/radiology$/, roles: radiology, permissions: ["RADIOLOGY_REQUEST_VIEW"] },
   { pattern: /^\/emergency$/, roles: [...clinicians, "nurse", "receptionist", "emergency_staff"], permissions: ["EMERGENCY_VIEW", "QUEUE_VIEW"] },
-  { pattern: /^\/mortuary$/, roles: [...admins, "mortuary_officer"], permissions: ["DASHBOARD_VIEW"] },
-  { pattern: /^\/mortuary$/, roles: ["doctor","surgeon","anesthetist","nurse","emergency_staff"], permissions: ["PATIENT_VIEW_CLINICAL"] },
-  { pattern: /^\/mortuary$/, roles: ["ward_manager"], permissions: ["WARD_VIEW"] },
-  { pattern: /^\/mortuary$/, roles: ["quality_officer"], permissions: ["AUDIT_VIEW"] },
-  { pattern: /^\/mortuary$/, roles: ["records_officer"], permissions: ["DOCUMENT_VIEW"] },
-  { pattern: /^\/mortuary$/, roles: ["pathologist"], permissions: ["DOCUMENT_VIEW_CLINICAL"] },
+  { pattern: /^\/mortuary$/, roles: [...wards, "mortuary_officer", "records_officer", "pathologist", "quality_officer"], byRole: {
+    super_admin:"DASHBOARD_VIEW", hospital_admin:"DASHBOARD_VIEW", mortuary_officer:"DASHBOARD_VIEW",
+    doctor:"PATIENT_VIEW_CLINICAL", surgeon:"PATIENT_VIEW_CLINICAL", anesthetist:"PATIENT_VIEW_CLINICAL",
+    nurse:"PATIENT_VIEW_CLINICAL", emergency_staff:"PATIENT_VIEW_CLINICAL", ward_manager:"WARD_VIEW",
+    quality_officer:"AUDIT_VIEW", records_officer:"DOCUMENT_VIEW", pathologist:"DOCUMENT_VIEW_CLINICAL"
+  } },
   { pattern: /^\/media$/, roles: [...roleGroups.staff, "patient"], permissions: ["MEDIA_VIEW"] },
   { pattern: /^\/reports$/, roles: roleGroups.staff, permissions: ["REPORT_VIEW"] },
   { pattern: /^\/medical-report-review$/, roles: [...clinicians, "records_officer"], permissions: ["PATIENT_VIEW_CLINICAL"] },
@@ -77,20 +77,24 @@ export const routePolicies: RoutePolicy[] = [
   { pattern: /^\/efficiency$/, roles: roleGroups.staff, permissions: ["DASHBOARD_VIEW"] },
 ];
 
-function policiesForPath(path: string) {
-  if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\")) return [];
+function policyForPath(path: string) {
+  if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\")) return undefined;
   const pathname = path.split(/[?#]/)[0].replace(/\/$/, "") || "/";
-  return routePolicies.filter((policy) => policy.pattern.test(pathname));
+  return routePolicies.find((policy) => policy.pattern.test(pathname));
 }
 
 export function rolesForPath(path: string): Role[] {
-  return policiesForPath(path).flatMap(policy=>policy.roles);
+  return policyForPath(path)?.roles ?? [];
 }
 
 export function canAccessPath(profile: AppUser | null | undefined, path: string): boolean {
   if (!profile || profile.status !== "active") return false;
-  const policy = policiesForPath(path).find(p=>p.roles.includes(profile.role));
+  const policy = policyForPath(path);
   if (!policy || !policy.roles.includes(profile.role)) return false;
   const permissions = profile.permissions ?? [];
+  if(policy.byRole){
+    const required=policy.byRole[profile.role];
+    return !!required && (permissions.includes("*")||permissions.includes(required));
+  }
   return !policy.permissions || permissions.includes("*") || policy.permissions.some((permission) => permissions.includes(permission));
 }

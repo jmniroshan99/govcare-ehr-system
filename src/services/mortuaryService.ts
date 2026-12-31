@@ -4,7 +4,7 @@ export type Slot = {id:string;hospital_id:string;location:string;case_id?:string
 export type Entry = {
   id:string;case_no?:string;reported_at:string;clinical:string;custody:string;release:string;closed_at?:string;legal_hold:boolean;
   version:number;hospital:string;ward?:string;bed_code?:string;admission_no?:string;source:string;full_name?:string;patient_no?:string;
-  department?:string;death_at?:string;custodian?:string;reviewed?:boolean;blocked?:boolean;verified?:boolean;next_task?:string;dispatched_at?:string;released_at?:string;slot_status?:string;
+  department?:string;death_at?:string;custodian?:string;reviewed?:boolean;blocked?:boolean;verified?:boolean;next_task?:string;dispatched_at?:string;released_at?:string;slot_status?:string;bed_ready_at?:string;
   location?:string;stored_at?:string;overdue:boolean;clinician:string;received_at?:string;bed_id?:string;admission_id?:string;
 };
 export type RecordDetail = Entry & {
@@ -12,7 +12,7 @@ export type RecordDetail = Entry & {
   actions:string[];events:{action:string;staff:string;created_at:string;details?:Values}[];
   data?:Values;documents?:{id:string;kind:string;version:number;created_at:string;original:boolean}[];
   property?:{id:string;description:string;quantity:number;collected:number;missing:boolean;seal:string;location:string}[];
-  tag?:string;reference?:string;required_docs?:string[];witnesses?:number;emergency_contact?:unknown;guardian?:string;
+  tag?:string;reference?:string;missing_docs?:string[];required_docs?:string[];witnesses?:number;emergency_contact?:unknown;guardian?:string;
   custodian?:string;age?:number;gender?:string;room?:string;department?:string;consultant?:string;death_at?:string;
   confirmed_at?:string;reported_by?:string;source_ref?:string;
 };
