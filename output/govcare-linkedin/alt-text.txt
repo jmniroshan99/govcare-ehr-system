@@ -1,0 +1,1 @@
+﻿GovCare EHR Mortuary Management research prototype. A dashboard with synthetic data shows one stored case, four available slots, and pending identity and release reviews. The workflow connects ward transfer, storage and authorised handover.

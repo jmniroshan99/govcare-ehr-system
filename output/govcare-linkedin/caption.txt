@@ -1,0 +1,15 @@
+﻿When should a hospital bed become available again after a patient dies?
+
+That question shaped a new feature I’ve built for my GovCare EHR research project in Sri Lanka — Mortuary Management.
+
+In GovCare, the bed stays marked as occupied until the ward records the transfer. It then moves to “Cleaning” and only becomes available once cleaning is confirmed.
+
+The same case continues through the mortuary. Staff can match the identification tag at receipt, allocate storage and see which documents still need review. Before handover, the system checks that the recipient has been verified, release has been approved and no active hold remains.
+
+My aim is to make each team’s responsibility clear while treating the deceased and their family with dignity.
+
+The dashboard shown here uses synthetic data from the research prototype.
+
+For those working in hospital operations, which handover is hardest to coordinate across teams?
+
+#DigitalHealth #HealthInformatics #EHR #HospitalManagement #SriLanka
