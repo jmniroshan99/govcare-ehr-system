@@ -42,7 +42,7 @@ const steps=[
 'Device and Provenance · selected fields',{version:device.version,identifier:device.identifier,target:p.target,agent:p.agent,recorded:p.recorded,entity:p.entity}],
 ['Would the validator catch an error?',
 '<strong>Original accepted · altered copy rejected</strong><p>HAPI FHIR 7.6.1 read and re-encoded all 12 entries. The parsed objects matched after the round trip. Removing the required status from a copy triggered an R4 validation error.</p><small>The original had 29 warnings covering narratives, observation performers and activity coding. One information message identified the unknown local extension. Custom extensions were allowed and terminology checks were local.</small>',
-'HAPI FHIR · recorded test output',log.split(/\r?\n/).filter(l=>!l.startsWith("WARNING |")&&!l.startsWith("SHA-")).join("\n")]
+'HAPI FHIR · recorded test output',log.split(/\r?\n/).filter(l=>/^(HAPI|JSON|INFORMATION 1|WARNING 29|ERROR|FATAL|Negative control|Original accepted)/.test(l)).join("\n")]
 ];
 let index=0;
 const buttons=Array.from(document.querySelectorAll('button'));
