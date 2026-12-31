@@ -297,7 +297,8 @@
       "releaseNote": "Complete pending checks and refer to an authorised officer. Final identification and signature are recorded at collection.",
       "proofFirst": "Attach original recipient proof under Documentation first.",
       "clearanceFirst": "Attach the original clearance under Documentation first.",
-      "decisionFirst": "Record the examination decision under Police / JMO first."
+      "decisionFirst": "Record the examination decision under Police / JMO first.",
+      "quick": "Open a case by next task"
     },
     "queues": {
       "open": "All pending",

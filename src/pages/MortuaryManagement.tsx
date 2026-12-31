@@ -44,6 +44,7 @@ function Workspace(){
   const [busy,setBusy]=useState(false);
   const [loading,setLoading]=useState(false);
   const [cards,setCards]=useState(false);
+  const [quickCase,setQuickCase]=useState("");
   const [updated,setUpdated]=useState("");
   const [filters,setFilters]=useState<Values>({});
   const attempted=useRef("");
@@ -63,7 +64,7 @@ function Workspace(){
   const query=JSON.stringify({...applied,tab,queue,status,page:String(page)});
   useEffect(()=>{
     const a=new AbortController();
-    setLoading(true);setError("");setOp(undefined);
+    setLoading(true);setError("");setOp(undefined);setQuickCase("");
     Promise.all([register(JSON.parse(query),a.signal),id?caseDetail(id,a.signal):undefined])
       .then(([list,row])=>{
         if(a.signal.aborted)return;
@@ -157,6 +158,10 @@ function Workspace(){
     {data&&!id&&<>
       {tab==="overview"&&<>
         <section className="mort-panel"><div className="mort-row"><h2 className="flex-1">{ui("workflow")}</h2>
+          {data.items.length>0&&<select value={quickCase} aria-label={ui("quick")} onChange={e=>{
+            const selected=e.target.value;setQuickCase(selected);if(selected)openCase(selected);
+          }}><option value="">{ui("quick")}</option>{data.items.map(r=><option key={r.id} value={r.id}>{r.case_no??r.admission_no??r.id.slice(0,8)} · {r.next_task??ui("review")}</option>)}</select>}
+
           {!data.monitor&&<Button variant="outline" onClick={()=>input.current?.focus()}><ScanLine size={16}/>{t("mortuary.fields.tag")}</Button>}
           <Button variant="outline" onClick={()=>go("tasks",{queue:data.monitor?"open":"mine"})}><Clock size={16}/>{title("tasks")}</Button></div>
           <div className="mort-flow">{stages.map(k=><button key={k} onClick={()=>go("register",{status:k})}><strong>{data.metrics[k]}</strong>{metric(k)}<ChevronRight size={15}/></button>)}</div>

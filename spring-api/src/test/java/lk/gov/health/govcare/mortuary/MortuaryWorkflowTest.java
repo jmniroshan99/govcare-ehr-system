@@ -25,7 +25,7 @@ class MortuaryWorkflowTest {
     private final UUID hospital=UUID.randomUUID(),dept=UUID.randomUUID(),bed=UUID.randomUUID(),
             admission=UUID.randomUUID(),patient=UUID.randomUUID(),ward=UUID.randomUUID();
     private GovCarePrincipal actor(String role){
-        return new GovCarePrincipal(UUID.randomUUID(),hospital,dept,null,role+"@example.invalid",role,role,
+        return new GovCarePrincipal(UUID.randomUUID(),hospital,dept,null,role+"-"+hospital+"@example.invalid",role,role,
                 Set.of("REPORT_VIEW","REPORT_DOWNLOAD","SETTINGS_MANAGE","DASHBOARD_VIEW","PATIENT_VIEW_CLINICAL","CONSULTATION_UPDATE","BED_MANAGE","WARD_VIEW"),true,false,1);
     }
     private final GovCarePrincipal admin=actor("hospital_admin");

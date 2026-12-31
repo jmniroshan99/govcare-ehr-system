@@ -1,4 +1,4 @@
-import { Activity, Ambulance, BarChart3, BedDouble, CalendarClock, CalendarDays, ClipboardList, FileCheck2, FileClock, FileImage, FlaskConical, HeartPulse, Hospital, LayoutDashboard, LogIn, MessageSquareText, Pill, Radio, ScanBarcode, Scissors, Settings, ShieldCheck, Sparkles, Stethoscope, UserCircle, UserPlus, UserRoundCog, UsersRound } from "lucide-react";
+import { Activity, Archive, Ambulance, BarChart3, BedDouble, CalendarClock, CalendarDays, ClipboardList, FileCheck2, FileClock, FileImage, FlaskConical, HeartPulse, Hospital, LayoutDashboard, LogIn, MessageSquareText, Pill, Radio, ScanBarcode, Scissors, Settings, ShieldCheck, Sparkles, Stethoscope, UserCircle, UserPlus, UserRoundCog, UsersRound } from "lucide-react";
 import { rolesForPath } from "../../lib/roleAccess";
 import type { Role } from "../../types/ehr";
 
@@ -45,7 +45,7 @@ const links = [
   { href: "/radiology", label: "Radiology", translationKey: "nav.radiology", icon: Radio },
   { href: "/radiology/documents", label: "Radiology Documents", translationKey: "nav.departmentDocuments", icon: FileCheck2 },
   { href: "/emergency", label: "Emergency", translationKey: "nav.emergency", icon: Ambulance },
-  { href: "/mortuary", label: "Mortuary", translationKey: "nav.mortuary", icon: FileClock },
+  { href: "/mortuary", label: "Mortuary", translationKey: "nav.mortuary", icon: Archive },
   { href: "/appointments", label: "Appointments", translationKey: "nav.appointments", icon: CalendarDays },
   { href: "/reports", label: "Reports", translationKey: "nav.reports", icon: BarChart3 },
   { href: "/medical-report-review", label: "Medical Report Review", translationKey: "nav.medicalReportReview", icon: FileCheck2 },

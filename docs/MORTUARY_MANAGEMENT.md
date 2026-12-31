@@ -2,6 +2,22 @@
 
 Open **Mortuary** at `/mortuary`. Report a death from an active admission, the bed board, the allocation screen, the ward dashboard, the selected nursing patient, a doctor workspace or emergency. The reporter selects a responsible clinician and explicitly confirms the report. The clinician must review and confirm separately. The system never derives a death or cause from an observation.
 
+## Finding the workspace
+
+Go to **Clinical Care → Mortuary** or use the module search. Select the archive icon to open the overview or the chevron to expand the sections. The sidebar and workspace selector use the same permission list. A phone uses a second selector for the sections inside a case.
+
+| Sidebar group | Values for `/mortuary?tab=…` |
+| --- | --- |
+| Main | `overview`, `tasks` |
+| Clinical & transfers | `report`, `confirmation`, `incoming`, `register` |
+| Storage & family | `storage`, `cleaning`, `property`, `family`, `unclaimed` |
+| Documents & release | `documents`, `legal`, `postmortem`, `release` |
+| Oversight | `reports`, `history`, `settings` |
+
+Use `case=<uuid>` to open a case within a section. Report links from wards continue to use `/mortuary?report=1`. The scanner field accepts the opaque tag with or without hyphens. Dashboard totals can overlap. For example, a case in storage can also be under a legal hold. A transfer task is created on confirmation and a receipt is generated on handover. Neither needs a separate manual action.
+
+The badge counts incomplete work assigned to the user or available to the user's role, within the authorised scope. Monitoring roles see the outstanding count in their scope. The count refreshes on successful writes, on return to the page and every minute while visible. The task register also includes completed-today history. A task assignment never grants permission to perform its associated action.
+
 ## Deployment and hospital sign-off
 
 The Spring application applies [R__zz_mortuary.sql](../spring-api/src/main/resources/db/migration/R__zz_mortuary.sql) through Flyway. It runs after the V51 compatibility migration and leaves both historical V51/V52 versions intact. Test a backup on staging first. Use the existing protected storage root and back up both PostgreSQL and the document volume together. Restrict direct database and storage access to authorised operators.
@@ -9,6 +25,12 @@ The Spring application applies [R__zz_mortuary.sql](../spring-api/src/main/resou
 The [Ministry of Health divisional hospital manual, chapter 20](https://www.health.gov.lk/wp-content/uploads/2022/08/DH-Manual-edited-Jan-2025-New-compressed.pdf#page=152) describes medico-legal and brought-in-dead procedures. Its scope does not establish a particular hospital's current release checklist. Validate local procedures and current circulars with the responsible hospital and medico-legal authorities before clinical deployment. Generated receipts and labels are internal evidence. A captured signature records acknowledgement and does not provide a certificate-backed digital signature.
 
 **No policy is seeded.** The application blocks external intake, documentation sign-off, approval and handover without the applicable current policy. A deployment administrator provisions one `mortuary_policy` row per hospital through a controlled database change. Use actual approved values supplied by the institution. The application exposes no policy override endpoint.
+
+Deploy [R__zzz_mortuary_operations.sql](../spring-api/src/main/resources/db/migration/R__zzz_mortuary_operations.sql) through Flyway after the base migration. It records a baseline for existing policies, captures subsequent changes, adds append-only routing history, and indexes tag and task searches. Policy history records the database change time, database account, approving authority and policy reference. Keep the signed approval evidence with the referenced institutional record. A baseline timestamp is when that policy was first observed. It cannot recover earlier revisions or establish the original approval date.
+
+**Mortuary settings** requires a super administrator or hospital administrator with `SETTINGS_MANAGE`. Choose a facility and apply the filter before editing. The administrator can select default active mortuary and records officers, enable one generic reminder per overdue task and review historical changes. Routing changes require a reason, confirmation and the current revision. They apply to new unassigned tasks only. Named clinical and legal assignments and the release approval queue retain their independent checks. The existing deadline job checks reminders every five minutes. The approved policy controls intervals, release authority, original documents, witnesses, retention and external intake. Those fields are read-only in the workspace. Mortuary officers manage capacity through the storage board.
+
+Use Home referral or Estate referral only for authorised external intake. Both start a legal review hold on confirmation in GovCare as a conservative software safeguard. A hold by itself is not a legal determination that an inquest is required.
 
 | Column | Approved input |
 | --- | --- |
@@ -70,13 +92,22 @@ The current role catalogue has no separate cleaner, security, transporter or JMO
 
 | Method and route | Purpose |
 | --- | --- |
-| GET /api/mortuary | Scoped statistics, paginated cases, pending tasks, staff choices and storage. Filters include q, status, hospital, ward, officer, from, to and zero-based page |
+| GET /api/mortuary | Scoped statistics, paginated cases, staff choices and storage. Filters include tab, queue, q, status, facility UUID, hospital, department, ward, location, officer, from, to and zero-based page. Tasks and history use pages of 20 |
+| GET /api/mortuary/badge | Scoped count only, without case details |
+| GET /api/mortuary/reports | Scoped aggregate export with format pdf, xlsx or csv and optional facility, department, ward, from and to |
+| POST /api/mortuary/routing | Versioned task defaults and reminder setting for one facility. Requires requestId, facility, revision, reason and explicit confirmation |
 | GET /api/mortuary/{id} | Case, permitted actions, restricted timeline, task evidence, property and document version references |
 | POST /api/mortuary | Submit one action with requestId, confirmed, action-specific fields and the current caseId and version for case changes. Reuse the same requestId only for a retry of the same command |
 | GET /api/mortuary/{id}/documents/{document} | Uncached authenticated PDF download with byte length and SHA-256 verification |
 | PATCH /api/beds/{bedId}/status | Existing Bed Board readiness workflow with explicit cleaning confirmation |
 
 The release authority is evaluated on the server. Never rely on disabled controls as access checks. A conflict requires a refresh and review. Case documents use the existing private document storage service under a case-specific path, with no automatic patient portal release. Original PDFs are limited to 8 MB. The Activity Center receives scoped events and task deadlines. The dedicated register holds restricted details separately.
+
+## Reports and privacy
+
+The reports view requires `REPORT_VIEW` plus an eligible monitoring, ward management, records or mortuary role. Downloads also require `REPORT_DOWNLOAD`. Clinical access alone does not enable these reports. Exports include a reference, generating officer, scope, filters and Colombo timestamp. Report views, generation and download responses are audited. The server cannot confirm whether a recipient saved the file.
+
+Date filters use the date the case was reported. Mortality trends group confirmed cases by the recorded death date in Colombo. Storage capacity is a current facility snapshot independent of ward and date filters. Current storage duration measures time in the present occupied slot. Transfer duration runs from dispatch to mortuary receipt. Release duration runs from receipt to collection. Missing observations appear as a dash. Staff results use the completion event where available.
 
 ## Regression testing
 
