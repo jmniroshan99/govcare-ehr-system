@@ -38,7 +38,7 @@ export const definitions:Record<string,[string,string,string]>={
   CLOSE:["Close and archive","release","checked"]
 };
 const choices:Record<string,string[]>={
-  source:["INPATIENT","EMERGENCY","DOA","UNIDENTIFIED"],
+  source:["INPATIENT","EMERGENCY","DOA","UNIDENTIFIED","HOME","ESTATE"],
   medicoLegal:["PENDING","REFERRED","NATURAL"],
   status:["AVAILABLE","CLEANING","MAINTENANCE","RESTRICTED","OUT_OF_SERVICE"],
   postmortem:["REQUIRED","NOT_REQUIRED"],finding:["MISSING","INVESTIGATING","RESOLVED"],
@@ -142,9 +142,10 @@ export function CaseAction({op,record,register,busy,save,cancel,error}:{
     if(name==="signature")return <Signature key={name} onChange={setSignature}/>;
     if(name in prompts)return <label key={name} className="wide confirm"><input type="checkbox" name={name} value="true" required={required}/>{caption}</label>;
     let options=choices[name]?.map(k=>[k,t("mortuary.values."+k,{defaultValue:label(k)})]);
+    if(name==="status"&&op.slot?.status==="CLEANING")options=options.filter(([value])=>value==="AVAILABLE");
     if(name==="source"&&!register.canExternal)options=options.filter(([value])=>value==="INPATIENT");
     if(name in staff)options=(register.staff??[]).filter(s=>staff[name].includes(s.role)).map(s=>[s.id,s.full_name+" · "+label(s.role)]);
-    if(name==="slot")options=(register.slots??[]).filter(s=>s.status==="AVAILABLE"||s.case_id===record?.id&&s.status==="RESERVED").map(s=>[s.id,s.location+(s.restricted?" · "+t("mortuary.values.RESTRICTED"):"")]);
+    if(name==="slot")options=(register.slots??[]).filter(s=>s.status==="AVAILABLE"||!!record&&s.case_id===record.id&&s.status==="RESERVED").map(s=>[s.id,s.location+(s.restricted?" · "+t("mortuary.values.RESTRICTED"):"")]);
     if(name==="item")options=(record?.property??[]).map(s=>[s.id,s.description+" · "+s.seal]);
     if(name==="clearance"||name==="proof")options=(record?.documents??[]).filter(d=>d.original&&d.kind===(name==="proof"?"RECIPIENT_PROOF":"LEGAL_CLEARANCE")).map(d=>[d.id,t("mortuary.values."+d.kind,{defaultValue:label(d.kind)})+" v"+d.version]);
     return <label key={name}>{caption}{required?" *":""}

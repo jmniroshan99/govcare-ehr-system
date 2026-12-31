@@ -1,3 +1,4 @@
+import { MortuaryNav, allowedTabs, sections } from "../mortuary/MortuaryNav";
 import { clinicalAssessmentHref } from "../../utils/patientNavigation";
 import {
   Ambulance,
@@ -119,6 +120,7 @@ const sidebarGroups: SidebarGroup[] = [
       { href: "/doctor/workspace", label: "Consult Workspace", translationKey: "nav.consultWorkspace", icon: ClipboardList },
       { href: "/wards", label: "Ward Management", translationKey: "nav.wardManagement", icon: BedDouble },
       { href: "/admissions", label: "Admissions", translationKey: "nav.admissions", icon: BedDouble },
+      { href: "/mortuary", label: "Mortuary", translationKey: "nav.mortuary", icon: ClipboardList },
       { href: "/nurse-notes", label: "Nurse Module", translationKey: "nav.nurseModule", icon: ClipboardList },
       { href: "/emergency", label: "Emergency Department", translationKey: "nav.emergency", icon: Ambulance, badge: "ETU" },
     ],
@@ -189,6 +191,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [unreadNotifications, setUnreadNotifications] = useState(() => unreadCountForRole(role));
 
   useEffect(() => {
+    if (location.pathname === "/mortuary") setOpenGroups(current=>({...current,"Clinical Care":true}));
     if (location.pathname === "/ai-cdss" || location.pathname.startsWith("/ai-cdss/")) {
       setOpenGroups((current) => ({ ...current, "Clinical Intelligence": true }));
     }
@@ -211,7 +214,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [role]);
 
   const visibleGroups = useMemo(() => {
-    const query = navSearch.toLowerCase();
+    const query = navSearch.trim().toLowerCase();
+    const tabs=allowedTabs(profile);
+    const matchesMortuary=sections.some(([group,...items])=>items.some(k=>tabs.includes(k)&&
+      [k,"Mortuary",t("mortuary.tabs."+k),group?t("mortuary.tabs."+group):""].some(v=>v.toLowerCase().includes(query))));
     return sidebarGroups
       .map((group) => ({
         ...group,
@@ -222,7 +228,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             const translatedEntry = entry.translationKey ? t(entry.translationKey) : entry.label;
             const translatedGroup = group.translationKey ? t(group.translationKey) : group.title;
             const matches = !query || translatedEntry.toLowerCase().includes(query) || translatedGroup.toLowerCase().includes(query);
-            return allowed && matches;
+            return allowed && (matches || (entry.href==="/mortuary" && matchesMortuary));
           })
           .map((entry) => entry.href === "/notifications" ? { ...entry, badge: unreadNotifications > 0 ? String(unreadNotifications) : undefined } : entry),
       }))
@@ -461,7 +467,7 @@ function SidebarContent({
 
       <nav className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
         {groups.map((group) => {
-          const isOpen = openGroups[group.title] ?? true;
+          const isOpen = !!navSearch.trim() || (openGroups[group.title] ?? true);
           const groupLabel = group.translationKey ? t(group.translationKey) : group.title;
           return (
             <div key={group.title} className="mb-2">
@@ -481,7 +487,9 @@ function SidebarContent({
               <AnimatePresence initial={false}>
                 {(expanded ? isOpen : true) && (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                    {group.entries.map((entry) => (
+                    {group.entries.map((entry) => entry.href==="/mortuary"
+                      ? <MortuaryNav key={"mortuary-"+profile?.hospitalId+role} expanded={expanded} query={navSearch} close={onNavigate}/>
+                      : (
                       <NavLink
                         key={`${group.title}-${entry.label}-${entry.href}`}
                         to={entry.href}
