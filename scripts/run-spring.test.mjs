@@ -69,13 +69,24 @@ function succeeded(result) {
   assert.equal(result.status, 0, result.stderr || result.stdout);
 }
 
-test("startup cleans an isolated Maven output tree before launching Spring Boot", (t) => {
+test("each Spring launch gets its own classpath even when reusing the same port", (t) => {
   const f = fixture(t);
-  const result = f.run();
-  succeeded(result);
-  assert.deepEqual(f.invocation().args, ["-Dgovcare.build.directory=target-runtime", "clean", "spring-boot:run"]);
-  assert.equal(f.invocation().cwd, f.api);
-  assert.doesNotMatch(result.stderr, /DEP0190/);
+  const launch = () => {
+    const result = f.run();
+    succeeded(result);
+    const { args, cwd } = f.invocation();
+    assert.match(args[0], /^-Dgovcare\.build\.directory=target-runtime\/run-[0-9a-f-]{36}$/);
+    assert.deepEqual(args.slice(1), ["clean", "spring-boot:run"]);
+    assert.equal(cwd, f.api);
+    assert.doesNotMatch(result.stderr, /DEP0190/);
+    return join(f.api, args[0].split("=")[1]);
+  };
+  const first = launch();
+  mkdirSync(first, { recursive: true });
+  const policy = join(first, "DocumentPolicy.class");
+  writeFileSync(policy, "first API");
+  assert.notEqual(launch(), first);
+  assert.equal(readFileSync(policy, "utf8"), "first API");
 });
 
 test("Maven failure reaches npm as the original nonzero exit code", (t) => {

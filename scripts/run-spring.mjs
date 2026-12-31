@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import apiPortTools from "./api-port.cjs";
@@ -63,12 +64,13 @@ if (env.GOVCARE_FRONTEND_PORT) {
   origins.add(`http://localhost:${port}`);
   env.CORS_ORIGIN = [...origins].join(",");
 }
-// Always rebuild copied/extracted projects. VS Code's Java auto-builder also
-// cleans target/classes, so development startup needs a separate output tree.
-// Normal Maven packaging keeps its default target directory.
+// Spring loads classes lazily for the lifetime of the JVM. A second launcher
+// can run Maven clean before it even binds its port, so each run needs its own
+// classpath, independent of the IDE, packaging and other development servers.
+const runtimeDirectory = `target-runtime/run-${randomUUID()}`;
 const goals = mode === "build"
   ? ["clean", "package", "-DskipTests"]
-  : ["-Dgovcare.build.directory=target-runtime", "clean", "spring-boot:run"];
+  : [`-Dgovcare.build.directory=${runtimeDirectory}`, "clean", "spring-boot:run"];
 
 // Windows batch files need cmd.exe. Only fixed goals above enter this command;
 // paths and .env values are passed through cwd/env, not shell interpolation.
@@ -97,6 +99,14 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
   });
 }
 child.once("close", (code, signal) => {
+  // A killed wrapper may have left its Java process running on Windows.
+  if (mode === "run" && !launchFailed && !child.killed && !signal) {
+    try {
+      rmSync(join(project, runtimeDirectory), { recursive: true, force: true, maxRetries: 2 });
+    } catch (error) {
+      console.warn(`[GovCare] Could not clean up ${runtimeDirectory}: ${error.message}`);
+    }
+  }
   const signalCode = signal === "SIGINT" ? 130 : signal === "SIGTERM" ? 143 : 1;
   process.exitCode = launchFailed ? 1 : (code ?? signalCode);
 });
