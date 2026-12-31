@@ -101,7 +101,7 @@ class CkdSavedEvidencePdfLayoutTest {
         assertEquals(original,saved,"Rendering does not mutate the immutable input contract");
         var review=(ObjectNode)module.path("clinicianReview");
         review.putNull("clinical_note").putNull("modified_interpretation").putNull("actor_id").putNull("created_at");
-        var rendered=export(saved);
+        rendered=export(saved);
         try(var pdf=Loader.loadPDF(rendered.bytes())){
             String text=CkdPdfTestSupport.concise(pdf);
             assertTrue(text.contains("Synthetic review reason"));

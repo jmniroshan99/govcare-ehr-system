@@ -11,7 +11,8 @@ class CkdEstablishedEvidencePdfTest {
     @Test void reportShowsVerifiedContextAvailabilityAndMeasuredHistoryWithoutForecastingAHistoryLine() throws Exception {
         var output=CkdEstablishedEvidenceTest.mapped(CkdEstablishedEvidenceTest.demoSnapshots(false),"NO_KNOWN_DIABETES",false,List.of());
         output.put("snapshotId",UUID.randomUUID().toString());
-        byte[] bytes=CkdAssessmentReportService.pdf(Map.of("patient_no","SYNTH-CKD-ND-PDF","full_name","SYNTHETIC SOFTWARE DEMONSTRATION - NOT A REAL PATIENT","model_version","Existing GovCare CKD model; software QA"),List.of(),List.of(),List.of(),UUID.randomUUID(),null,Map.of(),List.of(),null,output);
+        var rendered=CkdAssessmentReportService.pdf(Map.of("patient_no","SYNTH-CKD-ND-PDF","full_name","SYNTHETIC SOFTWARE DEMONSTRATION - NOT A REAL PATIENT","model_version","Existing GovCare CKD model; software QA"),List.of(),List.of(),List.of(),UUID.randomUUID(),null,Map.of(),List.of(),null,output);
+        byte[] bytes=rendered.bytes();
         try(var doc=Loader.loadPDF(bytes)) {
             String text=CkdPdfTestSupport.concise(doc);
             CkdPdfTestSupport.assertSourceEquals(output,rendered.source().path("clinicalSnapshot"));
