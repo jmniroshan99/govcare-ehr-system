@@ -1,0 +1,393 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "https://govcare.example.org/fhir/Patient/synthetic-example",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "synthetic-example"
+      }
+    },
+    {
+      "fullUrl": "https://govcare.example.org/fhir/Device/demo-logit",
+      "resource": {
+        "resourceType": "Device",
+        "id": "demo-logit",
+        "version": [
+          {
+            "value": "ckd-study-1.0-logistic-C0.05"
+          }
+        ],
+        "identifier": [
+          {
+            "system": "https://govcare.example.org/fhir/model-sha256",
+            "value": "b830a4cdc21ccafbe7d1f6fbc08c6b3c65a78f0c58fac97634e13cac4cfcc44c"
+          }
+        ],
+        "deviceName": [
+          {
+            "name": "GovCare offline research demonstration",
+            "type": "user-friendly-name"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://govcare.example.org/fhir/Observation/potassium-pre",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "potassium-pre",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/synthetic-example"
+        },
+        "code": {
+          "text": "Pre-HD serum potassium"
+        },
+        "effectiveDateTime": "2026-02-01T07:00:00+05:30",
+        "issued": "2026-02-01T12:00:00+05:30",
+        "valueQuantity": {
+          "value": 5.2,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "note": [
+          {
+            "text": "Synthetic measurement for local demonstration only."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://govcare.example.org/fhir/Observation/previous-k",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "previous-k",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/synthetic-example"
+        },
+        "code": {
+          "text": "Pre-HD serum potassium"
+        },
+        "effectiveDateTime": "2026-01-01T07:00:00+05:30",
+        "issued": "2026-01-01T12:00:00+05:30",
+        "valueQuantity": {
+          "value": 4.8,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "note": [
+          {
+            "text": "Synthetic measurement for local demonstration only."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://govcare.example.org/fhir/Observation/hb",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "hb",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/synthetic-example"
+        },
+        "code": {
+          "text": "Hemoglobin"
+        },
+        "effectiveDateTime": "2026-02-01T07:00:00+05:30",
+        "issued": "2026-02-01T12:00:00+05:30",
+        "valueQuantity": {
+          "value": 10.6,
+          "unit": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/dL"
+        },
+        "note": [
+          {
+            "text": "Synthetic measurement for local demonstration only."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://govcare.example.org/fhir/Observation/albumin",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "albumin",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/synthetic-example"
+        },
+        "code": {
+          "text": "Serum albumin; NOT urine ACR"
+        },
+        "effectiveDateTime": "2026-02-01T07:00:00+05:30",
+        "issued": "2026-02-01T12:00:00+05:30",
+        "valueQuantity": {
+          "value": 38.0,
+          "unit": "g/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/L"
+        },
+        "note": [
+          {
+            "text": "Synthetic measurement for local demonstration only."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://govcare.example.org/fhir/Observation/calcium",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "calcium",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/synthetic-example"
+        },
+        "code": {
+          "text": "Serum calcium"
+        },
+        "effectiveDateTime": "2026-02-01T07:00:00+05:30",
+        "issued": "2026-02-01T12:00:00+05:30",
+        "valueQuantity": {
+          "value": 2.2,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "note": [
+          {
+            "text": "Synthetic measurement for local demonstration only."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://govcare.example.org/fhir/Observation/sodium",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sodium",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/synthetic-example"
+        },
+        "code": {
+          "text": "Pre-HD serum sodium"
+        },
+        "effectiveDateTime": "2026-02-01T07:00:00+05:30",
+        "issued": "2026-02-01T12:00:00+05:30",
+        "valueQuantity": {
+          "value": 138.0,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "note": [
+          {
+            "text": "Synthetic measurement for local demonstration only."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://govcare.example.org/fhir/Observation/creatinine-pre",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "creatinine-pre",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/synthetic-example"
+        },
+        "code": {
+          "text": "Pre-HD serum creatinine"
+        },
+        "effectiveDateTime": "2026-02-01T07:00:00+05:30",
+        "issued": "2026-02-01T12:00:00+05:30",
+        "valueQuantity": {
+          "value": 700.0,
+          "unit": "umol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "umol/L"
+        },
+        "note": [
+          {
+            "text": "Synthetic measurement for local demonstration only."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://govcare.example.org/fhir/Observation/creatinine-post",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "creatinine-post",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/synthetic-example"
+        },
+        "code": {
+          "text": "Post-HD serum creatinine"
+        },
+        "effectiveDateTime": "2026-02-01T11:00:00+05:30",
+        "issued": "2026-02-01T12:00:00+05:30",
+        "valueQuantity": {
+          "value": 300.0,
+          "unit": "umol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "umol/L"
+        },
+        "note": [
+          {
+            "text": "Synthetic measurement for local demonstration only."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://govcare.example.org/fhir/RiskAssessment/demo-next-k",
+      "resource": {
+        "resourceType": "RiskAssessment",
+        "id": "demo-next-k",
+        "subject": {
+          "reference": "Patient/synthetic-example"
+        },
+        "status": "preliminary",
+        "occurrenceDateTime": "2026-02-01T13:00:00+05:30",
+        "performer": {
+          "reference": "Device/demo-logit"
+        },
+        "basis": [
+          {
+            "reference": "Observation/potassium-pre"
+          },
+          {
+            "reference": "Observation/previous-k"
+          },
+          {
+            "reference": "Observation/hb"
+          },
+          {
+            "reference": "Observation/albumin"
+          },
+          {
+            "reference": "Observation/calcium"
+          },
+          {
+            "reference": "Observation/sodium"
+          },
+          {
+            "reference": "Observation/creatinine-pre"
+          },
+          {
+            "reference": "Observation/creatinine-post"
+          }
+        ],
+        "method": {
+          "text": "Research logistic regression v1.0, C=0.05. Current and prior K, change, gap and current labs. Median imputation then standardisation."
+        },
+        "extension": [
+          {
+            "url": "https://govcare.example.org/fhir/StructureDefinition/uncalibrated-research-score",
+            "valueDecimal": 0.21006870357866844
+          }
+        ],
+        "prediction": [
+          {
+            "outcome": {
+              "text": "Immediate next recorded pre-dialysis potassium \u22655.5 mmol/L if observed on days 14\u201362"
+            },
+            "whenPeriod": {
+              "start": "2026-02-15T13:00:00+05:30",
+              "end": "2026-04-04T13:00:00+05:30"
+            },
+            "rationale": "Research only. Uncalibrated score, conditional on recorded follow-up. Permutation SHAP from base 0.2042. Leading score contributions include potassium_pre +0.0292, previous_K -0.0137, calcium -0.0054."
+          }
+        ],
+        "note": [
+          {
+            "text": "Synthetic example only. No clinical probability or treatment advice."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://govcare.example.org/fhir/Provenance/demo-source",
+      "resource": {
+        "resourceType": "Provenance",
+        "id": "demo-source",
+        "target": [
+          {
+            "reference": "RiskAssessment/demo-next-k"
+          }
+        ],
+        "recorded": "2026-02-01T13:00:00+05:30",
+        "agent": [
+          {
+            "who": {
+              "reference": "Device/demo-logit"
+            }
+          }
+        ],
+        "entity": [
+          {
+            "role": "source",
+            "what": {
+              "reference": "Observation/potassium-pre"
+            }
+          },
+          {
+            "role": "source",
+            "what": {
+              "reference": "Observation/previous-k"
+            }
+          },
+          {
+            "role": "source",
+            "what": {
+              "reference": "Observation/hb"
+            }
+          },
+          {
+            "role": "source",
+            "what": {
+              "reference": "Observation/albumin"
+            }
+          },
+          {
+            "role": "source",
+            "what": {
+              "reference": "Observation/calcium"
+            }
+          },
+          {
+            "role": "source",
+            "what": {
+              "reference": "Observation/sodium"
+            }
+          },
+          {
+            "role": "source",
+            "what": {
+              "reference": "Observation/creatinine-pre"
+            }
+          },
+          {
+            "role": "source",
+            "what": {
+              "reference": "Observation/creatinine-post"
+            }
+          }
+        ],
+        "activity": {
+          "text": "Synthetic inputs, previous K subtracted from current K, elapsed days derived from sessions. Offline internal comparison."
+        }
+      }
+    }
+  ]
+}

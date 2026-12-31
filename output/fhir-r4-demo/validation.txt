@@ -1,0 +1,43 @@
+﻿SHA-256 7ff4f9894f5ca6d67a4fb853714177382e0635ff36d62cd9e7ebcddc8a61ba49
+HAPI FHIR 7.6.1 | R4 | strict parse | entries 12
+JSON round trip | equalsDeep true
+Base R4 instance validation | custom extensions allowed | local terminology only
+INFORMATION 1
+WARNING 29
+ERROR 0
+FATAL 0
+WARNING | Bundle.entry[0].resource/*Patient/synthetic-example*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING | Bundle.entry[1].resource/*Device/demo-logit*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING | Bundle.entry[2].resource/*Observation/potassium-pre*/ | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[2].resource/*Observation/potassium-pre*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING | Bundle.entry[3].resource/*Observation/previous-k*/ | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[3].resource/*Observation/previous-k*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING | Bundle.entry[4].resource/*Observation/hb*/ | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[4].resource/*Observation/hb*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING | Bundle.entry[5].resource/*Observation/albumin*/ | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[5].resource/*Observation/albumin*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING | Bundle.entry[6].resource/*Observation/calcium*/ | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[6].resource/*Observation/calcium*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING | Bundle.entry[7].resource/*Observation/sodium*/ | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[7].resource/*Observation/sodium*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING | Bundle.entry[8].resource/*Observation/creatinine-pre*/ | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[8].resource/*Observation/creatinine-pre*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING | Bundle.entry[9].resource/*Observation/creatinine-post*/ | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[9].resource/*Observation/creatinine-post*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+INFORMATION | Bundle.entry[10].resource/*RiskAssessment/demo-next-k*/.extension[0] | Unknown extension https://govcare.example.org/fhir/StructureDefinition/uncalibrated-research-score
+WARNING | Bundle.entry[10].resource/*RiskAssessment/demo-next-k*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING | Bundle.entry[11].resource/*Provenance/demo-source*/.activity | No code provided, and a code should be provided from the value set 'Provenance activity type' (http://hl7.org/fhir/ValueSet/provenance-activity-type|4.0.1)
+WARNING | Bundle.entry[11].resource/*Provenance/demo-source*/ | Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING | Bundle.entry[2].resource | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[3].resource | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[4].resource | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[5].resource | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[6].resource | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[7].resource | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[8].resource | Best Practice Recommendation: In general, all observations should have a performer
+WARNING | Bundle.entry[9].resource | Best Practice Recommendation: In general, all observations should have a performer
+Trace check passed | 8/8 inputs resolved | same subject | issued by prediction time | UCUM system present
+Provenance check passed | 8/8 sources match | target and model agent resolved
+Negative control | removed required RiskAssessment.status from an in-memory copy
+ERROR | Bundle.entry[10].resource/*RiskAssessment/demo-next-k*/ | RiskAssessment.status: minimum required = 1, but only found 0 (from http://hl7.org/fhir/StructureDefinition/RiskAssessment|4.0.1)
+Original accepted true | altered copy rejected true
