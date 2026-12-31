@@ -133,7 +133,8 @@ public final class RenalClinicalModules {
         b.put("modelStatus",RenalDataReadiness.installed(meta)?"RESEARCH_MODEL":"NOT_INSTALLED");
         b.put("model",Objects.toString(meta.get("display_name"),"Reviewed artifact not installed"));b.put("modelVersion",Objects.toString(meta.get("version"),"Unavailable"));
         b.put("validationStatus","INTERNALLY_VALIDATED");b.put("clinicalValidationStatus","NOT_CLINICALLY_VALIDATED");
-        b.put("population","Sri Lankan maintenance-hemodialysis longitudinal research cohort");
+        b.put("population","Intended for adults receiving verified maintenance hemodialysis. Original cohort eligibility and provenance remain unconfirmed.");
+        if(modelKey.equals("hyperkalemia"))b.put("researchTarget",RenalPredictionFhir.NEXT_OBSERVED);
         b.put("disclaimer",modelKey.equals("hyperkalemia")?"Research model – not clinically validated":modelKey.equals("urr")?"Research model – clinician review required":"Persistence baseline – not a validated anemia prognosis");
         List<String> limitations=new ArrayList<>(); limitations.add("Research outputs require clinician interpretation; internal evaluation is not independent clinical validation.");
         limitations.add("Dataset permission status remains UNVERIFIED.");

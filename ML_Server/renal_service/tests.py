@@ -96,6 +96,25 @@ class AuthAndInferenceTests(SimpleTestCase):
         self.assertTrue(any('not clinically calibrated' in x.lower() for x in out['explanation']['limitations']))
         self.assertGreater(len(out['explanation']['top_factors']),0)
 
+    def test_immediate_next_window_and_explanation(self):
+        import math
+        out=self.post('hyperkalemia').json()
+        self.assertTrue(out['conditional_on_recorded_followup'])
+        self.assertEqual(out['threshold_mmol_l'],5.5)
+        self.assertIsNone(out['event_probability'])
+        details=out['explanation']
+        total=details['base_log_odds']+details['other_log_odds']+sum(f['contribution'] for f in details['top_factors'])
+        self.assertAlmostEqual(1/(1+math.exp(-total)),out['research_score'],places=6)
+
+    def test_fractional_staleness_and_missing_current_urr(self):
+        h=history()
+        for row,days in zip(h['history'],[92.2,62.2]):
+            row['observed_at']=(datetime.now(timezone.utc)-timedelta(days=days)).isoformat()
+        self.assertIn('STALE_LATEST_OBSERVATION_OVER_62_DAYS',parse_history(h)[1])
+        h=history()
+        del h['history'][-1]['measurements']['urea_post']
+        self.assertEqual(self.post('urr',h).json()['status'],'INSUFFICIENT_DATA')
+
     def test_extreme_current_potassium_blocks_research_score(self):
         h=history();h['history'][-1]['measurements']['potassium_pre']=8.5
         response=self.post('hyperkalemia',h);self.assertEqual(response.status_code,200)

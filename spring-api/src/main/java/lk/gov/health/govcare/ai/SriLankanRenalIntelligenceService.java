@@ -235,7 +235,8 @@ public class SriLankanRenalIntelligenceService {
         for (Map<String,Object> row : rows.stream().limit(MAX_HISTORY).sorted(java.util.Comparator.comparing(r -> instant(r.get("observed_at")))).toList()) {
             if (!Boolean.TRUE.equals(row.get("maintenance_hemodialysis_verified"))) continue;
             ObservationView observation = observationView(row);
-            if("urr".equals(request.modelKey())&&!observation.measurements().containsKey("urr"))continue;
+            // Retain the immediate session even if the target is missing. Never silently
+            // move the forecast origin back to an earlier complete session.
             Normalized normalized = normalizeMeasurements(observation.measurements(), observation.units());
             history.add(Map.of("observed_at", observation.observedAt().toString(),
                     "measurements", normalized.measurements(), "units", normalized.units()));
@@ -257,7 +258,18 @@ public class SriLankanRenalIntelligenceService {
                 && potassium.doubleValue() >= 8)
             result = ml.unavailable(request.modelKey(), "INSUFFICIENT_DATA", "EXTREME_CURRENT_POTASSIUM_REQUIRES_CLINICAL_REVIEW", List.of());
         else if(!unifiedSafety.isEmpty())result=ml.unavailable(request.modelKey(),"INSUFFICIENT_DATA","UNIFIED_CLINICAL_FEATURE_SOURCE_REVIEW_REQUIRED",unifiedSafety);
+        else if (!"dry-weight".equals(request.modelKey()) && !verifiedAdultAtIndex(params,instant(rows.getFirst().get("observed_at"))))
+            result = ml.unavailable(request.modelKey(),"INSUFFICIENT_DATA","ADULT_ELIGIBILITY_AT_INDEX_NOT_ESTABLISHED",List.of("adult_at_index"));
+        else if (!"dry-weight".equals(request.modelKey()) && !Boolean.TRUE.equals(rows.get(1).get("maintenance_hemodialysis_verified")))
+            result = ml.unavailable(request.modelKey(),"INSUFFICIENT_DATA","IMMEDIATE_PREVIOUS_DIALYSIS_SESSION_UNVERIFIED",List.of("previous_session"));
         else result = ml.predict(scoped, patient, request.modelKey(), history);
+        if("hyperkalemia".equals(request.modelKey())){
+            result.put("horizon_definition",RenalPredictionFhir.NEXT_OBSERVED);
+            result.put("conditional_on_recorded_followup",true);
+            result.put("threshold_mmol_l",5.5);
+            result.putNull("event_probability");
+            result.put("calibration_status","NOT_ESTABLISHED_FOR_CLINICAL_PROBABILITY");
+        }
         if(!result.has("forecast_origin_date")&&!history.isEmpty())result.put("forecast_origin_date",history.getLast().get("observed_at").toString());
         // Freeze actual model-origin evidence; corrections at an unchanged date invalidate the result.
         var evidenceRows=rows.stream().limit(MAX_HISTORY).map(this::observationView).toList();
@@ -440,6 +452,15 @@ public class SriLankanRenalIntelligenceService {
                 ? "MULTIDOMAIN_WORSENING_SIGNAL" : "MIXED_TRAJECTORY";
         return new RenalDeteriorationComposite(status, null, evaluated, worsening,
                 "HEURISTIC_DIRECTIONAL_COMPOSITE", "NOT_CLINICALLY_VALIDATED", limitations, List.copyOf(components));
+    }
+
+    private boolean verifiedAdultAtIndex(Map<String,Object> params,Instant at){
+        var bindings=new HashMap<>(params);
+        bindings.put("indexDay",at.atZone(java.time.ZoneId.of("Asia/Colombo")).toLocalDate());
+        return sql.one("""
+            select date_of_birth is not null and date_of_birth + interval '18 years' <= cast(:indexDay as date) as adult
+            from patients where hospital_id=:h and id=:p and status<>'deleted'
+            """,bindings).map(row->Boolean.TRUE.equals(row.get("adult"))).orElse(false);
     }
 
     private Optional<Map<String,Object>> findRequestedPrediction(Map<String,Object> params) {

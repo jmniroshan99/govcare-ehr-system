@@ -25,7 +25,7 @@ import "./predictive-intelligence.css";
 const models: Array<{ key: RenalModelKey; label: string; unit: string }> = [
   { key: "hb", label: "Hemoglobin", unit: "g/dL" },
   { key: "urr", label: "Urea reduction ratio", unit: "%" },
-  { key: "hyperkalemia", label: "Next-period hyperkalemia research risk", unit: "risk score" },
+  { key: "hyperkalemia", label: "Next-observation hyperkalemia research score", unit: "risk score" },
   { key: "dry-weight", label: "Dry weight", unit: "kg" },
 ];
 const fields: Array<{ key: RenalMeasurementKey; label: string; unit: string }> = [
@@ -300,7 +300,7 @@ function RenalModelCard({ model, canWrite, busy, onRun, onReview }: {
     {performanceNote && <p className="sri-renal-limitation">{performanceNote}</p>}
     {qualityFlags.length > 0 && <p className="sri-renal-limitation">Data quality: {readable(qualityFlags[0])}{qualityFlags.length > 1 ? ` · ${qualityFlags.length} flags` : ""}</p>}
     {valueAvailable && interval && !isClassifier && <p>Empirical residual interval: <strong>{formatNumber(interval.low)} – {formatNumber(interval.high)} {output?.unit}</strong><small className="sri-renal-small">Internal cohort estimate; not clinically calibrated.</small></p>}
-    {valueAvailable && isClassifier && <p className="sri-renal-limitation">Uncalibrated research score displayed as a percentage (raw score × 100) for next pre-HD K+ ≥5.5 mmol/L in the 14–62 day next-observation window. It is not a calibrated patient event probability and does not replace the current-potassium safety rule. Raw score: {formatNumber(output?.probability, 4)} (0–1).</p>}
+    {valueAvailable && isClassifier && <p className="sri-renal-limitation">Uncalibrated research score displayed as a percentage (raw score × 100) for next pre-HD K+ ≥5.5 mmol/L at the immediate next observation, conditional on a result being recorded 14–62 days later. Missing or out-of-window follow-up is unlabelled. It is not a calibrated patient event probability and does not replace the current-potassium safety rule. Raw score: {formatNumber(output?.probability, 4)} (0–1).</p>}
     {snapshot && <><p className="sri-renal-review-state"><FileCheck2 size={13} /> Review: {readable(snapshot.review_state)} · v{snapshot.review_version}</p>
       <details className="sri-renal-explanation"><summary>Why this output?</summary><PredictionExplanation prediction={snapshot} /></details></>}
     <div className="sri-renal-model-actions"><Button variant="outline" disabled={!canWrite || model.key === "dry-weight"} onClick={onRun}>{busy ? "Running…" : model.key === "dry-weight" ? "Model unavailable" : model.key === "hyperkalemia" ? "Run K+ risk model" : `Run ${model.key === "hb" ? "Hb" : "URR"} forecast`}</Button>

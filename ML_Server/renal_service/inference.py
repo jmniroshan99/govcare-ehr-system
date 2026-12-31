@@ -73,7 +73,7 @@ def parse_history(payload):
             date=pd.Timestamp(item['observed_at'])
             if date.tzinfo is None: date=date.tz_localize('UTC')
             else: date=date.tz_convert('UTC')
-            if pd.isna(date) or date>pd.Timestamp.now(tz='UTC')+pd.Timedelta(minutes=5): raise ValueError()
+            if pd.isna(date) or date>pd.Timestamp.now(tz='UTC'): raise ValueError()
         except (ValueError,TypeError,KeyError,OverflowError): raise InvalidInput('A valid nonfuture observation date is required') from None
         if last_date is not None and date<=last_date:
             raise InvalidInput('Observations must be strictly chronological without duplicated timestamps')
@@ -93,10 +93,10 @@ def parse_history(payload):
         row['urr'],problem=calculate_urr(row.get('urea_pre'),row.get('urea_post'))
         if problem: flags.append(problem)
         for key in PREDICTORS: row.setdefault(key,np.nan)
-        if row['potassium_pre']>8: flags.append('EXTREME_POTASSIUM_REQUIRES_SOURCE_REVIEW')
+        if row['potassium_pre']>=8: flags.append('EXTREME_POTASSIUM_REQUIRES_SOURCE_REVIEW')
         rows.append(row)
     frame=pd.DataFrame(rows)
-    if (pd.Timestamp.now(tz='UTC')-frame.observed_at.iloc[-1]).days>contract['maximumLatestAgeDays']:
+    if pd.Timestamp.now(tz='UTC')-frame.observed_at.iloc[-1] > pd.Timedelta(days=contract['maximumLatestAgeDays']):
         flags.append('STALE_LATEST_OBSERVATION_OVER_62_DAYS')
     if len(frame)>=2:
         gap=(frame.observed_at.iloc[-1]-frame.observed_at.iloc[-2]).total_seconds()/86400
@@ -125,6 +125,10 @@ def predict(key,payload):
           'horizon_definition':'Next observed measurement 14–62 days; display anchor +30 days',
           'data_quality':{'flags':flags,'missing_fields':[],'observation_count':len(frame)},
           'explanation':{'method':'BASELINE','top_factors':[],'trends':[],'limitations':list(meta.get('limitations',[]))}}
+    if key=='hyperkalemia':
+        base.update(conditional_on_recorded_followup=True, threshold_mmol_l=5.5,
+                    horizon_definition='Immediate next chronological pre-HD observation, conditional on a valid recorded result 14–62 days later. Day 30 is a display anchor only.')
+        base['explanation']['limitations'].append('A missing or out-of-window next observation has no label. The score does not describe any episode during the window.')
     if key=='dry-weight':
         base['status']='NOT_AVAILABLE'
         base['explanation']['limitations']=['INSUFFICIENT_DATA_FOR_RELIABLE_MODEL: source dry-weight export lacks patient IDs, dates and current dry weight. No reviewed longitudinal model is installed.']
@@ -152,7 +156,14 @@ def predict(key,payload):
         base['explanation']['contribution_unit']='log odds of the model research outcome'
         base['explanation']['method']='SHAP'
         explanation,_=explain_pipeline(model,X,meta['feature_names'])
-        vals=explanation.values[0];top=np.argsort(np.abs(vals))[-8:][::-1]
+        vals=explanation.values[0]
+        baseline=float(np.ravel(explanation.base_values)[0])
+        reconstructed=baseline+float(np.sum(vals))
+        if not math.isfinite(reconstructed) or not np.isclose(np.exp(-np.logaddexp(0,-reconstructed)),probability,atol=1e-6,rtol=0):
+            raise RuntimeError('Research explanation does not reconstruct the model score')
+        base['explanation']['base_log_odds']=baseline
+        top=np.argsort(np.abs(vals))[-8:][::-1]
+        base['explanation']['other_log_odds']=float(np.sum(vals)-np.sum(vals[top]))
         base['explanation']['top_factors']=[{'feature':meta['feature_names'][int(i)],
             'value':None if pd.isna(X.iloc[0,int(i)]) else float(X.iloc[0,int(i)]),
             'imputed':bool(pd.isna(X.iloc[0,int(i)])),'contribution':float(vals[i]),'direction':'INCREASES_RESEARCH_LOG_ODDS' if vals[i]>0 else 'DECREASES_RESEARCH_LOG_ODDS'} for i in top]
@@ -162,7 +173,7 @@ def predict(key,payload):
                 change=float(actual.iloc[-1]-actual.iloc[0])
                 base['explanation']['trends'].append(f'{variable}: measured change {change:+.3f} across the latest {len(actual)} available observations; associated context, not a causal claim.')
         if missing: base['explanation']['limitations'].append('Missing predictors used training-only median values; see data-quality fields.')
-        base['explanation']['limitations'].append('Research probability is not clinically calibrated and does not replace the current-potassium safety gate or clinician review.')
+        base['explanation']['limitations'].append('The research score is not clinically calibrated and does not replace the current-potassium safety gate or clinician review.')
         return base
     value=float(model.predict(X)[0]) if method=='RESEARCH_MODEL' else float(current[key])
     if not math.isfinite(value): raise RuntimeError('Nonfinite prediction')
