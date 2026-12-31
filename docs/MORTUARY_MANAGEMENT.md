@@ -1,0 +1,71 @@
+# GovCare mortuary workflow
+
+Open **Mortuary** at `/mortuary`. Report a death from an active admission, the bed board, the allocation screen, the ward dashboard, the selected nursing patient, a doctor workspace or emergency. The reporter selects a responsible clinician and explicitly confirms the report. The clinician must review and confirm separately. The system never derives a death or cause from an observation.
+
+## Deployment and hospital sign-off
+
+The Spring application applies [R__zz_mortuary.sql](../spring-api/src/main/resources/db/migration/R__zz_mortuary.sql) through Flyway. It runs after the V51 compatibility migration and leaves both historical V51/V52 versions intact. Test a backup on staging first. Use the existing protected storage root and back up both PostgreSQL and the document volume together. Restrict direct database and storage access to authorised operators.
+
+The [Ministry of Health divisional hospital manual, chapter 20](https://www.health.gov.lk/wp-content/uploads/2022/08/DH-Manual-edited-Jan-2025-New-compressed.pdf#page=152) describes medico-legal and brought-in-dead procedures. Its scope does not establish a particular hospital's current release checklist. Validate local procedures and current circulars with the responsible hospital and medico-legal authorities before clinical deployment. Generated receipts and labels are internal evidence. A captured signature records acknowledgement and does not provide a certificate-backed digital signature.
+
+**No policy is seeded.** The application blocks external intake, documentation sign-off, approval and handover without the applicable current policy. A deployment administrator provisions one `mortuary_policy` row per hospital through a controlled database change. Use actual approved values supplied by the institution. The application exposes no policy override endpoint.
+
+| Column | Approved input |
+| --- | --- |
+| hospital_id | Existing hospital UUID |
+| reference, approved_by, valid_until | SOP revision reference, approving authority and final valid date in Sri Lanka |
+| witnesses | Number of distinct witness references required at collection |
+| required_documents | PostgreSQL text array of original document categories required for all cases at the facility |
+| approvers | UUID array of authorised active mortuary officers in this hospital |
+| legal_officers | UUID array of authorised medical or pathology officers. Each case also needs a named assignment |
+| due_minutes, escalate_minutes | Optional operational intervals from task creation. Escalation must follow the due time |
+| retention_reference | Approved retention schedule reference. There is no automatic purge |
+| allow_external | Explicit permission to intake emergency, brought-in-dead and unidentified cases outside admissions |
+
+Original document categories are `DEATH_NOTIFICATION`, `MEDICAL_CONFIRMATION`, `CAUSE_OF_DEATH`, `POLICE`, `JMO`, `POST_MORTEM`, `LEGAL_CLEARANCE`, `RECIPIENT_PROOF`, `AUTHORIZATION`, `CERTIFICATE` and `OTHER`. Recipient proof is separately checked for verification. Clearance requires a linked original and the assigned officer's investigation decision. Changing policy requires a new documentation review. Witness references are recorded by the releasing officer. Verification of physical documents, witness identity and authority remains a staff duty.
+
+## Permission matrix
+
+Every operation checks active account, credential state, role, hospital, permission and case scope on the server. The module uses existing staff roles. The table describes operational boundaries, without provisioning accounts or expanding general EHR permissions.
+
+| Staff | Scope and actions |
+| --- | --- |
+| Super admin | Network monitoring, aggregate and restricted operational records |
+| Hospital admin, quality officer | Hospital monitoring and oversight. No clinical confirmation or release |
+| Doctor, surgeon, anesthetist | Assigned cases, clinical write permission and professional registration for confirmation. Independent clinical review for corrections |
+| Nurse | Department or assigned case reporting, discrepancy and physical dispatch |
+| Emergency staff | Report and dispatch assigned cases. Assigned transport custody references |
+| Ward manager | Department oversight and bed cleaning confirmation through Bed Board |
+| Mortuary officer | Facility receiving, storage, document verification, property, release, handover and closure. Approval requires the hospital allowlist |
+| Pathologist or authorised doctor | Named referral plus current policy authorisation for legal review, post-mortem recording and clearance |
+| Records officer | Hospital-scoped documents, contact attempts, recipient evidence, review and property |
+| Patient, guardian and unrelated roles | No mortuary register access |
+
+The current role catalogue has no separate cleaner, security, transporter or JMO sign-in role. Bed cleaning goes to ward management, storage cleaning to mortuary staff, and transport to named eligible staff. Do not assign broader clinical roles to ancillary workers just to give them a task. Standalone ancillary accounts and external agency integrations are outside this implementation.
+
+## Bed, custody and release controls
+
+1. Clinical confirmation allocates the case number, records the death time and creates the tag. The bed remains occupied. The clinical census excludes confirmed deaths.
+2. Compare the opaque Code 128 tag against the physical identity and source documents. Dispatch requires physical removal confirmation. It completes the assignment and admission with the deceased outcome and moves the bed to cleaning. Confirm cleaning through the ward Bed Board before reallocation.
+3. Receiving and allocation require separate acknowledgements. A wrong tag or recipient number raises an investigation and suspends release. A hold never times out. Resolve identity, retain the supporting originals, and obtain the designated officer's clearance.
+4. A location consists of building, room, chamber, unit, rack and slot. Moving or handing over a stored case puts the previous slot into cleaning. A full facility raises a capacity task. Record the approved alternative arrangement and retain custody until a slot is available.
+5. Register contacts, verify the recipient and the authority document, review all applicable records and reconcile property. Approve separately from physical handover. The final transaction saves recipient acknowledgement, authenticated operator, receipt and evidence. Open property items keep closure pending even after collection of the deceased.
+6. Request an independent medical correction when a report is wrong. Before dispatch the occupied bed is preserved. After dispatch, reconcile physical custody and any clinical admission changes with authorised staff. The workflow does not automatically reoccupy a potentially reassigned bed or delete the old history.
+
+## API
+
+| Method and route | Purpose |
+| --- | --- |
+| GET /api/mortuary | Scoped statistics, paginated cases, pending tasks, staff choices and storage. Filters include q, status, hospital, ward, officer, from, to and zero-based page |
+| GET /api/mortuary/{id} | Case, permitted actions, restricted timeline, task evidence, property and document version references |
+| POST /api/mortuary | Submit one action with requestId, confirmed, action-specific fields and the current caseId and version for case changes. Reuse the same requestId only for a retry of the same command |
+| GET /api/mortuary/{id}/documents/{document} | Uncached authenticated PDF download with byte length and SHA-256 verification |
+| PATCH /api/beds/{bedId}/status | Existing Bed Board readiness workflow with explicit cleaning confirmation |
+
+The release authority is evaluated on the server. Never rely on disabled controls as access checks. A conflict requires a refresh and review. Case documents use the existing private document storage service under a case-specific path, with no automatic patient portal release. Original PDFs are limited to 8 MB. The Activity Center receives scoped events and task deadlines. The dedicated register holds restricted details separately.
+
+## Regression testing
+
+[MortuaryWorkflowTest](../spring-api/src/test/java/lk/gov/health/govcare/mortuary/MortuaryWorkflowTest.java) includes an opt-in disposable PostgreSQL test. Use an isolated loopback PostgreSQL instance with an empty database named `mortuary_qa_test`, schema `qa` and a single-row `qa.mortuary_marker` containing `purpose='DISPOSABLE'`. Supply the temporary postgres password through `GOVCARE_QA_PASSWORD`. Run Maven with `-Dgovcare.mortuary.qaPort=<port> -Dtest=MortuaryWorkflowTest test`. The test applies real migrations, uses synthetic accounts and wraps the clinical records in a rollback-only transaction. Never use a patient database.
+
+Before rollout, validate the locally approved forms, language and terminology, real scanner and printer behaviour, signature capture, external intake and legal exceptions with hospital users. English remains the fallback for untranslated operational text.

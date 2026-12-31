@@ -84,6 +84,7 @@ public class MortuaryService {
     private String scope(GovCarePrincipal a) {
         if(a.role().equals("super_admin"))return " true ";
         String h=" c.hospital_id=:hospital ";
+        if(a.role().equals("emergency_staff"))return h+" and (c.reported_by=:actor or c.holder=:actor) ";
         if(WARD.contains(a.role()))return h+" and (c.department_id=:dept or c.reported_by=:actor or c.holder=:actor) ";
         if(DOCTORS.contains(a.role()))return h+" and (c.clinician_id=:actor or c.reported_by=:actor or c.confirmed_by=:actor or c.data->>'reviewer'=cast(:actor as text) or c.data->>'legalOfficer'=cast(:actor as text)) ";
         if(a.role().equals("pathologist"))return h+" and c.data->>'legalOfficer'=cast(:actor as text) ";
@@ -152,7 +153,7 @@ public class MortuaryService {
         conditions.put("Closed","closed_at is not null");
         var counts=new StringJoiner(",");
         conditions.forEach((label,test)->counts.add("count(*) filter(where "+test+") as \""+label+"\""));
-        String base="select "+SUMMARY+(monitor?"":",p.full_name,p.patient_no ")+JOINS+where;
+        String base="select "+SUMMARY+(monitor||a.role().equals("emergency_staff")?"":",p.full_name,p.patient_no ")+JOINS+where;
         var totals=sql.required("select count(*) as \"All\","+counts+" from ("+base+") z",p,"Unable to count cases.");
         String filter=f.getOrDefault("status","All");
         p.put("offset",f.containsKey("page") ? 20*number(f,"page"):0);
@@ -164,7 +165,7 @@ public class MortuaryService {
                 join mortuary_tasks mt on mt.id=t.id join mortuary_cases c on c.id=mt.case_id
                 left join app_users u on u.id=t.owner_id where t.completed_at is null and
                 """+whereForTasks(a)+" order by t.due_at nulls last,t.created_at limit 500",p));
-        if(a.role().equals("mortuary_officer") || monitor) {
+        if(a.role().equals("mortuary_officer") || MONITORS.contains(a.role())) {
             result.put("slots",sql.list("""
                 select s.id,s.location,s.restricted,s.status,s.version,s.updated_at,h.name hospital,s.case_id,c.case_no
                 from mortuary_slots s join hospitals h on h.id=s.hospital_id left join mortuary_cases c on c.id=s.case_id
@@ -173,6 +174,10 @@ public class MortuaryService {
         result.put("canReport",DOCTORS.contains(a.role()) || Set.of("nurse","emergency_staff").contains(a.role()));
         result.put("canManage",a.role().equals("mortuary_officer"));
         result.put("monitor",monitor);
+        result.put("canExternal",!monitor && sql.one("""
+            select hospital_id from mortuary_policy where hospital_id=:hospital and allow_external
+            and valid_until>=(now() at time zone 'Asia/Colombo')::date
+            """,p).isPresent());
         if(!monitor)result.put("staff",sql.list("""
             select id,full_name,role::text from app_users where hospital_id=:hospital and status='active'
             and role in ('doctor','surgeon','anesthetist','nurse','mortuary_officer','pathologist','records_officer','emergency_staff','ward_manager')
@@ -260,6 +265,11 @@ public class MortuaryService {
         boolean custody=a.role().equals("mortuary_officer")||a.role().equals("records_officer");
         boolean legal=a.role().equals("pathologist")||DOCTORS.contains(a.role());
         boolean filesAllowed=custody || legal;
+        boolean transportOnly=a.role().equals("emergency_staff") && !a.id().equals(c.get("reported_by"));
+        if(transportOnly){
+            available.clear();
+            restricted=true;
+        }
         if(restricted)for(String key:List.of("tag","source_ref","emergency_contact","guardian","full_name","patient_no","patient_id","gender","age","date_of_birth","data"))c.remove(key);
         else{
             var d=new LinkedHashMap<>(data(c));
@@ -369,10 +379,17 @@ public class MortuaryService {
         if(action.equals("SLOT_CREATE")||action.equals("SLOT_STATUS"))return slot(a,in,p);
         UUID caseId=action.equals("REPORT")?report(a,in,p):id(in,"caseId");
         p.put("id",caseId);
+        if(Set.of("DOCUMENTS","APPROVE","HANDOVER","CLEAR","ASSIGN_LEGAL").contains(action)){
+            sql.required("""
+                select reference from mortuary_policy where hospital_id=:hospital and valid_until>=(now() at time zone 'Asia/Colombo')::date
+                for share
+                """,p,"No current hospital policy on file.");
+        }
         var c=load(a,caseId,true);
         allow(a.hospitalId()!=null && a.hospitalId().equals(c.get("hospital_id")));
         var requestContext=org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
         if(requestContext!=null)requestContext.setAttribute("mortuary.case",caseId,0);
+        if(a.role().equals("emergency_staff")&&!a.id().equals(c.get("reported_by")))allow(action.equals("CLAIM"));
         if(action.equals("CLAIM")){
             allow(!MONITORS.contains(a.role()));
             p.put("taskId",id(in,"taskId"));
@@ -396,7 +413,7 @@ public class MortuaryService {
         if(action.equals("HANDOVER") && !need(in,"identity").equals(d.get("identity")))mismatch=true;
         if(mismatch){
             hold(c,d);
-            d.put("mismatch",true);d.remove("recipient");d.remove("approval");
+            d.put("mismatch",true);d.remove("recipient");d.remove("approval");d.remove("legalReference");d.remove("postmortemRecord");
             c.put("release","PENDING");
             p.put("state",json.write(d));
             sql.update("update mortuary_cases set legal_hold=true,release='PENDING',data=cast(:state as jsonb),version=version+1,updated_at=now() where id=:id",p);
@@ -562,7 +579,7 @@ public class MortuaryService {
             case "ALTERNATIVE":
                 require(in,"alternative authority");d.put("alternative",in.get("alternative"));return "CAPACITY_ESCALATED";
             case "HOLD":case "MISMATCH":case "DISPUTE":case "UNCLAIMED":
-                hold(c,d);d.put("holdReason",need(in,"reason"));
+                hold(c,d);d.put("holdReason",need(in,"reason"));d.remove("legalReference");d.remove("postmortemRecord");
                 if(action.equals("MISMATCH"))d.put("mismatch",true);
                 if(action.equals("UNCLAIMED"))d.put("unclaimed",true);
                 if(!action.equals("HOLD"))d.remove("recipient");
@@ -617,6 +634,11 @@ public class MortuaryService {
                 if(action.equals("APPROVE")){
                     d.put("approval",a.id().toString());c.put("release","APPROVED");return "RELEASE_APPROVED";
                 }
+                p.put("approved",d.get("approval"));
+                check(sql.one("""
+                    select id from app_users where hospital_id=:hospital and id=cast(:approved as uuid)
+                      and status='active' and role='mortuary_officer' for share
+                    """,p).isPresent(),"Approver is no longer active. Obtain a new release approval.");
                 check(need(in,"identity").equals(d.get("identity")),"Recipient identity mismatch.");
                 yes(in,"physical");yes(in,"accepted");need(in,"signature");
                 long count=Arrays.stream(in.getOrDefault("witnesses","").split("[,;\n]")).map(String::trim)

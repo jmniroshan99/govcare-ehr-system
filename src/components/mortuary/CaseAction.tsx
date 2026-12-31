@@ -80,7 +80,7 @@ export function CaseAction({op,record,register,busy,save,cancel,error}:{
 }){
   const {t}=useTranslation();
   const modal=useRef<HTMLDialogElement>(null);
-  const [source,setSource]=useState(op.emergency?"EMERGENCY":"INPATIENT");
+  const [source,setSource]=useState(op.emergency&&register.canExternal?"EMERGENCY":"INPATIENT");
   const [admission,setAdmission]=useState<ActiveAdmission>();
   const [selected,setSelected]=useState(op.admission??"");
   const [signature,setSignature]=useState("");
@@ -114,7 +114,7 @@ export function CaseAction({op,record,register,busy,save,cancel,error}:{
     const v:Values={action:op.name,requestId:request.current};
     form.forEach((value,key)=>{if(typeof value==="string"&&value)v[key]=value;});
     if(op.name==="REPORT" && source==="INPATIENT"){
-      if(!admission || selected && admission.id!==selected){setWarning("Select an active admission.");return;}
+      if(!admission || (selected && admission.id!==selected)){setWarning("Select an active admission.");return;}
       v.admission=admission.id;
     }
     if(op.slot){v.slot=op.slot.id;v.version=String(op.slot.version);}
@@ -141,6 +141,7 @@ export function CaseAction({op,record,register,busy,save,cancel,error}:{
     if(name==="signature")return <Signature key={name} onChange={setSignature}/>;
     if(name in prompts)return <label key={name} className="wide confirm"><input type="checkbox" name={name} value="true" required={required}/>{caption}</label>;
     let options=choices[name]?.map(k=>[k,label(k)]);
+    if(name==="source"&&!register.canExternal)options=options.filter(([value])=>value==="INPATIENT");
     if(name in staff)options=(register.staff??[]).filter(s=>staff[name].includes(s.role)).map(s=>[s.id,s.full_name+" · "+label(s.role)]);
     if(name==="slot")options=(register.slots??[]).filter(s=>s.status==="AVAILABLE"||s.case_id===record?.id&&s.status==="RESERVED").map(s=>[s.id,s.location+(s.restricted?" · Restricted":"")]);
     if(name==="item")options=(record?.property??[]).map(s=>[s.id,s.description+" · "+s.seal]);
@@ -159,6 +160,7 @@ export function CaseAction({op,record,register,busy,save,cancel,error}:{
     <form onSubmit={submit} autoComplete="off">
       <h2 id="mort-action">{t("mortuary.actions."+op.name,{defaultValue:title})}</h2>
       {record && !op.name.startsWith("SLOT") && op.name!=="REPORT" && <p>{record.case_no||"Pending confirmation"} · {record.full_name||record.source_ref}</p>}
+      {op.name==="REPORT"&&!register.canExternal&&<p>{t("mortuary.external")}</p>}
       {op.slot && <p>{op.slot.location}</p>}
       <fieldset disabled={busy||reading} className="mort-fields">
         {op.name==="REPORT"&&source==="INPATIENT"&&<div className="wide">Active admission

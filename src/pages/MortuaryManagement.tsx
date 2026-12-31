@@ -74,7 +74,11 @@ function Workspace(){
       setOp(undefined);
       if(response.case_id&&!v.action.startsWith("SLOT"))openCase(response.case_id);
       setNotice(t("mortuary.saved"));refresh();
-    }catch(e){setError(failure(e));}
+    }catch(e){
+      if((e as {status?:number}).status===409){
+        setOp(undefined);setNotice(failure(e));refresh();
+      }else setError(failure(e));
+    }
     finally{setBusy(false);}
   }
   const slots=data?.slots??[];

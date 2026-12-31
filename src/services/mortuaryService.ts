@@ -16,7 +16,7 @@ export type RecordDetail = Entry & {
   confirmed_at?:string;reported_by?:string;source_ref?:string;
 };
 export type Register = {
-  canReport:boolean;canManage:boolean;monitor:boolean;
+  canExternal:boolean;canReport:boolean;canManage:boolean;monitor:boolean;
   metrics:Record<string,number>;items:Entry[];slots?:Slot[];
   staff?:{id:string;full_name:string;role:string}[];
   tasks:{id:string;case_id:string;case_no:string;workflow:string;owner_role:string;assignee?:string;due_at?:string;
