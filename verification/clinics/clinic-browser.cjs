@@ -2,7 +2,7 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 
 async function checkArchiveErrors(page) {
-  const archive = page.locator(".cl-visit .ckd-archive");
+  const archive = page.locator(".cl .ckd-archive");
   await archive.getByRole("button", { name: /Generated Reports/ }).click();
   const actions = archive.locator(".ckd-report-actions").first();
   const draft = page

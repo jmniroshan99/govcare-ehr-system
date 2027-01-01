@@ -1,6 +1,6 @@
 # Clinic Management and CKD integration
 
-Verified on 31 December 2026 in a separate local PostgreSQL 18 cluster, Spring Boot process and production Vite preview. All patient data used in these checks was synthetic. The user's existing database and server were not migrated or restarted.
+Verified on 31 December 2026 and 1 January 2027 in a separate local PostgreSQL 18 cluster, Spring Boot process and production Vite preview. All patient data used in these checks was synthetic. The user's existing database and server were not migrated or restarted.
 
 ## First use
 
@@ -15,7 +15,7 @@ A new PDF version captures the review and current clinic context. Older exports 
 | Check | Observed result |
 |---|---|
 | React and backend | TypeScript and Vite production build passed. Spring Boot Maven package passed. |
-| Database | Applied versioned migrations through V54 on a clean isolated cluster, then the repository repeatable scripts with psql. Started Spring against the migrated test database. |
+| Database | On 1 January Spring Boot started against an empty test database. Flyway applied 57 migrations through V54, including the repeatable scripts. The clinic directory returned 31 categories. |
 | Scope and booking | The pharmacy account could not open Clinics. A receptionist could not read consultation details or change hospital. A nurse could not configure clinics. An admin could not start a consultation. Overlapping doctor schedules were rejected. Two simultaneous requests for one appointment produced one booking. Enrolment returned the same clinic number on retry. |
 | Queue and notes | Check-in, priority, hold, resume, call next, vitals, start, save and stale revision rejection passed. The browser restored the edited draft after a CKD round trip. |
 | Clinical evidence | Uploaded the synthetic current report. All 16 extracted observations reached the verification step. Twelve verified numeric inputs and five synthetic demographic or history values populated the 17-feature assessment. Missing inputs failed readiness. An unrelated booking ID failed before prediction. |
@@ -26,7 +26,9 @@ A new PDF version captures the review and current clinic context. Older exports 
 | UI | Tested desktop and mobile widths with Chrome. The 390 px viewport had a 390 px document width. The administrator searched the test patient and saved the weekly schedule. |
 | Regression | 57 tests passed with zero skipped in CkdAssessmentReportTest, CkdGeneratedReportsTest, CkdReportDownloadTest, CkdTwoPageSampleTest, CkdWizardReadinessTest, ClinicalPdfPipelineTest, ClinicalPdfReuseTest, ClinicalPdfSavedSourcesTest and ClinicalPdfTestingWorkflowTest. |
 
-[Overview](overview.png) · [Booking dialog](booking.png) · [Doctor consultation](visit.png) · [Mobile queue](mobile.png)
+The January browser run covered English, Sinhala and Tamil. In both translated interfaces the doctor opened the consultation and selected a referral. The administrator selected a follow-up appointment, checked the renal category and opened Reports. The underlying choices retained the API values `Referral` and `Follow-up`. No horizontal page overflow occurred at 390 px.
+
+[Overview](overview.png) · [Sinhala](si.png) · [Tamil](ta.png) · [Booking dialog](booking.png) · [Doctor consultation](visit.png) · [Mobile queue](mobile.png)
 
 ## Access matrix
 
@@ -62,7 +64,7 @@ The existing POST /api/ai-cdss/ckd/predict accepts an optional clinicAppointment
 - V54__clinic_review_decisions.sql adds version-linked interpretations and task reminder tracking.
 - Spring workflow files include ClinicController, ClinicService, ClinicExchange, AppointmentService and QueueService.
 - Spring AI files include CkdPredictionController, CkdPredictionService, CkdAssessmentReportService, CkdConcisePdfReport and CkdEvidenceAppendix.
-- React changes cover AppRouter, AppShell, navItems, roleAccess, en/si/ta locale dictionaries, ClinicManagement, clinics.css, ClinicForms, ClinicVisit, ClinicReports, clinicService, CKDAICDSS, CkdClinicalWorkspace, CkdGeneratedReports and aiCdssService.
+- React changes cover AppRouter, AppShell, navItems, roleAccess, clinicText, clinics.si.json, clinics.ta.json, the en/si/ta locale dictionaries, ClinicManagement, clinics.css, ClinicForms, ClinicVisit, ClinicReports, clinicService, CKDAICDSS, CkdClinicalWorkspace, CkdGeneratedReports and aiCdssService.
 
 ## Reproduction
 
@@ -71,11 +73,14 @@ Use a disposable local PostgreSQL database owned by clinicqa on port 56784 with 
 1. node verification/clinics/clinic-api.mjs
 2. node verification/clinics/clinic-ckd.mjs
 3. node verification/clinics/clinic-browser.cjs with Playwright available and Chrome installed on Windows
-4. node verification/clinics/clinic-complete.mjs
+4. node verification/clinics/clinic-languages.cjs
+5. node verification/clinics/clinic-complete.mjs
+
+After step 2, run `java -cp "$cp" verification/clinics/CheckClinicSummary.java` with PDFBox, pdfbox-io and fontbox 3.0.3 plus commons-logging on the classpath. This checks the downloaded summary for two pages, the clinic, N18.31, the synthetic doctor's interpretation and two monitoring labels.
 
 ## Remaining limits
 
-- Sidebar, main tabs and common controls have English, Sinhala and Tamil labels. Detailed clinical forms, some action labels, validation errors and print views still use English.
+- Clinic navigation, booking, setup, queue, visit forms, referral controls, print labels, report exports and common validation messages have English, Sinhala and Tamil labels. Local clinical staff should review both translations before release. Unmapped server text and parts of the shared CKD workspace and generated PDFs remain in English. Entered names and clinical notes retain their original text.
 - The clinic CKD panel uses existing assessments, evidence and risk dashboards. No additional risk model was trained. Missing predictions stay unavailable. The ten existing summary rows do not add standalone predicted endpoints for every complication. Urine ACR and HbA1c remain evidence. Dialysis forecasts require eligible verified evidence.
 - Appointment reminders and due tasks use the in-app notification store. External delivery, real cross-hospital referral acceptance and the hourly reminder schedule were not independently verified. External referrals do not grant access to the originating patient's chart.
 - Cards, slips, consultation and referral printouts and attendance use browser print or Save as PDF. Only the CKD summary follows the existing versioned clinical PDF archive. Its evidence appendix is generated on request from the stored snapshot. Prescriptions, laboratory and imaging orders use the existing doctor workspace.
