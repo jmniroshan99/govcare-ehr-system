@@ -23,19 +23,19 @@ interface SmartSearchProps {
 }
 
 const categoryTone: Record<string, string> = {
-  Patient: "bg-info-surface text-info dark:bg-info-solid dark:text-info",
-  Doctor: "bg-accent-surface text-accent dark:bg-accent-solid dark:text-accent",
-  Appointment: "bg-violet-surface text-violet dark:bg-violet-solid dark:text-violet",
-  Prescription: "bg-success-surface text-success dark:bg-success-solid dark:text-success",
-  Medicine: "bg-success-surface text-success dark:bg-success-solid dark:text-success",
-  Laboratory: "bg-violet-surface text-violet dark:bg-violet-solid dark:text-violet",
-  Radiology: "bg-info-surface text-info dark:bg-info-solid dark:text-info",
-  Admission: "bg-warning-surface text-warning dark:bg-warning-solid dark:text-warning",
-  Ward: "bg-danger-surface text-danger dark:bg-danger-solid dark:text-danger",
-  User: "bg-muted text-foreground dark:bg-surface dark:text-on-solid",
-  Module: "bg-accent-surface text-accent dark:bg-accent-solid dark:text-accent",
-  Notification: "bg-orange-surface text-orange dark:bg-orange-solid dark:text-orange",
-  Report: "bg-info-surface text-info dark:bg-info-solid dark:text-info",
+  Patient: "bg-info-surface text-info",
+  Doctor: "bg-accent-surface text-accent",
+  Appointment: "bg-violet-surface text-violet",
+  Prescription: "bg-success-surface text-success",
+  Medicine: "bg-success-surface text-success",
+  Laboratory: "bg-violet-surface text-violet",
+  Radiology: "bg-info-surface text-info",
+  Admission: "bg-warning-surface text-warning",
+  Ward: "bg-danger-surface text-danger",
+  User: "bg-muted text-foreground",
+  Module: "bg-accent-surface text-accent",
+  Notification: "bg-orange-surface text-orange",
+  Report: "bg-info-surface text-info",
 };
 
 export function SmartSearch({
@@ -60,6 +60,8 @@ export function SmartSearch({
   const id = useId();
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const searchValue = value ?? internalValue;
+  const expanded = !localMatches && open && searchValue.trim().length >= 2;
+  const activeOptionId = expanded && !loading && suggestions[activeIndex] ? `${id}-option-${activeIndex}` : undefined;
 
   useEffect(() => {
     if (value !== undefined) setInternalValue(value);
@@ -129,13 +131,13 @@ export function SmartSearch({
       setOpen(true);
       return;
     }
-    if (event.key === "ArrowDown") {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      setActiveIndex((current) => Math.min(current + 1, suggestions.length - 1));
-    }
-    if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setActiveIndex((current) => Math.max(current - 1, 0));
+      if (loading || !suggestions.length) return;
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      const next = Math.max(0, Math.min(activeIndex + step, suggestions.length - 1));
+      setActiveIndex(next);
+      document.getElementById(`${id}-option-${next}`)?.scrollIntoView({ block: "nearest" });
     }
     if (event.key === "Enter" && activeIndex >= 0 && suggestions[activeIndex]) {
       event.preventDefault();
@@ -150,7 +152,8 @@ export function SmartSearch({
       <Input
         aria-autocomplete="list"
         aria-controls={`${id}-suggestions`}
-        aria-expanded={!localMatches && open}
+        aria-expanded={expanded}
+        aria-activedescendant={activeOptionId}
         aria-label={placeholder}
         className={cn("pr-10 pl-9", inputClassName)}
         onChange={(event) => updateValue(event.target.value)}
@@ -171,7 +174,7 @@ export function SmartSearch({
       </div>
       <span className="sr-only" aria-live="polite">{localMatches?"":statusText}</span>
       <AnimatePresence>
-        {!localMatches && open && searchValue.trim().length >= 2 && (
+        {expanded && (
           <motion.div
             animate={{ opacity: 1, y: 0, scale: 1 }}
             className="absolute left-0 right-0 top-[calc(100%+0.35rem)] z-50 overflow-hidden rounded-md border border-border bg-surface shadow-2xl shadow-shadow-tone dark:bg-surface"
@@ -189,13 +192,14 @@ export function SmartSearch({
                   const active = activeIndex === index;
                   return (
                     <button
+                      id={`${id}-option-${index}`}
                       aria-selected={active}
                       className={cn(
-                        "flex w-full items-start gap-3 px-3 py-2.5 text-left transition",
-                        active ? "bg-accent-solid text-on-solid dark:bg-accent-solid dark:text-on-solid" : "text-foreground hover:bg-accent-surface dark:hover:bg-surface",
+                        "flex w-full items-start gap-3 px-3 py-2.5 text-left",
+                        active ? "bg-accent-solid text-on-solid" : "text-foreground",
                       )}
                       key={suggestion.id}
-                      onMouseEnter={() => setActiveIndex(index)}
+                      onMouseMove={() => setActiveIndex(index)}
                       onMouseDown={(event) => event.preventDefault()}
                       onClick={() => selectSuggestion(suggestion)}
                       role="option"
@@ -204,16 +208,16 @@ export function SmartSearch({
                       <span
                         className={cn(
                           "mt-0.5 rounded-full px-2 py-0.5 text-[11px] font-bold",
-                          active ? "bg-surface text-on-solid ring-1 ring-border dark:bg-surface dark:text-on-solid dark:ring-border" : categoryTone[suggestion.category] ?? categoryTone.Module,
+                          categoryTone[suggestion.category] ?? categoryTone.Module,
                         )}
                       >
                         {suggestion.category}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className={cn("block truncate text-sm font-bold", active ? "text-on-solid dark:text-on-solid" : "text-foreground")}>{suggestion.label}</span>
-                        <span className={cn("mt-0.5 block truncate text-xs font-medium", active ? "text-accent dark:text-on-solid" : "text-muted-foreground")}>{suggestion.description}</span>
+                        <span className="block truncate text-sm font-bold">{suggestion.label}</span>
+                        <span className={cn("mt-0.5 block truncate text-xs font-medium", !active && "text-muted-foreground")}>{suggestion.description}</span>
                       </span>
-                      <ArrowRight className={cn("mt-1 h-4 w-4", active ? "text-on-solid dark:text-on-solid" : "text-muted-foreground")} />
+                      <ArrowRight className={cn("mt-1 h-4 w-4", !active && "text-muted-foreground")} />
                     </button>
                   );
                 })}
