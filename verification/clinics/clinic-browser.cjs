@@ -1,4 +1,54 @@
 const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+
+async function checkArchiveErrors(page) {
+  const archive = page.locator(".cl-visit .ckd-archive");
+  await archive.getByRole("button", { name: /Generated Reports/ }).click();
+  const actions = archive.locator(".ckd-report-actions").first();
+  const draft = page
+    .locator(".cl-visit label")
+    .filter({ hasText: "Clinical notes" })
+    .locator("textarea");
+  const saved = await draft.inputValue();
+  for (const generate of [false, true]) {
+    const url = generate
+      ? "**/api/ai-cdss/ckd/assessments/*/report"
+      : "**/api/ai-cdss/ckd/assessments/*";
+    let attempts = 0;
+    const unavailable = async (route) => {
+      attempts++;
+      await route.fulfill({
+        status: 503,
+        json: { message: "Synthetic service outage" },
+      });
+    };
+    await page.route(url, unavailable);
+    try {
+      await actions
+        .getByRole("button", {
+          name: generate ? "Generate 2-Page PDF" : "Assessment",
+          exact: true,
+        })
+        .click();
+      if (generate)
+        await page
+          .getByRole("dialog")
+          .getByRole("button", { name: "Generate 2-Page PDF" })
+          .click();
+      await archive.getByRole("alert").waitFor();
+      assert.equal(attempts, 1);
+      assert.equal(await draft.inputValue(), saved);
+      assert.equal(await page.getByRole("dialog").count(), 0);
+      assert.equal(await archive.locator(".ckd-report-actions").count(), 1);
+    } finally {
+      await page.unroute(url, unavailable);
+    }
+  }
+  await archive.getByRole("button", { name: /Generated Reports/ }).click();
+  console.log(
+    "Simulated assessment read and PDF generation failures preserved the draft and saved report",
+  );
+}
 (async () => {
   const browser = await chromium.launch({
     executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -93,6 +143,7 @@ const { chromium } = require("playwright");
     )
       throw Error("draft was not restored");
     console.log("Draft restored");
+    await checkArchiveErrors(page);
     await page.getByRole("button", { name: "Clinic queue" }).click();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(500);

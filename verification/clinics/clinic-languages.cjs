@@ -89,10 +89,28 @@ async function openClinics(browser, role, lang) {
       await button(page, "Export CSV").waitFor();
       await button(page, "Overview").click();
       await page.locator(".cl-metrics").waitFor();
-      await page.evaluate(() => document.fonts.ready);
+      const current = page.locator(".cl nav [aria-current=page]");
+      await current.hover();
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.all(
+          document
+            .querySelector(".cl nav [aria-current=page]")
+            .getAnimations()
+            .map((a) => a.finished),
+        );
+      });
+      assert.equal(
+        await current.evaluate((el) => getComputedStyle(el).backgroundColor),
+        await button(page, "New appointment").evaluate(
+          (el) => getComputedStyle(el).backgroundColor,
+        ),
+      );
+      await page.mouse.move(0, 0);
       await page.screenshot({
         path: path.join(__dirname, lang + ".png"),
         fullPage: true,
+        animations: "disabled",
       });
       await page.setViewportSize({ width: 390, height: 844 });
       assert.ok(

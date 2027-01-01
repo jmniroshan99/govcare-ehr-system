@@ -110,6 +110,7 @@
 }
 .cl button.primary,
 .cl button[aria-current="page"],
+.cl button[aria-current="page"]:hover:not(:disabled),
 .cl button.primary:hover:not(:disabled) {
   background: var(--action-primary);
   color: var(--on-primary);
