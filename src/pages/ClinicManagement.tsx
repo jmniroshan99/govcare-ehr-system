@@ -1,3 +1,4 @@
+import { ClinicPatientProfile } from "../components/clinics/ClinicPatientProfile";
 import { useClinicText } from "../i18n/clinicText";
 import { useEffect, useState, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -128,12 +129,15 @@ export function ClinicManagement() {
     [counter, bump] = useState(0),
     [loading, load] = useState(true),
     [pop, open] = useState<Popup>();
+  const [profileId, showProfile] = useState<string>();
+  const profileAnchor = useRef<HTMLDivElement>(null);
   const ticket = useRef(0),
     lock = useRef(false);
   const reload = () => bump((i) => i + 1);
   function switchTab(t: number, f = "") {
     select(f);
     setTab(t);
+    showProfile(undefined);
     search("");
     range("All");
     setPage(0);
@@ -229,6 +233,7 @@ export function ClinicManagement() {
   function afterCall(appointment?: string) {
     switchTab(3);
     if (d.doctor && appointment) route({ visit: appointment });
+    else showProfile(appointment);
   }
   const c = d.clinics.find((k) => k.id === cid),
     clinics = d.clinics.filter((k) => !c || c.id === k.id),
@@ -290,6 +295,93 @@ export function ClinicManagement() {
   const docs = d.staff.filter(
     (x) => x.role === "doctor" && (!c || c.staff.includes(x.id)),
   );
+  function selectPatient(row: Visit) {
+    if (d.doctor && (row.state === "called" || row.consultation_id)) {
+      go(row);
+      return;
+    }
+    showProfile(row.id);
+    requestAnimationFrame(() =>
+      profileAnchor.current?.scrollIntoView({ block: "nearest" }),
+    );
+  }
+  function patientPanel(row: Visit, dialog = false) {
+    const canStart =
+      d.doctor && (row.state === "called" || row.state === "waiting");
+    const canOpen = d.doctor && !!row.consultation_id;
+    const canMeasure = d.nurse && busyState(row) && !row.clinic_vitals_at;
+    const guidance =
+      row.state === "called"
+        ? "Awaiting assigned doctor"
+        : row.state === "in-consultation"
+          ? "In consultation"
+          : row.state === "waiting"
+            ? "Waiting to be called"
+            : openState(row)
+              ? "Check in on the session date"
+              : row.state;
+    return (
+      <ClinicPatientProfile
+        key={row.id}
+        row={row}
+        hospital={d.hospital}
+        dismiss={dialog ? undefined : () => showProfile("")}
+      >
+        <div className="cl-head">
+          <div>
+            <small>
+              {row.location} · {row.appointment_no}
+            </small>
+            <strong>
+              {tr(
+                canStart
+                  ? "Confirm patient identity before starting"
+                  : canOpen
+                    ? "Review the consultation"
+                    : guidance,
+              )}
+            </strong>
+            {row.state === "called" && !d.doctor && (
+              <p>
+                {tr(
+                  "The assigned doctor can start the consultation and review orders.",
+                )}
+              </p>
+            )}
+          </div>
+          {canStart && (
+            <button
+              className="primary"
+              onClick={() =>
+                run("/visits/" + row.id + "/start", {}, () => {
+                  close();
+                  go(row);
+                })
+              }
+            >
+              {tr("Start consultation")}
+            </button>
+          )}
+          {canOpen && (
+            <button
+              className="primary"
+              onClick={() => {
+                close();
+                go(row);
+              }}
+            >
+              {tr("Open consultation")}
+            </button>
+          )}
+          {canMeasure && (
+            <button onClick={() => open({ name: "Nursing assessment", row })}>
+              {tr("Record observations")}
+            </button>
+          )}
+        </div>
+      </ClinicPatientProfile>
+    );
+  }
   function operations(r: Visit) {
     const waiting = busyState(r),
       booked = openState(r);
@@ -395,7 +487,13 @@ export function ClinicManagement() {
                   <small>{time(r.scheduled_at)}</small>
                 </td>
                 <td>
-                  {r.full_name}
+                  <button
+                    className="cl-profile-name"
+                    onClick={() => selectPatient(r)}
+                    title={tr("Patient profile")}
+                  >
+                    {r.full_name}
+                  </button>
                   <small>
                     {r.patient_no} · {tr(r.appointment_type)}
                   </small>
@@ -471,6 +569,13 @@ export function ClinicManagement() {
         : tab === 5
           ? patients.filter((r) => r.ckd || r.assessment_id)
           : patients;
+  const selectedRow =
+    profileId === undefined &&
+    tab === 3 &&
+    list.length === 1 &&
+    list[0].state === "called"
+      ? list[0]
+      : list.find((r) => r.id === profileId);
   const clinicHeader = (
     <div className="cl-head">
       <div>
@@ -726,6 +831,11 @@ export function ClinicManagement() {
                   )}
                 </div>
               </div>
+              {selectedRow && (
+                <div ref={profileAnchor} className="cl-profile-anchor">
+                  {patientPanel(selectedRow)}
+                </div>
+              )}
               {table(tab === 0 ? list.slice(0, 6) : list)}
               {tab === 0 && list.length > 6 && (
                 <button onClick={() => switchTab(2)}>
@@ -1016,15 +1126,18 @@ export function ClinicManagement() {
             )}
             {pop.name === "Appointment actions" && v && (
               <>
-                <h3>
-                  {v.token} · {v.full_name}
-                </h3>
-                <p>
-                  {v.patient_no} · {v.clinic_name} · {v.location}
-                </p>
-                <p>
-                  {stamp(v.scheduled_at)} · {v.doctor} · {v.appointment_no}
-                </p>
+                {patientPanel(v, true)}
+                <div className="cl-slip-only">
+                  <h3>
+                    {v.token} · {v.full_name}
+                  </h3>
+                  <p>
+                    {v.patient_no} · {v.clinic_name} · {v.location}
+                  </p>
+                  <p>
+                    {stamp(v.scheduled_at)} · {v.doctor} · {v.appointment_no}
+                  </p>
+                </div>
                 <div className="cl-line">
                   <button onClick={() => print("slip", v.id)}>
                     <Printer size={16} />

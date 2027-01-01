@@ -1,3 +1,4 @@
+import { ClinicPatientProfile } from "./ClinicPatientProfile";
 import { ClinicVisitOrders } from "./ClinicVisitOrders";
 import { useClinicText } from "../../i18n/clinicText";
 import { useRef, useEffect, useState } from "react";
@@ -311,14 +312,101 @@ export function ClinicVisit({
     });
   return (
     <>
-      <div className="cl-head">
-        {back}
-        <h2>{r.full_name}</h2>
-        <b>
-          {r.patient_no} · {r.token}
-        </b>
-        <span className="cl-pill">{tr(r.state)}</span>
-      </div>
+      <div className="cl-head">{back}</div>
+      <ClinicPatientProfile
+        key={r.id}
+        row={r}
+        hospital={d.hospital}
+        leave={leave}
+      >
+        <div className="cl-head">
+          <div>
+            <small>
+              {r.location} · {r.appointment_no}
+            </small>
+            <strong>
+              {tr("Visit reason")} · {detail.reason || tr("Not recorded")}
+            </strong>
+          </div>
+        </div>
+        {d.doctor && (
+          <div className="cl-suggestions">
+            <b>{tr("Suggested next steps")}</b>
+            <ul>
+              {r.state === "called" && (
+                <li>{tr("Confirm patient identity before starting")}</li>
+              )}
+              {active && (
+                <li>
+                  {tr(
+                    detail.clinic_vitals_at
+                      ? "Review recorded observations and allergies"
+                      : "Review allergies and check missing observations",
+                  )}
+                </li>
+              )}
+              {active && r.ckd && r.review_status === "AWAITING_REVIEW" && (
+                <li>{tr("CKD assessments awaiting review")}</li>
+              )}
+              {active && !detail.note?.clinical_notes && (
+                <li>{tr("Record clinical notes before finalising")}</li>
+              )}
+              {!active && r.state !== "called" && (
+                <li>{tr("Review the consultation")}</li>
+              )}
+            </ul>
+            {detail.note?.treatment_plan && (
+              <p>
+                <b>{tr("Treatment plan")}</b> · {detail.note.treatment_plan}
+              </p>
+            )}
+            {detail.note?.follow_up_instructions && (
+              <p>
+                <b>{tr("Follow-up instructions")}</b> ·{" "}
+                {detail.note.follow_up_instructions}
+              </p>
+            )}
+            {detail.note?.follow_up_date && (
+              <p>
+                <b>{tr("Follow-up date")}</b> · {detail.note.follow_up_date}
+              </p>
+            )}
+          </div>
+        )}
+        {d.doctor && r.state === "called" && (
+          <button
+            className="primary cl-choice"
+            onClick={() => run(url + "/start", {}, () => refresh((n) => n + 1))}
+          >
+            {tr("Start consultation")}
+          </button>
+        )}
+        {active && (
+          <div className="cl-line cl-orders">
+            <button
+              disabled={pending}
+              onClick={() => leave(() => nav(orderPath("lab")))}
+            >
+              <FlaskConical size={16} />
+              {tr("Laboratory")}
+            </button>
+            <button
+              disabled={pending}
+              onClick={() => leave(() => nav(orderPath("radiology")))}
+            >
+              <ScanLine size={16} />
+              {tr("Radiology")}
+            </button>
+            <button
+              disabled={pending}
+              onClick={() => leave(() => nav(orderPath("pharmacy")))}
+            >
+              <Pill size={16} />
+              {tr("Pharmacy")}
+            </button>
+          </div>
+        )}
+      </ClinicPatientProfile>
       {error && <p role="alert">{tr(error)}</p>}
       <div className="cl-print">
         <h2>
@@ -373,18 +461,7 @@ export function ClinicVisit({
           {!detail.history?.length && <p>{tr("No previous consultations")}</p>}
         </section>
         <section className="cl-box">
-          <div className="cl-head">
-            <h3>{r.clinic_name}</h3>
-            <small>
-              {detail.date_of_birth} · {tr(detail.gender)}
-            </small>
-          </div>
-          <p>
-            {r.doctor} · {r.appointment_no} · {stamp(r.scheduled_at)}
-          </p>
-          <p>
-            <b>{tr("Visit reason")}</b> · {detail.reason || tr("Not recorded")}
-          </p>
+          <h3>{tr("Clinic consultation")}</h3>
           <p>
             {tr("Allergies")} · {show(detail.allergies, tr)}
           </p>
@@ -404,41 +481,6 @@ export function ClinicVisit({
               </span>
             ))}
           </div>
-          {d.doctor && r.state === "called" && (
-            <button
-              className="primary cl-choice"
-              onClick={() =>
-                run(url + "/start", {}, () => refresh((n) => n + 1))
-              }
-            >
-              {tr("Start consultation")}
-            </button>
-          )}
-          {active && (
-            <div className="cl-line cl-orders">
-              <button
-                disabled={pending}
-                onClick={() => leave(() => nav(orderPath("lab")))}
-              >
-                <FlaskConical size={16} />
-                {tr("Laboratory")}
-              </button>
-              <button
-                disabled={pending}
-                onClick={() => leave(() => nav(orderPath("radiology")))}
-              >
-                <ScanLine size={16} />
-                {tr("Radiology")}
-              </button>
-              <button
-                disabled={pending}
-                onClick={() => leave(() => nav(orderPath("pharmacy")))}
-              >
-                <Pill size={16} />
-                {tr("Pharmacy")}
-              </button>
-            </div>
-          )}
           <fieldset disabled={!active || pending} className="cl-form">
             {Object.entries(labels).map(([k, v]) => (
               <label key={k}>

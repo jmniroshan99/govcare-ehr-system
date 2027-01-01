@@ -13,13 +13,31 @@ module.exports = async function verifyOrders() {
     const admin = await openClinics(browser, "super_admin", "en");
     const table = admin.locator(".cl-table");
     {
-      await button(table, "Call").click();
-      await admin.getByText("Awaiting assigned doctor").first().waitFor();
+      await button(table, await button(table,"Call").count() ? "Call" : "Recall").click();
+      await admin.locator(".cl nav [aria-current=page]").filter({hasText:"Consultations"}).waitFor();
       assert.equal(
         await admin.locator(".cl nav [aria-current=page]").innerText(),
         "Consultations",
       );
-      assert.equal(await button(table, "Start consultation").count(), 0);
+      const profile = admin.locator(".cl-profile-anchor .cl-profile");
+      await button(profile, "Full patient profile").waitFor();
+      assert.match(await profile.innerText(), /SYNTH-ENHANCE-11361115/);
+      assert.equal(await button(admin, "Start consultation").count(), 0);
+      await button(profile, "Close patient profile").click();
+      await table.locator(".cl-profile-name").first().click();
+      await button(profile, "Full patient profile").waitFor();
+      await table
+        .getByRole("button", { name: /More for/ })
+        .first()
+        .click();
+      const dialog = admin.locator(".cl-modal");
+      await button(dialog, "Full patient profile").waitFor();
+      assert.ok(await dialog.getByText("Doctor workspace").isVisible());
+      await admin.emulateMedia({ media: "print" });
+      assert.ok(await dialog.locator(".cl-slip-only").isVisible());
+      assert.equal(await dialog.locator(".cl-profile").isVisible(), false);
+      await admin.emulateMedia({ media: "screen" });
+      await button(dialog, "Close").click();
       console.log("Call, Consultations and admin restriction passed");
     }
     await admin.close();
@@ -37,6 +55,12 @@ module.exports = async function verifyOrders() {
     else await button(row, "Open").click();
     const visit = p.locator(".cl-visit");
     await visit.waitFor();
+    const doctorProfile = p.locator(".cl-profile");
+    await button(doctorProfile, "Full patient profile").waitFor();
+    assert.ok(
+      await doctorProfile.getByText("Suggested next steps").isVisible(),
+    );
+    assert.equal(await doctorProfile.locator(".cl-orders button").count(), 3);
     const note = visit
       .locator("label")
       .filter({ hasText: "Clinical notes" })

@@ -429,7 +429,88 @@
 .cl .cl-filters label select:disabled {
   opacity: 1;
 }
+.cl .cl-profile-name {
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: left;
+  justify-content: start;
+  border: 0;
+  padding: 0;
+  background: none;
+  font-weight: 700;
+  min-height: 28px;
+}
+.cl .cl-profile-anchor {
+  margin: 0 0 16px;
+  scroll-margin-block: 9rem 1rem;
+}
+.cl .cl-profile {
+  padding: 0;
+  overflow: hidden;
+}
+.cl .cl-profile-body {
+  padding: 16px 18px;
+}
+.cl .cl-profile-identity,
+.cl .cl-profile-next h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cl .cl-profile-data {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 10px 18px;
+  margin: 16px 0 0;
+}
+.cl .cl-profile-data dt {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.cl .cl-profile-data dd {
+  font-weight: 650;
+  margin: 3px 0 0;
+}
+.cl .cl-profile-next {
+  padding: 14px 18px;
+  background: var(--tone-accent-surface);
+  border-top: 1px solid var(--border-color);
+}
+.cl .cl-profile-next h3 {
+  color: var(--text-accent);
+  gap: 7px;
+  margin: 0 0 8px;
+}
+.cl .cl-profile-next .cl-orders {
+  margin: 12px 0 0;
+}
+.cl .cl-profile-next .cl-orders button {
+  background: var(--bg-surface);
+}
+.cl .cl-suggestions {
+  margin-top: 10px;
+}
+.cl .cl-suggestions ul {
+  list-style: disc;
+  padding-inline-start: 20px;
+  margin: 4px 0;
+}
+.cl .cl-slip-only {
+  display: none;
+}
 @media print {
+  .cl .cl-profile {
+    display: none !important;
+  }
+  .cl .cl-modal[open] .cl-slip-only {
+    display: block;
+  }
+  /* The global print stylesheet hides all descendants outside the CKD export. */
+  .cl .cl-modal[open] .cl-slip-only,
+  .cl .cl-modal[open] .cl-slip-only * {
+    visibility: visible !important;
+  }
   .cl:has(.cl-print) > :not(.cl-print) {
     display: none !important;
   }
