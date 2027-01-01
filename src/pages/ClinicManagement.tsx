@@ -44,6 +44,7 @@ import {
   Setup,
   Modal,
   Options,
+  SessionTimes,
   days,
 } from "../components/clinics/ClinicForms";
 import { ClinicVisit, Vitals } from "../components/clinics/ClinicVisit";
@@ -166,7 +167,10 @@ export function ClinicManagement() {
       .then(([d, b]) => {
         if (!ac.signal.aborted && ticket.current === n) {
           // Keep the API's alphabetical order within each group.
-          const renal = (c: Clinic) => Number(c.active && c.enabled && c.category === "Nephrology / Renal");
+          const renal = (c: Clinic) =>
+            Number(
+              c.active && c.enabled && c.category === "Nephrology / Renal",
+            );
           setDirectory({
             ...d,
             clinics: [...d.clinics].sort((a, b) => renal(b) - renal(a)),
@@ -600,23 +604,25 @@ export function ClinicManagement() {
                       {tr("View clinics")} <ChevronRight size={14} />
                     </button>
                   </div>
-                  {b.capacity.slice(0, 5).map((s) => (
-                    <article key={s.id}>
-                      <div className="cl-head">
-                        <b>
-                          {d.clinics.find((k) => k.id === s.clinic_id)?.name}
-                        </b>
-                        <span>
-                          {s.used} / {s.capacity} {tr("booked")}
-                        </span>
-                      </div>
-                      <progress value={s.used} max={s.capacity} />
-                      <small>
-                        {s.starts.slice(0, 5)} – {s.ends.slice(0, 5)} ·{" "}
-                        {s.minutes} {tr("min slots")}
-                      </small>
-                    </article>
-                  ))}
+                  <div className="cl-capacity">
+                    {b.capacity.map((s) => (
+                      <article key={s.id}>
+                        <div className="cl-head">
+                          <b>
+                            {d.clinics.find((k) => k.id === s.clinic_id)?.name}
+                          </b>
+                          <span>
+                            {s.used} / {s.capacity} {tr("booked")}
+                          </span>
+                        </div>
+                        <progress value={s.used} max={s.capacity} />
+                        <small>
+                          {s.starts.slice(0, 5)} – {s.ends.slice(0, 5)} ·{" "}
+                          {s.minutes} {tr("min slots")}
+                        </small>
+                      </article>
+                    ))}
+                  </div>
                   {!b.capacity.length && (
                     <div className="cl-empty">
                       <Clock />
@@ -939,12 +945,7 @@ export function ClinicManagement() {
                     {d.staff.find((k) => k.id === x.consultant_id)?.name}
                   </p>
                   <div className="cl-tags">
-                    {x.sessions.map((s) => (
-                      <span className="cl-pill" key={s.id}>
-                        {tr(days[s.weekday - 1])} {s.starts.slice(0, 5)} –{" "}
-                        {s.ends.slice(0, 5)}
-                      </span>
-                    ))}
+                    <SessionTimes sessions={x.sessions ?? []} />
                   </div>
                 </article>
               ))}

@@ -217,6 +217,11 @@
 .cl summary {
   padding: 5px 0;
 }
+.cl .cl-capacity {
+  max-height: 28rem;
+  overflow-y: auto;
+  padding-inline-end: 6px;
+}
 .cl progress {
   width: 100%;
   height: 9px;

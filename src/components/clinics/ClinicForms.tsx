@@ -344,6 +344,25 @@ function clock(t: number) {
 function mins(s: string) {
   return Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
 }
+export function SessionTimes({ sessions }: { sessions: Session[] }) {
+  const tr = useClinicText();
+  const first = sessions[0];
+  const daily =
+    sessions.length === 7 &&
+    new Set(sessions.map((s) => s.weekday)).size === 7 &&
+    sessions.every(
+      (s) =>
+        s.starts === first.starts &&
+        s.ends === first.ends &&
+        s.minutes === first.minutes,
+    );
+  return (daily ? [first] : sessions).map((s) => (
+    <span key={s.id} className="cl-pill">
+      {tr(daily ? "Every day" : days[s.weekday - 1])} {s.starts.slice(0, 5)} –{" "}
+      {s.ends.slice(0, 5)} · {s.minutes} {tr("min slots")}
+    </span>
+  ));
+}
 export function Booking({
   d,
   run,
@@ -490,23 +509,16 @@ export function Booking({
           onChange={(e) => choose(e.target.value)}
         >
           <option value="">
-            {tr(available.length ? "Select clinic" : "No active clinics available")}
+            {tr(
+              available.length
+                ? "Select clinic"
+                : "No active clinics available",
+            )}
           </option>
           <Options list={available} />
         </select>
       </label>
-      {enrol && c && (
-        <div className="cl-full cl-tags" role="status">
-          <strong>{c.location}</strong>
-          {c.ckd && <span className="cl-pill">{tr("CKD assessment")}</span>}
-          {c.sessions?.map((session) => (
-            <span key={session.id} className="cl-pill">
-              {tr(days[session.weekday - 1])} {session.starts.slice(0, 5)} –{" "}
-              {session.ends.slice(0, 5)}
-            </span>
-          ))}
-        </div>
-      )}
+
       {!enrol && (
         <>
           <label>
@@ -514,9 +526,11 @@ export function Booking({
             <select
               key={cid}
               name="doctor"
+              disabled={!c}
               required
               defaultValue={replace?.doctor_id ?? c?.consultant_id}
             >
+              {!c && <option value="">{tr("Select clinic")}</option>}
               <Options
                 list={d.staff.filter(
                   (x) => x.role === "doctor" && c?.staff.includes(x.id),
@@ -551,13 +565,20 @@ export function Booking({
           </label>
           <label>
             {tr("Session slot · SLST")}
-            <select name="time" required key={day + cid}>
+            <select
+              name="time"
+              required
+              key={day + cid}
+              disabled={!slots.length}
+            >
               <option value="">
-                {slots.length
-                  ? tr("Choose time")
-                  : closed
-                    ? tr("Closed") + " · " + closed.reason
-                    : tr("No session this day")}
+                {!c
+                  ? tr("Select clinic")
+                  : slots.length
+                    ? tr("Choose time")
+                    : closed
+                      ? tr("Closed") + " · " + closed.reason
+                      : tr("No session this day")}
               </option>
               {slots.map((x) => (
                 <option key={x}>{x}</option>
@@ -569,6 +590,13 @@ export function Booking({
             <input name="reason" required maxLength={500} />
           </label>
         </>
+      )}
+      {c && (
+        <div className="cl-full cl-tags" role="status">
+          <strong>{c.location}</strong>
+          {c.ckd && <span className="cl-pill">{tr("CKD assessment")}</span>}
+          <SessionTimes sessions={c.sessions ?? []} />
+        </div>
       )}
       <button
         className="primary cl-full"
