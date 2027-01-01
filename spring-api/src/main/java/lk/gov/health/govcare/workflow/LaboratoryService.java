@@ -56,7 +56,9 @@ public class LaboratoryService {
     public List<Map<String,Object>> create(GovCarePrincipal a,Map<String,Object> input){
         String patient=req(input,"patientUuid"),indication=req(input,"clinicalIndication");
         if(sql.one("select id from patients where id=cast(:id as uuid) and hospital_id=:hospital and status<>'deleted'",Map.of("id",patient,"hospital",a.hospitalId())).isEmpty())throw ApiException.notFound("Patient not found.");
-        String visit=clean(input.get("visitUuid")),consultation=clean(input.get("consultationUuid")); validateLinks(a,patient,visit,consultation);
+        String visit=clean(input.get("visitUuid")),consultation=clean(input.get("consultationUuid"));
+        ClinicService.requireOrderAccess(sql,a,patient,visit,consultation);
+        validateLinks(a,patient,visit,consultation);
         Object itemsObj=input.get("items");if(!(itemsObj instanceof List<?> raw)||raw.isEmpty())throw ApiException.badRequest("At least one laboratory test is required.");
         List<Map<String,Object>> out=new ArrayList<>();
         for(Object o:raw){

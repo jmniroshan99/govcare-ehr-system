@@ -47,6 +47,7 @@ public class RadiologyService {
         String patient=req(in,"patientUuid"),reason=req(in,"clinicalIndication");
         if(sql.one("select id from patients where id=cast(:id as uuid) and hospital_id=:hospital and status<>'deleted'",Map.of("id",patient,"hospital",a.hospitalId())).isEmpty()) throw ApiException.notFound("Patient not found.");
         String visit=clean(in.get("visitUuid")),consultation=clean(in.get("consultationUuid"));
+        ClinicService.requireOrderAccess(sql,a,patient,visit,consultation);
         validateLinks(a,patient,visit,consultation);
         Object obj=in.get("items");
         if(!(obj instanceof List<?> raw)||raw.isEmpty()) throw ApiException.badRequest("At least one radiology investigation is required.");
