@@ -356,5 +356,8 @@
   "Laboratory": "රසායනාගාරය",
   "Radiology": "විකිරණ විද්‍යා අංශය",
   "Pharmacy": "ඖෂධ ශාලාව",
-  "Return to clinic consultation": "සායනික උපදේශනයට නැවත යන්න"
+  "Return to clinic consultation": "සායනික උපදේශනයට නැවත යන්න",
+  "Orders for this visit": "මෙම හමුවේ ඉල්ලීම්",
+  "ordered": "ඉල්ලා ඇත",
+  "pending": "පොරොත්තුවෙන්"
 }

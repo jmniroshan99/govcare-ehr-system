@@ -1,3 +1,4 @@
+import { ClinicVisitOrders } from "./ClinicVisitOrders";
 import { useClinicText } from "../../i18n/clinicText";
 import { useRef, useEffect, useState } from "react";
 import {
@@ -601,6 +602,9 @@ export function ClinicVisit({
           </div>
         </section>
         <section className="cl-box">
+          {d.doctor && r.consultation_id && (
+            <ClinicVisitOrders key={r.consultation_id} row={r} />
+          )}
           <h3>{tr("Renal review")}</h3>
           {r.ckd && d.doctor && (
             <>

@@ -39,7 +39,8 @@ async function openClinics(browser, role, lang) {
   await page.locator(".cl-metrics").waitFor();
   return page;
 }
-(async () => {
+module.exports = { openClinics };
+if (require.main === module) (async () => {
   const browser = await chromium.launch({
     executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
     headless: true,

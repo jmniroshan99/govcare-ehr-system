@@ -356,5 +356,8 @@
   "Laboratory": "ஆய்வகம்",
   "Radiology": "கதிரியக்கத் துறை",
   "Pharmacy": "மருந்தகம்",
-  "Return to clinic consultation": "மருத்துவ ஆலோசனைக்குத் திரும்பவும்"
+  "Return to clinic consultation": "மருத்துவ ஆலோசனைக்குத் திரும்பவும்",
+  "Orders for this visit": "இந்த வருகைக்கான கோரிக்கைகள்",
+  "ordered": "கோரப்பட்டது",
+  "pending": "நிலுவையில்"
 }

@@ -133,7 +133,14 @@ if (row.state === "waiting") {
   await nurse(url + "/priority", { priority: "urgent" });
   await nurse(url + "/hold", {});
   await nurse(url + "/resume", {});
-  await nurse(root + "/next?clinic=" + cid, {});
+  if (process.argv.includes("--with-orders")) {
+    const { default: verifyOrders } = await import("./clinic-orders.cjs");
+    await verifyOrders();
+    row = (await board()).rows.find(x => x.id === row.id);
+    assert.equal(row.state, "in-consultation");
+  } else {
+    await nurse(root + "/next?clinic=" + cid, {});
+  }
 }
 if (["called", "waiting"].includes(row.state)) await dr(url + "/start", {});
 let detail = await dr(url);
