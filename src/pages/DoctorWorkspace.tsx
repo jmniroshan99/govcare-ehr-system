@@ -1,3 +1,5 @@
+import { ClinicOrderEntry, checkOrderVisit, type ClinicOrderContext } from "../components/clinics/ClinicOrderEntry";
+import { useClinicText } from "../i18n/clinicText";
 import { ReportDeath } from "../components/mortuary/WardCustody";
 import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, ClipboardCheck, FlaskConical, Pencil, Pill, Plus, RotateCcw, Save, Send, ShieldCheck, Stethoscope, Trash2, ScanLine } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -117,6 +119,25 @@ function recordToDraft(record: ConsultationRecord): ConsultationDraft {
 }
 
 export function DoctorWorkspace() {
+  const {patientUuid} = useParams<{patientUuid:string}>();
+  const [params] = useSearchParams();
+  const appointment = params.get("clinicAppointment");
+  const order = params.get("order");
+  if (appointment !== null || order !== null) {
+    return <ClinicOrderEntry key={JSON.stringify([appointment, patientUuid, order])}
+      id={appointment ?? ""} patientId={patientUuid ?? ""} kind={order}>
+      {clinic => <Workspace clinic={clinic} />}
+    </ClinicOrderEntry>;
+  }
+  return <Workspace />;
+}
+
+function Workspace({clinic}: {clinic?:ClinicOrderContext}) {
+  const tr = useClinicText();
+  const [sendingOrder, setSendingOrder] = useState(false);
+  const [sent, setSent] = useState("");
+  const [indication, setIndication] = useState(clinic?.diagnosis || clinic?.complaint || "");
+
   const { showToast } = useToast();
   const navigate = useNavigate();
   const params = useParams<{ patientUuid: string }>();
@@ -124,12 +145,12 @@ export function DoctorWorkspace() {
   const profile = useAuthStore((state) => state.profile);
   const selectedPatient = useSelectedPatientStore((state) => state.selectedPatient);
   const setSelectedPatient = useSelectedPatientStore((state) => state.setSelectedPatient);
-  const [patient, setPatient] = useState<SelectedPatientContext | null>(selectedPatient);
+  const [patient, setPatient] = useState<SelectedPatientContext | null>(clinic?.patient ?? selectedPatient);
   const [patientDetailsExpanded, setPatientDetailsExpanded] = useState(true);
-  const [consultationUuid, setConsultationUuid] = useState(searchParams.get("consultationId") || selectedPatient?.consultationUuid || "");
-  const [visitUuid, setVisitUuid] = useState(searchParams.get("visitId") || selectedPatient?.visitUuid || "");
-  const [draft, setDraft] = useState<ConsultationDraft>(emptyDraft);
-  const [workflowStatus, setWorkflowStatus] = useState("draft");
+  const [consultationUuid, setConsultationUuid] = useState(clinic?.row.consultation_id || searchParams.get("consultationId") || selectedPatient?.consultationUuid || "");
+  const [visitUuid, setVisitUuid] = useState(clinic?.row.visit_id || searchParams.get("visitId") || selectedPatient?.visitUuid || "");
+  const [draft, setDraft] = useState<ConsultationDraft>(clinic ? {...emptyDraft,diagnosis:clinic.diagnosis,chiefComplaint:clinic.complaint} : emptyDraft);
+  const [workflowStatus, setWorkflowStatus] = useState(clinic?.row.consultation_state || "draft");
   const [completionOverrideReason, setCompletionOverrideReason] = useState("");
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -137,7 +158,7 @@ export function DoctorWorkspace() {
   const [medicineDraft, setMedicineDraft] = useState<PrescriptionLineInput>(emptyMedicine);
   const [medicines, setMedicines] = useState<PrescriptionLineInput[]>([]);
   const [editingMedicine, setEditingMedicine] = useState<number | null>(null);
-  const [digitalSignature, setDigitalSignature] = useState(profile?.displayName ? `Digitally signed by ${profile.displayName}` : "");
+  const [digitalSignature, setDigitalSignature] = useState(!clinic && profile?.displayName ? `Digitally signed by ${profile.displayName}` : "");
   const [prescription, setPrescription] = useState<PrescriptionRecord | null>(null);
   const [sendingPrescription, setSendingPrescription] = useState(false);
   const prescriptionDiagnosisRef = useRef<HTMLInputElement | null>(null);
@@ -158,6 +179,7 @@ export function DoctorWorkspace() {
   }, [patient?.patientUuid]);
 
   useEffect(() => {
+    if (clinic) return;
     const patientUuid = params.patientUuid || selectedPatient?.patientUuid;
     if (!patientUuid) return;
 
@@ -205,15 +227,17 @@ export function DoctorWorkspace() {
     return () => {
       cancelled = true;
     };
-  }, [params.patientUuid, searchParams, selectedPatient?.patientUuid, setSelectedPatient, showToast]);
+  }, [clinic, params.patientUuid, searchParams, selectedPatient?.patientUuid, setSelectedPatient, showToast]);
 
   useEffect(() => {
+    if (clinic && clinic.kind !== "pharmacy") return;
     getWorkflowMedicines()
       .then((result) => setMedicineOptions(result.items))
       .catch((error: unknown) => showToast(error instanceof Error ? error.message : "Unable to load PostgreSQL medicines.", "danger"));
-  }, [showToast]);
+  }, [clinic, showToast]);
 
   useEffect(() => {
+    if (clinic) return;
     async function loadConsultation() {
       if (!consultationUuid && !visitUuid) return;
       try {
@@ -227,7 +251,7 @@ export function DoctorWorkspace() {
       }
     }
     void loadConsultation();
-  }, [consultationUuid, showToast, visitUuid]);
+  }, [clinic, consultationUuid, showToast, visitUuid]);
 
   const consultationPayload = useCallback((): ConsultationPayload | null => {
     if (!patient?.verified || !patient.patientUuid || !visitUuid) return null;
@@ -289,10 +313,10 @@ export function DoctorWorkspace() {
   }, [consultationPayload, patient, setSelectedPatient, showToast, visitUuid]);
 
   useEffect(() => {
-    if (!dirty) return undefined;
+    if (clinic || !dirty) return undefined;
     const timer = window.setTimeout(() => void saveDraft(true), 15000);
     return () => window.clearTimeout(timer);
-  }, [dirty, saveDraft]);
+  }, [clinic, dirty, saveDraft]);
 
   const medicationEntryStatus = useMemo(() => {
     const requiredChecks = [
@@ -324,7 +348,7 @@ export function DoctorWorkspace() {
 
   function updateDraft(field: keyof ConsultationDraft, value: string) {
     setDraft((current) => ({ ...current, [field]: value }));
-    setDirty(true);
+    if (!clinic) setDirty(true);
   }
 
   function resetMedicineEntry() {
@@ -382,9 +406,9 @@ export function DoctorWorkspace() {
 
     setSendingPrescription(true);
     try {
-      // Save the latest diagnosis and consultation fields first so the
-      // prescription and consultation cannot become inconsistent.
-      const savedConsultation = await saveDraft(true);
+      // Clinic notes are versioned separately. Do not overwrite them with a partial order form.
+      if (clinic) await checkOrderVisit(clinic);
+      const savedConsultation = clinic ? {id: clinic.row.consultation_id} : await saveDraft(true);
       if (!savedConsultation?.id) {
         showToast("The consultation could not be saved. Please try again before sending to Pharmacy.", "danger");
         return;
@@ -401,6 +425,7 @@ export function DoctorWorkspace() {
       });
       setConsultationUuid(savedConsultation.id);
       setPrescription(result.prescription);
+      setSent("Prescription sent to Pharmacy.");
       showToast("Prescription digitally signed and sent to Pharmacy.", "success");
     } catch (error) {
       showToast(error instanceof Error ? error.message : "Unable to send prescription.", "danger");
@@ -410,6 +435,7 @@ export function DoctorWorkspace() {
   }
 
   function addLaboratoryTest() {
+    if (clinic && !selectedLabTest) return showToast("Select a laboratory test first.", "warning");
     const testName = labTest.trim();
     const specimen = labSpecimen.trim();
     if (!testName || !specimen) return showToast("Laboratory test and specimen are required.", "warning");
@@ -425,16 +451,25 @@ export function DoctorWorkspace() {
   async function orderLab() {
     if (!patient?.verified || !visitUuid || !consultationUuid) return showToast("Save the consultation before ordering tests.", "danger");
     if (!labItems.length) return showToast("Add at least one laboratory test before sending.", "warning");
+    if (sendingOrder) return;
+    if (clinic && !indication.trim()) return showToast("Enter a clinical indication.", "warning");
+    setSendingOrder(true);
+    setSent("");
     try {
-      await createLaboratoryOrders({ patientUuid: patient.patientUuid, visitUuid, consultationUuid, priority: "routine", clinicalIndication: draft.diagnosis || draft.chiefComplaint || "Clinical assessment", items: labItems });
+      if (clinic) await checkOrderVisit(clinic);
+      await createLaboratoryOrders({ patientUuid: patient.patientUuid, visitUuid, consultationUuid, priority: "routine", clinicalIndication: clinic ? indication.trim() : draft.diagnosis || draft.chiefComplaint || "Clinical assessment", items: labItems });
       showToast(`${labItems.length} test${labItems.length === 1 ? "" : "s"} sent to Laboratory.`, "success");
+      setSent("Order sent to Laboratory.");
       setLabItems([]);
     } catch (error) {
       showToast(error instanceof Error ? error.message : "Laboratory order failed.", "danger");
+    } finally {
+      setSendingOrder(false);
     }
   }
 
   function addRadiologyStudy() {
+    if (clinic && !selectedRadiologyStudy) return showToast("Select a radiology study first.", "warning");
     const imagingType = radiologyType.trim();
     const area = bodyArea.trim();
     if (!imagingType || !area) return showToast("Imaging type and body area are required.", "warning");
@@ -449,12 +484,20 @@ export function DoctorWorkspace() {
   async function orderRadiology() {
     if (!patient?.verified || !visitUuid || !consultationUuid) return showToast("Save the consultation before ordering imaging.", "danger");
     if (!radiologyItems.length) return showToast("Add at least one radiology study before sending.", "warning");
+    if (sendingOrder) return;
+    if (clinic && !indication.trim()) return showToast("Enter a clinical indication.", "warning");
+    setSendingOrder(true);
+    setSent("");
     try {
-      await createRadiologyOrders({ patientUuid: patient.patientUuid, visitUuid, consultationUuid, priority: "routine", clinicalIndication: draft.diagnosis || draft.chiefComplaint || "Clinical assessment", items: radiologyItems });
+      if (clinic) await checkOrderVisit(clinic);
+      await createRadiologyOrders({ patientUuid: patient.patientUuid, visitUuid, consultationUuid, priority: "routine", clinicalIndication: clinic ? indication.trim() : draft.diagnosis || draft.chiefComplaint || "Clinical assessment", items: radiologyItems });
       showToast(`${radiologyItems.length} imaging stud${radiologyItems.length === 1 ? "y" : "ies"} sent to Radiology.`, "success");
+      setSent("Order sent to Radiology.");
       setRadiologyItems([]);
     } catch (error) {
       showToast(error instanceof Error ? error.message : "Radiology order failed.", "danger");
+    } finally {
+      setSendingOrder(false);
     }
   }
 
@@ -482,7 +525,7 @@ export function DoctorWorkspace() {
   }
 
   return (
-    <div className="space-y-5 pb-10"><ReportDeath patient={patient?.patientUuid}/>
+    <div className="space-y-5 pb-10">{!clinic && <ReportDeath patient={patient?.patientUuid}/>}
       <div className="sticky top-16 z-30 space-y-3 bg-background/95 pb-2 backdrop-blur">
         <div id="doctor-patient-details" hidden={!patientDetailsExpanded}>
           <PatientIdentityCard patient={patient} compact />
@@ -505,15 +548,26 @@ export function DoctorWorkspace() {
               {patientDetailsExpanded ? "Hide patient details" : "Show patient details"}
             </Button>
             <PdfActionButtons kind="consultations" recordId={consultationUuid} />
+            {clinic ? <Button variant="outline" disabled={sendingOrder || sendingPrescription} onClick={() => navigate("/clinics?visit=" + encodeURIComponent(clinic.row.id))}>
+              ← {tr("Return to clinic consultation")}
+            </Button> : <>
             <Button variant="outline" onClick={() => void saveDraft()} disabled={saving}><Save className="h-4 w-4" />{saving ? "Saving..." : "Save draft"}</Button>
-            <Button onClick={() => void finishConsultation()}><CheckCircle2 className="h-4 w-4" />Complete consultation</Button>
+            <Button onClick={() => void finishConsultation()}><CheckCircle2 className="h-4 w-4" />Complete consultation</Button></>}
           </div>
         </div>
       </div>
 
       {patientWarnings.length > 0 && <Card className="border-danger-border bg-danger-surface"><CardContent className="p-4"><strong className="text-danger">Clinical warnings:</strong> <span className="text-danger">{patientWarnings.join(", ")}</span></CardContent></Card>}
 
-      <Card onFocusCapture={(event) => {
+      {clinic && <section className="space-y-2 rounded-lg border border-border bg-card p-4">
+        <h2 className="font-bold">{clinic.row.clinic_name} · {clinic.row.token} · {clinic.row.doctor}</h2>
+        <p>{tr("Visit reason")} · {patient.reason || tr("Not recorded")}</p>
+        {clinic.kind !== "pharmacy" && <label className="block text-sm font-semibold">Clinical indication
+          <Input value={indication} required onChange={event=>setIndication(event.target.value)} />
+        </label>}
+        {sent && <p role="status" className="font-semibold text-accent">{sent}</p>}
+      </section>}
+      {!clinic && <Card onFocusCapture={(event) => {
         if (event.target instanceof HTMLTextAreaElement) setPatientDetailsExpanded(false);
       }}>
         <CardHeader><CardTitle className="flex items-center gap-2"><Stethoscope className="h-5 w-5 text-accent" />Structured consultation workspace</CardTitle></CardHeader>
@@ -523,9 +577,9 @@ export function DoctorWorkspace() {
           ] as Array<[string, keyof ConsultationDraft]>).map(([label, field]) => <label key={field} className="space-y-1 text-sm font-semibold text-foreground"><span>{label}</span><textarea className={fieldClass} value={draft[field]} onChange={(event) => updateDraft(field, event.target.value)} /></label>)}
           <div className="lg:col-span-2"><h3 className="mb-3 font-bold text-foreground dark:text-foreground">Vital signs</h3><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5"><label className="space-y-1 text-sm font-semibold">Temperature<NumericField min={25} max={45} step={0.1} unit="°C" value={draft.temperature} onChange={(event) => updateDraft("temperature", event.target.value)} /></label><label className="space-y-1 text-sm font-semibold">Systolic<NumericField min={40} max={300} step={1} unit="mmHg" value={draft.bloodPressure.split("/")[0] ?? ""} onChange={(event) => updateDraft("bloodPressure", `${event.target.value}/${draft.bloodPressure.split("/")[1] ?? ""}`)} /></label><label className="space-y-1 text-sm font-semibold">Diastolic<NumericField min={20} max={200} step={1} unit="mmHg" value={draft.bloodPressure.split("/")[1] ?? ""} onChange={(event) => updateDraft("bloodPressure", `${draft.bloodPressure.split("/")[0] ?? ""}/${event.target.value}`)} /></label><label className="space-y-1 text-sm font-semibold">Pulse<NumericField min={20} max={250} step={1} unit="bpm" value={draft.pulse} onChange={(event) => updateDraft("pulse", event.target.value)} /></label><label className="space-y-1 text-sm font-semibold">SpO₂<NumericField min={50} max={100} step={1} unit="%" value={draft.oxygenSaturation} onChange={(event) => updateDraft("oxygenSaturation", event.target.value)} /></label></div></div><label className="space-y-1 text-sm font-semibold text-foreground lg:col-span-2"><span>Completion override reason (required only when urgent laboratory or radiology orders remain unresolved)</span><Input value={completionOverrideReason} onChange={(event) => setCompletionOverrideReason(event.target.value)} placeholder="Clinical reason for completing before urgent results are resolved" /></label>
         </CardContent>
-      </Card>
+      </Card>}
 
-      <Card className="border-accent-border">
+      {(!clinic || clinic.kind === "pharmacy") && <Card className="border-accent-border">
         <CardHeader className="bg-accent-surface">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex items-start gap-3">
@@ -562,7 +616,7 @@ export function DoctorWorkspace() {
                 aria-required="true"
                 aria-describedby="prescription-diagnosis-help"
               />
-              <span id="prescription-diagnosis-help" className="block text-xs font-normal text-muted-foreground">Saved with both the consultation and the prescription.</span>
+              <span id="prescription-diagnosis-help" className="block text-xs font-normal text-muted-foreground">{clinic ? "Saved on this prescription. Update the consultation separately." : "Saved with both the consultation and the prescription."}</span>
             </label>
           </section>
 
@@ -811,11 +865,11 @@ export function DoctorWorkspace() {
           <div className="overflow-x-auto"><Table><thead><tr><Th>Medicine</Th><Th>Dose</Th><Th>Frequency</Th><Th>Duration</Th><Th>Instructions</Th></tr></thead><tbody>{(prescription?.lines ?? medicines).map((item, index) => <tr key={`${item.medicineName}-${index}`}><Td>{item.medicineName} {item.strength}</Td><Td>{item.dosage}</Td><Td>{item.frequency}</Td><Td>{item.duration}</Td><Td>{item.instructions || "—"}</Td></tr>)}</tbody></Table></div>
           <div className="flex flex-wrap items-center gap-3"><Badge tone={prescription ? "success" : "warning"}>{prescription ? `Prescription ${prescription.prescription_no}` : "Draft preview"}</Badge><StatusBadge status={prescription?.pharmacy_status || "not sent"} /><span className="text-sm"><strong>Pharmacy verification:</strong> {prescription?.pharmacist_name || "Awaiting pharmacist"}</span><span className="text-sm"><strong>Verified:</strong> {prescription?.pharmacy_verified_at ? new Date(prescription.pharmacy_verified_at).toLocaleString() : "Pending"}</span></div>
         </CardContent>
-      </Card>
+      </Card>}
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <Card><CardHeader><CardTitle className="flex items-center gap-2"><FlaskConical className="h-5 w-5 text-accent" />Laboratory order</CardTitle></CardHeader><CardContent className="space-y-3"><label className="block space-y-1 text-sm font-semibold">Test<LaboratoryTestSelector value={selectedLabTest?.value ?? ""} selectedOption={selectedLabTest} onChange={(_, option) => { setSelectedLabTest(option ?? null); if (option) { setLabTest(option.label); const specimen = String(option.meta?.specimen_type ?? ""); if (specimen) setLabSpecimen(specimen); } }} /></label><label className="block space-y-1 text-sm font-semibold">Specimen<SearchableSelect value={labSpecimen} options={SPECIMEN_TYPE_OPTIONS} clearable={false} onChange={setLabSpecimen} /></label><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={addLaboratoryTest}><Plus className="h-4 w-4" />Add test</Button><Button onClick={() => void orderLab()} disabled={!labItems.length}><Send className="h-4 w-4" />Send {labItems.length || ""} to Laboratory</Button></div><div className="space-y-2">{labItems.map((item, index) => <div key={`${item.testName}-${index}`} className="flex items-center justify-between rounded-md border border-border p-2 text-sm"><span><strong>{item.testName}</strong> · {item.specimen}</span><Button variant="destructive" className="min-h-9 px-3 py-1" onClick={() => setLabItems((current) => current.filter((_, itemIndex) => itemIndex !== index))}>Remove</Button></div>)}{!labItems.length && <p className="text-sm text-muted-foreground">No tests added.</p>}</div></CardContent></Card>
-        <Card><CardHeader><CardTitle className="flex items-center gap-2"><ScanLine className="h-5 w-5 text-accent" />Radiology order</CardTitle></CardHeader><CardContent className="space-y-3"><label className="block space-y-1 text-sm font-semibold">Imaging study<RadiologyStudySelector value={selectedRadiologyStudy?.value ?? ""} selectedOption={selectedRadiologyStudy} onChange={(_, option) => { setSelectedRadiologyStudy(option ?? null); if (option) { setRadiologyType(option.label); const region = String(option.meta?.body_region ?? ""); if (region) setBodyArea(region); } }} /></label><label className="block space-y-1 text-sm font-semibold">Body area<SearchableSelect value={bodyArea} options={BODY_REGION_OPTIONS} onChange={setBodyArea} placeholder="Select body region" /></label><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={addRadiologyStudy}><Plus className="h-4 w-4" />Add study</Button><Button onClick={() => void orderRadiology()} disabled={!radiologyItems.length}><Send className="h-4 w-4" />Send {radiologyItems.length || ""} to Radiology</Button></div><div className="space-y-2">{radiologyItems.map((item, index) => <div key={`${item.imagingType}-${item.bodyArea}-${index}`} className="flex items-center justify-between rounded-md border border-border p-2 text-sm"><span><strong>{item.imagingType}</strong> · {item.bodyArea}</span><Button variant="destructive" className="min-h-9 px-3 py-1" onClick={() => setRadiologyItems((current) => current.filter((_, itemIndex) => itemIndex !== index))}>Remove</Button></div>)}{!radiologyItems.length && <p className="text-sm text-muted-foreground">No imaging studies added.</p>}</div></CardContent></Card>
+      <div className={clinic ? "space-y-3":"grid gap-5 lg:grid-cols-2"}>
+        {(!clinic || clinic.kind==="lab") &&         <Card><CardHeader><CardTitle className="flex items-center gap-2"><FlaskConical className="h-5 w-5 text-accent" />Laboratory order</CardTitle></CardHeader><CardContent className="space-y-3"><label className="block space-y-1 text-sm font-semibold">Test<LaboratoryTestSelector value={selectedLabTest?.value ?? ""} selectedOption={selectedLabTest} onChange={(_, option) => { setSelectedLabTest(option ?? null); if (option) { setLabTest(option.label); const specimen = String(option.meta?.specimen_type ?? ""); if (specimen) setLabSpecimen(specimen); } }} /></label><label className="block space-y-1 text-sm font-semibold">Specimen<SearchableSelect value={labSpecimen} options={SPECIMEN_TYPE_OPTIONS} clearable={false} onChange={setLabSpecimen} /></label><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={addLaboratoryTest}><Plus className="h-4 w-4" />Add test</Button><Button onClick={() => void orderLab()} disabled={sendingOrder || !labItems.length}><Send className="h-4 w-4" />Send {labItems.length || ""} to Laboratory</Button></div><div className="space-y-2">{labItems.map((item, index) => <div key={`${item.testName}-${index}`} className="flex items-center justify-between rounded-md border border-border p-2 text-sm"><span><strong>{item.testName}</strong> · {item.specimen}</span><Button variant="destructive" className="min-h-9 px-3 py-1" onClick={() => setLabItems((current) => current.filter((_, itemIndex) => itemIndex !== index))}>Remove</Button></div>)}{!labItems.length && <p className="text-sm text-muted-foreground">No tests added.</p>}</div></CardContent></Card>}
+        {(!clinic || clinic.kind==="radiology") &&         <Card><CardHeader><CardTitle className="flex items-center gap-2"><ScanLine className="h-5 w-5 text-accent" />Radiology order</CardTitle></CardHeader><CardContent className="space-y-3"><label className="block space-y-1 text-sm font-semibold">Imaging study<RadiologyStudySelector value={selectedRadiologyStudy?.value ?? ""} selectedOption={selectedRadiologyStudy} onChange={(_, option) => { setSelectedRadiologyStudy(option ?? null); if (option) { setRadiologyType(option.label); const region = String(option.meta?.body_region ?? ""); if (region) setBodyArea(region); } }} /></label><label className="block space-y-1 text-sm font-semibold">Body area<SearchableSelect value={bodyArea} options={BODY_REGION_OPTIONS} onChange={setBodyArea} placeholder="Select body region" /></label><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={addRadiologyStudy}><Plus className="h-4 w-4" />Add study</Button><Button onClick={() => void orderRadiology()} disabled={sendingOrder || !radiologyItems.length}><Send className="h-4 w-4" />Send {radiologyItems.length || ""} to Radiology</Button></div><div className="space-y-2">{radiologyItems.map((item, index) => <div key={`${item.imagingType}-${item.bodyArea}-${index}`} className="flex items-center justify-between rounded-md border border-border p-2 text-sm"><span><strong>{item.imagingType}</strong> · {item.bodyArea}</span><Button variant="destructive" className="min-h-9 px-3 py-1" onClick={() => setRadiologyItems((current) => current.filter((_, itemIndex) => itemIndex !== index))}>Remove</Button></div>)}{!radiologyItems.length && <p className="text-sm text-muted-foreground">No imaging studies added.</p>}</div></CardContent></Card>}
       </div>
     </div>
   );

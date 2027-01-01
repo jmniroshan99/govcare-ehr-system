@@ -1,6 +1,13 @@
 import { useClinicText } from "../../i18n/clinicText";
 import { useRef, useEffect, useState } from "react";
-import { ArrowLeft, BrainCircuit, FileText, Save } from "lucide-react";
+import {
+  ArrowLeft,
+  BrainCircuit,
+  FlaskConical,
+  Pill,
+  ScanLine,
+  Save,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import {
   clinicApi,
@@ -187,6 +194,7 @@ export function ClinicVisit({
     busy = useRef(false),
     nav = useNavigate();
   const url = "/visits/" + id;
+  const [refreshVisit, refresh] = useState(0);
   useEffect(() => {
     const ac = new AbortController();
     clinicApi<Detail>(url, undefined, undefined, ac.signal)
@@ -211,7 +219,7 @@ export function ClinicVisit({
       ac.abort();
       window.removeEventListener("beforeunload", warn);
     };
-  }, [url, id]);
+  }, [url, id, refreshVisit]);
   async function save(finish = false) {
     if (busy.current) return false;
     if (!dirty.current && !finish) return true;
@@ -286,14 +294,13 @@ export function ClinicVisit({
     );
   const r = detail.row,
     active = r.state === "in-consultation" && d.doctor;
-  const doctor =
+  const orderPath = (order: string) =>
     "/doctor/workspace/" +
     r.patient_id +
     "?" +
     new URLSearchParams({
-      queueId: r.queue_id,
-      visitId: r.visit_id,
-      consultationId: r.consultation_id,
+      clinicAppointment: r.id,
+      order,
     });
   const ckd =
     "/ai-cdss/ckd?" +
@@ -371,7 +378,12 @@ export function ClinicVisit({
               {detail.date_of_birth} · {tr(detail.gender)}
             </small>
           </div>
-          <p>{detail.reason}</p>
+          <p>
+            {r.doctor} · {r.appointment_no} · {stamp(r.scheduled_at)}
+          </p>
+          <p>
+            <b>{tr("Visit reason")}</b> · {detail.reason || tr("Not recorded")}
+          </p>
           <p>
             {tr("Allergies")} · {show(detail.allergies, tr)}
           </p>
@@ -391,6 +403,41 @@ export function ClinicVisit({
               </span>
             ))}
           </div>
+          {d.doctor && r.state === "called" && (
+            <button
+              className="primary cl-choice"
+              onClick={() =>
+                run(url + "/start", {}, () => refresh((n) => n + 1))
+              }
+            >
+              {tr("Start consultation")}
+            </button>
+          )}
+          {active && (
+            <div className="cl-line cl-orders">
+              <button
+                disabled={pending}
+                onClick={() => leave(() => nav(orderPath("lab")))}
+              >
+                <FlaskConical size={16} />
+                {tr("Laboratory")}
+              </button>
+              <button
+                disabled={pending}
+                onClick={() => leave(() => nav(orderPath("radiology")))}
+              >
+                <ScanLine size={16} />
+                {tr("Radiology")}
+              </button>
+              <button
+                disabled={pending}
+                onClick={() => leave(() => nav(orderPath("pharmacy")))}
+              >
+                <Pill size={16} />
+                {tr("Pharmacy")}
+              </button>
+            </div>
+          )}
           <fieldset disabled={!active || pending} className="cl-form">
             {Object.entries(labels).map(([k, v]) => (
               <label key={k}>
@@ -454,15 +501,7 @@ export function ClinicVisit({
             )}
             <small aria-live="polite">{tr(saving)}</small>
           </div>
-          {active && (
-            <button
-              className="cl-choice"
-              onClick={() => leave(() => nav(doctor))}
-            >
-              <FileText size={16} />
-              {tr("Prescriptions, laboratory and radiology orders ↗")}
-            </button>
-          )}
+
           {active && r.assessment_id && (
             <details>
               <summary>{tr("Record CKD interpretation")}</summary>

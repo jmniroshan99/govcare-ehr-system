@@ -350,5 +350,11 @@
   "Notes changed in another workspace. Refresh before editing.": "வேறு பணியிடத்தில் குறிப்புகள் மாறியுள்ளன. திருத்துவதற்கு முன் புதுப்பிக்கவும்.",
   "Select today or later.": "இன்று அல்லது பிந்தைய தேதியைத் தேர்வு செய்யவும்.",
   "Task changed or is unavailable.": "பணி மாறியுள்ளது அல்லது கிடைக்கவில்லை.",
-  "Booking overlap or duplicate clinic entry. Check the schedule and refresh.": "நேர மோதல் அல்லது நகல் பதிவு உள்ளது. அட்டவணையைச் சரிபார்த்துப் புதுப்பிக்கவும்."
+  "Booking overlap or duplicate clinic entry. Check the schedule and refresh.": "நேர மோதல் அல்லது நகல் பதிவு உள்ளது. அட்டவணையைச் சரிபார்த்துப் புதுப்பிக்கவும்.",
+  "Start consultation": "ஆலோசனையைத் தொடங்கவும்",
+  "Awaiting assigned doctor": "ஒதுக்கப்பட்ட மருத்துவருக்காகக் காத்திருக்கிறது",
+  "Laboratory": "ஆய்வகம்",
+  "Radiology": "கதிரியக்கத் துறை",
+  "Pharmacy": "மருந்தகம்",
+  "Return to clinic consultation": "மருத்துவ ஆலோசனைக்குத் திரும்பவும்"
 }

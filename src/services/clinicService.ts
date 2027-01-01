@@ -212,5 +212,5 @@ export const elapsed = (start: string, end?: string) =>
 export type Run = (
   path: string,
   body: unknown,
-  success?: () => void,
+  success?: (result: { id?: string }) => void,
 ) => Promise<void>;

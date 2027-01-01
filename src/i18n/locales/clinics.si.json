@@ -350,5 +350,11 @@
   "Notes changed in another workspace. Refresh before editing.": "වෙනත් වැඩබිමක සටහන් වෙනස් වී ඇත. සංස්කරණයට පෙර යළි පූරණය කරන්න.",
   "Select today or later.": "අද හෝ ඉදිරි දිනයක් තෝරන්න.",
   "Task changed or is unavailable.": "කාර්යය වෙනස් වී ඇත හෝ ලබාගත නොහැක.",
-  "Booking overlap or duplicate clinic entry. Check the schedule and refresh.": "වේලාවන් ගැටීමක් හෝ දෙවරක් ඇතුළත් කිරීමක් ඇත. කාලසටහන පරීක්ෂා කර යළි පූරණය කරන්න."
+  "Booking overlap or duplicate clinic entry. Check the schedule and refresh.": "වේලාවන් ගැටීමක් හෝ දෙවරක් ඇතුළත් කිරීමක් ඇත. කාලසටහන පරීක්ෂා කර යළි පූරණය කරන්න.",
+  "Start consultation": "උපදේශනය ආරම්භ කරන්න",
+  "Awaiting assigned doctor": "නියමිත වෛද්‍යවරයා පැමිණෙන තෙක් රැඳී සිටී",
+  "Laboratory": "රසායනාගාරය",
+  "Radiology": "විකිරණ විද්‍යා අංශය",
+  "Pharmacy": "ඖෂධ ශාලාව",
+  "Return to clinic consultation": "සායනික උපදේශනයට නැවත යන්න"
 }

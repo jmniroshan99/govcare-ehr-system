@@ -196,9 +196,9 @@ export function ClinicManagement() {
     err("");
     say("");
     try {
-      await clinicApi(path, body, hospital);
+      const result = await clinicApi<{ id?: string }>(path, body, hospital);
       lock.current = false;
-      done?.();
+      done?.(result);
       reload();
       window.dispatchEvent(new Event("clinic-changed"));
       say("Changes saved.");
@@ -226,6 +226,10 @@ export function ClinicManagement() {
         </div>
       </div>
     );
+  function afterCall(appointment?: string) {
+    switchTab(3);
+    if (d.doctor && appointment) route({ visit: appointment });
+  }
   const c = d.clinics.find((k) => k.id === cid),
     clinics = d.clinics.filter((k) => !c || c.id === k.id),
     clinical = d.doctor || d.nurse;
@@ -290,7 +294,13 @@ export function ClinicManagement() {
     const waiting = busyState(r),
       booked = openState(r);
     const act = (action: string, data = {}) =>
-      run("/visits/" + r.id + "/" + action, data);
+      run(
+        "/visits/" + r.id + "/" + action,
+        data,
+        action === "call" || action === "recall"
+          ? () => afterCall(r.id)
+          : undefined,
+      );
     return (
       <div className="cl-line">
         {booked && d.manage && (
@@ -331,8 +341,11 @@ export function ClinicManagement() {
             className="primary"
             onClick={() => run("/visits/" + r.id + "/start", {}, () => go(r))}
           >
-            {tr("Start")}
+            {tr("Start consultation")}
           </button>
+        )}
+        {r.state === "called" && !d.doctor && (
+          <small>{tr("Awaiting assigned doctor")}</small>
         )}
         {r.consultation_id && d.doctor && (
           <button className="primary" onClick={() => go(r)}>
@@ -449,7 +462,12 @@ export function ClinicManagement() {
     tab === 1
       ? patients.filter((r) => !!r.checked_in_at)
       : tab === 3
-        ? patients.filter((r) => !!r.consultation_id)
+        ? patients
+            .filter((r) => r.state === "called" || !!r.consultation_id)
+            .sort(
+              (a, b) =>
+                Number(b.state === "called") - Number(a.state === "called"),
+            )
         : tab === 5
           ? patients.filter((r) => r.ckd || r.assessment_id)
           : patients;
@@ -696,7 +714,11 @@ export function ClinicManagement() {
                         !!doc || !rows.some((r) => r.state === "waiting")
                       }
                       onClick={() =>
-                        run("/next" + (cid ? "?clinic=" + cid : ""), {})
+                        run(
+                          "/next" + (cid ? "?clinic=" + cid : ""),
+                          {},
+                          (result) => afterCall(result.id),
+                        )
                       }
                     >
                       {tr("Call next")}
