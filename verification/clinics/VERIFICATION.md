@@ -8,6 +8,12 @@ Deploy the frontend and Spring API together using the site's normal release proc
 
 The receptionist selects an existing EHR identity and books an appointment. Check-in creates the standard visit and OPD queue entry. Nurses record measurements. Only the assigned doctor opens a clinic consultation, launches a linked CKD assessment and finalizes the visit. Use the CKD workspace to review imported measurements and run the existing model. Return to the clinic through **Return to clinic consultation**. The patient and active consultation are checked by the server. Changing the patient in the CKD picker removes the clinic association.
 
+### From call to orders
+
+**Call** and **Call next** move the called appointment into **Consultations**. The queue operator sees the assigned doctor and the waiting status. An assigned doctor can open the called patient and choose **Start consultation**. An already open doctor session may need **Refresh** to see changes made by another user.
+
+The visit shows the existing patient, clinic, token, appointment, reason, history, allergies and recorded observations. The doctor chooses **Laboratory**, **Radiology** or **Pharmacy**. Each action saves pending consultation edits and opens the corresponding standard order form. The order screen loads the linked visit and checks it again before submission. Only the doctor submits orders. The prescription indication is stored on that prescription and the clinic note stays independently versioned. Use **Return to clinic consultation** to view the linked orders and their status. The order list uses the current department APIs filtered to the patient, visit and consultation. Use its **Refresh** action to check for status changes.
+
 A new PDF version captures the review and current clinic context. Older exports remain unchanged. The doctor acknowledgement, interpretation and finalized clinical ICD code are independent. An AI suggestion is never copied into the final diagnosis. Assigning a follow-up task does not reserve a slot. A user with booking permission schedules that appointment separately.
 
 ## Test results
@@ -19,6 +25,7 @@ A new PDF version captures the review and current clinic context. Older exports 
 | Scope and booking | The pharmacy account could not open Clinics. A receptionist could not read consultation details or change hospital. A nurse could not configure clinics. An admin could not start a consultation. Overlapping doctor schedules were rejected. Two simultaneous requests for one appointment produced one booking. Enrolment returned the same clinic number on retry. |
 | Queue and notes | Check-in, priority, hold, resume, call next, vitals, start, save and stale revision rejection passed. The browser restored the edited draft after a CKD round trip. |
 | Error handling | Playwright simulated HTTP 503 responses for reading a saved CKD assessment and generating another PDF version. Each action displayed an alert. The consultation retained the saved draft and the original report remained listed. These checks simulated API responses in the browser, without interrupting the model or storage service. |
+| Clinic orders | The synthetic admin called a checked-in patient and saw the Consultations tab without the clinical start action. The assigned doctor started the visit, reviewed recorded vitals, saved a note and sent a lab test, imaging study and prescription. The API created all three with the same patient, visit and consultation IDs. The returned consultation showed all three orders and preserved the note. A mismatched patient link did not open the order form. Department processing and actual dispensing were outside the test. |
 | Clinical evidence | Uploaded the synthetic current report. All 16 extracted observations reached the verification step. Twelve verified numeric inputs and five synthetic demographic or history values populated the 17-feature assessment. Missing inputs failed readiness. An unrelated booking ID failed before prediction. |
 | CKD | The assessment was linked to the encounter. Doctor acknowledgement and a separate request for tests were recorded. The synthetic assessment returned Stage 3a and a suggested ICD-10-CM N18.31. These are software test outputs only. |
 | Documents | Downloaded a two-page clinical PDF and a separate evidence PDF. Extracted text contained the clinic name, suggested code, doctor interpretation and ten existing monitoring rows. A missing report ID returned 404. |
@@ -65,13 +72,13 @@ The existing POST /api/ai-cdss/ckd/predict accepts an optional clinicAppointment
 - V54__clinic_review_decisions.sql adds version-linked interpretations and task reminder tracking.
 - Spring workflow files include ClinicController, ClinicService, ClinicExchange, AppointmentService and QueueService.
 - Spring AI files include CkdPredictionController, CkdPredictionService, CkdAssessmentReportService, CkdConcisePdfReport and CkdEvidenceAppendix.
-- React changes cover AppRouter, AppShell, navItems, roleAccess, clinicText, clinics.si.json, clinics.ta.json, the en/si/ta locale dictionaries, ClinicManagement, clinics.css, ClinicForms, ClinicVisit, ClinicReports, clinicService, CKDAICDSS, CkdClinicalWorkspace, CkdGeneratedReports and aiCdssService.
+- React changes cover AppRouter, AppShell, navItems, roleAccess, clinicText, clinics.si.json, clinics.ta.json, the en/si/ta locale dictionaries, ClinicManagement, clinics.css, ClinicForms, ClinicVisit, ClinicOrderEntry, ClinicVisitOrders, DoctorWorkspace, ClinicReports, clinicService, CKDAICDSS, CkdClinicalWorkspace, CkdGeneratedReports and aiCdssService.
 
 ## Reproduction
 
 Use a disposable local PostgreSQL database owned by clinicqa on port 56784 with the above migrations and minimum reference seed. Run seed-qa.sql using psql with CLINIC_TEST_PASSWORD set to a fresh test-only password. Point a separate API instance on loopback port 56785 at this database and use a separate storage root. Set CORS_ORIGIN and the frontend preview to http://127.0.0.1:56786 and build with VITE_API_BASE_URL set to http://127.0.0.1:56785. Set CLINIC_TEST_OUTPUT to a temporary output directory. The tests use the existing synthetic PDF in output/pdf. Run from the repository root, in order.
 
-1. node verification/clinics/clinic-api.mjs
+1. node verification/clinics/clinic-api.mjs --with-orders (requires Playwright and Chrome, exercises clinic-orders.cjs). Omit the flag for an API-only start.
 2. node verification/clinics/clinic-ckd.mjs
 3. node verification/clinics/clinic-browser.cjs with Playwright available and Chrome installed on Windows
 4. node verification/clinics/clinic-languages.cjs
