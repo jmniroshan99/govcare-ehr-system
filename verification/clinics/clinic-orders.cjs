@@ -29,6 +29,9 @@ module.exports = async function verifyOrders() {
       await button(profile, "Full patient profile").waitFor();
       assert.match(await profile.innerText(), /SYNTH-ENHANCE-11361115/);
       assert.equal(await button(admin, "Start consultation").count(), 0);
+      await profile.getByText(/Read-only consultation/).waitFor();
+      await profile.getByText("Verified laboratory results").waitFor();
+      assert.equal(await profile.locator("input,textarea").count(), 0);
       await button(profile, "Close patient profile").click();
       await table.locator(".cl-profile-name").first().click();
       await button(profile, "Full patient profile").waitFor();
@@ -177,7 +180,7 @@ module.exports = async function verifyOrders() {
       .first()
       .waitFor();
     const url = new URL(p.url());
-    url.pathname = "/doctor/workspace/00000000-0000-0000-0000-000000000001";
+    url.searchParams.set("patient", "00000000-0000-0000-0000-000000000001");
     await p.goto(url.href);
     await p
       .getByText("This clinic consultation is unavailable or has changed.")

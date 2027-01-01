@@ -555,3 +555,76 @@
     break-inside: avoid;
   }
 }
+
+.cl .cl-monitor {
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+.cl .cl-summary {
+  display: grid;
+  gap: 12px 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  overflow-wrap: anywhere;
+  padding: 12px 0;
+  border-block: 1px solid var(--border-color);
+}
+.cl .cl-summary dt {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.cl .cl-summary dd {
+  white-space: pre-wrap;
+  margin: 4px 0;
+}
+.cl .cl-requests {
+  margin: 14px 0;
+  container-type: inline-size;
+}
+.cl .cl-requests article,
+.cl .cl-request-header {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.4fr 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+  overflow-wrap: anywhere;
+}
+.cl .cl-requests article > * {
+  min-width: 0;
+  white-space: normal;
+}
+.cl .cl-requests article:has(details[open]) div {
+  grid-column: 1/-1;
+}
+.cl .cl-request-header {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.cl .cl-requests .cl-pill {
+  justify-self: start;
+}
+@container (max-width:650px) {
+  .cl .cl-requests article {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cl .cl-request-header {
+    display: none;
+  }
+  .cl .cl-requests article div {
+    grid-column: 1/-1;
+  }
+}
+.cl .cl-icd {
+  margin-block: 12px;
+}
+.cl .cl-icd > b {
+  display: block;
+  margin-bottom: 5px;
+}

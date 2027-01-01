@@ -43,6 +43,7 @@ export type Directory = {
   clinics: Clinic[];
   destinations?: Item[];
   admin: boolean;
+  monitor: boolean;
   doctor: boolean;
   nurse: boolean;
   book: boolean;
@@ -131,6 +132,10 @@ export type Detail = {
   history?: Fields[];
   decisions?: Fields[];
   tests?: Fields[];
+  readOnly?: boolean;
+  orders?: Fields[];
+  medications?: Fields[];
+  results?: Fields[];
   labs?: Fields[];
   assessments?: Fields[];
 };

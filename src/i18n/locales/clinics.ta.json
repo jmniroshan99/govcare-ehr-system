@@ -379,5 +379,16 @@
   "Open consultation": "ஆலோசனையைத் திறக்கவும்",
   "Review recorded observations and allergies": "பதிவு செய்யப்பட்ட அளவீடுகள் மற்றும் ஒவ்வாமைகளை மதிப்பாய்வு செய்யவும்",
   "Review allergies and check missing observations": "ஒவ்வாமைகளையும் விடுபட்ட அளவீடுகளையும் சரிபார்க்கவும்",
-  "Record clinical notes before finalising": "முடிப்பதற்கு முன் மருத்துவக் குறிப்புகளைப் பதிவு செய்யவும்"
+  "Record clinical notes before finalising": "முடிப்பதற்கு முன் மருத்துவக் குறிப்புகளைப் பதிவு செய்யவும்",
+  "Current medications": "தற்போதைய மருந்துகள்",
+  "Search ICD-10": "ICD-10 தேடுக",
+  "Read-only consultation": "ஆலோசனை · பார்வைக்கு மட்டும்",
+  "Verified laboratory results": "சரிபார்க்கப்பட்ட ஆய்வக முடிவுகள்",
+  "Dispensing history": "மருந்து வழங்கல் வரலாறு",
+  "Request": "கோரிக்கை",
+  "Requested time": "கோரிய நேரம்",
+  "Dispensed": "வழங்கப்பட்டது",
+  "Verified": "சரிபார்க்கப்பட்டது",
+  "Priority": "முன்னுரிமை",
+  "View": "பார்க்க"
 }

@@ -30,6 +30,7 @@ async function activeVisit(
   );
   const { row, note } = data;
   if (
+    data.readOnly ||
     row.id !== id ||
     row.patient_id !== patientId ||
     row.state !== "in-consultation" ||

@@ -1,5 +1,6 @@
 import { ClinicPatientProfile } from "./ClinicPatientProfile";
-import { ClinicVisitOrders } from "./ClinicVisitOrders";
+import { DiagnosisSearchSelector } from "../selectors/EntitySearchSelectors";
+import { ClinicVisitOrders, resultText } from "./ClinicVisitOrders";
 import { useClinicText } from "../../i18n/clinicText";
 import { useRef, useEffect, useState } from "react";
 import {
@@ -29,6 +30,7 @@ const labels = {
   chiefComplaint: "Presenting complaint",
   history: "Medical history",
   allergyReview: "Allergy review",
+  currentMedications: "Current medications",
   examination: "Examination",
   diagnosis: "Clinical diagnosis",
   icd10Code: "Clinician-entered ICD-10",
@@ -60,6 +62,189 @@ function show(v: unknown, tr: (key: string) => string) {
     : v && typeof v === "object"
       ? JSON.stringify(v)
       : String(v || tr("Not recorded"));
+}
+function RecordSummary({ detail }: { detail: Detail }) {
+  const tr = useClinicText();
+  const previous = detail.history?.[0];
+  return (
+    <div className="cl-summary">
+      <div>
+        <b>{tr("Allergies")}</b>
+        <p>{show(detail.allergies, tr)}</p>
+      </div>
+      <div>
+        <b>{tr("Medical history")}</b>
+        <p>{show(detail.chronic_diseases, tr)}</p>
+      </div>
+      <div>
+        <b>{tr("Current medications")}</b>
+        <p>{detail.note?.current_medications || tr("Not recorded")}</p>
+        {previous?.current_medications && (
+          <small>
+            {stamp(previous.started_at)} · {previous.current_medications}
+          </small>
+        )}
+      </div>
+      <div>
+        <b>{tr("Visit history")}</b>
+        {previous ? (
+          <>
+            <p>
+              {stamp(previous.started_at)} · {previous.full_name}
+            </p>
+            <p>
+              {[
+                previous.diagnosis,
+                previous.icd10_code,
+                previous.clinical_notes,
+                previous.treatment_plan,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          </>
+        ) : (
+          <p>{tr("No previous consultations")}</p>
+        )}
+      </div>
+      <div>
+        <b>{tr("Verified laboratory results")}</b>
+        {detail.results?.length ? (
+          detail.results.map((x) => (
+            <p key={x.id}>
+              {x.test_type} · {resultText(x)}
+              <small>{stamp(x.verified_at)}</small>
+            </p>
+          ))
+        ) : (
+          <p>{tr(detail.results ? "No results available" : "Unavailable")}</p>
+        )}
+      </div>
+      <div>
+        <b>{tr("Dispensing history")}</b>
+        {detail.medications?.length ? (
+          detail.medications.map((x) => (
+            <p key={x.id}>
+              {x.medicines}
+              <small>
+                {x.prescription_no} · {stamp(x.dispensed_at)}
+              </small>
+            </p>
+          ))
+        ) : (
+          <p>{tr(detail.medications ? "No entries" : "Unavailable")}</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function ClinicMonitor({
+  row,
+  hospital,
+  counter,
+}: {
+  row: Visit;
+  hospital: string;
+  counter: number;
+}) {
+  const tr = useClinicText();
+  const [data, setData] = useState<Detail>();
+  const [error, fail] = useState("");
+  const [revision, refresh] = useState(0);
+  const { id, patient_id, state, consultation_id } = row;
+  useEffect(() => {
+    const ac = new AbortController();
+    fail("");
+    setData(undefined);
+    clinicApi<Detail>("/visits/" + id, undefined, hospital, ac.signal)
+      .then((next) => {
+        if (ac.signal.aborted) return;
+        if (
+          !next.readOnly ||
+          next.row.id !== id ||
+          next.row.patient_id !== patient_id
+        )
+          throw Error("Visit mismatch. Reload this consultation.");
+        setData(next);
+      })
+      .catch((e) => {
+        if (!ac.signal.aborted) fail(message(e));
+      });
+    return () => ac.abort();
+  }, [hospital, id, patient_id, state, consultation_id, counter, revision]);
+  const latest = data?.assessments?.[0];
+  const note = fields(data?.note);
+  return (
+    <div className="cl-monitor">
+      <div className="cl-head">
+        <b>
+          {tr("Read-only consultation")} {data && " · " + tr(data.row.state)}
+        </b>
+        <button
+          type="button"
+          onClick={() => refresh((n) => n + 1)}
+          disabled={!error && !data}
+        >
+          {tr(error ? "Retry" : "Refresh")}
+        </button>
+      </div>
+      {error ? (
+        <p role="alert">{tr(error)}</p>
+      ) : !data ? (
+        <p role="status">{tr("Opening consultation…")}</p>
+      ) : (
+        <>
+          <RecordSummary detail={data} />
+          <div className="cl-head">
+            <h3>{tr("Clinic consultation")}</h3>
+            <small>
+              {tr("Visit reason")} · {data.reason || tr("Not recorded")}
+            </small>
+          </div>
+          <div className="cl-tags">
+            {Object.entries(units).map(([k, label]) => (
+              <span className="cl-pill" key={k}>
+                {tr(label)} · {data.clinic_vitals?.[k] ?? "—"}
+              </span>
+            ))}
+          </div>
+          <dl className="cl-summary">
+            {Object.entries(labels).map(([k, label]) => (
+              <div key={k}>
+                <dt>{tr(label)}</dt>
+                <dd>{note[k] || tr("Not recorded")}</dd>
+              </div>
+            ))}
+          </dl>
+          <ClinicVisitOrders orders={data.orders} />
+          {(data.row.ckd || latest) && (
+            <div>
+              <h3>{tr("Renal review")}</h3>
+              {latest ? (
+                <p>
+                  {stamp(latest.created_at)} ·{" "}
+                  {latest.suggested_ckd_stage || tr("Stage unavailable")} ·{" "}
+                  {tr("Suggested code")} {latest.suggested_icd_code || "—"} ·{" "}
+                  {tr(latest.risk_category || "Unavailable")} ·{" "}
+                  {tr(latest.review_status)}{" "}
+                  {latest.reviewer && " · " + latest.reviewer}
+                </p>
+              ) : (
+                <p>{tr("No saved CKD assessment")}</p>
+              )}
+              {data.decisions?.map((x) => (
+                <p key={x.id}>
+                  {stamp(x.recorded_at)} · {x.full_name} · {tr(x.decision)} ·{" "}
+                  {x.comments}
+                </p>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
 }
 export function Vitals({
   row,
@@ -199,9 +384,11 @@ export function ClinicVisit({
   const [refreshVisit, refresh] = useState(0);
   useEffect(() => {
     const ac = new AbortController();
-    clinicApi<Detail>(url, undefined, undefined, ac.signal)
+    set(undefined);
+    clinicApi<Detail>(url, undefined, d.hospital, ac.signal)
       .then((x) => {
         if (ac.signal.aborted || x.row.id !== id) return;
+        err("");
         restore(x.row);
         set(x);
         revision.current = x.versions?.[0]?.revision ?? 0;
@@ -221,7 +408,7 @@ export function ClinicVisit({
       ac.abort();
       window.removeEventListener("beforeunload", warn);
     };
-  }, [url, id, refreshVisit]);
+  }, [url, id, refreshVisit, d.hospital]);
   async function save(finish = false) {
     if (busy.current) return false;
     if (!dirty.current && !finish) return true;
@@ -295,13 +482,23 @@ export function ClinicVisit({
       </>
     );
   const r = detail.row,
-    active = r.state === "in-consultation" && d.doctor;
+    active =
+      r.state === "in-consultation" && d.doctor && d.user === r.doctor_id;
+  if (d.monitor)
+    return (
+      <>
+        {back}
+        <ClinicPatientProfile row={r} hospital={d.hospital}>
+          <ClinicMonitor row={r} hospital={d.hospital} counter={refreshVisit} />
+        </ClinicPatientProfile>
+      </>
+    );
+  const refreshDetails = () => leave(() => refresh((n) => n + 1));
   const orderPath = (order: string) =>
-    "/doctor/workspace/" +
-    r.patient_id +
-    "?" +
+    "/clinics?" +
     new URLSearchParams({
-      clinicAppointment: r.id,
+      visit: r.id,
+      patient: r.patient_id,
       order,
     });
   const ckd =
@@ -462,12 +659,18 @@ export function ClinicVisit({
         </section>
         <section className="cl-box">
           <h3>{tr("Clinic consultation")}</h3>
-          <p>
-            {tr("Allergies")} · {show(detail.allergies, tr)}
-          </p>
-          <p>
-            {tr("History")} · {show(detail.chronic_diseases, tr)}
-          </p>
+          {d.doctor ? (
+            <RecordSummary detail={detail} />
+          ) : (
+            <>
+              <p>
+                {tr("Allergies")} · {show(detail.allergies, tr)}
+              </p>
+              <p>
+                {tr("History")} · {show(detail.chronic_diseases, tr)}
+              </p>
+            </>
+          )}
           <h3>{tr("Nursing observations")}</h3>
           <small>
             {detail.clinic_vitals_at
@@ -481,6 +684,40 @@ export function ClinicVisit({
               </span>
             ))}
           </div>
+          {d.doctor &&
+            !detail.clinic_vitals_at &&
+            (r.state === "called" || active) && (
+              <details>
+                <summary>{tr("Record observations")}</summary>
+                <Vitals
+                  row={r}
+                  run={async (path, body, done) => {
+                    if (await save()) await run(path, body, done);
+                  }}
+                  close={() => refresh((n) => n + 1)}
+                />
+              </details>
+            )}
+          {active && (
+            <div className="cl-icd">
+              <b>{tr("Search ICD-10")}</b>
+              <DiagnosisSearchSelector
+                disabled={pending}
+                onChange={(_, option) => {
+                  if (!option?.meta?.code) return;
+                  dirty.current = true;
+                  status("Unsaved");
+                  change({
+                    ...form,
+                    icd10Code: String(option.meta.code),
+                    diagnosis:
+                      option.label.split(" · ").slice(1).join(" · ") ||
+                      option.label,
+                  });
+                }}
+              />
+            </div>
+          )}
           <fieldset disabled={!active || pending} className="cl-form">
             {Object.entries(labels).map(([k, v]) => (
               <label key={k}>
@@ -545,6 +782,12 @@ export function ClinicVisit({
             <small aria-live="polite">{tr(saving)}</small>
           </div>
 
+          {d.doctor && r.consultation_id && (
+            <ClinicVisitOrders
+              orders={detail.orders}
+              refresh={refreshDetails}
+            />
+          )}
           {active && r.assessment_id && (
             <details>
               <summary>{tr("Record CKD interpretation")}</summary>
@@ -644,9 +887,6 @@ export function ClinicVisit({
           </div>
         </section>
         <section className="cl-box">
-          {d.doctor && r.consultation_id && (
-            <ClinicVisitOrders key={r.consultation_id} row={r} />
-          )}
           <h3>{tr("Renal review")}</h3>
           {r.ckd && d.doctor && (
             <>

@@ -1,3 +1,5 @@
+import { ClinicOrderEntry } from "../components/clinics/ClinicOrderEntry";
+import { Workspace } from "./DoctorWorkspace";
 import { ClinicPatientProfile } from "../components/clinics/ClinicPatientProfile";
 import { useClinicText } from "../i18n/clinicText";
 import { useEffect, useState, useRef } from "react";
@@ -48,7 +50,11 @@ import {
   SessionTimes,
   days,
 } from "../components/clinics/ClinicForms";
-import { ClinicVisit, Vitals } from "../components/clinics/ClinicVisit";
+import {
+  ClinicVisit,
+  Vitals,
+  ClinicMonitor,
+} from "../components/clinics/ClinicVisit";
 import { ClinicReports } from "../components/clinics/ClinicReports";
 import "./clinics.css";
 
@@ -379,6 +385,14 @@ export function ClinicManagement() {
             </button>
           )}
         </div>
+        {d.monitor && (
+          <ClinicMonitor
+            key={row.id + d.hospital}
+            row={row}
+            hospital={d.hospital}
+            counter={counter}
+          />
+        )}
       </ClinicPatientProfile>
     );
   }
@@ -573,9 +587,23 @@ export function ClinicManagement() {
     profileId === undefined &&
     tab === 3 &&
     list.length === 1 &&
-    list[0].state === "called"
+    (list[0].state === "called" || (d.monitor && !!list[0].consultation_id))
       ? list[0]
       : list.find((r) => r.id === profileId);
+  const order = params.get("order");
+  if (visit && order && d.doctor)
+    return (
+      <main className="mx-auto w-full max-w-5xl">
+        <ClinicOrderEntry
+          key={JSON.stringify([visit, order, params.get("patient")])}
+          id={visit}
+          patientId={params.get("patient") ?? ""}
+          kind={order}
+        >
+          {(clinic) => <Workspace clinic={clinic} />}
+        </ClinicOrderEntry>
+      </main>
+    );
   const clinicHeader = (
     <div className="cl-head">
       <div>

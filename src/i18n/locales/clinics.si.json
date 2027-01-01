@@ -379,5 +379,16 @@
   "Open consultation": "උපදේශනය විවෘත කරන්න",
   "Review recorded observations and allergies": "සටහන් කළ නිරීක්ෂණ සහ අසාත්මිකතා සමාලෝචනය කරන්න",
   "Review allergies and check missing observations": "අසාත්මිකතා සමාලෝචනය කර සටහන් කර නැති නිරීක්ෂණ බලන්න",
-  "Record clinical notes before finalising": "අවසන් කිරීමට පෙර සායනික සටහන් ඇතුළත් කරන්න"
+  "Record clinical notes before finalising": "අවසන් කිරීමට පෙර සායනික සටහන් ඇතුළත් කරන්න",
+  "Current medications": "දැනට භාවිත කරන ඖෂධ",
+  "Search ICD-10": "ICD-10 සොයන්න",
+  "Read-only consultation": "උපදේශනය · බැලීමට පමණි",
+  "Verified laboratory results": "තහවුරු කළ රසායනාගාර ප්‍රතිඵල",
+  "Dispensing history": "ඖෂධ නිකුත් කළ ඉතිහාසය",
+  "Request": "ඉල්ලීම",
+  "Requested time": "ඉල්ලූ වේලාව",
+  "Dispensed": "නිකුත් කළා",
+  "Verified": "තහවුරු කළා",
+  "Priority": "ප්‍රමුඛතාව",
+  "View": "බලන්න"
 }

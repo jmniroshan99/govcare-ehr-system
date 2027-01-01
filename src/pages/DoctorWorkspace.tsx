@@ -132,7 +132,7 @@ export function DoctorWorkspace() {
   return <Workspace />;
 }
 
-function Workspace({clinic}: {clinic?:ClinicOrderContext}) {
+export function Workspace({clinic}: {clinic?:ClinicOrderContext}) {
   const tr = useClinicText();
   const [sendingOrder, setSendingOrder] = useState(false);
   const [sent, setSent] = useState("");
@@ -163,6 +163,8 @@ function Workspace({clinic}: {clinic?:ClinicOrderContext}) {
   const [sendingPrescription, setSendingPrescription] = useState(false);
   const prescriptionDiagnosisRef = useRef<HTMLInputElement | null>(null);
   const digitalSignatureRef = useRef<HTMLInputElement | null>(null);
+  const [priority,setPriority]=useState<"routine"|"urgent"|"stat"|"critical">("routine");
+  const [instructions,setInstructions]=useState("");
   const [labTest, setLabTest] = useState("Full Blood Count");
   const [selectedLabTest, setSelectedLabTest] = useState<SelectOption | null>(null);
   const [labSpecimen, setLabSpecimen] = useState("Blood");
@@ -457,10 +459,12 @@ function Workspace({clinic}: {clinic?:ClinicOrderContext}) {
     setSent("");
     try {
       if (clinic) await checkOrderVisit(clinic);
-      await createLaboratoryOrders({ patientUuid: patient.patientUuid, visitUuid, consultationUuid, priority: "routine", clinicalIndication: clinic ? indication.trim() : draft.diagnosis || draft.chiefComplaint || "Clinical assessment", items: labItems });
+      await createLaboratoryOrders({ patientUuid: patient.patientUuid, visitUuid, consultationUuid, priority, clinicalIndication: clinic ? indication.trim() : draft.diagnosis || draft.chiefComplaint || "Clinical assessment", items: labItems.map(item=>({...item,instructions:instructions.trim() || undefined})) });
       showToast(`${labItems.length} test${labItems.length === 1 ? "" : "s"} sent to Laboratory.`, "success");
       setSent("Order sent to Laboratory.");
       setLabItems([]);
+      setInstructions("");
+      setPriority("routine");
     } catch (error) {
       showToast(error instanceof Error ? error.message : "Laboratory order failed.", "danger");
     } finally {
@@ -565,6 +569,12 @@ function Workspace({clinic}: {clinic?:ClinicOrderContext}) {
         {clinic.kind !== "pharmacy" && <label className="block text-sm font-semibold">Clinical indication
           <Input value={indication} required onChange={event=>setIndication(event.target.value)} />
         </label>}
+        {clinic.kind==="lab" && <div className="grid gap-3 sm:grid-cols-[10rem_1fr]">
+          <label>{tr("Priority")}<select value={priority} className="block w-full rounded-md border border-border bg-surface p-2" onChange={e=>setPriority(e.target.value as typeof priority)}>
+            {["routine","urgent","stat","critical"].map(v=><option key={v} value={v}>{tr(v)}</option>)}
+          </select></label>
+          <label>{tr("Instructions")}<Input value={instructions} maxLength={2000} onChange={e=>setInstructions(e.target.value)}/></label>
+        </div>}
         {sent && <p role="status" className="font-semibold text-accent">{sent}</p>}
       </section>}
       {!clinic && <Card onFocusCapture={(event) => {
