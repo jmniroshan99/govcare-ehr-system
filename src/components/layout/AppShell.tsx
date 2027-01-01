@@ -191,7 +191,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { isDark, toggleTheme } = useTheme();
   const { showToast } = useToast();
   const { online, queued, syncing, syncNow } = useOfflineStatus();
-  const clinicCount=useClinicCount(canAccessPath(profile,"/clinics")?profile?.id:undefined,location.pathname);
+  const clinicCount=useClinicCount(canAccessPath(profile,"/clinics")?(profile?.id??profile?.uid):undefined,location.pathname);
   const [unreadNotifications, setUnreadNotifications] = useState(() => unreadCountForRole(role));
 
   useEffect(() => {

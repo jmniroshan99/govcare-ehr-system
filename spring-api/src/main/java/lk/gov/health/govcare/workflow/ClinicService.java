@@ -267,7 +267,7 @@ public class ClinicService {
         check((long)counts.get("duplicate")==0,"Patient is already booked for this session.");
         check((long)counts.get("used")<(int)session.get("capacity"),"Session is full.");
         enrol(a,b.clinic(),b.patient());
-        if(b.replace()!=null)appointments.status(a,b.replace().toString(),Map.of("status","cancelled"));
+        if(b.replace()!=null)appointments.updateStatus(a,b.replace().toString(),Map.of("status","cancelled"));
         var row=appointments.create(a,args("patientIdentifier",b.patient(),"departmentUuid",c.get("department_id"),"doctorUuid",b.doctor(),
           "scheduledAt",start.toString(),"reason",b.reason(),"appointmentType",b.type(),"location",c.get("location")));
         var key=id(row.get("id"));p.put("key",key);p.put("token",c.get("prefix")+"-"+String.format("%03d",counts.get("next")));
@@ -298,7 +298,7 @@ public class ClinicService {
        where
        """;
     static final String FIELDS="""
-       select a.id,c.id clinic_id,c.name clinic_name,c.location,c.ckd,e.number,a.appointment_no,a.clinic_token token,
+       select a.id,a.clinic_session_id,c.id clinic_id,c.name clinic_name,c.location,c.ckd,e.number,a.appointment_no,a.clinic_token token,
        a.appointment_type,a.scheduled_at,a.priority::text,a.checked_in_at,a.patient_id,pt.full_name,pt.patient_no,
        a.doctor_id,u.full_name doctor,a.queue_id,q.visit_id,n.id consultation_id,n.workflow_status consultation_state,
        q.started_at,q.completed_at,a.clinic_vitals_at,r.id assessment_id,r.review_status,r.suggested_ckd_stage,
@@ -321,8 +321,14 @@ public class ClinicService {
            order by e.registered_at desc limit 50 offset :offset
           """,p);
         var tasks=tasks(a,cid);
+        var attendance=db.list("""
+          select (a.scheduled_at at time zone 'Asia/Colombo')::date as day,a.doctor_id,
+            count(*) filter(where a.checked_in_at is not null) attended,count(*) booked
+          from appointments a join clinics c on c.id=a.clinic_id and a.hospital_id=c.hospital_id
+          where (a.scheduled_at at time zone 'Asia/Colombo')::date between cast(:day as date)-6 and :day and
+          """+filter+OWN+" group by 1,2 order by 1",p);
         audit.record(a,"clinics","clinic_register_view","hospital",a.hospitalId(),null,Map.of("date",date.toString(),"page",page));
-        return args("rows",bookings,"register",register,"tasks",tasks,"date",date,"capacity",db.list("""
+        return args("rows",bookings,"attendance",attendance,"register",register,"tasks",tasks,"date",date,"capacity",db.list("""
           select s.id,s.clinic_id,s.starts,s.ends,s.minutes,s.capacity,count(a.id) used
           from clinic_sessions s join clinics c on c.id=s.clinic_id left join appointments a on a.clinic_session_id=s.id
           and (a.scheduled_at at time zone 'Asia/Colombo')::date=:day and a.workflow_status not in ('cancelled','no_show')
@@ -396,7 +402,25 @@ public class ClinicService {
           from ai_assessments r left join app_users u on u.id=r.reviewed_by where r.hospital_id=:h and r.patient_id=:p
           and r.assessment_type='CKD_RISK_ASSESSMENT' order by r.created_at desc limit 12
           """,p));
+        out.put("decisions",db.list("""
+          select d.id,d.assessment_id,d.decision,d.comments,d.next_review,d.recorded_at,u.full_name,d.registration_no
+          from clinic_review_decisions d join app_users u on u.id=d.author
+          where d.consultation_id=:n order by d.recorded_at desc
+          """,p));
         return out;
+    }
+    @org.springframework.scheduling.annotation.Scheduled(cron="0 0 * * * *",zone="Asia/Colombo")
+    @Transactional
+    public void dueReminders(){
+        db.update("""
+          with due as (
+            insert into clinic_task_reminders(task_id)
+            select id from clinic_tasks where due<=(now() at time zone 'Asia/Colombo')::date
+            and state in ('Accepted','Pending') on conflict do nothing returning task_id)
+          insert into notifications(hospital_id,target_user_id,title,message,module,action_url)
+          select c.hospital_id,t.assigned_to,'Clinic follow-up due','Open Clinics to review your due tasks.','clinics','/clinics'
+          from due join clinic_tasks t on t.id=due.task_id join clinics c on c.id=t.target_id
+          """,Map.of());
     }
     @Transactional
     public UUID next(GovCarePrincipal a,UUID cid){
@@ -431,7 +455,7 @@ public class ClinicService {
                     db.update("update opd_queue set queue_status='no_show',no_show_at=now(),updated_by=:u,version=version+1 where id=:q",p);
                     db.update("update visits set status='cancelled',workflow_status='cancelled',updated_by=:u where id=:visit",p);
                 }
-                appointments.status(a,key.toString(),Map.of("status",action.equals("cancel")?"cancelled":"no_show"));
+                appointments.updateStatus(a,key.toString(),Map.of("status",action.equals("cancel")?"cancelled":"no_show"));
             }
             case "call","recall","resume" -> {
                 require(manage(a));check(waiting,"Patient is not in queue.");
@@ -453,7 +477,7 @@ public class ClinicService {
             case "transfer" -> {
                 require(has(a,"QUEUE_MANAGE"));check(waiting||scheduled,"Reassign before consultation.");
                 p.put("d",id(b.get("doctor")));assigned(p);
-                if(waiting)queue.assign(a,qid,Map.of("doctorUuid",p.get("d")));
+                if(waiting)queue.assignClinic(a,qid,Map.of("doctorUuid",p.get("d")));
                 db.update("update appointments set doctor_id=:d,updated_by=:u where id=:key",p);
             }
             case "vitals" -> {
@@ -486,6 +510,21 @@ public class ClinicService {
                 if(!value(safe,"followUpDate").isEmpty())LocalDate.parse(value(safe,"followUpDate"));
                 safe.put("workflowStatus","active");safe.put("queueUuid",qid);
                 consult.update(a,p.get("n").toString(),safe,finish);
+            }
+            case "interpret" -> {
+                require(doctor(a)&&started&&Boolean.TRUE.equals(r.get("ckd")));access.requireClinicalWrite(a,pid);
+                check(id(b.get("assessment")).equals(r.get("assessment_id")),"Refresh to review the most recent clinic assessment.");
+                p.putAll(args("assessment",r.get("assessment_id"),"decision",text(b,"decision",50),"comments",text(b,"comments",2000),
+                        "next",value(b,"next").isBlank()?null:LocalDate.parse(value(b,"next"))));
+                check(p.get("next")==null||!((LocalDate)p.get("next")).isBefore(LocalDate.now(ZONE)),"Select today or later.");
+                check(db.update("""
+                  insert into clinic_review_decisions(assessment_id,consultation_id,author,registration_no,decision,comments,next_review)
+                  select r.id,n.id,u.id,u.professional_registration_no,:decision,:comments,:next from ai_assessments r
+                  join consultations n on n.visit_id=r.encounter_id and n.patient_id=r.patient_id and n.hospital_id=r.hospital_id
+                  join app_users u on u.id=n.doctor_id and u.hospital_id=n.hospital_id
+                  where r.id=:assessment and r.encounter_id=:visit and r.hospital_id=:h and r.patient_id=:p and n.id=:n
+                  and u.id=:u and n.workflow_status not in ('completed','cancelled')
+                  """,p)==1,"Consultation closed. Refresh to review.");
             }
             case "task" -> {
                 require(doctor(a));access.requireClinicalWrite(a,pid);check(started||state.equals("completed"),"Open a consultation first.");

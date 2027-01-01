@@ -1,0 +1,1181 @@
+import { useEffect, useState, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+  RefreshCw,
+  CalendarPlus,
+  UserPlus,
+  Users,
+  CalendarDays,
+  Stethoscope,
+  ClipboardList,
+  Activity,
+  ArrowRightLeft,
+  ChartColumn,
+  Settings2,
+  LayoutDashboard,
+  CalendarClock,
+  ChevronRight,
+  Clock,
+  Printer,
+  ArrowUpRight,
+} from "lucide-react";
+import {
+  clinicApi,
+  elapsed,
+  openState,
+  busyState,
+  today,
+  stamp,
+  time,
+  message,
+  type Board,
+  type Visit,
+  type Directory,
+  type Clinic,
+  type Patient,
+  type Run,
+  type Enrolled,
+  type Task,
+} from "../services/clinicService";
+import {
+  Booking,
+  Setup,
+  Modal,
+  Options,
+  days,
+} from "../components/clinics/ClinicForms";
+import { ClinicVisit, Vitals } from "../components/clinics/ClinicVisit";
+import { ClinicReports } from "../components/clinics/ClinicReports";
+import "./clinics.css";
+
+const tabs = [
+  "Overview",
+  "Queue",
+  "Appointments",
+  "Consultations",
+  "Register",
+  "CKD monitoring",
+  "Follow-ups",
+  "Referrals",
+  "Reports",
+  "Settings",
+];
+const icons = [
+  LayoutDashboard,
+  Users,
+  CalendarDays,
+  Stethoscope,
+  ClipboardList,
+  Activity,
+  CalendarClock,
+  ArrowRightLeft,
+  ChartColumn,
+  Settings2,
+];
+const localTabs: Record<string, string[]> = {
+  si: [
+    "දළ විශ්ලේෂණය",
+    "පෝලිම",
+    "හමුවීම්",
+    "උපදේශන",
+    "ලේඛනය",
+    "වකුගඩු පරීක්ෂණ",
+    "පසු විපරම්",
+    "යොමු කිරීම්",
+    "වාර්තා",
+    "සැකසුම්",
+  ],
+  ta: [
+    "கண்ணோட்டம்",
+    "வரிசை",
+    "சந்திப்புகள்",
+    "ஆலோசனைகள்",
+    "பதிவேடு",
+    "CKD கண்காணிப்பு",
+    "பின்தொடர்தல்",
+    "பரிந்துரைகள்",
+    "அறிக்கைகள்",
+    "அமைப்புகள்",
+  ],
+};
+type Popup = {
+  name: string;
+  c?: Clinic;
+  row?: Visit;
+  person?: Patient;
+  card?: Enrolled;
+  task?: Task;
+};
+const pending = (t: Task) => ["Pending", "Accepted"].includes(t.state);
+const matches = (r: Visit, f: string) => {
+  switch (f) {
+    case "checked":
+      return !!r.checked_in_at;
+    case "waiting":
+      return busyState(r);
+    case "review":
+      return (
+        r.consultation_state === "ready_for_review" ||
+        r.consultation_state === "awaiting_results"
+      );
+    case "ckd":
+      return r.review_status === "AWAITING_REVIEW";
+    default:
+      return !f || r.state === f;
+  }
+};
+const asPatient = (r: Enrolled) => ({
+  id: r.patient_id,
+  patient_no: r.patient_no,
+  full_name: r.full_name,
+});
+export function ClinicManagement() {
+  const { i18n } = useTranslation(),
+    lang = i18n.language.split("-")[0];
+  const [params, route] = useSearchParams(),
+    visit = params.get("visit") || "";
+  const [hospital, setHospital] = useState(""),
+    [cid, setClinic] = useState(""),
+    [date, setDate] = useState(today()),
+    [page, setPage] = useState(0);
+  const [tab, setTab] = useState(0),
+    [filter, select] = useState(""),
+    [term, search] = useState(""),
+    [period, range] = useState("All"),
+    [doc, who] = useState("");
+  const [directory, setDirectory] = useState<Directory>(),
+    [board, setBoard] = useState<Board>(),
+    [busy, setBusy] = useState(false),
+    [error, err] = useState(""),
+    [notice, say] = useState(""),
+    [counter, bump] = useState(0),
+    [loading, load] = useState(true),
+    [pop, open] = useState<Popup>();
+  const ticket = useRef(0),
+    lock = useRef(false);
+  const reload = () => bump((i) => i + 1);
+  function switchTab(t: number, f = "") {
+    select(f);
+    setTab(t);
+    search("");
+    range("All");
+    setPage(0);
+    say("");
+  }
+  function go(r?: Visit) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    route(r ? { visit: r.id } : {});
+    if (!r) {
+      switchTab(1);
+      reload();
+    }
+  }
+  function close() {
+    if (!lock.current) {
+      open(undefined);
+      err("");
+    }
+  }
+  useEffect(() => {
+    const ac = new AbortController(),
+      n = ++ticket.current;
+    const scope = new URLSearchParams({ date, page: String(page) });
+    if (cid) scope.set("clinic", cid);
+    load(true);
+    err("");
+    Promise.all([
+      clinicApi<Directory>("", undefined, hospital, ac.signal),
+      clinicApi<Board>("/board?" + scope, undefined, hospital, ac.signal),
+    ])
+      .then(([d, b]) => {
+        if (!ac.signal.aborted && ticket.current === n) {
+          setDirectory(d);
+          setBoard(b);
+        }
+      })
+      .catch((e) => {
+        if (!ac.signal.aborted) {
+          err(message(e));
+          setBoard(undefined);
+        }
+      })
+      .finally(() => {
+        if (!ac.signal.aborted) load(false);
+      });
+    return () => ac.abort();
+  }, [hospital, cid, date, page, counter]);
+  const run: Run = async (path, body, done) => {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    err("");
+    say("");
+    try {
+      await clinicApi(path, body, hospital);
+      lock.current = false;
+      done?.();
+      reload();
+      window.dispatchEvent(new Event("clinic-changed"));
+      say("Changes saved.");
+    } catch (e) {
+      err(message(e));
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
+  };
+  const d = directory!,
+    b = board!;
+  if (!d || !b)
+    return (
+      <div className="cl">
+        <div className="cl-box">
+          {error ? (
+            <>
+              <p role="alert">{error}</p>
+              <button onClick={reload}>Retry</button>
+            </>
+          ) : (
+            <p className="cl-load">Loading clinic sessions…</p>
+          )}
+        </div>
+      </div>
+    );
+  const c = d.clinics.find((k) => k.id === cid),
+    clinics = d.clinics.filter((k) => !c || c.id === k.id),
+    clinical = d.doctor || d.nurse;
+  const active = clinics.filter((x) => x.active && x.enabled),
+    rows = b.rows.filter((x) => !doc || x.doctor_id === doc);
+  const tasks = b.tasks.filter((x) => !doc || x.assigned_to === doc),
+    late = tasks.filter((x) => pending(x) && x.due < today());
+  const patients = rows.filter(
+    (r) =>
+      matches(r, filter) &&
+      [
+        r.full_name,
+        r.token,
+        r.patient_no,
+        r.doctor,
+        r.appointment_no,
+        r.clinic_name,
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(term.toLowerCase()),
+  );
+  const kpis: [string, number, number, string][] = [
+    ["Active clinics", active.length, 9, "active"],
+    ["Appointments", rows.length, 2, ""],
+    [
+      "Checked in",
+      rows.filter((r) => matches(r, "checked")).length,
+      1,
+      "checked",
+    ],
+    ["Waiting", rows.filter(busyState).length, 1, "waiting"],
+    [
+      "In consultation",
+      rows.filter((r) => r.state === "in-consultation").length,
+      3,
+      "in-consultation",
+    ],
+    [
+      "Completed",
+      rows.filter((r) => r.state === "completed").length,
+      3,
+      "completed",
+    ],
+    ["Missed", rows.filter((r) => r.state === "no_show").length, 2, "no_show"],
+    ["Overdue tasks", late.length, 6, "overdue"],
+  ];
+  if (clinical)
+    kpis.push(
+      [
+        "Doctor review",
+        rows.filter((r) => matches(r, "review")).length,
+        3,
+        "review",
+      ],
+      ["CKD reviews", rows.filter((r) => matches(r, "ckd")).length, 5, "ckd"],
+    );
+  const docs = d.staff.filter(
+    (x) => x.role === "doctor" && (!c || c.staff.includes(x.id)),
+  );
+  function operations(r: Visit) {
+    const waiting = busyState(r),
+      booked = openState(r);
+    const act = (action: string, data = {}) =>
+      run("/visits/" + r.id + "/" + action, data);
+    return (
+      <div className="cl-line">
+        {booked && d.manage && (
+          <button
+            className="primary"
+            disabled={date !== today()}
+            onClick={() => act("check-in")}
+          >
+            Check in
+          </button>
+        )}
+        {waiting && d.manage && (
+          <button
+            onClick={() =>
+              act(
+                r.state === "called"
+                  ? "recall"
+                  : r.state === "paused"
+                    ? "resume"
+                    : "call",
+              )
+            }
+          >
+            {r.state === "called"
+              ? "Recall"
+              : r.state === "paused"
+                ? "Resume"
+                : "Call"}
+          </button>
+        )}
+        {waiting && clinical && !r.clinic_vitals_at && (
+          <button onClick={() => open({ name: "Nursing assessment", row: r })}>
+            Vitals
+          </button>
+        )}
+        {waiting && d.doctor && r.state !== "paused" && (
+          <button
+            className="primary"
+            onClick={() => run("/visits/" + r.id + "/start", {}, () => go(r))}
+          >
+            Start
+          </button>
+        )}
+        {r.consultation_id && d.doctor && (
+          <button className="primary" onClick={() => go(r)}>
+            Open <ArrowUpRight size={14} />
+          </button>
+        )}
+        <button
+          aria-label={"More for " + r.token}
+          onClick={() => open({ name: "Appointment actions", row: r })}
+        >
+          •••
+        </button>
+      </div>
+    );
+  }
+  function table(list: Visit[]) {
+    if (!list.length)
+      return (
+        <div className="cl-empty">
+          <CalendarDays size={27} />
+          <b>No matching visits</b>
+          <p>Check the session date or change the filters.</p>
+        </div>
+      );
+    return (
+      <div className="cl-table">
+        <table>
+          <thead>
+            <tr>
+              {[
+                "Token",
+                "Patient",
+                "Clinic & doctor",
+                "Status",
+                "Time",
+                "Actions",
+              ].map((k) => (
+                <th key={k}>{k}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((r) => (
+              <tr key={r.id}>
+                <td>
+                  <b>{r.token}</b>
+                  <small>{time(r.scheduled_at)}</small>
+                </td>
+                <td>
+                  {r.full_name}
+                  <small>
+                    {r.patient_no} · {r.appointment_type}
+                  </small>
+                </td>
+                <td>
+                  {r.clinic_name}
+                  <small>{r.doctor}</small>
+                </td>
+                <td>
+                  <span className="cl-pill">
+                    {r.state.replaceAll("_", " ")}
+                  </span>
+                  <small>
+                    {r.priority}
+                    {r.clinic_vitals_at ? " · Vitals saved" : ""}
+                  </small>
+                  {r.review_status && (
+                    <small>CKD · {r.review_status.replaceAll("_", " ")}</small>
+                  )}
+                </td>
+                <td>
+                  {r.started_at
+                    ? elapsed(r.started_at, r.completed_at) + " min consult"
+                    : r.checked_in_at && busyState(r)
+                      ? elapsed(r.checked_in_at) + " min wait"
+                      : "—"}
+                </td>
+                <td>{operations(r)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  const filteredTasks = tasks.filter((x) => {
+    if (filter === "overdue") return late.includes(x);
+    if ((tab === 7) !== (x.kind === "Referral")) return false;
+    const delta = (Date.parse(x.due) - Date.parse(date)) / 86400000;
+    return (
+      period === "All" ||
+      (period === "Day"
+        ? delta === 0
+        : period === "Week"
+          ? delta >= 0 && delta < 7
+          : x.due.slice(0, 7) === date.slice(0, 7))
+    );
+  });
+  const v = pop?.row,
+    card = pop?.card;
+  async function print(kind: string, id: string) {
+    try {
+      await clinicApi("/output/" + kind, { id }, hospital);
+      window.print();
+    } catch (e) {
+      err(message(e));
+    }
+  }
+  const list =
+    tab === 1
+      ? patients.filter((r) => !!r.checked_in_at)
+      : tab === 3
+        ? patients.filter((r) => !!r.consultation_id)
+        : tab === 5
+          ? patients.filter((r) => r.ckd || r.assessment_id)
+          : patients;
+  const words =
+    lang === "si"
+      ? [
+          "යාවත්කාලීන කරන්න",
+          "රෝගියා ලියාපදිංචි කරන්න",
+          "නව හමුව",
+          "රෝහල",
+          "සායනය",
+          "වෛද්‍යවරයා",
+          "දිනය",
+          "ඊළඟ රෝගියා අමතන්න",
+        ]
+      : lang === "ta"
+        ? [
+            "புதுப்பி",
+            "நோயாளியைப் பதிவு செய்",
+            "புதிய சந்திப்பு",
+            "மருத்துவமனை",
+            "சிகிச்சை நிலையம்",
+            "மருத்துவர்",
+            "தேதி",
+            "அடுத்தவரை அழை",
+          ]
+        : [
+            "Refresh",
+            "Register patient",
+            "New appointment",
+            "Hospital",
+            "Clinic",
+            "Doctor",
+            "Session date",
+            "Call next",
+          ];
+  const clinicHeader = (
+    <div className="cl-head">
+      <div>
+        <small className="cl-eyebrow">OUTPATIENT CARE</small>
+        <h1>
+          {lang === "si"
+            ? "සායන කළමනාකරණය"
+            : lang === "ta"
+              ? "சிகிச்சை நிலைய மேலாண்மை"
+              : "Clinic management"}
+        </h1>
+      </div>
+      <div className="cl-line">
+        <button onClick={reload} disabled={loading}>
+          <RefreshCw size={16} />
+          {loading ? "Updating…" : words[0]}
+        </button>
+        {d.book && (
+          <>
+            <button onClick={() => open({ name: "Register clinic patient" })}>
+              <UserPlus size={17} />
+              {words[1]}
+            </button>
+            <button
+              className="primary"
+              onClick={() => open({ name: "New appointment" })}
+            >
+              <CalendarPlus size={17} />
+              {words[2]}
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+  return (
+    <main className="cl">
+      {!visit && (
+        <>
+          {clinicHeader}
+          <div className="cl-filters">
+            <label>
+              {words[3]}
+              <select
+                value={d.hospital}
+                disabled={d.hospitals.length <= 1}
+                onChange={(e) => {
+                  setHospital(e.target.value);
+                  setDirectory(undefined);
+                  setBoard(undefined);
+                  setClinic("");
+                  who("");
+                  switchTab(0);
+                }}
+              >
+                <Options list={d.hospitals} />
+              </select>
+            </label>
+            <label>
+              {words[4]}
+              <select
+                value={cid}
+                onChange={(e) => {
+                  setBoard(undefined);
+                  setClinic(e.target.value);
+                  setPage(0);
+                  who("");
+                  select("");
+                }}
+              >
+                <option value="">All assigned clinics</option>
+                <Options list={d.clinics} />
+              </select>
+            </label>
+            <label>
+              {words[5]}
+              <select value={doc} onChange={(e) => who(e.target.value)}>
+                <option value="">All doctors</option>
+                <Options list={docs} />
+              </select>
+            </label>
+            <label>
+              {words[6]}
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => {
+                  if (e.target.value) {
+                    setDate(e.target.value);
+                    setBoard(undefined);
+                  }
+                }}
+              />
+            </label>
+          </div>
+          <nav aria-label="Clinic sections">
+            {tabs.map((name, i) => {
+              const Icon = icons[i];
+              return !clinical && i === 5 ? null : (
+                <button
+                  key={name}
+                  aria-current={tab === i ? "page" : undefined}
+                  onClick={() => switchTab(i)}
+                >
+                  <Icon size={16} />
+                  {localTabs[lang]?.[i] ??
+                    (i === 9 && !d.admin ? "Sessions" : name)}
+                </button>
+              );
+            })}
+          </nav>
+        </>
+      )}
+      {!pop && error && (
+        <p role="alert">
+          {error} <button onClick={reload}>Retry</button>
+        </p>
+      )}
+      {notice && <small role="status">{notice}</small>}
+      {visit ? (
+        <ClinicVisit
+          key={visit}
+          restore={(row) => {
+            setClinic(row.clinic_id);
+            setDate(
+              new Intl.DateTimeFormat("sv-SE", {
+                timeZone: "Asia/Colombo",
+              }).format(new Date(row.scheduled_at)),
+            );
+          }}
+          d={d}
+          id={visit}
+          rows={rows}
+          go={go}
+          run={run}
+          reload={reload}
+        />
+      ) : (
+        <fieldset disabled={busy || loading}>
+          {tab === 0 && (
+            <>
+              <div className="cl-metrics">
+                {kpis.map(([name, count, t, f]) => (
+                  <button key={name} onClick={() => switchTab(t, f)}>
+                    <span>{name}</span>
+                    <b>{count}</b>
+                    <ChevronRight size={15} />
+                  </button>
+                ))}
+              </div>
+              <div className="cl-split">
+                <section className="cl-box">
+                  <div className="cl-head">
+                    <h2>Session capacity</h2>
+                    <button onClick={() => switchTab(9)}>
+                      View clinics <ChevronRight size={14} />
+                    </button>
+                  </div>
+                  {b.capacity.slice(0, 5).map((s) => (
+                    <article key={s.id}>
+                      <div className="cl-head">
+                        <b>
+                          {d.clinics.find((k) => k.id === s.clinic_id)?.name}
+                        </b>
+                        <span>
+                          {s.used} / {s.capacity} booked
+                        </span>
+                      </div>
+                      <progress value={s.used} max={s.capacity} />
+                      <small>
+                        {s.starts.slice(0, 5)} – {s.ends.slice(0, 5)} ·{" "}
+                        {s.minutes} min slots
+                      </small>
+                    </article>
+                  ))}
+                  {!b.capacity.length && (
+                    <div className="cl-empty">
+                      <Clock />
+                      <b>No sessions scheduled</b>
+                      {d.admin && (
+                        <button onClick={() => open({ name: "Create clinic" })}>
+                          Set up clinic
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </section>
+                <section className="cl-box">
+                  <h2>Needs attention</h2>
+                  {clinical && (
+                    <button
+                      className="cl-choice"
+                      onClick={() => switchTab(5, "ckd")}
+                    >
+                      CKD assessments awaiting review{" "}
+                      <b>{rows.filter((x) => matches(x, "ckd")).length}</b>
+                    </button>
+                  )}
+                  <button
+                    className="cl-choice"
+                    onClick={() => switchTab(6, "overdue")}
+                  >
+                    Overdue tasks <b>{late.length}</b>
+                  </button>
+                  <button className="cl-choice" onClick={() => switchTab(7)}>
+                    Open referrals{" "}
+                    <b>
+                      {
+                        tasks.filter((x) => x.kind === "Referral" && pending(x))
+                          .length
+                      }
+                    </b>
+                  </button>
+                  <button
+                    className="cl-choice"
+                    onClick={() => switchTab(2, "no_show")}
+                  >
+                    Missed appointments{" "}
+                    <b>{rows.filter((x) => x.state === "no_show").length}</b>
+                  </button>
+                </section>
+              </div>
+            </>
+          )}
+          {[0, 1, 2, 3, 5].includes(tab) && (
+            <section className="cl-box">
+              <div className="cl-head">
+                <h2>
+                  {tab === 0 ? "Session activity" : tabs[tab]} · {list.length}
+                </h2>
+                <div className="cl-line">
+                  <input
+                    type="search"
+                    placeholder="Patient, token or clinic"
+                    value={term}
+                    onChange={(e) => search(e.target.value)}
+                  />
+                  {filter && (
+                    <button onClick={() => select("")}>{filter} ×</button>
+                  )}
+                  {d.manage && date === today() && (
+                    <button
+                      className="primary"
+                      disabled={
+                        !!doc || !rows.some((r) => r.state === "waiting")
+                      }
+                      onClick={() =>
+                        run("/next" + (cid ? "?clinic=" + cid : ""), {})
+                      }
+                    >
+                      {words[7]}
+                    </button>
+                  )}
+                </div>
+              </div>
+              {table(tab === 0 ? list.slice(0, 6) : list)}
+              {tab === 0 && list.length > 6 && (
+                <button onClick={() => switchTab(2)}>View all visits</button>
+              )}
+            </section>
+          )}
+          {tab === 4 && (
+            <section className="cl-box">
+              <div className="cl-head">
+                <h2>Patient register</h2>
+                <div className="cl-line">
+                  <button disabled={!page} onClick={() => setPage(page - 1)}>
+                    Previous
+                  </button>
+                  {page + 1}
+                  <button
+                    disabled={(b.register[0]?.total ?? 0) <= (page + 1) * 50}
+                    onClick={() => setPage(page + 1)}
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+              {!b.register.length && <p>No enrolments in this scope.</p>}
+              {b.register.map((r) => (
+                <article key={r.id} className="cl-head">
+                  <div>
+                    <b>
+                      CL-{r.number} · {r.full_name}
+                    </b>
+                    <small>
+                      {r.patient_no} · {r.clinic_name}
+                    </small>
+                  </div>
+                  <div className="cl-line">
+                    <button
+                      onClick={() => open({ name: "Clinic card", card: r })}
+                    >
+                      Clinic card
+                    </button>
+                    {d.book && (
+                      <button
+                        onClick={() =>
+                          open({
+                            name: "New appointment",
+                            person: asPatient(r),
+                            c: d.clinics.find((x) => x.id === r.clinic_id),
+                          })
+                        }
+                      >
+                        Book
+                      </button>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </section>
+          )}
+          {[6, 7].includes(tab) && (
+            <section className="cl-box">
+              <div className="cl-head">
+                <h2>{filter ? "Overdue tasks" : tabs[tab]}</h2>
+                <div className="cl-line">
+                  {filter ? (
+                    <button onClick={() => select("")}>
+                      Clear overdue filter
+                    </button>
+                  ) : (
+                    ["All", "Day", "Week", "Month"].map((x) => (
+                      <button
+                        key={x}
+                        className={period === x ? "chosen" : ""}
+                        onClick={() => range(x)}
+                      >
+                        {x}
+                      </button>
+                    ))
+                  )}
+                </div>
+              </div>
+              {["Month", "Week"].includes(period) && !filter && (
+                <div className="cl-week">
+                  {Array.from(
+                    {
+                      length:
+                        period === "Week"
+                          ? 7
+                          : new Date(
+                              Date.UTC(
+                                Number(date.slice(0, 4)),
+                                Number(date.slice(5, 7)),
+                                0,
+                              ),
+                            ).getUTCDate(),
+                    },
+                    (_, i) => {
+                      const day = new Date(
+                        Date.parse(
+                          period === "Month" ? date.slice(0, 8) + "01" : date,
+                        ) +
+                          i * 86400000,
+                      )
+                        .toISOString()
+                        .slice(0, 10);
+                      return (
+                        <button
+                          key={day}
+                          className={day === date ? "chosen" : ""}
+                          onClick={() => {
+                            setDate(day);
+                            range("Day");
+                          }}
+                        >
+                          <span>
+                            {days[(new Date(day).getUTCDay() + 6) % 7]}{" "}
+                            {day.slice(-2)}
+                          </span>
+                          <b>
+                            {filteredTasks.filter((t) => t.due === day).length}
+                          </b>
+                        </button>
+                      );
+                    },
+                  )}
+                </div>
+              )}
+              {!filteredTasks.length && <p>No matching tasks.</p>}
+              {filteredTasks.map((t) => (
+                <article className="cl-head" key={t.id}>
+                  <div>
+                    <b>
+                      {t.due} · {t.kind} · {t.state}
+                    </b>
+                    <small>
+                      {t.full_name ?? "External referral"} · {t.origin} →{" "}
+                      {t.clinic_name} · {t.doctor}
+                    </small>
+                    {t.note && <p>{t.note}</p>}
+                  </div>
+                  <div className="cl-line">
+                    {pending(t) && t.assigned_to === d.user && d.doctor && (
+                      <>
+                        {[
+                          t.state === "Pending" ? "Accepted" : "Completed",
+                          "Cancelled",
+                        ].map((s) => (
+                          <button
+                            key={s}
+                            onClick={() => run("/tasks/" + t.id + "/" + s, {})}
+                          >
+                            {s === "Accepted"
+                              ? "Accept"
+                              : s === "Completed"
+                                ? "Complete"
+                                : "Cancel"}
+                          </button>
+                        ))}
+                      </>
+                    )}
+                    {t.patient_id && d.book && pending(t) && (
+                      <button
+                        onClick={() =>
+                          open({
+                            name: "New appointment",
+                            person: {
+                              id: t.patient_id!,
+                              patient_no: t.patient_no!,
+                              full_name: t.full_name!,
+                            },
+                            task: t,
+                            c: d.clinics.find((k) => k.id === t.target_id),
+                          })
+                        }
+                      >
+                        Book
+                      </button>
+                    )}
+                    {t.note && (
+                      <button
+                        onClick={() =>
+                          open({ name: t.kind + " letter", task: t })
+                        }
+                      >
+                        Print
+                      </button>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </section>
+          )}
+          {tab === 8 && (
+            <ClinicReports
+              attendance={(b.attendance ?? []).filter(
+                (a) => !doc || a.doctor_id === doc,
+              )}
+              rows={rows}
+              tasks={tasks}
+              date={date}
+              d={d}
+            />
+          )}
+          {tab === 9 && (
+            <section className="cl-box">
+              <div className="cl-head">
+                <h2>Clinic directory</h2>
+                {d.admin && (
+                  <button
+                    className="primary"
+                    onClick={() => open({ name: "Create clinic" })}
+                  >
+                    Create clinic
+                  </button>
+                )}
+              </div>
+              {(filter ? active : clinics).map((x) => (
+                <article key={x.id}>
+                  <div className="cl-head">
+                    <h3>
+                      {x.name} · {x.code}
+                    </h3>
+                    <span className="cl-pill">
+                      {x.active && x.enabled ? "Active" : "Inactive"}
+                    </span>
+                    {d.admin && (
+                      <button
+                        onClick={() => open({ name: "Edit clinic", c: x })}
+                      >
+                        Edit schedule
+                      </button>
+                    )}
+                  </div>
+                  <p>
+                    {x.category} · {x.location} ·{" "}
+                    {d.staff.find((k) => k.id === x.consultant_id)?.name}
+                  </p>
+                  <div className="cl-tags">
+                    {x.sessions.map((s) => (
+                      <span className="cl-pill" key={s.id}>
+                        {days[s.weekday - 1]} {s.starts.slice(0, 5)} –{" "}
+                        {s.ends.slice(0, 5)}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </section>
+          )}
+        </fieldset>
+      )}
+      {pop && (
+        <Modal title={pop.name} close={close}>
+          {error && <p role="alert">{error}</p>}
+          <fieldset disabled={busy}>
+            {["Create clinic", "Edit clinic"].includes(pop.name) && (
+              <Setup d={d} run={run} clinic={pop.c} close={close} />
+            )}
+            {[
+              "New appointment",
+              "Register clinic patient",
+              "Reschedule",
+            ].includes(pop.name) && (
+              <Booking
+                d={d}
+                run={run}
+                mode={pop.name}
+                clinic={v?.clinic_id || pop.c?.id || cid}
+                date={pop.task?.due || date}
+                close={close}
+                initialPatient={pop.person}
+                replace={v}
+                done={(day, key) => {
+                  setClinic(key);
+                  setDate(day);
+                  who("");
+                  switchTab(pop.name === "Register clinic patient" ? 4 : 2);
+                }}
+              />
+            )}
+            {pop.name === "Nursing assessment" && v && (
+              <Vitals row={v} run={run} close={close} />
+            )}
+            {pop.name === "Appointment actions" && v && (
+              <>
+                <h3>
+                  {v.token} · {v.full_name}
+                </h3>
+                <p>
+                  {v.patient_no} · {v.clinic_name} · {v.location}
+                </p>
+                <p>
+                  {stamp(v.scheduled_at)} · {v.doctor} · {v.appointment_no}
+                </p>
+                <div className="cl-line">
+                  <button onClick={() => print("slip", v.id)}>
+                    <Printer size={16} />
+                    Print slip
+                  </button>
+                  {openState(v) && d.book && (
+                    <>
+                      <button
+                        onClick={() =>
+                          run("/visits/" + v.id + "/remind", {}, close)
+                        }
+                      >
+                        Send reminder
+                      </button>
+                      {d.edit && (
+                        <button
+                          onClick={() =>
+                            open({
+                              name: "Reschedule",
+                              person: asPatient(v),
+                              row: v,
+                            })
+                          }
+                        >
+                          Reschedule
+                        </button>
+                      )}
+                    </>
+                  )}
+                  {busyState(v) && d.manage && v.state !== "paused" && (
+                    <button
+                      onClick={() =>
+                        run("/visits/" + v.id + "/hold", {}, close)
+                      }
+                    >
+                      Hold
+                    </button>
+                  )}
+                  {busyState(v) && clinical && (
+                    <select
+                      aria-label="Adjust priority"
+                      value={v.priority}
+                      onChange={(e) =>
+                        run(
+                          "/visits/" + v.id + "/priority",
+                          { priority: e.target.value },
+                          close,
+                        )
+                      }
+                    >
+                      {["routine", "urgent", "stat", "critical"].map((x) => (
+                        <option key={x}>{x}</option>
+                      ))}
+                    </select>
+                  )}
+                  {(busyState(v) || openState(v)) && d.manage && !d.nurse && (
+                    <select
+                      aria-label="Transfer doctor"
+                      value=""
+                      onChange={(e) =>
+                        run(
+                          "/visits/" + v.id + "/transfer",
+                          { doctor: e.target.value },
+                          close,
+                        )
+                      }
+                    >
+                      <option value="" disabled>
+                        Transfer to doctor
+                      </option>
+                      <Options
+                        list={docs.filter(
+                          (x) =>
+                            x.id !== v.doctor_id &&
+                            d.clinics
+                              .find((k) => k.id === v.clinic_id)
+                              ?.staff.includes(x.id),
+                        )}
+                      />
+                    </select>
+                  )}
+                  {(busyState(v) || openState(v)) &&
+                    d.edit &&
+                    ["missed", "cancel"].map((x) => (
+                      <button
+                        key={x}
+                        onClick={() => {
+                          if (confirm("Confirm " + x + " for " + v.token + "?"))
+                            void run("/visits/" + v.id + "/" + x, {}, close);
+                        }}
+                      >
+                        {x === "missed" ? "Mark missed" : "Cancel booking"}
+                      </button>
+                    ))}
+                </div>
+              </>
+            )}
+            {card && (
+              <>
+                <h2>
+                  CL-{card.number} · {card.clinic_name}
+                </h2>
+                <p>
+                  {card.full_name} · {card.patient_no}
+                </p>
+                <p>Registered {stamp(card.registered_at)}</p>
+                <button onClick={() => print("card", card.id)}>
+                  Print card
+                </button>
+              </>
+            )}
+            {pop.task && !pop.person && (
+              <>
+                <h3>
+                  {pop.task.full_name} · {pop.task.patient_no}
+                </h3>
+                <p>
+                  {pop.task.origin} → {pop.task.clinic_name} · {pop.task.doctor}
+                </p>
+                <p>
+                  {pop.task.due} · {pop.task.note}
+                </p>
+                <button onClick={() => print("letter", pop.task!.id)}>
+                  Print letter
+                </button>
+              </>
+            )}
+          </fieldset>
+        </Modal>
+      )}
+    </main>
+  );
+}

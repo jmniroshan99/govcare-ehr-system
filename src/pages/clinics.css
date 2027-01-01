@@ -1,0 +1,462 @@
+.cl {
+  display: grid;
+  gap: 16px;
+  color: var(--text-primary);
+  font-size: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  line-height: 1.45;
+}
+.cl :is(fieldset, section, article, form, div) {
+  min-width: 0;
+}
+.cl fieldset {
+  border: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cl :is(h1, h2, h3) {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+  margin: 0;
+}
+.cl h1 {
+  font-size: clamp(23px, 2vw, 31px);
+}
+.cl h2 {
+  font-size: 19px;
+}
+.cl h3 {
+  font-size: 16px;
+  margin: 8px 0;
+}
+.cl small,
+.cl p {
+  color: var(--text-secondary);
+  display: block;
+  overflow-wrap: anywhere;
+}
+.cl small {
+  font-size: 12px;
+  margin: 3px 0;
+}
+.cl p {
+  margin: 6px 0;
+}
+.cl small.cl-eyebrow {
+  letter-spacing: 0.13em;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-accent);
+}
+.cl .cl-head,
+.cl .cl-line,
+.cl .cl-tags,
+.cl nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cl .cl-head {
+  justify-content: space-between;
+  gap: 12px;
+}
+.cl .cl-line {
+  align-items: end;
+}
+.cl :where(button, input:not([type="checkbox"]), select, textarea) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 38px;
+  max-width: 100%;
+  color: var(--text-primary);
+  font: inherit;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 8px 12px;
+  line-height: 1.3;
+}
+.cl :is(input:not([type="checkbox"]), select, textarea) {
+  border-color: var(--control-border);
+  background: var(--bg-primary);
+  font-weight: 450;
+  font-size: 14px;
+}
+.cl :is(button, summary) {
+  cursor: pointer;
+  font-weight: 650;
+}
+.cl :is(button, select, input, summary, textarea):focus-visible {
+  outline: 3px solid var(--text-accent);
+  outline-offset: 2px;
+}
+.cl button:hover:not(:disabled),
+.cl .chosen {
+  background: var(--bg-muted);
+  border-color: var(--text-accent);
+}
+.cl button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.cl button.primary,
+.cl button[aria-current="page"],
+.cl button.primary:hover:not(:disabled) {
+  background: var(--action-primary);
+  color: var(--on-primary);
+  border-color: transparent;
+}
+.cl a,
+.cl summary {
+  color: var(--text-accent);
+}
+.cl .cl-filters,
+.cl .cl-box,
+.cl nav,
+.cl .cl-metrics button {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+}
+.cl .cl-filters {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 0.65fr;
+  gap: 12px;
+  padding: 14px 17px;
+}
+.cl label {
+  display: block;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 680;
+}
+.cl label :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+}
+.cl label input[type="checkbox"] {
+  margin: 8px 7px 8px 0;
+  accent-color: var(--action-primary);
+}
+.cl nav {
+  gap: 4px;
+  padding: 6px;
+}
+.cl nav button {
+  border: none;
+  background: none;
+  font-size: 13px;
+  padding: 8px 10px;
+  flex: 1 auto;
+}
+.cl .cl-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.cl .cl-metrics:has(> button:nth-last-child(8):first-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.cl .cl-metrics button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px;
+  text-align: left;
+  padding: 12px 16px;
+  align-items: center;
+}
+.cl .cl-metrics span {
+  grid-column: 1/-1;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.cl .cl-metrics b {
+  font-size: 25px;
+  color: var(--text-accent);
+  font-variant-numeric: tabular-nums;
+}
+.cl .cl-split,
+.cl .cl-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.cl .cl-visit {
+  display: grid;
+  grid-template-columns: minmax(175px, 0.75fr) minmax(320px, 2fr) minmax(
+      240px,
+      1fr
+    );
+  gap: 14px;
+  align-items: start;
+}
+.cl .cl-box {
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+.cl .cl-box > h2,
+.cl .cl-box > .cl-head {
+  margin-bottom: 12px;
+}
+.cl article,
+.cl details {
+  padding: 12px 0;
+  border-top: 1px solid var(--border-color);
+}
+.cl summary {
+  padding: 5px 0;
+}
+.cl progress {
+  width: 100%;
+  height: 9px;
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  accent-color: var(--action-primary);
+}
+.cl progress::-webkit-progress-bar {
+  background: var(--bg-muted);
+}
+.cl progress::-webkit-progress-value {
+  background: var(--action-primary);
+  border-radius: 20px;
+}
+.cl .cl-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-block: 16px;
+}
+.cl .cl-week button {
+  display: grid;
+  font-size: 13px;
+  padding: 6px 2px;
+}
+.cl .cl-week b {
+  color: var(--text-accent);
+}
+.cl .cl-choice {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  margin: 4px 0;
+  flex-wrap: wrap;
+}
+.cl .cl-pill {
+  display: inline-block;
+  font-size: 12px;
+  background: var(--bg-muted);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-weight: 650;
+  color: var(--text-accent);
+  text-transform: capitalize;
+}
+.cl .cl-table {
+  max-height: 60vh;
+  overflow: auto;
+}
+.cl table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.cl :is(th, td) {
+  padding: 11px 9px;
+  white-space: normal;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-color);
+}
+.cl th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-muted);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+}
+.cl td button {
+  font-size: 13px;
+  padding: 6px 9px;
+  min-height: 34px;
+}
+.cl .cl-empty,
+.cl .cl-load {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 28px 8px;
+  color: var(--text-secondary);
+}
+.cl .cl-load {
+  background: linear-gradient(
+    105deg,
+    var(--bg-muted),
+    var(--bg-surface),
+    var(--bg-muted)
+  );
+  border-radius: 14px;
+}
+.cl [role="alert"] {
+  padding: 12px;
+  border-inline-start: 4px solid #dc6557;
+  background: var(--bg-muted);
+  color: var(--text-primary);
+}
+.cl .cl-modal {
+  width: min(750px, 96vw);
+  max-height: 90dvh;
+  overflow: auto;
+  margin: auto;
+  padding: 22px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+}
+.cl .cl-modal::backdrop {
+  background: #00191499;
+}
+.cl .cl-modal > .cl-head {
+  margin-bottom: 18px;
+}
+.cl .cl-modal [role="alert"] {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.cl .cl-form {
+  margin: 14px 0;
+}
+.cl .cl-full {
+  grid-column: 1/-1;
+}
+.cl .cl-form .cl-line label {
+  flex: 1 1 90px;
+}
+.cl .cl-form .cl-line {
+  margin-bottom: 8px;
+}
+@media (max-width: 1100px) {
+  .cl .cl-filters,
+  .cl .cl-visit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cl .cl-visit > section:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .cl .cl-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .cl .cl-split,
+  .cl .cl-visit,
+  .cl .cl-filters,
+  .cl .cl-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cl .cl-metrics,
+  .cl .cl-metrics:has(> button:nth-last-child(8):first-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cl .cl-week {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cl .cl-box {
+    padding: 12px;
+  }
+  .cl thead {
+    display: none;
+  }
+  .cl tr {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    border-top: 1px solid var(--border-color);
+  }
+  .cl td {
+    border: none;
+    padding: 5px;
+  }
+  .cl td:last-child,
+  .cl td:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .cl nav button {
+    flex-basis: 42%;
+  }
+  .cl .cl-head > .cl-line {
+    width: 100%;
+  }
+}
+.cl .cl-print {
+  display: none;
+}
+.cl textarea {
+  resize: vertical;
+}
+.cl .cl-metrics button:hover {
+  transform: translateY(-1px);
+}
+.cl .cl-filters label select:disabled {
+  opacity: 1;
+}
+@media print {
+  .cl:has(.cl-print) > :not(.cl-print) {
+    display: none !important;
+  }
+  .cl .cl-print {
+    display: block;
+    white-space: pre-wrap;
+  }
+  .cl-modal .cl-line:has(button) {
+    display: none !important;
+  }
+  body:has(.cl)
+    :is(
+      header,
+      aside,
+      nav,
+      button,
+      .cl-filters,
+      .cl-visit > section:first-child
+    ) {
+    display: none !important;
+  }
+  body:has(.cl) * {
+    background: white !important;
+    color: #12312d !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  .cl:has(dialog[open]) > :not(dialog) {
+    display: none !important;
+  }
+  .cl dialog[open] {
+    position: static;
+    display: block;
+    border: 0;
+  }
+  .cl .cl-visit {
+    display: block;
+  }
+  .cl article,
+  .cl tr {
+    break-inside: avoid;
+  }
+}

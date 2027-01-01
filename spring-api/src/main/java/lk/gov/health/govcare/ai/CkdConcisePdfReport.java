@@ -119,7 +119,9 @@ final class CkdConcisePdfReport {
         label(47,710,238,age()+"  /  "+value(assessment.get("gender"))+"  /  "+value(assessment.get("patient_no")),9,false,INK);
         label(47,695,238,"Assessed "+date(value(assessment.get("created_at"))),9,false,GRAY);
         text(298,740,248,27,value(assessment.get("hospital_name")),10,Font.BOLD,TEAL);
-        label(298,712,248,"Department  "+value(assessment.get("department_name")),9,false,INK);
+        String clinic=first(source.path("assessment"),"clinic_name");
+        label(298,712,248,clinic.isBlank()?"Department  "+value(assessment.get("department_name")):
+                "Clinic  "+clinic+" / "+value(assessment.get("clinic_token")),9,false,INK);
         label(298,697,248,"Assessed by  "+value(assessment.get("clinician_name")),9,false,INK);
         label(47,678,500,"Report  "+reportId+"    /    Reviewer  "+reviewer(),9,false,GRAY);
 
@@ -595,6 +597,16 @@ final class CkdConcisePdfReport {
         boolean doctorReview=assessment.get("reviewed_at")!=null;
         label(313,204,237,(doctorReview?"Doctor  ":"Reviewer  ")+name+(role.isBlank()?"":" / "+role),9,true,TEAL);
         if(doctorReview)label(313,190,237,"Reviewed "+date(value(assessment.get("reviewed_at"))),9,false,GRAY);
+        var saved=source.path("assessment");
+        if(!first(saved,"clinic_name").isBlank()){
+            String plan=first(saved,"clinic_plan"),code=first(saved,"clinician_icd");
+            String decision=first(saved,"clinic_decision");
+            if(!decision.isBlank())notes.addFirst(decision+" / "+first(saved,"clinic_comments"));
+            if(!plan.isBlank())notes.addFirst(plan);
+            if(!code.isBlank())notes.addFirst("Final consultation ICD  "+code);
+            String due=first(saved,"clinic_next","clinic_follow_date");
+            if(!due.isBlank())notes.addFirst("Clinic review "+due);
+        }
         if(!next.isBlank())notes.addFirst("Next review "+next);
         if(notes.isEmpty())notes.add("No module remarks recorded. See the EHR for the full record.");
         text(313,doctorReview?176:188,238,doctorReview?49:60,String.join("   |   ",notes),9,Font.NORMAL,INK);

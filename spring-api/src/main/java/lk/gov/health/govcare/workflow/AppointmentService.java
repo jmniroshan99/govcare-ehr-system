@@ -43,6 +43,7 @@ public class AppointmentService {
         String doctor=clean(input.get("doctorUuid"));workflow.requireDoctor(actor.hospitalId(),doctor);
         Map<String,Object> dup=sql.one("select id::text,appointment_no from appointments where hospital_id=:hospitalId and patient_id=cast(:patientId as uuid) and department_id=cast(:departmentId as uuid) and scheduled_at=cast(:scheduledAt as timestamptz) and workflow_status in ('scheduled','confirmed') limit 1",Map.of("hospitalId",actor.hospitalId(),"patientId",patient.get("id"),"departmentId",department.get("id"),"scheduledAt",scheduled)).orElse(null);
         if(dup!=null)throw ApiException.conflict("Duplicate active appointment "+(dup.get("appointment_no")!=null?dup.get("appointment_no"):dup.get("id"))+".");
+        sequences.lock("clinic-slots:"+actor.hospitalId());
         sequences.lock("govcare:"+actor.hospitalId()+":appointments:"+scheduled.substring(0,10));
         sequences.lock("appointment-numbers:"+actor.hospitalId());
         String appointmentNo=sequences.daily(actor.hospitalId(),"appointments","appointment_no","APT-");
@@ -81,6 +82,11 @@ public class AppointmentService {
     }
 
     @Transactional
-    public Map<String,Object> status(GovCarePrincipal actor,String id,Map<String,Object> input){String state=req(input,"status");if(!Set.of("scheduled","confirmed","cancelled","no_show").contains(state))throw ApiException.badRequest("Invalid appointment status.");Map<String,Object> p=new HashMap<>();p.put("id",id);p.put("hospitalId",actor.hospitalId());p.put("state",state);p.put("record",state.equals("cancelled")?"cancelled":"active");p.put("actorId",actor.id());int changed=sql.update("update appointments set workflow_status=:state,status=cast(:record as record_status),confirmed_at=case when :state='confirmed' then now() else confirmed_at end,cancelled_at=case when :state='cancelled' then now() else cancelled_at end,no_show_at=case when :state='no_show' then now() else no_show_at end,updated_by=:actorId where id=cast(:id as uuid) and hospital_id=:hospitalId",p);if(changed==0)throw ApiException.notFound("Appointment not found.");return workflow.appointment(actor.hospitalId(),id);}
+    public Map<String,Object> status(GovCarePrincipal actor,String id,Map<String,Object> input){
+        if(sql.one("select 1 from appointments where id=cast(:id as uuid) and hospital_id=:h and clinic_id is not null",Map.of("id",id,"h",actor.hospitalId())).isPresent())
+            throw ApiException.conflict("Manage this booking in Clinics to keep the queue and capacity synchronized.");
+        return updateStatus(actor,id,input);
+    }
+    Map<String,Object> updateStatus(GovCarePrincipal actor,String id,Map<String,Object> input){String state=req(input,"status");if(!Set.of("scheduled","confirmed","cancelled","no_show").contains(state))throw ApiException.badRequest("Invalid appointment status.");Map<String,Object> p=new HashMap<>();p.put("id",id);p.put("hospitalId",actor.hospitalId());p.put("state",state);p.put("record",state.equals("cancelled")?"cancelled":"active");p.put("actorId",actor.id());int changed=sql.update("update appointments set workflow_status=:state,status=cast(:record as record_status),confirmed_at=case when :state='confirmed' then now() else confirmed_at end,cancelled_at=case when :state='cancelled' then now() else cancelled_at end,no_show_at=case when :state='no_show' then now() else no_show_at end,updated_by=:actorId where id=cast(:id as uuid) and hospital_id=:hospitalId",p);if(changed==0)throw ApiException.notFound("Appointment not found.");return workflow.appointment(actor.hospitalId(),id);}
     private static String clean(Object o){if(o==null)return null;String s=String.valueOf(o).trim();return s.isEmpty()?null:s;}private static String req(Map<String,Object>m,String k){String s=clean(m.get(k));if(s==null)throw ApiException.badRequest(k+" is required.");return s;}
 }

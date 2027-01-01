@@ -6,6 +6,7 @@ import {
   downloadGeneratedCkdReport, fetchGeneratedCkdPdf, generateCkdReport, getCkdReports,
   CKD_REPORT_PREVIEW, previewSavedCkdReport, getReportAssessment, type CkdArchivePage, type CkdArchiveRow
 } from "../../services/aiCdssService";
+import { apiDownload as downloadEvidence } from "../../services/apiClient";
 import { CkdDoctorReview } from "./CkdDoctorReview";
 import "./ckd-generated-reports.css";
 
@@ -206,6 +207,15 @@ export function CkdGeneratedReports({patientId}:{patientId:string}) {
             <td><div className="ckd-report-actions">
               {data.canRead && <button disabled={disabled} title="Preview Report" aria-label="Preview Report" onClick={()=>void view(row,"preview")}><Eye size={17}/></button>}
               {data.canDownload && <button disabled={disabled} title="Download PDF" aria-label="Download PDF" onClick={()=>void download(row)}><Download size={17}/></button>}
+              {data.canDownload && isSummary(row) && <button disabled={disabled} onClick={()=>void run("Downloading evidence…",row,async signal=>{
+                const {blob,filename}=await downloadEvidence("/api/ai-cdss/ckd/assessments/reports/"+encodeURIComponent(row.id)+"/appendix")
+                if(signal.aborted)return
+                const link=document.createElement("a")
+                link.href=URL.createObjectURL(blob)
+                link.download=filename
+                link.click()
+                setTimeout(()=>URL.revokeObjectURL(link.href),1500)
+              })}>Evidence PDF</button>}
               {data.canPrint && <button disabled={disabled} title="Print PDF" aria-label="Print PDF" onClick={()=>void view(row,"print")}><Printer size={17}/></button>}
               {data.canDoctorReview && row.position===1 && <CkdDoctorReview patientId={patientId} assessmentId={row.assessmentId} disabled={disabled}/>}
               {data.canAssess && <button disabled={disabled} onClick={()=>void run("Loading assessment…",row,async signal=>{

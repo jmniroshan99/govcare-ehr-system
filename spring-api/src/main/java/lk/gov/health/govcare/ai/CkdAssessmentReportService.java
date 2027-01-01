@@ -143,10 +143,22 @@ public class CkdAssessmentReportService {
                    p.model_version,p.created_at,p.disease_probability_snapshot,pt.patient_no,pt.full_name,pt.date_of_birth,pt.gender::text,
                    a.suggested_ckd_g_category,a.suggested_ckd_stage,a.suggested_icd_code,a.suggested_icd_system,
                    a.suggested_icd_display,a.coding_status,a.coding_basis,a.review_status,a.reviewed_at,reviewer.full_name assessment_reviewer,
-                   h.name hospital_name,d.name department_name,u.full_name clinician_name
+                   h.name hospital_name,d.name department_name,u.full_name clinician_name,
+                   cl.name clinic_name,ap.clinic_token,v.visit_no,n.follow_up_date clinic_follow_date,
+                   case when n.workflow_status='completed' then n.icd10_code end clinician_icd,
+                   dr.decision clinic_decision,dr.comments clinic_comments,dr.next_review clinic_next,
+                   (select string_agg(t.kind||' '||t.due||' / '||t.state,', ' order by t.due)
+                     from clinic_tasks t where t.appointment_id=ap.id and t.state<>'Cancelled') clinic_plan
               from ai_ckd_predictions p
               join patients pt on pt.id=p.patient_id
               join ai_assessments a on a.id=p.id and a.patient_id=p.patient_id and a.hospital_id=p.hospital_id
+              left join visits v on v.id=a.encounter_id and v.patient_id=p.patient_id and v.hospital_id=p.hospital_id
+              left join appointments ap on ap.id=v.appointment_id and ap.hospital_id=p.hospital_id and ap.patient_id=p.patient_id
+              left join clinics cl on cl.id=ap.clinic_id and cl.hospital_id=ap.hospital_id
+              left join lateral (select * from consultations where visit_id=v.id and patient_id=p.patient_id
+                and hospital_id=p.hospital_id order by created_at desc limit 1) n on cl.id is not null
+              left join lateral (select * from clinic_review_decisions where assessment_id=p.id and consultation_id=n.id
+                order by recorded_at desc limit 1) dr on true
               left join app_users reviewer on reviewer.id=a.reviewed_by and reviewer.hospital_id=a.hospital_id
               left join hospitals h on h.id=p.hospital_id
               left join app_users u on u.id=p.created_by
