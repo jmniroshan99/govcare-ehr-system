@@ -13,8 +13,14 @@ module.exports = async function verifyOrders() {
     const admin = await openClinics(browser, "super_admin", "en");
     const table = admin.locator(".cl-table");
     {
-      await button(table, await button(table,"Call").count() ? "Call" : "Recall").click();
-      await admin.locator(".cl nav [aria-current=page]").filter({hasText:"Consultations"}).waitFor();
+      await button(
+        table,
+        (await button(table, "Call").count()) ? "Call" : "Recall",
+      ).click();
+      await admin
+        .locator(".cl nav [aria-current=page]")
+        .filter({ hasText: "Consultations" })
+        .waitFor();
       assert.equal(
         await admin.locator(".cl nav [aria-current=page]").innerText(),
         "Consultations",
