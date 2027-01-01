@@ -435,6 +435,28 @@ public class ClinicService {
           """,p));
         return out;
     }
+    // Orders can also arrive through the general doctor workspace. A clinic visit
+    // must still belong to the signed-in doctor and be open at submission time.
+    static void requireOrderAccess(SqlSupport db,GovCarePrincipal a,String patient,String visit,String consultation){
+        if(visit==null&&consultation==null)return;
+        var p=args("h",a.hospitalId(),"p",patient,"v",visit,"n",consultation,"u",a.id());
+        var clinics=db.list("""
+            select (a.patient_id=cast(:p as uuid) and a.doctor_id=:u
+               and q.visit_id=cast(:v as uuid) and q.queue_status='checking'
+               and a.workflow_status not in ('completed','cancelled','no_show')
+               and exists(select 1 from clinic_staff s where s.clinic_id=a.clinic_id and s.staff_id=:u)
+               and exists(select 1 from consultations n where n.id=cast(:n as uuid) and n.visit_id=q.visit_id
+                  and n.patient_id=a.patient_id and n.hospital_id=a.hospital_id and n.doctor_id=:u
+                  and n.workflow_status not in ('completed','cancelled'))) allowed
+            from opd_queue q join appointments a on a.id=q.appointment_id and a.queue_id=q.id
+            where a.hospital_id=:h and a.clinic_id is not null and
+              (q.visit_id=cast(:v as uuid) or q.visit_id=(select visit_id from consultations where id=cast(:n as uuid)))
+            for update of a
+            """,p);
+        if(!clinics.isEmpty())require("doctor".equals(a.role())&&has(a,"CONSULTATION_UPDATE")&&has(a,"PATIENT_VIEW_CLINICAL")
+            &&clinics.size()==1&&Boolean.TRUE.equals(clinics.get(0).get("allowed")));
+    }
+
     // Filter all three queues by the same encounter, including for network-wide readers.
     private List<Map<String,Object>> orders(GovCarePrincipal a,Map<String,Object> p){
         List<Map<String,Object>> rows=new ArrayList<>();
