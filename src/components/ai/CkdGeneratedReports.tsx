@@ -1,3 +1,4 @@
+import { useClinicText } from "../../i18n/clinicText";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronDown, Download, Eye, FileText, History, Printer, RefreshCw, X } from "lucide-react";
 import { Button } from "../ui/button";
@@ -62,6 +63,7 @@ function ReportDialog({modal,close,generate,actions}: {modal:Modal;actions:React
 
 // The workspace keys this component by patient and user to discard all previous state synchronously.
 export function CkdGeneratedReports({patientId}:{patientId:string}) {
+  const tr = useClinicText();
   const [open,setOpen] = useState(false);
   const [filters,setFilters] = useState<Record<string,string>>({});
   const [page,setPage] = useState(1);
@@ -215,7 +217,7 @@ export function CkdGeneratedReports({patientId}:{patientId:string}) {
                 link.download=filename
                 link.click()
                 setTimeout(()=>URL.revokeObjectURL(link.href),1500)
-              })}>Evidence PDF</button>}
+              })}>{tr("Evidence PDF")}</button>}
               {data.canPrint && <button disabled={disabled} title="Print PDF" aria-label="Print PDF" onClick={()=>void view(row,"print")}><Printer size={17}/></button>}
               {data.canDoctorReview && row.position===1 && <CkdDoctorReview patientId={patientId} assessmentId={row.assessmentId} disabled={disabled}/>}
               {data.canAssess && <button disabled={disabled} onClick={()=>void run("Loading assessment…",row,async signal=>{

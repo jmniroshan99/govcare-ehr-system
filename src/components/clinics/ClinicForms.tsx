@@ -1,3 +1,4 @@
+import { useClinicText } from "../../i18n/clinicText";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { X, Plus } from "lucide-react";
 import {
@@ -33,6 +34,8 @@ export function Modal({
   close: () => void;
   children: ReactNode;
 }) {
+  const tr = useClinicText();
+
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current!;
@@ -51,7 +54,7 @@ export function Modal({
     >
       <div className="cl-head">
         <h2>{title}</h2>
-        <button onClick={close} aria-label="Close">
+        <button onClick={close} aria-label={tr("Close")}>
           <X size={17} />
         </button>
       </div>
@@ -74,6 +77,8 @@ export function Setup({
   clinic: c,
   close,
 }: Props & { clinic?: Clinic; close: () => void }) {
+  const tr = useClinicText();
+
   const [sessions, set] = useState(c?.sessions ?? [initial]);
   const [category, setCategory] = useState("");
   const [date, change] = useState(today());
@@ -114,11 +119,11 @@ export function Setup({
         }}
       >
         <label>
-          Clinic name
+          {tr("Clinic name")}
           <input required name="name" maxLength={120} defaultValue={c?.name} />
         </label>
         <label>
-          Clinic code
+          {tr("Clinic code")}
           <input
             required
             name="code"
@@ -129,29 +134,29 @@ export function Setup({
           />
         </label>
         <label>
-          Category
+          {tr("Category")}
           <select required name="category" defaultValue={c?.category_id ?? ""}>
-            <option value="">Select category</option>
+            <option value="">{tr("Select category")}</option>
             <Options
-              list={d.categories.filter(
-                (x) => x.enabled || x.id === c?.category_id,
-              )}
+              list={d.categories
+                .filter((x) => x.enabled || x.id === c?.category_id)
+                .map((x) => ({ ...x, name: tr(x.name) }))}
             />
           </select>
         </label>
         <label>
-          Department
+          {tr("Department")}
           <select
             required
             name="department"
             defaultValue={c?.department_id ?? ""}
           >
-            <option value="">Select department</option>
+            <option value="">{tr("Select department")}</option>
             <Options list={d.departments} />
           </select>
         </label>
         <label>
-          Building, floor and consultation room
+          {tr("Building, floor and consultation room")}
           <input
             required
             name="location"
@@ -160,7 +165,7 @@ export function Setup({
           />
         </label>
         <label>
-          Token prefix
+          {tr("Token prefix")}
           <input
             name="prefix"
             required
@@ -170,22 +175,22 @@ export function Setup({
           />
         </label>
         <label>
-          Consultant
+          {tr("Consultant")}
           <select
             required
             name="consultant"
             defaultValue={c?.consultant_id ?? ""}
           >
-            <option value="">Choose doctor</option>
+            <option value="">{tr("Choose doctor")}</option>
             <Options list={d.staff.filter((u) => u.role === "doctor")} />
           </select>
         </label>
         <label>
-          Additional staff · use Ctrl to select several
+          {tr("Additional staff · use Ctrl to select several")}
           <select multiple name="staff" defaultValue={c?.staff ?? []}>
             {d.staff.map((u) => (
               <option key={u.id} value={u.id}>
-                {u.name} · {u.role}
+                {u.name} · {tr(u.role)}
               </option>
             ))}
           </select>
@@ -198,13 +203,13 @@ export function Setup({
           ].map(([k, name, v]) => (
             <label key={String(k)}>
               <input type="checkbox" name={String(k)} defaultChecked={!!v} />
-              {name}
+              {tr(String(name))}
             </label>
           ))}
         </div>
         <div className="cl-full">
           <div className="cl-head">
-            <h3>Weekly sessions</h3>
+            <h3>{tr("Weekly sessions")}</h3>
             <button
               type="button"
               onClick={() =>
@@ -214,27 +219,27 @@ export function Setup({
                 ])
               }
             >
-              <Plus size={15} /> Session
+              <Plus size={15} /> {tr("Session")}
             </button>
           </div>
           {sessions.map((s, i) => (
             <div className="cl-line" key={i}>
               <label>
-                Day
+                {tr("Day")}
                 <select
                   value={s.weekday}
                   onChange={(e) => modify(i, "weekday", e.target.value)}
                 >
                   {days.map((day, k) => (
                     <option key={day} value={k + 1}>
-                      {day}
+                      {tr(day)}
                     </option>
                   ))}
                 </select>
               </label>
               {(["starts", "ends", "minutes", "capacity"] as const).map((k) => (
                 <label key={k}>
-                  {k}
+                  {tr(k)}
                   <input
                     required
                     type={typeof s[k] === "number" ? "number" : "time"}
@@ -246,7 +251,7 @@ export function Setup({
               ))}
               <button
                 type="button"
-                aria-label="Remove session"
+                aria-label={tr("Remove session")}
                 disabled={sessions.length === 1}
                 onClick={() => set(sessions.filter((_, j) => j !== i))}
               >
@@ -255,21 +260,21 @@ export function Setup({
             </div>
           ))}
         </div>
-        <button className="primary cl-full">Save clinic</button>
+        <button className="primary cl-full">{tr("Save clinic")}</button>
       </form>
       {c && (
         <section>
-          <h3>Closures and holidays</h3>
+          <h3>{tr("Closures and holidays")}</h3>
           <div className="cl-line">
             <input
-              aria-label="Closure date"
+              aria-label={tr("Closure date")}
               type="date"
               min={today()}
               value={date}
               onChange={(e) => change(e.target.value)}
             />
             <input
-              placeholder="Closure reason"
+              placeholder={tr("Closure reason")}
               value={reason}
               onChange={(e) => describe(e.target.value)}
             />
@@ -279,7 +284,7 @@ export function Setup({
                 run("/settings/close", { date, reason, id: c.id }, close)
               }
             >
-              Close day
+              {tr("Close day")}
             </button>
           </div>
           {c.closures?.map((x) => (
@@ -290,17 +295,17 @@ export function Setup({
                   run("/settings/open", { id: c.id, date: x.closed_on }, close)
                 }
               >
-                Reopen
+                {tr("Reopen")}
               </button>
             </p>
           ))}
         </section>
       )}
       <details>
-        <summary>Hospital categories</summary>
+        <summary>{tr("Hospital categories")}</summary>
         <div className="cl-line">
           <input
-            placeholder="New category"
+            placeholder={tr("New category")}
             value={category}
             onChange={(e) => setCategory(e.target.value)}
           />
@@ -312,7 +317,7 @@ export function Setup({
               )
             }
           >
-            Add
+            {tr("Add")}
           </button>
         </div>
         {d.categories.map((x) => (
@@ -324,7 +329,7 @@ export function Setup({
                 run("/settings/enable", { id: x.id, enabled: !x.enabled })
               }
             />
-            {x.name}
+            {tr(x.name)}
           </label>
         ))}
       </details>
@@ -358,6 +363,8 @@ export function Booking({
   replace?: Visit;
   done: (date: string, cid: string) => void;
 }) {
+  const tr = useClinicText();
+
   const [patient, pick] = useState(initialPatient),
     [search, query] = useState(""),
     [results, set] = useState<Patient[]>(),
@@ -435,16 +442,16 @@ export function Booking({
             </b>
             {!replace && (
               <button type="button" onClick={() => pick(undefined)}>
-                Change
+                {tr("Change")}
               </button>
             )}
           </div>
         ) : (
           <>
             <label>
-              Find existing patient
+              {tr("Find existing patient")}
               <input
-                placeholder="Patient number, NIC, name or scan QR code"
+                placeholder={tr("Patient number, NIC, name or scan QR code")}
                 autoComplete="off"
                 value={search}
                 onChange={(e) => query(e.target.value)}
@@ -453,7 +460,7 @@ export function Booking({
                 }}
               />
             </label>
-            {error && <p role="alert">{error}</p>}
+            {error && <p role="alert">{tr(error)}</p>}
             {results?.map((x) => (
               <button
                 className="cl-choice"
@@ -466,28 +473,29 @@ export function Booking({
             ))}
             {results?.length === 0 && (
               <p>
-                No matches. <a href="/patients/register">Register in GovCare</a>
+                {tr("No matches.")}{" "}
+                <a href="/patients/register">{tr("Register in GovCare")}</a>
               </p>
             )}
           </>
         )}
       </div>
       <label>
-        Clinic
+        {tr("Clinic")}
         <select
           required
           value={cid}
           disabled={!!replace}
           onChange={(e) => choose(e.target.value)}
         >
-          <option value="">Select clinic</option>
+          <option value="">{tr("Select clinic")}</option>
           <Options list={d.clinics.filter((x) => x.active && x.enabled)} />
         </select>
       </label>
       {!enrol && (
         <>
           <label>
-            Doctor
+            {tr("Doctor")}
             <select
               key={cid}
               name="doctor"
@@ -502,7 +510,7 @@ export function Booking({
             </select>
           </label>
           <label>
-            Visit type
+            {tr("Visit type")}
             <select
               value={type}
               onChange={(e) => {
@@ -510,13 +518,13 @@ export function Booking({
                 if (e.target.value === "Walk-in") setDay(today());
               }}
             >
-              <option>New</option>
-              <option>Follow-up</option>
-              {c?.walk_in && <option>Walk-in</option>}
+              <option value="New">{tr("New")}</option>
+              <option value="Follow-up">{tr("Follow-up")}</option>
+              {c?.walk_in && <option value="Walk-in">{tr("Walk-in")}</option>}
             </select>
           </label>
           <label>
-            Date
+            {tr("Date")}
             <input
               required
               type="date"
@@ -527,14 +535,14 @@ export function Booking({
             />
           </label>
           <label>
-            Session slot · SLST
+            {tr("Session slot · SLST")}
             <select name="time" required key={day + cid}>
               <option value="">
                 {slots.length
-                  ? "Choose time"
+                  ? tr("Choose time")
                   : closed
-                    ? "Closed · " + closed.reason
-                    : "No session this day"}
+                    ? tr("Closed") + " · " + closed.reason
+                    : tr("No session this day")}
               </option>
               {slots.map((x) => (
                 <option key={x}>{x}</option>
@@ -542,7 +550,7 @@ export function Booking({
             </select>
           </label>
           <label>
-            Visit reason
+            {tr("Visit reason")}
             <input name="reason" required maxLength={500} />
           </label>
         </>
@@ -551,7 +559,7 @@ export function Booking({
         className="primary cl-full"
         disabled={!patient || !cid || (!enrol && !slots.length)}
       >
-        {mode}
+        {tr(mode)}
       </button>
     </form>
   );

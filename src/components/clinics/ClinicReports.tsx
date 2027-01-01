@@ -1,3 +1,4 @@
+import { useClinicText } from "../../i18n/clinicText";
 import { useState } from "react";
 import {
   clinicApi,
@@ -13,11 +14,6 @@ function group(list: string[]) {
   for (const k of list) m.set(k, (m.get(k) ?? 0) + 1);
   return [...m.entries()];
 }
-function mean(times: number[]) {
-  return times.length
-    ? Math.round(times.reduce((a, b) => a + b, 0) / times.length) + " min"
-    : "—";
-}
 export function ClinicReports({
   d,
   rows,
@@ -31,6 +27,15 @@ export function ClinicReports({
   tasks: Task[];
   date: string;
 }) {
+  const tr = useClinicText();
+
+  function mean(times: number[]) {
+    return times.length
+      ? Math.round(times.reduce((a, b) => a + b, 0) / times.length) +
+          " " +
+          tr("min")
+      : "—";
+  }
   const [error, err] = useState("");
   async function output(kind: string) {
     try {
@@ -56,37 +61,38 @@ export function ClinicReports({
   const groups: [string, string[]][] = [
     [
       "Attendance by category",
-      attended.map(
-        (r) =>
-          d.clinics.find((c) => c.id === r.clinic_id)?.category ?? "Unknown",
+      attended.map((r) =>
+        tr(d.clinics.find((c) => c.id === r.clinic_id)?.category ?? "Unknown"),
       ),
     ],
     ["Doctor workload", rows.map((x) => x.doctor)],
-    ["Appointment status", rows.map((x) => x.state)],
+    ["Appointment status", rows.map((x) => tr(x.state))],
     [
       "Tasks due on this date",
-      tasks.filter((t) => t.due === date).map((t) => t.kind + " · " + t.state),
+      tasks
+        .filter((t) => t.due === date)
+        .map((t) => tr(t.kind) + " · " + tr(t.state)),
     ],
   ];
   if (d.doctor || d.nurse)
     groups.push(
       [
         "CKD screening · latest per visit",
-        rows.filter((x) => x.assessment_id).map((x) => x.review_status),
+        rows.filter((x) => x.assessment_id).map((x) => tr(x.review_status)),
       ],
       [
         "Suggested CKD classification",
         rows
           .filter((x) => x.assessment_id)
-          .map((x) => x.suggested_ckd_stage || "Unavailable"),
+          .map((x) => x.suggested_ckd_stage || tr("Unavailable")),
       ],
     );
   function csv() {
     const text = [
-      ["Date", "Metric", "Count"],
-      ...week.map((r) => [r.day, "Attended", String(r.n)]),
+      ["Date", "Metric", "Count"].map(tr),
+      ...week.map((r) => [r.day, tr("Attended"), String(r.n)]),
       ...groups.flatMap(([k, list]) =>
-        group(list).map(([x, n]) => [date, k + " / " + x, String(n)]),
+        group(list).map(([x, n]) => [date, tr(k) + " / " + x, String(n)]),
       ),
     ]
       .map((row) =>
@@ -94,7 +100,9 @@ export function ClinicReports({
       )
       .join("\r\n");
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+    link.href = URL.createObjectURL(
+      new Blob(["\uFEFF", text], { type: "text/csv" }),
+    );
     link.download = "clinic-summary-" + date + ".csv";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
@@ -102,28 +110,34 @@ export function ClinicReports({
   return (
     <section className="cl-box">
       <div className="cl-head">
-        <h2>Clinic attendance · {date}</h2>
+        <h2>
+          {tr("Clinic attendance")} · {date}
+        </h2>
         <div className="cl-line">
-          <button onClick={() => output("csv")}>Export CSV</button>
-          <button onClick={() => output("attendance")}>Print / PDF</button>
+          <button onClick={() => output("csv")}>{tr("Export CSV")}</button>
+          <button onClick={() => output("attendance")}>
+            {tr("Print / PDF")}
+          </button>
         </div>
       </div>
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{tr(error)}</p>}
       <p>
-        {attended.length} attended · Average wait{" "}
+        {attended.length} {tr("attended · Average wait")}{" "}
         {mean(
           rows
             .filter((x) => x.started_at && x.checked_in_at)
             .map((x) => elapsed(x.checked_in_at!, x.started_at)),
         )}{" "}
-        · Average consultation{" "}
+        · {tr("Average consultation")}{" "}
         {mean(
           rows
             .filter((x) => x.completed_at && x.started_at)
             .map((x) => elapsed(x.started_at, x.completed_at)),
         )}
       </p>
-      <h3>Attendance · seven days ending {date}</h3>
+      <h3>
+        {tr("Attendance · seven days ending")} {date}
+      </h3>
       <div className="cl-week">
         {week.map(({ day, n, booked }) => (
           <div key={day}>
@@ -138,7 +152,7 @@ export function ClinicReports({
       <div className="cl-split">
         {groups.map(([name, list]) => (
           <article key={name}>
-            <h3>{name}</h3>
+            <h3>{tr(name)}</h3>
             {group(list).map(([x, n]) => (
               <div key={x}>
                 <div className="cl-head">
@@ -148,7 +162,7 @@ export function ClinicReports({
                 <progress max={list.length} value={n} />
               </div>
             ))}
-            {!list.length && <p>No matching records</p>}
+            {!list.length && <p>{tr("No matching records")}</p>}
           </article>
         ))}
       </div>

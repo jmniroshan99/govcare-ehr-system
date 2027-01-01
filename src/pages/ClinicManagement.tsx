@@ -1,6 +1,7 @@
+import { useClinicText } from "../i18n/clinicText";
 import { useEffect, useState, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+
 import {
   RefreshCw,
   CalendarPlus,
@@ -73,32 +74,6 @@ const icons = [
   ChartColumn,
   Settings2,
 ];
-const localTabs: Record<string, string[]> = {
-  si: [
-    "දළ විශ්ලේෂණය",
-    "පෝලිම",
-    "හමුවීම්",
-    "උපදේශන",
-    "ලේඛනය",
-    "වකුගඩු පරීක්ෂණ",
-    "පසු විපරම්",
-    "යොමු කිරීම්",
-    "වාර්තා",
-    "සැකසුම්",
-  ],
-  ta: [
-    "கண்ணோட்டம்",
-    "வரிசை",
-    "சந்திப்புகள்",
-    "ஆலோசனைகள்",
-    "பதிவேடு",
-    "CKD கண்காணிப்பு",
-    "பின்தொடர்தல்",
-    "பரிந்துரைகள்",
-    "அறிக்கைகள்",
-    "அமைப்புகள்",
-  ],
-};
 type Popup = {
   name: string;
   c?: Clinic;
@@ -131,8 +106,8 @@ const asPatient = (r: Enrolled) => ({
   full_name: r.full_name,
 });
 export function ClinicManagement() {
-  const { i18n } = useTranslation(),
-    lang = i18n.language.split("-")[0];
+  const tr = useClinicText();
+
   const [params, route] = useSearchParams(),
     visit = params.get("visit") || "";
   const [hospital, setHospital] = useState(""),
@@ -233,11 +208,11 @@ export function ClinicManagement() {
         <div className="cl-box">
           {error ? (
             <>
-              <p role="alert">{error}</p>
-              <button onClick={reload}>Retry</button>
+              <p role="alert">{tr(error)}</p>
+              <button onClick={reload}>{tr("Retry")}</button>
             </>
           ) : (
-            <p className="cl-load">Loading clinic sessions…</p>
+            <p className="cl-load">{tr("Loading clinic sessions…")}</p>
           )}
         </div>
       </div>
@@ -315,7 +290,7 @@ export function ClinicManagement() {
             disabled={date !== today()}
             onClick={() => act("check-in")}
           >
-            Check in
+            {tr("Check in")}
           </button>
         )}
         {waiting && d.manage && (
@@ -331,15 +306,15 @@ export function ClinicManagement() {
             }
           >
             {r.state === "called"
-              ? "Recall"
+              ? tr("Recall")
               : r.state === "paused"
-                ? "Resume"
-                : "Call"}
+                ? tr("Resume")
+                : tr("Call")}
           </button>
         )}
         {waiting && clinical && !r.clinic_vitals_at && (
           <button onClick={() => open({ name: "Nursing assessment", row: r })}>
-            Vitals
+            {tr("Vitals")}
           </button>
         )}
         {waiting && d.doctor && r.state !== "paused" && (
@@ -347,16 +322,16 @@ export function ClinicManagement() {
             className="primary"
             onClick={() => run("/visits/" + r.id + "/start", {}, () => go(r))}
           >
-            Start
+            {tr("Start")}
           </button>
         )}
         {r.consultation_id && d.doctor && (
           <button className="primary" onClick={() => go(r)}>
-            Open <ArrowUpRight size={14} />
+            {tr("Open")} <ArrowUpRight size={14} />
           </button>
         )}
         <button
-          aria-label={"More for " + r.token}
+          aria-label={tr("More for") + " " + r.token}
           onClick={() => open({ name: "Appointment actions", row: r })}
         >
           •••
@@ -369,8 +344,8 @@ export function ClinicManagement() {
       return (
         <div className="cl-empty">
           <CalendarDays size={27} />
-          <b>No matching visits</b>
-          <p>Check the session date or change the filters.</p>
+          <b>{tr("No matching visits")}</b>
+          <p>{tr("Check the session date or change the filters.")}</p>
         </div>
       );
     return (
@@ -386,7 +361,7 @@ export function ClinicManagement() {
                 "Time",
                 "Actions",
               ].map((k) => (
-                <th key={k}>{k}</th>
+                <th key={k}>{tr(k)}</th>
               ))}
             </tr>
           </thead>
@@ -400,7 +375,7 @@ export function ClinicManagement() {
                 <td>
                   {r.full_name}
                   <small>
-                    {r.patient_no} · {r.appointment_type}
+                    {r.patient_no} · {tr(r.appointment_type)}
                   </small>
                 </td>
                 <td>
@@ -409,21 +384,25 @@ export function ClinicManagement() {
                 </td>
                 <td>
                   <span className="cl-pill">
-                    {r.state.replaceAll("_", " ")}
+                    {tr(r.state).replaceAll("_", " ")}
                   </span>
                   <small>
-                    {r.priority}
-                    {r.clinic_vitals_at ? " · Vitals saved" : ""}
+                    {tr(r.priority)}
+                    {r.clinic_vitals_at ? " · " + tr("Vitals saved") : ""}
                   </small>
                   {r.review_status && (
-                    <small>CKD · {r.review_status.replaceAll("_", " ")}</small>
+                    <small>
+                      CKD · {tr(r.review_status).replaceAll("_", " ")}
+                    </small>
                   )}
                 </td>
                 <td>
                   {r.started_at
-                    ? elapsed(r.started_at, r.completed_at) + " min consult"
+                    ? elapsed(r.started_at, r.completed_at) +
+                      " " +
+                      tr("min consult")
                     : r.checked_in_at && busyState(r)
-                      ? elapsed(r.checked_in_at) + " min wait"
+                      ? elapsed(r.checked_in_at) + " " + tr("min wait")
                       : "—"}
                 </td>
                 <td>{operations(r)}</td>
@@ -465,68 +444,29 @@ export function ClinicManagement() {
         : tab === 5
           ? patients.filter((r) => r.ckd || r.assessment_id)
           : patients;
-  const words =
-    lang === "si"
-      ? [
-          "යාවත්කාලීන කරන්න",
-          "රෝගියා ලියාපදිංචි කරන්න",
-          "නව හමුව",
-          "රෝහල",
-          "සායනය",
-          "වෛද්‍යවරයා",
-          "දිනය",
-          "ඊළඟ රෝගියා අමතන්න",
-        ]
-      : lang === "ta"
-        ? [
-            "புதுப்பி",
-            "நோயாளியைப் பதிவு செய்",
-            "புதிய சந்திப்பு",
-            "மருத்துவமனை",
-            "சிகிச்சை நிலையம்",
-            "மருத்துவர்",
-            "தேதி",
-            "அடுத்தவரை அழை",
-          ]
-        : [
-            "Refresh",
-            "Register patient",
-            "New appointment",
-            "Hospital",
-            "Clinic",
-            "Doctor",
-            "Session date",
-            "Call next",
-          ];
   const clinicHeader = (
     <div className="cl-head">
       <div>
-        <small className="cl-eyebrow">OUTPATIENT CARE</small>
-        <h1>
-          {lang === "si"
-            ? "සායන කළමනාකරණය"
-            : lang === "ta"
-              ? "சிகிச்சை நிலைய மேலாண்மை"
-              : "Clinic management"}
-        </h1>
+        <small className="cl-eyebrow">{tr("OUTPATIENT CARE")}</small>
+        <h1>{tr("Clinic management")}</h1>
       </div>
       <div className="cl-line">
         <button onClick={reload} disabled={loading}>
           <RefreshCw size={16} />
-          {loading ? "Updating…" : words[0]}
+          {loading ? tr("Updating…") : tr("Refresh")}
         </button>
         {d.book && (
           <>
             <button onClick={() => open({ name: "Register clinic patient" })}>
               <UserPlus size={17} />
-              {words[1]}
+              {tr("Register patient")}
             </button>
             <button
               className="primary"
               onClick={() => open({ name: "New appointment" })}
             >
               <CalendarPlus size={17} />
-              {words[2]}
+              {tr("New appointment")}
             </button>
           </>
         )}
@@ -540,7 +480,7 @@ export function ClinicManagement() {
           {clinicHeader}
           <div className="cl-filters">
             <label>
-              {words[3]}
+              {tr("Hospital")}
               <select
                 value={d.hospital}
                 disabled={d.hospitals.length <= 1}
@@ -557,7 +497,7 @@ export function ClinicManagement() {
               </select>
             </label>
             <label>
-              {words[4]}
+              {tr("Clinic")}
               <select
                 value={cid}
                 onChange={(e) => {
@@ -568,19 +508,19 @@ export function ClinicManagement() {
                   select("");
                 }}
               >
-                <option value="">All assigned clinics</option>
+                <option value="">{tr("All assigned clinics")}</option>
                 <Options list={d.clinics} />
               </select>
             </label>
             <label>
-              {words[5]}
+              {tr("Doctor")}
               <select value={doc} onChange={(e) => who(e.target.value)}>
-                <option value="">All doctors</option>
+                <option value="">{tr("All doctors")}</option>
                 <Options list={docs} />
               </select>
             </label>
             <label>
-              {words[6]}
+              {tr("Session date")}
               <input
                 type="date"
                 value={date}
@@ -593,7 +533,7 @@ export function ClinicManagement() {
               />
             </label>
           </div>
-          <nav aria-label="Clinic sections">
+          <nav aria-label={tr("Clinic sections")}>
             {tabs.map((name, i) => {
               const Icon = icons[i];
               return !clinical && i === 5 ? null : (
@@ -603,8 +543,7 @@ export function ClinicManagement() {
                   onClick={() => switchTab(i)}
                 >
                   <Icon size={16} />
-                  {localTabs[lang]?.[i] ??
-                    (i === 9 && !d.admin ? "Sessions" : name)}
+                  {tr(i === 9 && !d.admin ? "Sessions" : name)}
                 </button>
               );
             })}
@@ -613,10 +552,10 @@ export function ClinicManagement() {
       )}
       {!pop && error && (
         <p role="alert">
-          {error} <button onClick={reload}>Retry</button>
+          {tr(error)} <button onClick={reload}>{tr("Retry")}</button>
         </p>
       )}
-      {notice && <small role="status">{notice}</small>}
+      {notice && <small role="status">{tr(notice)}</small>}
       {visit ? (
         <ClinicVisit
           key={visit}
@@ -642,7 +581,7 @@ export function ClinicManagement() {
               <div className="cl-metrics">
                 {kpis.map(([name, count, t, f]) => (
                   <button key={name} onClick={() => switchTab(t, f)}>
-                    <span>{name}</span>
+                    <span>{tr(name)}</span>
                     <b>{count}</b>
                     <ChevronRight size={15} />
                   </button>
@@ -651,9 +590,9 @@ export function ClinicManagement() {
               <div className="cl-split">
                 <section className="cl-box">
                   <div className="cl-head">
-                    <h2>Session capacity</h2>
+                    <h2>{tr("Session capacity")}</h2>
                     <button onClick={() => switchTab(9)}>
-                      View clinics <ChevronRight size={14} />
+                      {tr("View clinics")} <ChevronRight size={14} />
                     </button>
                   </div>
                   {b.capacity.slice(0, 5).map((s) => (
@@ -663,36 +602,36 @@ export function ClinicManagement() {
                           {d.clinics.find((k) => k.id === s.clinic_id)?.name}
                         </b>
                         <span>
-                          {s.used} / {s.capacity} booked
+                          {s.used} / {s.capacity} {tr("booked")}
                         </span>
                       </div>
                       <progress value={s.used} max={s.capacity} />
                       <small>
                         {s.starts.slice(0, 5)} – {s.ends.slice(0, 5)} ·{" "}
-                        {s.minutes} min slots
+                        {s.minutes} {tr("min slots")}
                       </small>
                     </article>
                   ))}
                   {!b.capacity.length && (
                     <div className="cl-empty">
                       <Clock />
-                      <b>No sessions scheduled</b>
+                      <b>{tr("No sessions scheduled")}</b>
                       {d.admin && (
                         <button onClick={() => open({ name: "Create clinic" })}>
-                          Set up clinic
+                          {tr("Set up clinic")}
                         </button>
                       )}
                     </div>
                   )}
                 </section>
                 <section className="cl-box">
-                  <h2>Needs attention</h2>
+                  <h2>{tr("Needs attention")}</h2>
                   {clinical && (
                     <button
                       className="cl-choice"
                       onClick={() => switchTab(5, "ckd")}
                     >
-                      CKD assessments awaiting review{" "}
+                      {tr("CKD assessments awaiting review")}{" "}
                       <b>{rows.filter((x) => matches(x, "ckd")).length}</b>
                     </button>
                   )}
@@ -700,10 +639,10 @@ export function ClinicManagement() {
                     className="cl-choice"
                     onClick={() => switchTab(6, "overdue")}
                   >
-                    Overdue tasks <b>{late.length}</b>
+                    {tr("Overdue tasks")} <b>{late.length}</b>
                   </button>
                   <button className="cl-choice" onClick={() => switchTab(7)}>
-                    Open referrals{" "}
+                    {tr("Open referrals")}{" "}
                     <b>
                       {
                         tasks.filter((x) => x.kind === "Referral" && pending(x))
@@ -715,7 +654,7 @@ export function ClinicManagement() {
                     className="cl-choice"
                     onClick={() => switchTab(2, "no_show")}
                   >
-                    Missed appointments{" "}
+                    {tr("Missed appointments")}{" "}
                     <b>{rows.filter((x) => x.state === "no_show").length}</b>
                   </button>
                 </section>
@@ -726,17 +665,18 @@ export function ClinicManagement() {
             <section className="cl-box">
               <div className="cl-head">
                 <h2>
-                  {tab === 0 ? "Session activity" : tabs[tab]} · {list.length}
+                  {tab === 0 ? tr("Session activity") : tr(tabs[tab])} ·{" "}
+                  {list.length}
                 </h2>
                 <div className="cl-line">
                   <input
                     type="search"
-                    placeholder="Patient, token or clinic"
+                    placeholder={tr("Patient, token or clinic")}
                     value={term}
                     onChange={(e) => search(e.target.value)}
                   />
                   {filter && (
-                    <button onClick={() => select("")}>{filter} ×</button>
+                    <button onClick={() => select("")}>{tr(filter)} ×</button>
                   )}
                   {d.manage && date === today() && (
                     <button
@@ -748,35 +688,39 @@ export function ClinicManagement() {
                         run("/next" + (cid ? "?clinic=" + cid : ""), {})
                       }
                     >
-                      {words[7]}
+                      {tr("Call next")}
                     </button>
                   )}
                 </div>
               </div>
               {table(tab === 0 ? list.slice(0, 6) : list)}
               {tab === 0 && list.length > 6 && (
-                <button onClick={() => switchTab(2)}>View all visits</button>
+                <button onClick={() => switchTab(2)}>
+                  {tr("View all visits")}
+                </button>
               )}
             </section>
           )}
           {tab === 4 && (
             <section className="cl-box">
               <div className="cl-head">
-                <h2>Patient register</h2>
+                <h2>{tr("Patient register")}</h2>
                 <div className="cl-line">
                   <button disabled={!page} onClick={() => setPage(page - 1)}>
-                    Previous
+                    {tr("Previous")}
                   </button>
                   {page + 1}
                   <button
                     disabled={(b.register[0]?.total ?? 0) <= (page + 1) * 50}
                     onClick={() => setPage(page + 1)}
                   >
-                    Next
+                    {tr("Next")}
                   </button>
                 </div>
               </div>
-              {!b.register.length && <p>No enrolments in this scope.</p>}
+              {!b.register.length && (
+                <p>{tr("No enrolments in this scope.")}</p>
+              )}
               {b.register.map((r) => (
                 <article key={r.id} className="cl-head">
                   <div>
@@ -791,7 +735,7 @@ export function ClinicManagement() {
                     <button
                       onClick={() => open({ name: "Clinic card", card: r })}
                     >
-                      Clinic card
+                      {tr("Clinic card")}
                     </button>
                     {d.book && (
                       <button
@@ -803,7 +747,7 @@ export function ClinicManagement() {
                           })
                         }
                       >
-                        Book
+                        {tr("Book")}
                       </button>
                     )}
                   </div>
@@ -814,11 +758,11 @@ export function ClinicManagement() {
           {[6, 7].includes(tab) && (
             <section className="cl-box">
               <div className="cl-head">
-                <h2>{filter ? "Overdue tasks" : tabs[tab]}</h2>
+                <h2>{filter ? tr("Overdue tasks") : tr(tabs[tab])}</h2>
                 <div className="cl-line">
                   {filter ? (
                     <button onClick={() => select("")}>
-                      Clear overdue filter
+                      {tr("Clear overdue filter")}
                     </button>
                   ) : (
                     ["All", "Day", "Week", "Month"].map((x) => (
@@ -827,7 +771,7 @@ export function ClinicManagement() {
                         className={period === x ? "chosen" : ""}
                         onClick={() => range(x)}
                       >
-                        {x}
+                        {tr(x)}
                       </button>
                     ))
                   )}
@@ -867,7 +811,7 @@ export function ClinicManagement() {
                           }}
                         >
                           <span>
-                            {days[(new Date(day).getUTCDay() + 6) % 7]}{" "}
+                            {tr(days[(new Date(day).getUTCDay() + 6) % 7])}{" "}
                             {day.slice(-2)}
                           </span>
                           <b>
@@ -879,15 +823,15 @@ export function ClinicManagement() {
                   )}
                 </div>
               )}
-              {!filteredTasks.length && <p>No matching tasks.</p>}
+              {!filteredTasks.length && <p>{tr("No matching tasks.")}</p>}
               {filteredTasks.map((t) => (
                 <article className="cl-head" key={t.id}>
                   <div>
                     <b>
-                      {t.due} · {t.kind} · {t.state}
+                      {t.due} · {tr(t.kind)} · {tr(t.state)}
                     </b>
                     <small>
-                      {t.full_name ?? "External referral"} · {t.origin} →{" "}
+                      {t.full_name ?? tr("External referral")} · {t.origin} →{" "}
                       {t.clinic_name} · {t.doctor}
                     </small>
                     {t.note && <p>{t.note}</p>}
@@ -904,10 +848,10 @@ export function ClinicManagement() {
                             onClick={() => run("/tasks/" + t.id + "/" + s, {})}
                           >
                             {s === "Accepted"
-                              ? "Accept"
+                              ? tr("Accept")
                               : s === "Completed"
-                                ? "Complete"
-                                : "Cancel"}
+                                ? tr("Complete")
+                                : tr("Cancel")}
                           </button>
                         ))}
                       </>
@@ -927,7 +871,7 @@ export function ClinicManagement() {
                           })
                         }
                       >
-                        Book
+                        {tr("Book")}
                       </button>
                     )}
                     {t.note && (
@@ -936,7 +880,7 @@ export function ClinicManagement() {
                           open({ name: t.kind + " letter", task: t })
                         }
                       >
-                        Print
+                        {tr("Print")}
                       </button>
                     )}
                   </div>
@@ -958,13 +902,13 @@ export function ClinicManagement() {
           {tab === 9 && (
             <section className="cl-box">
               <div className="cl-head">
-                <h2>Clinic directory</h2>
+                <h2>{tr("Clinic directory")}</h2>
                 {d.admin && (
                   <button
                     className="primary"
                     onClick={() => open({ name: "Create clinic" })}
                   >
-                    Create clinic
+                    {tr("Create clinic")}
                   </button>
                 )}
               </div>
@@ -975,24 +919,24 @@ export function ClinicManagement() {
                       {x.name} · {x.code}
                     </h3>
                     <span className="cl-pill">
-                      {x.active && x.enabled ? "Active" : "Inactive"}
+                      {x.active && x.enabled ? tr("Active") : tr("Inactive")}
                     </span>
                     {d.admin && (
                       <button
                         onClick={() => open({ name: "Edit clinic", c: x })}
                       >
-                        Edit schedule
+                        {tr("Edit schedule")}
                       </button>
                     )}
                   </div>
                   <p>
-                    {x.category} · {x.location} ·{" "}
+                    {tr(x.category)} · {x.location} ·{" "}
                     {d.staff.find((k) => k.id === x.consultant_id)?.name}
                   </p>
                   <div className="cl-tags">
                     {x.sessions.map((s) => (
                       <span className="cl-pill" key={s.id}>
-                        {days[s.weekday - 1]} {s.starts.slice(0, 5)} –{" "}
+                        {tr(days[s.weekday - 1])} {s.starts.slice(0, 5)} –{" "}
                         {s.ends.slice(0, 5)}
                       </span>
                     ))}
@@ -1004,8 +948,15 @@ export function ClinicManagement() {
         </fieldset>
       )}
       {pop && (
-        <Modal title={pop.name} close={close}>
-          {error && <p role="alert">{error}</p>}
+        <Modal
+          title={
+            pop.task && pop.name.endsWith(" letter")
+              ? tr(pop.task.kind) + " · " + tr("Letter")
+              : tr(pop.name)
+          }
+          close={close}
+        >
+          {error && <p role="alert">{tr(error)}</p>}
           <fieldset disabled={busy}>
             {["Create clinic", "Edit clinic"].includes(pop.name) && (
               <Setup d={d} run={run} clinic={pop.c} close={close} />
@@ -1049,7 +1000,7 @@ export function ClinicManagement() {
                 <div className="cl-line">
                   <button onClick={() => print("slip", v.id)}>
                     <Printer size={16} />
-                    Print slip
+                    {tr("Print slip")}
                   </button>
                   {openState(v) && d.book && (
                     <>
@@ -1058,7 +1009,7 @@ export function ClinicManagement() {
                           run("/visits/" + v.id + "/remind", {}, close)
                         }
                       >
-                        Send reminder
+                        {tr("Send reminder")}
                       </button>
                       {d.edit && (
                         <button
@@ -1070,7 +1021,7 @@ export function ClinicManagement() {
                             })
                           }
                         >
-                          Reschedule
+                          {tr("Reschedule")}
                         </button>
                       )}
                     </>
@@ -1081,12 +1032,12 @@ export function ClinicManagement() {
                         run("/visits/" + v.id + "/hold", {}, close)
                       }
                     >
-                      Hold
+                      {tr("Hold")}
                     </button>
                   )}
                   {busyState(v) && clinical && (
                     <select
-                      aria-label="Adjust priority"
+                      aria-label={tr("Adjust priority")}
                       value={v.priority}
                       onChange={(e) =>
                         run(
@@ -1097,13 +1048,15 @@ export function ClinicManagement() {
                       }
                     >
                       {["routine", "urgent", "stat", "critical"].map((x) => (
-                        <option key={x}>{x}</option>
+                        <option key={x} value={x}>
+                          {tr(x)}
+                        </option>
                       ))}
                     </select>
                   )}
                   {(busyState(v) || openState(v)) && d.manage && !d.nurse && (
                     <select
-                      aria-label="Transfer doctor"
+                      aria-label={tr("Transfer doctor")}
                       value=""
                       onChange={(e) =>
                         run(
@@ -1114,7 +1067,7 @@ export function ClinicManagement() {
                       }
                     >
                       <option value="" disabled>
-                        Transfer to doctor
+                        {tr("Transfer to doctor")}
                       </option>
                       <Options
                         list={docs.filter(
@@ -1133,11 +1086,24 @@ export function ClinicManagement() {
                       <button
                         key={x}
                         onClick={() => {
-                          if (confirm("Confirm " + x + " for " + v.token + "?"))
+                          if (
+                            confirm(
+                              tr(
+                                x === "missed"
+                                  ? "Mark missed"
+                                  : "Cancel booking",
+                              ) +
+                                " · " +
+                                v.token +
+                                "?",
+                            )
+                          )
                             void run("/visits/" + v.id + "/" + x, {}, close);
                         }}
                       >
-                        {x === "missed" ? "Mark missed" : "Cancel booking"}
+                        {x === "missed"
+                          ? tr("Mark missed")
+                          : tr("Cancel booking")}
                       </button>
                     ))}
                 </div>
@@ -1151,9 +1117,11 @@ export function ClinicManagement() {
                 <p>
                   {card.full_name} · {card.patient_no}
                 </p>
-                <p>Registered {stamp(card.registered_at)}</p>
+                <p>
+                  {tr("Registered")} {stamp(card.registered_at)}
+                </p>
                 <button onClick={() => print("card", card.id)}>
-                  Print card
+                  {tr("Print card")}
                 </button>
               </>
             )}
@@ -1169,7 +1137,7 @@ export function ClinicManagement() {
                   {pop.task.due} · {pop.task.note}
                 </p>
                 <button onClick={() => print("letter", pop.task!.id)}>
-                  Print letter
+                  {tr("Print letter")}
                 </button>
               </>
             )}

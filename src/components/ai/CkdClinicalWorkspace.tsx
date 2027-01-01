@@ -1,3 +1,4 @@
+import { useClinicText } from "../../i18n/clinicText";
 import { lazy, Suspense, useCallback, useLayoutEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Activity, BrainCircuit, CalendarClock, ChevronDown, ClipboardCheck, ShieldCheck, Stethoscope } from "lucide-react";
@@ -22,6 +23,7 @@ const Intelligence = lazy(async () => ({ default: (await import("../../pages/Pre
 const Outlook = lazy(async () => ({ default: (await import("./CkdFiveYearOutlook")).CkdFiveYearOutlook }));
 
 export function CkdClinicalWorkspace({ assessment }: { assessment: (patient: AuthorizedPatient) => ReactNode }) {
+  const tr = useClinicText();
   const profile = useAuthStore(state => state.profile);
   const [params, setParams] = useSearchParams();
   const [selectedPatient, setPatient] = useState<AuthorizedPatient | null>(null);
@@ -68,7 +70,7 @@ export function CkdClinicalWorkspace({ assessment }: { assessment: (patient: Aut
   const age = calculateAgeYears(patient?.date_of_birth);
   return <PageTransition><div className="space-y-5">
     {params.get("clinicAppointment") && <a className="inline-flex rounded-lg border border-border bg-surface px-4 py-2 font-bold text-primary"
-      href={"/clinics?visit="+encodeURIComponent(params.get("clinicAppointment")!)}>← Return to clinic consultation</a>}
+      href={"/clinics?visit="+encodeURIComponent(params.get("clinicAppointment")!)}>{tr("← Return to clinic consultation")}</a>}
     <PageHeader eyebrow="GovCare · Clinical Intelligence" icon={<BrainCircuit size={17} />} title="CKD care workspace"
       description="Assess current kidney risk and review the patient's recorded history in one place."
       actions={<Badge><ShieldCheck size={14} /> Clinician controlled</Badge>} />

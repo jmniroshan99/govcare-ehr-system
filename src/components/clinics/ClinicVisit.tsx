@@ -1,3 +1,4 @@
+import { useClinicText } from "../../i18n/clinicText";
 import { useRef, useEffect, useState } from "react";
 import { ArrowLeft, BrainCircuit, FileText, Save } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -44,12 +45,12 @@ function fields(src: Fields = {}): Fields {
     ]),
   );
 }
-function show(v: unknown) {
+function show(v: unknown, tr: (key: string) => string) {
   return Array.isArray(v)
-    ? v.join(", ") || "No entries"
+    ? v.join(", ") || tr("No entries")
     : v && typeof v === "object"
       ? JSON.stringify(v)
-      : String(v || "Not recorded");
+      : String(v || tr("Not recorded"));
 }
 export function Vitals({
   row,
@@ -60,6 +61,8 @@ export function Vitals({
   run: Run;
   close: () => void;
 }) {
+  const tr = useClinicText();
+
   return (
     <form
       className="cl-form"
@@ -77,19 +80,21 @@ export function Vitals({
       </b>
       {Object.entries(units).map(([k, v]) => (
         <label key={k}>
-          {v}
+          {tr(v)}
           <input type="number" min="0.01" step="0.01" name={k} />
         </label>
       ))}
-      <button className="primary cl-full">Record observations</button>
+      <button className="primary cl-full">{tr("Record observations")}</button>
     </form>
   );
 }
 function Tasks({ d, r, run }: { d: Directory; r: Visit; run: Run }) {
+  const tr = useClinicText();
+
   const [kind, set] = useState("Follow-up");
   return (
     <details>
-      <summary>Plan follow-up or referral</summary>
+      <summary>{tr("Plan follow-up or referral")}</summary>
       <form
         className="cl-form"
         onSubmit={(e) => {
@@ -106,7 +111,7 @@ function Tasks({ d, r, run }: { d: Directory; r: Visit; run: Run }) {
         }}
       >
         <label>
-          Action
+          {tr("Action")}
           <select
             name="kind"
             value={kind}
@@ -114,17 +119,19 @@ function Tasks({ d, r, run }: { d: Directory; r: Visit; run: Run }) {
           >
             {["Follow-up", "Referral", "Repeat tests", "CKD reassessment"].map(
               (k) => (
-                <option key={k}>{k}</option>
+                <option key={k} value={k}>
+                  {tr(k)}
+                </option>
               ),
             )}
           </select>
         </label>
         <label>
-          Due date
+          {tr("Due date")}
           <input name="due" required type="date" min={today()} />
         </label>
         <label className="cl-full">
-          Receiving clinic
+          {tr("Receiving clinic")}
           <select key={kind} name="target" required defaultValue={r.clinic_id}>
             {d.destinations
               ?.filter(
@@ -138,13 +145,15 @@ function Tasks({ d, r, run }: { d: Directory; r: Visit; run: Run }) {
           </select>
         </label>
         <label className="cl-full">
-          Instructions
+          {tr("Instructions")}
           <textarea name="note" maxLength={2000} required />
         </label>
         <small className="cl-full">
-          Assigned to the receiving consultant. Book the appointment separately.
+          {tr(
+            "Assigned to the receiving consultant. Book the appointment separately.",
+          )}
         </small>
-        <button className="primary cl-full">Assign task</button>
+        <button className="primary cl-full">{tr("Assign task")}</button>
       </form>
     </details>
   );
@@ -166,6 +175,8 @@ export function ClinicVisit({
   run: Run;
   reload: () => void;
 }) {
+  const tr = useClinicText();
+
   const [detail, set] = useState<Detail>(),
     [error, err] = useState(""),
     [form, change] = useState<Fields>({}),
@@ -263,14 +274,14 @@ export function ClinicVisit({
   const back = (
     <button disabled={pending} onClick={() => leave(() => go())}>
       <ArrowLeft size={16} />
-      Clinic queue
+      {tr("Clinic queue")}
     </button>
   );
   if (!detail)
     return (
       <>
         {back}
-        <p role="status">{error || "Opening consultation…"}</p>
+        <p role="status">{tr(error) || tr("Opening consultation…")}</p>
       </>
     );
   const r = detail.row,
@@ -298,11 +309,13 @@ export function ClinicVisit({
         <b>
           {r.patient_no} · {r.token}
         </b>
-        <span className="cl-pill">{r.state}</span>
+        <span className="cl-pill">{tr(r.state)}</span>
       </div>
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{tr(error)}</p>}
       <div className="cl-print">
-        <h2>Clinic consultation · {r.state}</h2>
+        <h2>
+          {tr("Clinic consultation")} · {tr(r.state)}
+        </h2>
         <h3>
           {r.full_name} · {r.patient_no}
         </h3>
@@ -313,19 +326,19 @@ export function ClinicVisit({
           ([key, label]) =>
             form[key] && (
               <p key={key}>
-                <b>{label}</b> · {form[key]}
+                <b>{tr(label)}</b> · {form[key]}
               </p>
             ),
         )}
         {Object.entries(detail.clinic_vitals ?? {}).map(([k, v]) => (
           <p key={k}>
-            {units[k as keyof typeof units]} · {v}
+            {tr(units[k as keyof typeof units])} · {v}
           </p>
         ))}
       </div>
       <div className="cl-visit">
         <section className="cl-box">
-          <h3>Session queue</h3>
+          <h3>{tr("Session queue")}</h3>
           {rows
             .filter((v) => v.clinic_id === r.clinic_id && v.visit_id)
             .map((v) => (
@@ -336,11 +349,11 @@ export function ClinicVisit({
               >
                 {v.token} · {v.full_name}
                 <small>
-                  {v.state} · {v.appointment_type}
+                  {tr(v.state)} · {tr(v.appointment_type)}
                 </small>
               </button>
             ))}
-          <h3>Visit history</h3>
+          <h3>{tr("Visit history")}</h3>
           {detail.history?.map((h) => (
             <details key={h.id}>
               <summary>{stamp(h.started_at)}</summary>
@@ -349,35 +362,39 @@ export function ClinicVisit({
               {h.full_name}
             </details>
           ))}
-          {!detail.history?.length && <p>No previous consultations</p>}
+          {!detail.history?.length && <p>{tr("No previous consultations")}</p>}
         </section>
         <section className="cl-box">
           <div className="cl-head">
             <h3>{r.clinic_name}</h3>
             <small>
-              {detail.date_of_birth} · {detail.gender}
+              {detail.date_of_birth} · {tr(detail.gender)}
             </small>
           </div>
           <p>{detail.reason}</p>
-          <p>Allergies · {show(detail.allergies)}</p>
-          <p>History · {show(detail.chronic_diseases)}</p>
-          <h3>Nursing observations</h3>
+          <p>
+            {tr("Allergies")} · {show(detail.allergies, tr)}
+          </p>
+          <p>
+            {tr("History")} · {show(detail.chronic_diseases, tr)}
+          </p>
+          <h3>{tr("Nursing observations")}</h3>
           <small>
             {detail.clinic_vitals_at
               ? stamp(detail.clinic_vitals_at)
-              : "No observations recorded"}
+              : tr("No observations recorded")}
           </small>
           <div className="cl-tags">
             {Object.entries(detail.clinic_vitals ?? {}).map(([k, v]) => (
               <span className="cl-pill" key={k}>
-                {units[k as keyof typeof units]} · {v}
+                {tr(units[k as keyof typeof units])} · {v}
               </span>
             ))}
           </div>
           <fieldset disabled={!active || pending} className="cl-form">
             {Object.entries(labels).map(([k, v]) => (
               <label key={k}>
-                {v}
+                {tr(v)}
                 {[
                   "clinicalNotes",
                   "treatmentPlan",
@@ -413,7 +430,7 @@ export function ClinicVisit({
               <>
                 <button disabled={pending} onClick={() => save()}>
                   <Save size={16} />
-                  Save draft
+                  {tr("Save draft")}
                 </button>
                 {d.complete && (
                   <button
@@ -422,18 +439,20 @@ export function ClinicVisit({
                     onClick={() => {
                       if (
                         confirm(
-                          "Finalize this consultation and complete the visit?",
+                          tr(
+                            "Finalize this consultation and complete the visit?",
+                          ),
                         )
                       )
                         void save(true);
                     }}
                   >
-                    Finalize consultation
+                    {tr("Finalize consultation")}
                   </button>
                 )}
               </>
             )}
-            <small aria-live="polite">{saving}</small>
+            <small aria-live="polite">{tr(saving)}</small>
           </div>
           {active && (
             <button
@@ -441,12 +460,12 @@ export function ClinicVisit({
               onClick={() => leave(() => nav(doctor))}
             >
               <FileText size={16} />
-              Prescriptions, laboratory and radiology orders ↗
+              {tr("Prescriptions, laboratory and radiology orders ↗")}
             </button>
           )}
           {active && r.assessment_id && (
             <details>
-              <summary>Record CKD interpretation</summary>
+              <summary>{tr("Record CKD interpretation")}</summary>
               <form
                 className="cl-form"
                 onSubmit={async (e) => {
@@ -469,7 +488,7 @@ export function ClinicVisit({
                 }}
               >
                 <label>
-                  Decision
+                  {tr("Decision")}
                   <select name="decision">
                     {[
                       "Interpretation",
@@ -479,39 +498,45 @@ export function ClinicVisit({
                       "Disagree",
                       "Approve follow-up",
                     ].map((s) => (
-                      <option key={s}>{s}</option>
+                      <option key={s} value={s}>
+                        {tr(s)}
+                      </option>
                     ))}
                   </select>
                 </label>
                 <label>
-                  Next review
+                  {tr("Next review")}
                   <input name="next" type="date" min={today()} />
                 </label>
                 <label className="cl-full">
-                  Doctor comments
+                  {tr("Doctor comments")}
                   <textarea name="comments" required maxLength={2000} />
                 </label>
                 <small className="cl-full">
-                  Records an interpretation of this assessment. Use the order
-                  and task actions to arrange care.
+                  {tr(
+                    "Records an interpretation of this assessment. Use the order and task actions to arrange care.",
+                  )}
                 </small>
-                <button className="primary cl-full">Save interpretation</button>
+                <button className="primary cl-full">
+                  {tr("Save interpretation")}
+                </button>
               </form>
             </details>
           )}
           {detail.decisions?.map((x) => (
             <article key={x.id}>
-              <b>{x.decision}</b>
+              <b>{tr(x.decision)}</b>
               <p>{x.comments}</p>
               <small>
                 {x.full_name} · {stamp(x.recorded_at)}{" "}
-                {x.next_review && "· Next review " + x.next_review}
+                {x.next_review &&
+                  "· " + tr("Next review") + " " + x.next_review}
               </small>
             </article>
           ))}
           {d.doctor && <Tasks d={d} r={r} run={run} />}
           <details>
-            <summary>Note versions</summary>
+            <summary>{tr("Note versions")}</summary>
             {detail.versions?.map((v) => (
               <details key={v.revision}>
                 <summary>
@@ -521,7 +546,7 @@ export function ClinicVisit({
                   .filter(([, v]) => v)
                   .map(([k, val]) => (
                     <p key={k}>
-                      {labels[k as keyof typeof labels]} · {val}
+                      {tr(labels[k as keyof typeof labels])} · {val}
                     </p>
                   ))}
               </details>
@@ -529,13 +554,15 @@ export function ClinicVisit({
           </details>
           <div className="cl-line">
             <button onClick={() => exportVisit(false)}>
-              Print consultation
+              {tr("Print consultation")}
             </button>
-            <button onClick={() => exportVisit(true)}>Export FHIR R4</button>
+            <button onClick={() => exportVisit(true)}>
+              {tr("Export FHIR R4")}
+            </button>
           </div>
         </section>
         <section className="cl-box">
-          <h3>Renal review</h3>
+          <h3>{tr("Renal review")}</h3>
           {r.ckd && d.doctor && (
             <>
               <button
@@ -543,33 +570,37 @@ export function ClinicVisit({
                 onClick={() => leave(() => nav(ckd))}
               >
                 <BrainCircuit size={18} />
-                {active ? "Start CKD assessment" : "Open CKD workspace"}
+                {active ? tr("Start CKD assessment") : tr("Open CKD workspace")}
               </button>
               <small>
-                Use verified laboratory results or upload a clinical PDF. Review
-                sources before assessment.
+                {tr(
+                  "Use verified laboratory results or upload a clinical PDF. Review sources before assessment.",
+                )}
               </small>
               <button
                 className="cl-choice"
                 onClick={() => leave(() => nav(ckd + "&view=intelligence"))}
               >
-                Related risks and trends ↗
+                {tr("Related risks and trends ↗")}
               </button>
             </>
           )}
           {detail.assessments?.slice(0, 3).map((x, i) => (
             <article key={x.id}>
-              <b>{x.suggested_ckd_stage || "Stage unavailable"}</b>
+              <b>{x.suggested_ckd_stage || tr("Stage unavailable")}</b>
               <p>
-                {stamp(x.created_at)} · {x.review_status}
+                {stamp(x.created_at)} · {tr(x.review_status)}
               </p>
-              <p>Suggested code · {x.suggested_icd_code || "Unavailable"}</p>
+              <p>
+                {tr("Suggested code")} ·{" "}
+                {x.suggested_icd_code || tr("Unavailable")}
+              </p>
               <small>
-                {x.model_version} · {x.risk_category}
+                {x.model_version} · {tr(x.risk_category)}
               </small>
               {x.reviewer && (
                 <p>
-                  Reviewed by {x.reviewer} · {stamp(x.reviewed_at)}
+                  {tr("Reviewed by")} {x.reviewer} · {stamp(x.reviewed_at)}
                 </p>
               )}
               {i === 0 && d.doctor && (
@@ -577,9 +608,11 @@ export function ClinicVisit({
               )}
             </article>
           ))}
-          {!detail.assessments?.length && <p>No saved CKD assessment</p>}
+          {!detail.assessments?.length && (
+            <p>{tr("No saved CKD assessment")}</p>
+          )}
           <details>
-            <summary>Laboratory history</summary>
+            <summary>{tr("Laboratory history")}</summary>
             {detail.labs?.map((x, i) => (
               <article key={i}>
                 <b>
@@ -587,19 +620,19 @@ export function ClinicVisit({
                   {x.normalized_unit}
                 </b>
                 <small>
-                  {stamp(x.effective_at)} · {x.status} · {x.source_type}
+                  {stamp(x.effective_at)} · {tr(x.status)} · {x.source_type}
                 </small>
               </article>
             ))}
-            {!detail.labs?.length && <p>No results available</p>}
+            {!detail.labs?.length && <p>{tr("No results available")}</p>}
           </details>
-          <h3>Investigations</h3>
+          <h3>{tr("Investigations")}</h3>
           {detail.tests?.map((x, i) => (
             <p key={i}>
-              {x.name} · {x.workflow_status}
+              {x.name} · {tr(x.workflow_status)}
             </p>
           ))}
-          {!detail.tests?.length && <p>No investigations recorded</p>}
+          {!detail.tests?.length && <p>{tr("No investigations recorded")}</p>}
         </section>
       </div>
       {d.doctor && r.ckd && !!detail.assessments?.length && (
