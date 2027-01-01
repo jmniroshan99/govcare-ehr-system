@@ -24,8 +24,8 @@ public class ClinicController {
              @RequestParam LocalDate date,@RequestParam(defaultValue="0") int page){
         return service.board(actor(hospital),clinic,date,page);
     }
-    @GetMapping("/visits/{id}") public Object detail(@PathVariable UUID id){
-        return service.detail(actor(null),id);
+    @GetMapping("/visits/{id}") public Object detail(@PathVariable UUID id,@RequestParam(required=false) UUID hospital){
+        return service.detail(actor(hospital),id);
     }
     @PostMapping("/search") public Object search(@RequestParam(required=false) UUID hospital,@RequestBody Map<String,Object> body){
         return service.search(actor(hospital),ClinicService.text(body,"search",300));

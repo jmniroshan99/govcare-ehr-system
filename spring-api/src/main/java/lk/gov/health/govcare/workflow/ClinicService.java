@@ -60,6 +60,9 @@ public class ClinicService {
     boolean book(GovCarePrincipal a){return has(a,"APPOINTMENT_CREATE")&&has(a,"PATIENT_VIEW");}
     boolean nurse(GovCarePrincipal a){return a.role().equals("nurse")&&has(a,"PATIENT_VIEW_CLINICAL");}
     boolean doctor(GovCarePrincipal a){return a.role().equals("doctor")&&has(a,"CONSULTATION_UPDATE")&&has(a,"PATIENT_VIEW_CLINICAL");}
+    boolean monitor(GovCarePrincipal a){
+        return access.canAccessNetwork(a)&&has(a,"PATIENT_VIEW_CLINICAL")&&has(a,"CONSULTATION_VIEW");
+    }
     boolean manage(GovCarePrincipal a){return nurse(a)||has(a,"QUEUE_MANAGE");}
     Map<String,Object> params(GovCarePrincipal a){
         staff(a);
@@ -76,7 +79,7 @@ public class ClinicService {
     }
     public Map<String,Object> directory(GovCarePrincipal a){
         var p=params(a);p.put("network",access.canAccessNetwork(a)&&has(a,"HOSPITAL_MANAGE"));
-        var out=args("hospital",a.hospitalId(),"admin",admin(a),"book",book(a),"manage",manage(a),"nurse",nurse(a),"doctor",doctor(a),
+        var out=args("hospital",a.hospitalId(),"admin",admin(a),"monitor",monitor(a),"book",book(a),"manage",manage(a),"nurse",nurse(a),"doctor",doctor(a),
           "edit",has(a,"APPOINTMENT_UPDATE"),"complete",doctor(a)&&has(a,"CONSULTATION_COMPLETE"),"user",a.id());
         out.put("hospitals",db.list("select id,name from hospitals where status='active' and (:network or id=:h) order by name",p));
         out.put("categories",db.list("""
@@ -366,7 +369,7 @@ public class ClinicService {
     }
     public Map<String,Object> detail(GovCarePrincipal a,UUID key){
         var r=appointment(a,key,false);
-        require(doctor(a)||nurse(a));
+        require(doctor(a)||nurse(a)||monitor(a));
         var pid=(UUID)r.get("patient_id");var p=params(a);p.putAll(args("p",pid,"key",key,"n",r.get("consultation_id")));
         var out=db.required("""
           select pt.date_of_birth,pt.gender,pt.allergies,pt.chronic_diseases,a.reason,a.clinic_vitals,a.clinic_vitals_at
@@ -374,17 +377,40 @@ public class ClinicService {
           """,p,"Patient not found.");
         out.put("row",r);
         log(a,"clinic_record_opened",key,(UUID)r.get("clinic_id"));
-        if(!doctor(a)||r.get("visit_id")==null)return out;
+        if(nurse(a))return out;
         access.requireClinical(a,pid);
+        p.put("visit",r.get("visit_id"));
+        out.put("readOnly",monitor(a));
         if(r.get("consultation_id")!=null){
             out.put("note",consult.get(a,r.get("consultation_id").toString()));
-            out.put("versions",db.list("select revision,recorded_at,snapshot from clinic_revisions where consultation_id=:n order by revision desc limit 25",p));
+            if(doctor(a))out.put("versions",db.list("select revision,recorded_at,snapshot from clinic_revisions where consultation_id=:n order by revision desc limit 25",p));
         }
         out.put("history",db.list("""
-          select c.id,c.started_at,c.diagnosis,c.icd10_code,c.treatment_plan,u.full_name from consultations c
-          join app_users u on u.id=c.doctor_id where c.hospital_id=:h and c.patient_id=:p and c.workflow_status='completed'
+          select c.id,c.started_at,c.diagnosis,c.icd10_code,c.treatment_plan,c.current_medications,c.clinical_notes,u.full_name from consultations c
+          join app_users u on u.id=c.doctor_id where c.hospital_id=:h and c.patient_id=:p and c.workflow_status='completed' and c.id is distinct from :n
           order by c.started_at desc limit 12
           """,p));
+        if(has(a,"LAB_REQUEST_VIEW")){
+            out.put("results", db.list("""
+              select l.test_type,l.workflow_status,l.instructions,l.priority,l.id,l.created_at,
+                     x.numeric_result,x.text_result,x.unit,x.reference_range,x.verified_at
+              from lab_requests l join lab_results x on x.lab_request_id=l.id and x.hospital_id=l.hospital_id
+                and x.patient_id=l.patient_id
+              where l.hospital_id=:h and l.patient_id=:p and l.workflow_status in ('verified','released','reviewed')
+                and x.verified_at is not null order by x.verified_at desc limit 10
+              """,p));
+        }
+        if(has(a,"PRESCRIPTION_VIEW")){
+            out.put("medications",db.list("""
+              select rx.id,rx.prescription_no,rx.dispensed_at,rx.pharmacy_status,
+                string_agg(concat_ws(' ',pi.medicine_name,pi.strength,pi.dosage,pi.route,pi.frequency,pi.duration),', ' order by pi.id) medicines
+              from prescriptions rx join prescription_items pi on pi.prescription_id=rx.id
+              where rx.patient_id=:p and rx.hospital_id=:h and rx.dispensed_at is not null
+                and rx.pharmacy_status in ('dispensed','partially_dispensed') and pi.status='completed'
+              group by rx.id order by rx.dispensed_at desc limit 5
+              """,p));
+        }
+        out.put("orders",orders(a,p));
         out.put("tests",db.list("""
           select test_type name,workflow_status,created_at from lab_requests where hospital_id=:h and patient_id=:p
           union all select imaging_type,workflow_status,created_at from radiology_requests where hospital_id=:h and patient_id=:p
@@ -408,6 +434,37 @@ public class ClinicService {
           where d.consultation_id=:n order by d.recorded_at desc
           """,p));
         return out;
+    }
+    // Filter all three queues by the same encounter, including for network-wide readers.
+    private List<Map<String,Object>> orders(GovCarePrincipal a,Map<String,Object> p){
+        List<Map<String,Object>> rows=new ArrayList<>();
+        if(p.get("n")==null||p.get("visit")==null)return rows;
+        if(has(a,"LAB_REQUEST_VIEW"))rows.addAll(db.list("""
+          select l.id,'Laboratory' department,l.test_type name,l.workflow_status status,l.created_at,l.priority,
+            l.instructions,l.clinical_reason, x.numeric_result,x.text_result,x.unit,x.reference_range,x.verified_at
+          from lab_requests l left join lateral (
+            select * from lab_results x where x.lab_request_id=l.id and x.hospital_id=:h and x.patient_id=:p
+              and x.verified_at is not null and l.workflow_status in ('verified','released','reviewed')
+              order by x.verified_at desc limit 1
+          ) x on true
+          where l.hospital_id=:h and l.patient_id=:p and l.visit_id=:visit and l.consultation_id=:n
+          order by l.created_at desc
+          """,p));
+        if(has(a,"RADIOLOGY_REQUEST_VIEW"))rows.addAll(db.list("""
+          select id,'Radiology' department,imaging_type name,workflow_status status,created_at,priority
+          from radiology_requests where hospital_id=:h and patient_id=:p and visit_id=:visit and consultation_id=:n
+          order by created_at desc
+          """,p));
+        if(has(a,"PRESCRIPTION_VIEW"))rows.addAll(db.list("""
+          select rx.id,'Pharmacy' department,rx.prescription_no name,coalesce(rx.pharmacy_status,rx.workflow_status) status,
+            rx.created_at,rx.priority,rx.pharmacy_verified_at,rx.dispensed_at,
+            string_agg(concat_ws(' ',pi.medicine_name,pi.strength,pi.dosage,pi.route,pi.frequency,pi.duration,
+              '×',pi.quantity,pi.instructions),', ' order by pi.id) medicines
+          from prescriptions rx left join prescription_items pi on pi.prescription_id=rx.id
+          where rx.hospital_id=:h and rx.patient_id=:p and rx.visit_id=:visit and rx.consultation_id=:n
+          group by rx.id order by rx.created_at desc
+          """,p));
+        return rows;
     }
     @org.springframework.scheduling.annotation.Scheduled(cron="0 0 * * * *",zone="Asia/Colombo")
     @Transactional
@@ -481,7 +538,8 @@ public class ClinicService {
                 db.update("update appointments set doctor_id=:d,updated_by=:u where id=:key",p);
             }
             case "vitals" -> {
-                require(nurse(a)||doctor(a));check(waiting,"Record nursing observations before starting consultation.");
+                require(nurse(a)||doctor(a));check(waiting||(started&&doctor(a)),"Record nursing observations before starting consultation.");
+                if(started)access.requireClinicalWrite(a,pid);
                 var vitals=new LinkedHashMap<String,String>();
                 for(String k:List.of("systolic","diastolic","pulse","temperature","weight","height","spo2")){
                     var s=value(b,k);if(s.isEmpty())continue;
@@ -504,7 +562,7 @@ public class ClinicService {
                 var revision=db.required("select coalesce(max(revision),0) rev from clinic_revisions where consultation_id=:n",p,"Missing revision.").get("rev");
                 check(revision.toString().equals(value(b,"revision")),"Notes changed in another workspace. Refresh before editing.");
                 var safe=new HashMap<String,Object>();
-                for(String k:List.of("chiefComplaint","history","allergyReview","examination","diagnosis","icd10Code","clinicalNotes","treatmentPlan","followUpInstructions","followUpDate","completionOverrideReason")){
+                for(String k:List.of("chiefComplaint","history","allergyReview","currentMedications","examination","diagnosis","icd10Code","clinicalNotes","treatmentPlan","followUpInstructions","followUpDate","completionOverrideReason")){
                     if(b.containsKey(k)){check(value(b,k).length()<=10000,"Note too long.");safe.put(k,value(b,k));}
                 }
                 if(!value(safe,"followUpDate").isEmpty())LocalDate.parse(value(safe,"followUpDate"));
