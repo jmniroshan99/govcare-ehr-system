@@ -165,7 +165,12 @@ export function ClinicManagement() {
     ])
       .then(([d, b]) => {
         if (!ac.signal.aborted && ticket.current === n) {
-          setDirectory(d);
+          // Keep the API's alphabetical order within each group.
+          const renal = (c: Clinic) => Number(c.active && c.enabled && c.category === "Nephrology / Renal");
+          setDirectory({
+            ...d,
+            clinics: [...d.clinics].sort((a, b) => renal(b) - renal(a)),
+          });
           setBoard(b);
         }
       })

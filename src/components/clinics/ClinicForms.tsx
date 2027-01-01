@@ -369,9 +369,10 @@ export function Booking({
     [search, query] = useState(""),
     [results, set] = useState<Patient[]>(),
     [error, err] = useState("");
+  const available = d.clinics.filter((x) => x.active && x.enabled);
   const [cid, choose] = useState(clinic),
     [day, setDay] = useState(date),
-    c = d.clinics.find((x) => x.id === cid);
+    c = available.find((x) => x.id === cid);
   const [type, setType] = useState(
     replace?.appointment_type ?? (initialPatient ? "Follow-up" : "New"),
   );
@@ -480,18 +481,32 @@ export function Booking({
           </>
         )}
       </div>
-      <label>
-        {tr("Clinic")}
+      <label className={enrol ? "cl-full" : undefined}>
+        {tr("Available clinics")} ({available.length})
         <select
           required
-          value={cid}
-          disabled={!!replace}
+          value={c?.id ?? ""}
+          disabled={!!replace || !available.length}
           onChange={(e) => choose(e.target.value)}
         >
-          <option value="">{tr("Select clinic")}</option>
-          <Options list={d.clinics.filter((x) => x.active && x.enabled)} />
+          <option value="">
+            {tr(available.length ? "Select clinic" : "No active clinics available")}
+          </option>
+          <Options list={available} />
         </select>
       </label>
+      {enrol && c && (
+        <div className="cl-full cl-tags" role="status">
+          <strong>{c.location}</strong>
+          {c.ckd && <span className="cl-pill">{tr("CKD assessment")}</span>}
+          {c.sessions?.map((session) => (
+            <span key={session.id} className="cl-pill">
+              {tr(days[session.weekday - 1])} {session.starts.slice(0, 5)} –{" "}
+              {session.ends.slice(0, 5)}
+            </span>
+          ))}
+        </div>
+      )}
       {!enrol && (
         <>
           <label>
@@ -557,7 +572,7 @@ export function Booking({
       )}
       <button
         className="primary cl-full"
-        disabled={!patient || !cid || (!enrol && !slots.length)}
+        disabled={!patient || !c || (!enrol && !slots.length)}
       >
         {tr(mode)}
       </button>

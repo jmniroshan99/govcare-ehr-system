@@ -153,6 +153,8 @@
   "Patient number, NIC, name or scan QR code": "රෝගී අංකය, හැඳුනුම්පත, නම හෝ QR කේතය",
   "No matches.": "ගැළපීම් නැත.",
   "Register in GovCare": "GovCare හි ලියාපදිංචි වන්න",
+  "Available clinics": "ලබා ගත හැකි සායන",
+  "No active clinics available": "සක්‍රිය සායන නොමැත",
   "Select clinic": "සායනය තෝරන්න",
   "Visit type": "පැමිණීමේ වර්ගය",
   "Date": "දිනය",
