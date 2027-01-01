@@ -387,7 +387,7 @@ public class ClinicService {
         }
         out.put("history",db.list("""
           select c.id,c.started_at,c.diagnosis,c.icd10_code,c.treatment_plan,c.current_medications,c.clinical_notes,u.full_name from consultations c
-          join app_users u on u.id=c.doctor_id where c.hospital_id=:h and c.patient_id=:p and c.workflow_status='completed' and c.id is distinct from :n
+          join app_users u on u.id=c.doctor_id where c.hospital_id=:h and c.patient_id=:p and c.workflow_status='completed'
           order by c.started_at desc limit 12
           """,p));
         if(has(a,"LAB_REQUEST_VIEW")){

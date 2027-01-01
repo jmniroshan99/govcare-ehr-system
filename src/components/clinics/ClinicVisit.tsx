@@ -65,7 +65,7 @@ function show(v: unknown, tr: (key: string) => string) {
 }
 function RecordSummary({ detail }: { detail: Detail }) {
   const tr = useClinicText();
-  const previous = detail.history?.[0];
+  const previous = detail.history?.find(x=>x.id!==detail.row.consultation_id);
   return (
     <div className="cl-summary">
       <div>
