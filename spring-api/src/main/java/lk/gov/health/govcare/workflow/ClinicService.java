@@ -403,7 +403,9 @@ public class ClinicService {
         if(has(a,"PRESCRIPTION_VIEW")){
             out.put("medications",db.list("""
               select rx.id,rx.prescription_no,rx.dispensed_at,rx.pharmacy_status,
-                string_agg(concat_ws(' ',pi.medicine_name,pi.strength,pi.dosage,pi.route,pi.frequency,pi.duration),', ' order by pi.id) medicines
+                string_agg(concat_ws(' ',pi.medicine_name,
+                case when right(lower(trim(pi.medicine_name)),length(trim(pi.strength))) <> lower(trim(pi.strength)) then pi.strength end,
+                pi.dosage,pi.route,pi.frequency,pi.duration),', ' order by pi.id) medicines
               from prescriptions rx join prescription_items pi on pi.prescription_id=rx.id
               where rx.patient_id=:p and rx.hospital_id=:h and rx.dispensed_at is not null
                 and rx.pharmacy_status in ('dispensed','partially_dispensed') and pi.status='completed'
@@ -480,7 +482,9 @@ public class ClinicService {
         if(has(a,"PRESCRIPTION_VIEW"))rows.addAll(db.list("""
           select rx.id,'Pharmacy' department,rx.prescription_no name,coalesce(rx.pharmacy_status,rx.workflow_status) status,
             rx.created_at,rx.priority,rx.pharmacy_verified_at,rx.dispensed_at,
-            string_agg(concat_ws(' ',pi.medicine_name,pi.strength,pi.dosage,pi.route,pi.frequency,pi.duration,
+            string_agg(concat_ws(' ',pi.medicine_name,
+                case when right(lower(trim(pi.medicine_name)),length(trim(pi.strength))) <> lower(trim(pi.strength)) then pi.strength end,
+                pi.dosage,pi.route,pi.frequency,pi.duration,
               '×',pi.quantity,pi.instructions),', ' order by pi.id) medicines
           from prescriptions rx left join prescription_items pi on pi.prescription_id=rx.id
           where rx.hospital_id=:h and rx.patient_id=:p and rx.visit_id=:visit and rx.consultation_id=:n

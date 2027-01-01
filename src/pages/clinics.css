@@ -569,7 +569,10 @@
 .cl .cl-summary {
   display: grid;
   gap: 12px 18px;
-  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(max(195px, 28%), 100%), 1fr)
+  );
   overflow-wrap: anywhere;
   padding: 12px 0;
   border-block: 1px solid var(--border-color);
@@ -627,4 +630,10 @@
 .cl .cl-icd > b {
   display: block;
   margin-bottom: 5px;
+}
+
+.cl .cl-requests details {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }

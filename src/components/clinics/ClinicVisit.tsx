@@ -63,9 +63,48 @@ function show(v: unknown, tr: (key: string) => string) {
       ? JSON.stringify(v)
       : String(v || tr("Not recorded"));
 }
+function NextSteps({ detail }: { detail: Detail }) {
+  const tr = useClinicText(),
+    r = detail.row,
+    active = r.state === "in-consultation";
+  return (
+    <>
+      <b>{tr("Suggested next steps")}</b>
+      <ul>
+        {r.state === "called" && (
+          <li>{tr("Confirm patient identity before starting")}</li>
+        )}
+        {active && (
+          <li>
+            {tr(
+              detail.clinic_vitals_at
+                ? "Review recorded observations and allergies"
+                : "Review allergies and check missing observations",
+            )}
+          </li>
+        )}
+        {active &&
+          r.ckd &&
+          (r.review_status ??
+            detail.assessments?.find((x) => x.encounter_id === r.visit_id)
+              ?.review_status) === "AWAITING_REVIEW" && (
+            <li>{tr("CKD assessments awaiting review")}</li>
+          )}
+        {active && !detail.note?.clinical_notes && (
+          <li>{tr("Record clinical notes before finalising")}</li>
+        )}
+        {!active && r.state !== "called" && (
+          <li>{tr("Review the consultation")}</li>
+        )}
+      </ul>
+    </>
+  );
+}
 function RecordSummary({ detail }: { detail: Detail }) {
   const tr = useClinicText();
-  const previous = detail.history?.find(x=>x.id!==detail.row.consultation_id);
+  const previous = detail.history?.find(
+    (x) => x.id !== detail.row.consultation_id,
+  );
   return (
     <div className="cl-summary">
       <div>
@@ -79,11 +118,12 @@ function RecordSummary({ detail }: { detail: Detail }) {
       <div>
         <b>{tr("Current medications")}</b>
         <p>{detail.note?.current_medications || tr("Not recorded")}</p>
-        {previous?.current_medications && (
-          <small>
-            {stamp(previous.started_at)} · {previous.current_medications}
-          </small>
-        )}
+        {previous?.current_medications &&
+          previous.current_medications !== detail.note?.current_medications && (
+            <small>
+              {stamp(previous.started_at)} · {previous.current_medications}
+            </small>
+          )}
       </div>
       <div>
         <b>{tr("Visit history")}</b>
@@ -195,6 +235,11 @@ export function ClinicMonitor({
         <p role="status">{tr("Opening consultation…")}</p>
       ) : (
         <>
+          {["called", "in-consultation"].includes(data.row.state) && (
+            <div className="cl-suggestions">
+              <NextSteps detail={data} />
+            </div>
+          )}
           <RecordSummary detail={data} />
           <div className="cl-head">
             <h3>{tr("Clinic consultation")}</h3>
@@ -528,30 +573,7 @@ export function ClinicVisit({
         </div>
         {d.doctor && (
           <div className="cl-suggestions">
-            <b>{tr("Suggested next steps")}</b>
-            <ul>
-              {r.state === "called" && (
-                <li>{tr("Confirm patient identity before starting")}</li>
-              )}
-              {active && (
-                <li>
-                  {tr(
-                    detail.clinic_vitals_at
-                      ? "Review recorded observations and allergies"
-                      : "Review allergies and check missing observations",
-                  )}
-                </li>
-              )}
-              {active && r.ckd && r.review_status === "AWAITING_REVIEW" && (
-                <li>{tr("CKD assessments awaiting review")}</li>
-              )}
-              {active && !detail.note?.clinical_notes && (
-                <li>{tr("Record clinical notes before finalising")}</li>
-              )}
-              {!active && r.state !== "called" && (
-                <li>{tr("Review the consultation")}</li>
-              )}
-            </ul>
+            <NextSteps detail={detail} />
             {detail.note?.treatment_plan && (
               <p>
                 <b>{tr("Treatment plan")}</b> · {detail.note.treatment_plan}

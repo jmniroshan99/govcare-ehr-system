@@ -338,16 +338,18 @@ export function ClinicManagement() {
             <small>
               {row.location} · {row.appointment_no}
             </small>
-            <strong>
-              {tr(
-                canStart
-                  ? "Confirm patient identity before starting"
-                  : canOpen
-                    ? "Review the consultation"
-                    : guidance,
-              )}
-            </strong>
-            {row.state === "called" && !d.doctor && (
+            {!d.monitor && (
+              <strong>
+                {tr(
+                  canStart
+                    ? "Confirm patient identity before starting"
+                    : canOpen
+                      ? "Review the consultation"
+                      : guidance,
+                )}
+              </strong>
+            )}
+            {row.state === "called" && !d.doctor && !d.monitor && (
               <p>
                 {tr(
                   "The assigned doctor can start the consultation and review orders.",
